@@ -1,0 +1,109 @@
+# NO TIME Creative House — Website (new build)
+
+Permanent rules for every session on this project. Read this file in full before doing anything.
+
+@AGENTS.md
+
+This is a **fresh Next.js 16 project** (started 2026-12-17). It builds the approved canvas design from scratch. The old project at `E:\NO Time\notime-website` is a reference only: don't copy its components. Its copy (texts) and content data are kept in `docs/reference/old-copy/` for reuse.
+
+Before using any Next.js API, read the matching guide in `node_modules/next/dist/docs/` (see AGENTS.md).
+
+## Where the design lives
+
+- **Source of truth:** the interactive prototype and the canvas boards, copied locally in `assets-inbox/canvas-2026-12-16/{prototype,boards}`. Live versions:
+  - Prototype: https://claude.ai/artifact/5uWANdYt5RsqkRvY9Rp6DL
+  - Canvas: https://claude.ai/artifact/QdCdYfAkSvRdf6UepLXLYM
+- **Build brief:** [docs/design/build/README.md](docs/design/build/README.md).
+- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D220). Latest ones that shape the build:
+  - D201: light grounds only.
+  - D213: frontend only.
+  - D217: Products hidden.
+  - D218: Instagram and Facebook links.
+  - D219: eight markets and the Home map.
+  - D220: the copper 3D NO.
+- **Other docs:**
+  - Spec: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
+  - Open items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)
+  - Client material still needed: [docs/CONTENT_CHECKLIST.md](docs/CONTENT_CHECKLIST.md)
+  - Approved copy: `docs/content/`
+- Build what the prototype shows. Where the prototype and an old doc disagree, the prototype and the newest decision win.
+
+## Workflow
+
+- Plan first (`superpowers:brainstorming`, then `superpowers:writing-plans`), then build page by page. Finish one page before starting the next.
+- Before building a component, use `frontend-design` and `impeccable`. Review each finished page against the prototype at 1440 and 390, AR and EN.
+- Use TDD only for pure logic: scroll math, the WhatsApp message builder, validation, data transforms.
+- Run one build session at a time. Commit after each step and keep `docs/HANDOFF.md` current (branch, last commit, step, next action).
+- Commit freely on a branch. Never commit to `main`, and don't push or open a PR without the owner's OK.
+- If something is ambiguous or needs client material, add it to `docs/OPEN_QUESTIONS.md` instead of guessing.
+
+## Frontend only (D213)
+
+There is no backend: no server actions, no route handlers that receive data, no mailer, no Turnstile and no database. Forms build a WhatsApp message and open `wa.me`. Email stays a plain mailto link.
+
+## Content rules
+
+- Use the real client copy from the brand PDF and `docs/content/`. Site Arabic is Gulf Arabic in the plural, written natively. English is its own professional text.
+- **Never invent claims:** no made-up years, project counts, ratings, awards, client logos or testimonials. No pricing. No comparison with other agencies.
+- **PR & influencer campaigns are a service, not a roster (D178).** No influencer names, photos, handles, follower counts or talent lists.
+- Mark every placeholder with `// TODO: replace placeholder` (or `{/* TODO: replace placeholder */}` in JSX). It must be obvious and never look like a real claim.
+- Keep "Example" on demo items and "Preview" on product concept screens.
+
+## Images
+
+- AI images are allowed only as mood imagery, stored in `public/images/ai/`. Never put an AI label on any image (D106).
+- **No AI or stock photo on Work cards, case studies, or anything shown as a real NO TIME project.** Those use only real photos (`public/images/work/`) or drawings made in code.
+- Every temporary image slot is listed in `docs/content/temporary-images.md`.
+- Raw downloads (stock, Drive, Flow clips) are in `assets-inbox/`, which is gitignored. Move a file into `public/` only when it is used.
+
+## Animation
+
+- **GSAP** (ScrollTrigger, SplitText via `@gsap/react` `useGSAP`) owns everything scroll-driven. **Motion** owns hover, tap and layout micro-interactions. Never animate one element with both. **Lenis** handles smooth scroll and stays in sync with ScrollTrigger.
+- No traditional stacked sections: sections overlap and hand over as one story, and page changes are animated.
+- Nothing static, but no neon and no glitch.
+- Respect `prefers-reduced-motion`: show the final state with no movement. On touch devices, cursor effects become scroll-driven.
+
+## RTL / i18n
+
+- Locales: `en` (default, `/en`) and `ar` (`/ar`, `dir="rtl"`), with next-intl.
+- Use only logical Tailwind properties (`ms-/me-/ps-/pe-/start-/end-/text-start/text-end/border-s/border-e/rounded-s/rounded-e`).
+- Marquees and horizontal scroll reverse in Arabic. Directional icons flip.
+- All user-facing strings live in `src/messages/{en,ar}.json` or in the localized fields of `src/content/`.
+
+## Centralized config
+
+- Contact info, socials and the WhatsApp number live in one file: `src/config/contact.ts`.
+- Services, work and products live in data files in `src/content/`, one template per content type. Keep the data layer CMS-ready.
+- Secrets come from env vars (`.env.example`). Never commit other `.env*` files.
+
+## Brand
+
+| Token | Hex |
+|---|---|
+| Deep Espresso | `#2E2017` |
+| Cocoa Brown | `#634731` |
+| Warm Taupe | `#BB9A79` |
+| Champagne Beige | `#EAD4AB` |
+| Vanilla Ivory | `#F5E9D3` |
+
+- Fonts: Montserrat (EN), Alexandria (AR).
+- **Light grounds only (D201):** sections sit on Ivory or Champagne. Espresso and Cocoa are for text, lines and buttons, never a section background.
+- The 3D NO mark uses the copper of the Facebook cover logo (D220). This is for that mark only.
+
+## Performance
+
+- Use `next/image` everywhere (AVIF/WebP, lazy except the hero).
+- Load video only when it is in view.
+- The LCP is always text, with no layout shift.
+- Target Lighthouse 90+ on mobile.
+- Server components are the default. Heavy animation code loads client-side only.
+
+## Skills
+
+Install skills and plugins globally (user scope, `npx skills add <pkg> -g -y`). Never install them into this repo.
+
+## Commands
+
+- `npm run dev`: development server
+- `npm run build`: production build
+- `npm run lint`: ESLint
