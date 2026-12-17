@@ -37,6 +37,18 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
 - Commit freely on a branch. Never commit to `main`, and don't push or open a PR without the owner's OK.
 - If something is ambiguous or needs client material, add it to `docs/OPEN_QUESTIONS.md` instead of guessing.
 
+## The design is frozen (owner, 2026-12-17)
+
+The canvas and prototype are approved and final. Build them exactly as they are. Don't redesign, drop or "improve" anything visible without the owner's OK. If something can't be built as designed, stop and ask.
+
+## Code style (owner, 2026-12-17)
+
+- Keep the code simple and readable, as a careful human would write it. Run the `simplify` skill after each chunk of work.
+- Anything used more than once becomes its own small component in `src/components/ui/`, and pages use those components.
+- Give every function, component and hook a short plain-English comment saying what it does and why. Keep comments brief and explain the code itself, not git history.
+- Keep `README.md` and `docs/` professional and current, with screenshots of the design.
+- GitHub: the project gets its own new repo. Creating it and pushing to it waits for the owner's OK (public or private) at that time.
+
 ## Frontend only (D213)
 
 There is no backend: no server actions, no route handlers that receive data, no mailer, no Turnstile and no database. Forms build a WhatsApp message and open `wa.me`. Email stays a plain mailto link.
