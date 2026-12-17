@@ -62,3 +62,10 @@ Items that need an answer from Rand or the user before the related work can be b
 26. **WhatsApp number for the quote brief and the WhatsApp sheet.** Every send uses it; until it arrives the prototype shows the message with a placeholder tag.
 27. ~~**Email copy of each quote request.**~~ Closed 2026-12-16: the site is frontend only (D213), so requests go to WhatsApp only.
 28. **Budget question.** The brief does not ask for a budget. Should it offer budget ranges? Your call; leaving it out keeps the form short.
+
+## Added in the new build, Phase 1 (2026-12-17)
+29. **"All 35 services" in the mega menu.** The prototype leaves this link empty and there is no all-services page. It points at the Home specialties for now (`/#specialties`). Where should it go?
+30. **Arabic grammar in the WhatsApp sheet.** The prototype's message reads «أودّ الاستفسار عن العلاقات العامة والمؤثرون»; after «عن» the genitive is «والمؤثرين». The build uses «والمؤثرين» in the message only (the name stays «والمؤثرون» everywhere else). Confirm.
+31. **Page-transition timing.** The canvas board loops slowly for the demo (1.6s in, 1.2s hold, 1.6s out). The build uses 0.8s in and 0.8s out with a short hold. Confirm the feel.
+32. **Tablet widths (768–1023px).** There is no board for these. The build shows the phone header and menu there (the desktop nav needs about 800px). Confirm.
+33. **Taupe text contrast.** The phone menu's «الخدمات» / "Services" label is taupe #BB9A79 on ivory (about 2.3:1, under the 4.5:1 minimum for 14px text). Kept as designed; a darker shade would pass.
