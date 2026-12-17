@@ -1,0 +1,99 @@
+/* The WhatsApp ready-message sheet (D212), ported from the prototype's .wa-sh. */
+.wa-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: end center;
+  font-size: 15px;
+  color: var(--color-espresso);
+}
+.wa-sheet[hidden] {
+  display: none;
+}
+.wa-sheet-bg {
+  position: absolute;
+  inset: 0;
+  background: rgb(46 32 23 / 0.38);
+  animation: wa-fade 0.35s ease both;
+}
+.wa-sheet-panel {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  padding: 24px 20px 28px;
+  border-radius: 24px 24px 0 0;
+  background: var(--color-ivory);
+  box-shadow: 0 40px 90px -30px rgb(46 32 23 / 0.55);
+  animation: wa-rise 0.5s var(--ease-out) both;
+}
+@media (width >= 48rem) {
+  .wa-sheet {
+    place-items: center;
+  }
+  .wa-sheet-panel {
+    width: 440px;
+    padding: 28px;
+    border-radius: 24px;
+  }
+}
+@keyframes wa-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.wa-sheet-topic {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 1px solid rgb(46 32 23 / 0.14);
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-espresso);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    padding 0.4s var(--ease-out);
+}
+.wa-sheet-topic:hover {
+  background: rgb(234 212 171 / 0.55);
+  padding-inline: 14px;
+}
+/* The topic of the page you are on: bold, with a taupe dot after the name. */
+.wa-sheet-topic[data-current] {
+  font-weight: 600;
+}
+.wa-sheet-topic[data-current] span::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 10px;
+  border-radius: 50%;
+  background: var(--color-taupe);
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-sheet-bg,
+  .wa-sheet-panel {
+    animation: none;
+  }
+  .wa-sheet-topic {
+    transition: none;
+  }
+}

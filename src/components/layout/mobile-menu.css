@@ -1,0 +1,106 @@
+/*
+ * The phone menu (.mo in the prototype): a full-screen ivory panel that opens as a circle from the
+ * menu button (--cx), then lets its rows rise in one by one (--i). `[data-open]` is the open state.
+ */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  visibility: hidden;
+  clip-path: circle(0 at var(--cx, 90%) 34px);
+  transition:
+    clip-path 0.55s cubic-bezier(0.7, 0, 0.84, 0),
+    visibility 0s 0.55s;
+}
+.mobile-menu[data-open] {
+  visibility: visible;
+  clip-path: circle(150vmax at var(--cx, 90%) 34px);
+  transition: clip-path 0.9s var(--ease-out);
+}
+.mobile-menu-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s ease;
+}
+.mobile-menu[data-open] .mobile-menu-item {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s ease calc(0.28s + var(--i) * 55ms),
+    transform 0.9s var(--ease-out) calc(0.28s + var(--i) * 55ms);
+}
+/* The plus that turns into a minus when a specialty opens. */
+.mobile-menu-plus {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  justify-self: end;
+}
+.mobile-menu-plus::before,
+.mobile-menu-plus::after {
+  content: "";
+  position: absolute;
+  inset: 7px 0 auto;
+  height: 2px;
+  background: var(--color-cocoa);
+  transition: transform 0.5s var(--ease-out);
+}
+.mobile-menu-plus::after {
+  transform: rotate(90deg);
+}
+[aria-expanded="true"] .mobile-menu-plus::after {
+  transform: rotate(0);
+}
+[aria-expanded="true"] .mobile-menu-plus::before {
+  transform: rotate(180deg);
+}
+/* The services drawer: grid rows animate the height from 0 to its content. */
+.mobile-menu-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+[data-expanded] > .mobile-menu-drawer {
+  grid-template-rows: 1fr;
+}
+.mobile-menu-drawer > div {
+  overflow: hidden;
+}
+.mobile-menu-drawer li {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s ease;
+}
+.mobile-menu-drawer li:dir(rtl) {
+  transform: translateX(12px);
+}
+[data-expanded] > .mobile-menu-drawer li {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.45s ease calc(0.12s + var(--j) * 45ms),
+    transform 0.7s var(--ease-out) calc(0.12s + var(--j) * 45ms);
+}
+.mobile-menu-drawer li a::before {
+  content: "";
+  width: 10px;
+  height: 1.5px;
+  background: var(--color-taupe);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu *,
+  .mobile-menu *::before,
+  .mobile-menu *::after {
+    transition: none !important;
+  }
+}
