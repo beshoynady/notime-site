@@ -15,3 +15,13 @@
   2. Add the libraries: next-intl, gsap + @gsap/react, motion, lenis.
   3. Set up the tokens and fonts.
   4. Build the layout chrome, then Home, then the other pages from the prototype.
+
+## Reusable logic in the old repo (read, don't copy blindly)
+
+The old build stopped after Task 4 (branch `claude/canvas-rebuild-aa639d`, commit 0ac5a0d, in `E:\NO Time\notime-website`). Worth reading for the form behaviour in D221–D222:
+- `whatsapp-message.ts`, `quote-brief.ts`, `lead-source.ts`, `links-boot.ts`, with their tests
+- the /contact quote brief
+- `specialties.ts`
+- the Task 1–2 header, menus, footer and WhatsApp sheet
+
+Read them with `git -C "E:/NO Time/notime-website" show claude/canvas-rebuild-aa639d:<path>`.
