@@ -44,4 +44,4 @@ next-env.d.ts
 /assets-inbox/
 
 # the env template is committed
-!.env.example
+!/.env.example

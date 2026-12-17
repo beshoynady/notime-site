@@ -17,6 +17,9 @@ export const alexandriaArabic = localFont({
   weight: "100 900",
   display: "swap",
   variable: "--font-alexandria-ar",
+  // No generated fallback face here: it would also catch Latin letters before Alexandria Latin can.
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E" }],
 });
 
 export const alexandriaLatin = localFont({
