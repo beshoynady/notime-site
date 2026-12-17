@@ -12,6 +12,7 @@ import { useRef, useState, type CSSProperties } from "react";
 import { buttonClass } from "@/components/ui/button-link";
 import { ArrowIcon, CloseIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
+import { companyLinks } from "@/config/nav";
 import { listSpecialties, specialtyHref, type SpecialtySlug } from "@/content/specialties";
 import { useDialog } from "@/hooks/use-dialog";
 import { Link } from "@/i18n/navigation";
@@ -29,13 +30,10 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
   const openWhatsApp = useWhatsApp();
   const specialties = listSpecialties();
   const [expanded, setExpanded] = useState<SpecialtySlug | null>(specialties[0].slug);
+  // The closed panel still counts as on screen, so its photos wait for the first open.
+  const [seen, setSeen] = useState(false);
+  if (open && !seen) setSeen(true);
   useDialog(panel, open, onClose);
-
-  const links = [
-    { href: "/work", label: t("nav.work") },
-    { href: "/about", label: t("nav.about") },
-    { href: "/contact", label: t("nav.contact") },
-  ];
 
   return (
     <div
@@ -75,7 +73,7 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
                 onClick={() => setExpanded(isOpen ? null : sp.slug)}
                 className="grid min-h-[72px] w-full cursor-pointer grid-cols-[52px_1fr_24px] items-center gap-3.5 border-0 bg-transparent py-2.5 text-start"
               >
-                <Image src={sp.menuImage} alt="" width={52} height={52} className="size-[52px] rounded-[10px] object-cover saturate-90" />
+                {seen ? <Image src={sp.menuImage} alt="" width={52} height={52} className="size-[52px] rounded-[10px] object-cover saturate-90" /> : <span className="size-[52px]" />}
                 <b className="text-lg leading-[1.35] font-semibold">{sp.name[locale]}</b>
                 <span className="mobile-menu-plus" aria-hidden="true" />
               </button>
@@ -101,16 +99,16 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
         })}
 
         <ul className="mt-[22px] mb-0 grid list-none gap-0.5 p-0">
-          {links.map((link, i) => (
+          {companyLinks.map((link, i) => (
             <li key={link.href} className="mobile-menu-item" style={order(specialties.length + 1 + i)}>
               <Link href={link.href} onClick={onClose} className="flex min-h-[52px] items-center text-[22px] font-semibold">
-                {link.label}
+                {t(`nav.${link.key}`)}
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="mobile-menu-item mt-6 grid gap-2.5" style={order(specialties.length + 1 + links.length)}>
+        <div className="mobile-menu-item mt-6 grid gap-2.5" style={order(specialties.length + 1 + companyLinks.length)}>
           <Link href="/contact" onClick={onClose} className={buttonClass("solid", "lg", "w-full font-medium")}>
             {t("header.quote")}
           </Link>

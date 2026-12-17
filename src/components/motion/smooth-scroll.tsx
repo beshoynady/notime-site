@@ -11,7 +11,7 @@ import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { gsap, ScrollTrigger } from "./gsap";
 
 interface SmoothScrollApi {
-  /** Freezes the page scroll (while a dialog is open). */
+  /** Freezes the page scroll (while a dialog is open). Calls nest: each stop needs its start. */
   stop(): void;
   /** Lets the page scroll again. */
   start(): void;
@@ -24,6 +24,8 @@ const SmoothScrollContext = createContext<SmoothScrollApi | null>(null);
 /** Provides the smooth-scroll API to the page. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  // How many dialogs hold the scroll; the page scrolls again when the last one lets go.
+  const locks = useRef(0);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -42,8 +44,16 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
   // One stable object: its methods read the current Lenis instance when called.
   const [api] = useState<SmoothScrollApi>(() => ({
-    stop: () => lenisRef.current?.stop(),
-    start: () => lenisRef.current?.start(),
+    stop: () => {
+      if (locks.current++ > 0) return;
+      lenisRef.current?.stop();
+      document.documentElement.style.overflow = "hidden";
+    },
+    start: () => {
+      if (locks.current === 0 || --locks.current > 0) return;
+      lenisRef.current?.start();
+      document.documentElement.style.overflow = "";
+    },
     scrollTo: (top, opts) => {
       if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: opts?.immediate, force: true });
       else window.scrollTo({ top, behavior: opts?.immediate || prefersReducedMotion() ? "auto" : "smooth" });

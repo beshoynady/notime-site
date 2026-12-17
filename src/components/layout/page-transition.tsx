@@ -32,6 +32,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const cover = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
+  const mark = useRef<HTMLSpanElement>(null);
   const covering = useRef(false);
   const scroll = useSmoothScroll();
 
@@ -40,10 +41,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (!covering.current || !cover.current) return;
     covering.current = false;
     scroll.scrollTo(0, { immediate: true });
-    const mark = cover.current.querySelector(".page-cover-mark");
     gsap
       .timeline({ delay: 0.15 })
-      .to(mark, { opacity: 0, duration: 0.25 })
+      .to(mark.current, { opacity: 0, duration: 0.25 })
       .to(cover.current, { y: -(cover.current.offsetHeight + EDGE), duration: 0.8, ease: "power3.inOut" }, "<")
       .set(cover.current, { visibility: "hidden" })
       .fromTo(content.current, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", clearProps: "transform,opacity" }, 0.35);
@@ -62,7 +62,6 @@ export function PageTransition({ children }: { children: ReactNode }) {
       if (!href) return;
       e.preventDefault();
       covering.current = true;
-      const mark = cover.current.querySelector(".page-cover-mark");
       gsap
         .timeline({
           onComplete: () => {
@@ -72,7 +71,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
           },
         })
         .fromTo(cover.current, { y: window.innerHeight, visibility: "visible" }, { y: -EDGE, duration: 0.8, ease: "power3.inOut" })
-        .to(mark, { opacity: 1, duration: 0.3 }, "-=0.25");
+        .to(mark.current, { opacity: 1, duration: 0.3 }, "-=0.25");
     };
     // Capture phase, so it runs before React's own click handling.
     document.addEventListener("click", onClick, true);
@@ -91,7 +90,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
           <path d="M0,120 L0,70 C240,10 480,100 760,56 C1040,12 1240,96 1440,40 L1440,120 Z" />
         </svg>
         <div className="absolute inset-x-0 top-[119px] bottom-[119px] flex items-center justify-center bg-champagne">
-          <span className="page-cover-mark lat text-[44px] font-bold tracking-[-0.02em] text-espresso opacity-0" dir="ltr">
+          <span ref={mark} className="lat text-[44px] font-bold tracking-[-0.02em] text-espresso opacity-0" dir="ltr">
             <span className="text-cocoa">NO</span>TIME
           </span>
         </div>

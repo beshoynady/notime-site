@@ -1,3 +1,6 @@
+/** Scroll moves smaller than this keep the header's state (finger jitter, Lenis's easing tail). */
+export const HEADER_HIDE_DELTA = 8;
+
 /**
  * Decides whether the header should hide at scroll position `y`, given its last settled state.
  * It always shows near the top; further down it hides on a move down bigger than `delta`, shows

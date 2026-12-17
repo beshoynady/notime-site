@@ -5,7 +5,7 @@
  * inside the panel and Tab stays there, Esc closes it, and the page behind stops scrolling. On
  * close, focus goes back to the element that opened it.
  */
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { useSmoothScroll } from "@/components/motion/smooth-scroll";
 
 const focusable = 'a[href], button:not([disabled]), input:not([disabled]), textarea, select, [tabindex]:not([tabindex="-1"])';
@@ -22,7 +22,11 @@ export function useDialog(
   opts: { initialFocus?: () => HTMLElement | null | undefined } = {},
 ) {
   const scroll = useSmoothScroll();
-  const { initialFocus } = opts;
+  // Latest callbacks, so a parent re-render never re-runs the open/close effect.
+  const latest = useRef({ onClose, initialFocus: opts.initialFocus });
+  useEffect(() => {
+    latest.current = { onClose, initialFocus: opts.initialFocus };
+  });
 
   useEffect(() => {
     const root = panel.current;
@@ -30,12 +34,12 @@ export function useDialog(
     const opener = document.activeElement as HTMLElement | null;
     scroll.stop();
     // Wait a frame so the panel is visible before focusing inside it.
-    const raf = requestAnimationFrame(() => (initialFocus?.() ?? focusablesIn(root)[0])?.focus());
+    const raf = requestAnimationFrame(() => (latest.current.initialFocus?.() ?? focusablesIn(root)[0])?.focus());
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        latest.current.onClose();
         return;
       }
       if (e.key !== "Tab") return;
@@ -52,15 +56,12 @@ export function useDialog(
       }
     };
     document.addEventListener("keydown", onKey);
-    const bodyOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = bodyOverflow;
       scroll.start();
       opener?.focus?.({ preventScroll: true });
     };
-  }, [open, panel, onClose, scroll, initialFocus]);
+  }, [open, panel, scroll]);
 }

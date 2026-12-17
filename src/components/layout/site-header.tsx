@@ -10,9 +10,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button-link";
 import { ChevronIcon, MenuIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
+import { companyLinks } from "@/config/nav";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { nextHeaderHidden } from "@/lib/header-hide";
+import { HEADER_HIDE_DELTA, nextHeaderHidden } from "@/lib/header-hide";
 import { LangSwitch } from "./lang-switch";
 import { MegaMenu } from "./mega-menu";
 import { MobileMenu } from "./mobile-menu";
@@ -22,21 +23,30 @@ import { NavLink } from "./nav-link";
 function useAutoHide(locked: boolean) {
   const [hidden, setHidden] = useState(false);
   const state = useRef({ y: 0, hidden: false });
+  const lockedRef = useRef(locked);
 
+  useEffect(() => {
+    lockedRef.current = locked;
+  }, [locked]);
+
+  // One listener for the header's life; React only hears about real changes.
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const next = locked ? false : nextHeaderHidden(state.current, y, { headerH: 80, delta: 8 });
+      const next = lockedRef.current ? false : nextHeaderHidden(state.current, y, { headerH: 80, delta: HEADER_HIDE_DELTA });
       // Remember the position only when it moved enough to count, so slow scrolls still add up.
-      if (Math.abs(y - state.current.y) > 8 || next !== state.current.hidden) state.current = { y, hidden: next };
-      setHidden(next);
+      if (Math.abs(y - state.current.y) > HEADER_HIDE_DELTA || next !== state.current.hidden) {
+        if (next !== state.current.hidden) setHidden(next);
+        state.current = { y, hidden: next };
+      }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [locked]);
+  }, []);
 
-  return hidden;
+  // An open menu always shows the header.
+  return hidden && !locked;
 }
 
 export function SiteHeader() {
@@ -44,8 +54,8 @@ export function SiteHeader() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOriginX, setMenuOriginX] = useState(0);
+  const [primed, setPrimed] = useState(false);
   const hidden = useAutoHide(megaOpen || mobileOpen);
-  const header = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -79,22 +89,19 @@ export function SiteHeader() {
     setMobileOpen(true);
   };
 
-  const nav = [
-    { href: "/work", label: t("nav.work") },
-    { href: "/about", label: t("nav.about") },
-    { href: "/contact", label: t("nav.contact") },
-  ];
-
   return (
     <>
       <header
-        ref={header}
         data-open={megaOpen || undefined}
-        onMouseEnter={() => clearTimeout(timer.current)}
+        onMouseEnter={() => {
+          clearTimeout(timer.current);
+          setPrimed(true);
+        }}
+        onFocus={() => setPrimed(true)}
         onMouseLeave={() => megaOpen && later(false, 320)}
         // Keyboard users leaving the header close the mega menu too.
         onBlur={(e) => {
-          if (megaOpen && !header.current?.contains(e.relatedTarget as Node | null)) setMegaOpen(false);
+          if (megaOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) setMegaOpen(false);
         }}
         className={cn(
           "sticky top-0 z-50 border-b border-espresso/10 bg-ivory transition-transform duration-500 ease-out motion-reduce:transition-none",
@@ -104,7 +111,7 @@ export function SiteHeader() {
         {/* Phones and tablets */}
         <div className="flex h-[68px] items-center justify-between gap-3 px-5 lg:hidden">
           <Link href="/" aria-label={t("header.home")} className="leading-none">
-            <Logo width={116} alt="NO TIME Creative House" priority />
+            <Logo width={116} alt="NO TIME Creative House" />
           </Link>
           <div className="flex items-center gap-2">
             <LangSwitch size="mobile" />
@@ -124,7 +131,7 @@ export function SiteHeader() {
         {/* Desktop */}
         <div className="container-site hidden h-20 items-center justify-between gap-6 py-[18px] lg:flex">
           <Link href="/" aria-label={t("header.home")} className="block leading-none">
-            <Logo width={150} alt="NO TIME Creative House" priority />
+            <Logo width={150} alt="NO TIME Creative House" />
           </Link>
           <nav aria-label={t("nav.label")} className="flex items-center gap-8 text-[15px]">
             <button
@@ -142,9 +149,9 @@ export function SiteHeader() {
               {t("nav.services")}
               <ChevronIcon className={cn("transition-transform duration-500 ease-out", megaOpen && "rotate-180")} />
             </button>
-            {nav.map((item) => (
+            {companyLinks.map((item) => (
               <NavLink key={item.href} href={item.href} onClick={closeMega} className="aria-[current=page]:font-semibold">
-                {item.label}
+                {t(`nav.${item.key}`)}
               </NavLink>
             ))}
           </nav>
@@ -159,7 +166,7 @@ export function SiteHeader() {
         {/* The mega menu lives in the header so leaving the header closes it. Desktop only. */}
         <div className="hidden lg:block">
           <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} />
-          <MegaMenu id="mega-menu" onNavigate={closeMega} />
+          <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} />
         </div>
       </header>
       <MobileMenu id="mobile-menu" open={mobileOpen} originX={menuOriginX} onClose={closeMobile} />

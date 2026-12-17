@@ -10,6 +10,7 @@ import { DuneEdge } from "@/components/ui/dune-edge";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { contact } from "@/config/contact";
+import { companyLinks } from "@/config/nav";
 import { site } from "@/config/site";
 import { listSpecialties, specialtyHref } from "@/content/specialties";
 import { Link } from "@/i18n/navigation";
@@ -31,9 +32,9 @@ export function SiteFooter() {
   const locale = useLocale() as Locale;
 
   return (
-    <footer className="relative z-[4] bg-champagne text-[15px] text-espresso">
+    <footer className="relative z-[4] bg-champagne text-[15px] leading-[normal] text-espresso">
       <DuneEdge className="-top-[23px] h-6 text-champagne lg:-top-[39px] lg:h-10" />
-      <div className="mx-auto grid max-w-[1344px] grid-cols-2 gap-x-5 gap-y-[34px] px-6 pt-10 lg:grid-cols-[1.3fr_1.9fr_.7fr_1.1fr] lg:gap-10 lg:px-12">
+      <div className="container-site grid grid-cols-2 gap-x-5 gap-y-[34px] pt-10 lg:grid-cols-[1.3fr_1.9fr_.7fr_1.1fr] lg:gap-10">
         <div className="col-span-2 lg:col-span-1">
           <Link href="/" aria-label={tHeader("home")} className="inline-block">
             <span className="lg:hidden">
@@ -71,21 +72,13 @@ export function SiteFooter() {
         <nav aria-label={t("company")}>
           <h3 className={heading}>{t("company")}</h3>
           <ul className="m-0 grid list-none gap-2.5 p-0">
-            <li>
-              <NavLink href="/work" className={linkClass}>
-                {tNav("work")}
-              </NavLink>
-            </li>
-            <li>
-              <NavLink href="/about" className={linkClass}>
-                {tNav("about")}
-              </NavLink>
-            </li>
-            <li>
-              <NavLink href="/contact" className={linkClass}>
-                {tNav("contact")}
-              </NavLink>
-            </li>
+            {companyLinks.map((link) => (
+              <li key={link.href}>
+                <NavLink href={link.href} className={linkClass}>
+                  {tNav(link.key)}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -115,7 +108,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="mx-auto mt-[30px] flex max-w-[1344px] flex-col items-start gap-1.5 border-t border-espresso/16 px-6 pt-[18px] pb-[104px] text-sm text-cocoa lg:mt-8 lg:min-h-[60px] lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-12 lg:py-0">
+      <div className="container-site mt-[30px] flex flex-col items-start gap-1.5 border-t border-espresso/16 pt-[18px] pb-[104px] text-sm text-cocoa lg:mt-8 lg:min-h-[60px] lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:py-0">
         <span className="lat" dir="ltr">
           {t("rights", { year: site.copyrightYear })}
         </span>
@@ -129,7 +122,7 @@ export function SiteFooter() {
           </Link>
         </span>
         <span className="flex items-center gap-[18px] lg:gap-[22px]">
-          <OtherLanguageLink className="inline-flex min-h-11 items-center" />
+          <OtherLanguageLink label={t("otherLanguage")} className="inline-flex min-h-11 items-center" />
           <BackToTop label={t("backToTop")} />
         </span>
       </div>

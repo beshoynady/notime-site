@@ -1,5 +1,5 @@
 import { createNavigation } from "next-intl/navigation";
 import { routing } from "./routing";
 
-/** Locale-aware Link, router and pathname helpers. Use these instead of next/link and next/navigation. */
-export const { Link, redirect, usePathname, useRouter, getPathname } = createNavigation(routing);
+/** Locale-aware Link and pathname. Use these instead of next/link; add more helpers here when a page needs them. */
+export const { Link, usePathname } = createNavigation(routing);

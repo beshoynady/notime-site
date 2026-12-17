@@ -1,20 +1,18 @@
 "use client";
 
 /** The footer's small interactive pieces; the footer itself renders on the server. */
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { useSmoothScroll } from "@/components/motion/smooth-scroll";
 import { ArrowUpIcon } from "@/components/ui/icons";
 import { Link, usePathname } from "@/i18n/navigation";
-import { otherLocale, type Locale } from "@/lib/locale";
+import { localeDir, otherLocale, type Locale } from "@/lib/locale";
 
 /** "العربية" / "English": the same page in the other language. */
-export function OtherLanguageLink({ className }: { className?: string }) {
-  const locale = useLocale() as Locale;
-  const other = otherLocale(locale);
-  const t = useTranslations("footer");
+export function OtherLanguageLink({ label, className }: { label: string; className?: string }) {
+  const other = otherLocale(useLocale() as Locale);
   return (
-    <Link href={usePathname()} locale={other} lang={other} dir={other === "ar" ? "rtl" : "ltr"} hrefLang={other} className={className}>
-      {t("otherLanguage")}
+    <Link href={usePathname()} locale={other} lang={other} dir={localeDir(other)} hrefLang={other} className={className}>
+      {label}
     </Link>
   );
 }

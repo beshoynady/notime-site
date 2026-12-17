@@ -15,7 +15,7 @@ import { listSpecialties, serviceCount, specialtyHref } from "@/content/specialt
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 
-export function MegaMenu({ id, onNavigate }: { id: string; onNavigate: () => void }) {
+export function MegaMenu({ id, primed, onNavigate }: { id: string; primed: boolean; onNavigate: () => void }) {
   const t = useTranslations("megaMenu");
   const locale = useLocale() as Locale;
   const specialties = listSpecialties();
@@ -23,7 +23,7 @@ export function MegaMenu({ id, onNavigate }: { id: string; onNavigate: () => voi
 
   return (
     <div className="mega" id={id}>
-      <div className="mx-auto max-w-[1344px] px-12 pt-7 pb-[26px]">
+      <div className="container-site pt-7 pb-[26px]">
         <div className="flex items-end justify-between gap-6 pb-5">
           <div>
             <b className="block text-2xl leading-[1.3] font-semibold">{t("heading")}</b>
@@ -44,7 +44,8 @@ export function MegaMenu({ id, onNavigate }: { id: string; onNavigate: () => voi
               onMouseEnter={() => setActive(sp.slug)}
               onFocus={() => setActive(sp.slug)}
             >
-              <Image src={sp.menuImage} alt="" fill sizes="40vw" className="mega-photo object-cover" />
+              {/* The photos load once the pointer or focus reaches the header, so other visits never pay for them. */}
+              {primed && <Image src={sp.menuImage} alt="" fill sizes="40vw" loading="eager" className="mega-photo object-cover" />}
               <span className="mega-name" aria-hidden="true">
                 {sp.name[locale]}
               </span>

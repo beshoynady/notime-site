@@ -15,7 +15,7 @@ import { cn } from "@/lib/cn";
 import { localeDir } from "@/lib/locale";
 
 /** The message groups the chrome's client components read; everything else stays on the server. */
-const clientNamespaces = ["nav", "header", "megaMenu", "mobileMenu", "waSheet", "footer", "langToggle"] as const;
+const clientNamespaces = ["nav", "header", "megaMenu", "mobileMenu", "waSheet", "langToggle"] as const;
 
 /** Both locales are built ahead of time. */
 export function generateStaticParams() {
