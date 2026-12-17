@@ -1,0 +1,151 @@
+/*
+ * The eight-market map (D219, prototype .km-map). A dotted plane tilted back in 3D, Dubai's pin
+ * pulsing as the base, arcs that draw from Dubai to the seven other markets, and pins that drop
+ * in. Labels counter-rotate so they stand upright facing the viewer.
+ *
+ * --m is one drawing pixel of the 760×460 plane, already multiplied by the plane's scale:
+ * 0.9 board pixels on desktop, 0.46px on phones (labels are bigger there: 23px vs 15px).
+ */
+.km-map {
+  --m: 0.46px;
+  --label: 23;
+  position: relative;
+  height: 300px;
+  margin: 6px -24px 0;
+  perspective: 1300px;
+}
+@media (min-width: 768px) {
+  .km-map {
+    --m: calc(0.9 * var(--u, 1px));
+    --label: 15;
+    height: calc(620 * var(--u, 1px));
+    margin: 0;
+  }
+}
+.km-plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(760 * var(--m));
+  height: calc(460 * var(--m));
+  margin: calc(-230 * var(--m)) 0 0 calc(-380 * var(--m));
+  transform-style: preserve-3d;
+  transform: rotateX(56deg) rotateZ(-10deg);
+  border-radius: calc(24 * var(--m));
+  background:
+    radial-gradient(circle, rgb(99 71 49 / 0.32) calc(1.4 * var(--m)), transparent calc(1.6 * var(--m))) 0 0 / calc(22 * var(--m)) calc(22 * var(--m)),
+    linear-gradient(var(--color-ivory), color-mix(in srgb, var(--color-ivory) 72%, var(--color-champagne)));
+  box-shadow: 0 calc(60 * var(--m)) calc(80 * var(--m)) calc(-40 * var(--m)) rgb(46 32 23 / 0.45);
+}
+.km-plane svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.km-plane path {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 2;
+  stroke-dasharray: 3 4;
+  animation: km-flow 2.6s linear infinite;
+}
+@keyframes km-flow {
+  to { stroke-dashoffset: -14; }
+}
+.km-pin {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.km-pin::before {
+  content: "";
+  position: absolute;
+  left: calc(-7 * var(--m));
+  top: calc(-7 * var(--m));
+  width: calc(14 * var(--m));
+  height: calc(14 * var(--m));
+  border-radius: 50%;
+  background: var(--color-espresso);
+  box-shadow: 0 0 0 calc(4 * var(--m)) rgb(245 233 211 / 0.85);
+}
+.km-pin.hq::before,
+.km-pin.hq::after {
+  left: calc(-10 * var(--m));
+  top: calc(-10 * var(--m));
+  width: calc(20 * var(--m));
+  height: calc(20 * var(--m));
+}
+.km-pin.hq::before {
+  background: var(--color-cocoa);
+}
+.km-pin.hq::after {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--color-cocoa);
+  animation: km-pulse 2.4s ease-out infinite;
+}
+@keyframes km-pulse {
+  to { transform: scale(4.2); opacity: 0; }
+}
+.km-pin span {
+  position: absolute;
+  left: 0;
+  bottom: calc(12 * var(--m));
+  transform-origin: 0 100%;
+  transform: rotateZ(10deg) rotateX(-56deg) translateX(-50%);
+  white-space: nowrap;
+  padding: calc(var(--label) / 15 * 7 * var(--m)) calc(var(--label) / 15 * 12 * var(--m));
+  border-radius: 999px;
+  background: var(--color-ivory);
+  font-size: calc(var(--label) * var(--m));
+  font-weight: 600;
+  line-height: 1.5;
+  box-shadow: 0 8px 18px -10px rgb(46 32 23 / 0.5);
+}
+.km-pin.hq span {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+/* Before the map is in view the pins wait and the arcs are undrawn. Scale and translate only:
+   opacity would flatten the standing labels. */
+.km-map[data-state="pre"] .km-pin {
+  scale: 0;
+}
+.km-map[data-state="pre"] .km-plane path {
+  stroke-dasharray: 0 100;
+  animation: none;
+}
+.km-map[data-state="on"] .km-pin {
+  scale: 1;
+  animation: km-drop 0.8s var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 110ms);
+}
+.km-map[data-state="on"] .km-plane path {
+  animation: km-draw 1.1s var(--ease-out) backwards, km-flow 2.6s linear infinite;
+  animation-delay: calc(var(--i) * 110ms + 150ms), calc(var(--i) * 110ms + 1.25s);
+}
+@keyframes km-drop {
+  from { scale: 0; translate: 0 0 70px; }
+}
+@keyframes km-draw {
+  from { stroke-dasharray: 0 100; stroke-dashoffset: 0; }
+  to { stroke-dasharray: 100 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .km-map .km-pin,
+  .km-map .km-plane path,
+  .km-pin.hq::after {
+    animation: none !important;
+  }
+  .km-map[data-state] .km-pin {
+    scale: 1;
+  }
+  .km-map[data-state] .km-plane path {
+    stroke-dasharray: 3 4;
+  }
+}
