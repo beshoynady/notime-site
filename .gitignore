@@ -42,3 +42,6 @@ next-env.d.ts
 
 # raw downloads and the design copy (large, local only)
 /assets-inbox/
+
+# the env template is committed
+!.env.example

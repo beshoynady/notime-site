@@ -1,0 +1,738 @@
+{
+  "meta": {
+    "title": "NO TIME Creative House",
+    "homeTitle": "NO TIME Creative House · Events and marketing in Dubai",
+    "description": "A Dubai creative house for events, creative production, marketing and digital. One team takes an idea from the first sketch to the day it goes live, across eight markets."
+  },
+  "brand": {
+    "name": "NO TIME",
+    "tagline": "Creative House",
+    "homeLabel": "NO TIME Creative House, home",
+    "logoAlt": "NO TIME Creative House"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "preview": "Preview",
+    "comingSoon": "In development",
+    "example": "Example"
+  },
+  "ctaBar": {
+    "label": "Quick contact"
+  },
+  "whatsapp": {
+    "label": "Chat with us on WhatsApp",
+    "short": "WhatsApp",
+    "pending": "WhatsApp · number pending",
+    "prefill": "Hello NO TIME, I'd like to talk about a project.",
+    "prefillFrom": "Hello NO TIME, I found you through {channel} and I'd like to talk about a project.",
+    "channels": {
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "snapchat": "Snapchat",
+      "x": "X",
+      "youtube": "YouTube",
+      "google": "Google",
+      "print": "a printed QR code"
+    }
+  },
+  "hero": {
+    "eyebrow": "Every second is planned.",
+    "titleLine1": "IT'S TIME",
+    "title": {
+      "create": {
+        "line2": "TO CREATE.",
+        "label": "It's time to create."
+      },
+      "start": {
+        "line2": "TO START.",
+        "label": "It's time to start."
+      }
+    },
+    "lead": "Events, films, campaigns and websites, from the first idea to launch day.",
+    "cta": "Plan your event",
+    "ctaWork": "See our work"
+  },
+  "film": {
+    "label": "The night of an event, in six scenes",
+    "skip": "Skip the film",
+    "explore": "Explore {name}",
+    "example": "Example",
+    "slate": {
+      "opening": "OPENING · THE EMPTY HALL",
+      "events": "BEAT 1 · THE HALL LIGHTS UP",
+      "creative": "BEAT 2 · THE CAMERA FRAMES THE STAGE",
+      "marketing": "BEAT 3 · THE SCREENS LIGHT UP",
+      "print": "BEAT 4 · A GIFT AT EVERY SEAT",
+      "digital": "BEAT 5 · CHECK-IN GOES LIVE",
+      "finale": "BEAT 6 · GUESTS ARRIVE · ZERO"
+    },
+    "line": {
+      "events": "We light the hall and set the stage before the first guest walks in.",
+      "creative": "We film the night the way it deserves to be told, from the first shot to the final cut.",
+      "marketing": "Your campaign on every screen: before the night, during it, and after.",
+      "print": "A gift with your brand's name at every seat, and a printed card for every guest.",
+      "digital": "Guests check in digitally, and the screens go live on time.",
+      "finale": "The guests arrive. The clock reads zero."
+    },
+    "campaign": {
+      "kicker": "You're invited",
+      "title": "Launch Night",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Min",
+      "rsvp": "Confirm your seat"
+    },
+    "card": {
+      "title": "Our honoured guest",
+      "table": "Table 7"
+    },
+    "checkin": {
+      "title": "Guest check-in",
+      "guest": "Abdullah Salem",
+      "table": "Table 7",
+      "done": "Checked in",
+      "live": "In the hall now",
+      "scan": "Scan the invitation code"
+    }
+  },
+  "about": {
+    "eyebrow": "About NO TIME",
+    "statement": "We build ideas where a brand meets its audience, then carry them all the way: strategy, creative, production and delivery, under one roof.",
+    "body": "Our base is Dubai, and our work runs across eight markets, from Saudi Arabia to Egypt. It ranges from an airline's pavilion at the Dubai Airshow to a majlis dressed for a heritage welcome, and the same team stays with each idea from strategy to delivery.",
+    "stats": {
+      "markets": {
+        "value": "6",
+        "label": "Markets"
+      },
+      "services": {
+        "label": "Services"
+      }
+    }
+  },
+  "categories": {
+    "eyebrow": "What we do",
+    "headingLead": "Five crafts,",
+    "headingKey": "one team behind them.",
+    "intro": "Book one, or hand us the whole project. A launch can need a stage, a film, a campaign and a gift box, and here the same people plan all four.",
+    "viewServices": "See the services",
+    "allServices": "See all services"
+  },
+  "services": {
+    "meta": {
+      "title": "Services: events, film, marketing, print and digital",
+      "description": "Thirty services in five categories, from conferences and weddings to films, campaigns, print and websites. Find yours, or ask us."
+    },
+    "eyebrow": "Services",
+    "headingLead": "Everything we make,",
+    "headingKey": "in one place.",
+    "intro": "Five categories, each with its own page. Open a category to see how we work in it, or go straight to a service.",
+    "listLabel": "Service categories"
+  },
+  "category": {
+    "breadcrumb": "Breadcrumb",
+    "indexLabel": "Services in this category",
+    "deliverTitle": "What we deliver",
+    "quoteCta": "Request a quote",
+    "galleryLabel": "Our work: {service}",
+    "quoteCtaFor": "Request a quote for {service}",
+    "faqEyebrow": "Questions",
+    "faqHeading": "Common questions",
+    "quote": {
+      "eyebrow": "Request a quote",
+      "body": "Tell us the date, the place and what you need. One team picks it up and replies within one working day.",
+      "service": "Service: {service}",
+      "whatsapp": "Chat on WhatsApp",
+      "email": "Email us",
+      "prefill": "Hello NO TIME, I'd like a quote for {service}.",
+      "brief": "Send a request"
+    },
+    "modulePending": "Interactive preview in design",
+    "skip": "Go to the services"
+  },
+  "work": {
+    "eyebrow": "Our work",
+    "headingLead": "Real projects,",
+    "headingKey": "start to finish.",
+    "intro": "An airline's pavilion, a football league's award nights and rooms we dressed for private occasions. We keep each client's name private until they say yes.",
+    "labels": {
+      "challenge": "Challenge",
+      "idea": "Idea",
+      "execution": "Execution",
+      "result": "Result"
+    },
+    "viewProject": "View project",
+    "allWork": "All work",
+    "todo": {
+      "title": "TODO: project title, pending client approval",
+      "summary": "TODO: one-line project summary from docs/content/case-studies.md"
+    },
+    "spansLabel": "Services in this project"
+  },
+  "marquee": {
+    "label": "All our services",
+    "pause": "Pause the services list",
+    "play": "Play the services list"
+  },
+  "digital": {
+    "eyebrow": "Beyond events",
+    "headingLead": "The team behind your event",
+    "headingKey": "builds your platform too.",
+    "intro": "Websites, apps and dashboards, designed in Arabic and English from the first sketch and built to load fast on a phone. Your team updates the content itself.",
+    "capabilities": {
+      "websites": {
+        "title": "Websites",
+        "body": "Bilingual sites with a content system your team runs."
+      },
+      "apps": {
+        "title": "Mobile apps",
+        "body": "iOS and Android, connected to your website."
+      },
+      "systems": {
+        "title": "Internal systems",
+        "body": "Dashboards, admin panels and integrations, built around how you work."
+      },
+      "ecommerce": {
+        "title": "E-commerce",
+        "body": "Online stores, from the catalogue to the checkout."
+      }
+    },
+    "productsEyebrow": "Our products",
+    "productsIntro": "Two products of our own: check-in for events, and a system for restaurants at their busiest. Both in development.",
+    "registerInterest": "Register interest",
+    "requestDemo": "Request a demo",
+    "viewProduct": "View product",
+    "explore": "Explore Software & Digital"
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "headingLead": "Four steps,",
+    "headingKey": "one plan.",
+    "steps": {
+      "plan": {
+        "title": "Plan",
+        "body": "We start with what you need, the audience and the date, then fix the idea, the budget and the timeline."
+      },
+      "build": {
+        "title": "Build",
+        "body": "Design, décor, content and the platforms behind them take shape, reviewed with you at every stage."
+      },
+      "produce": {
+        "title": "Produce",
+        "body": "Fabrication, print, catering and crew come together on site, on one schedule."
+      },
+      "launch": {
+        "title": "Launch",
+        "body": "The doors open, the campaign goes live, and we stay with you through to the final report."
+      }
+    }
+  },
+  "markets": {
+    "eyebrow": "Where we work",
+    "headingLead": "Eight markets,",
+    "headingKey": "one base in Dubai.",
+    "countries": {
+      "ae": "United Arab Emirates",
+      "sa": "Saudi Arabia",
+      "eg": "Egypt",
+      "qa": "Qatar",
+      "om": "Oman",
+      "kw": "Kuwait",
+      "bh": "Bahrain",
+      "sy": "Syria"
+    },
+    "base": "Our base",
+    "localTime": "Local time"
+  },
+  "cta": {
+    "headingLead": "Pick the date.",
+    "headingKey": "We'll plan every second of it.",
+    "body": "Tell us the date and the idea, and we'll come back with the next steps.",
+    "primary": "Request a quote",
+    "secondary": "Chat on WhatsApp",
+    "bodyInterim": "Start with what you need. Each craft has its own page, with every service inside it."
+  },
+  "styleguide": {
+    "meta": {
+      "title": "Styleguide",
+      "description": "Colour, type, space, motion and components for the NO TIME Creative House website."
+    },
+    "intro": {
+      "eyebrow": "NO TIME Creative House · Styleguide",
+      "headingLead": "The foundations,",
+      "headingKey": "for your approval.",
+      "lead": "Colour, type, space, motion and the components built from them. Every page of the site is assembled from what is on this one."
+    },
+    "px": "{n}px",
+    "colour": {
+      "eyebrow": "Foundations · Colour",
+      "headingLead": "Five tones,",
+      "headingKey": "one warm house.",
+      "copy": "Copy {hex}",
+      "copied": "Copied {hex}",
+      "selected": "{hex} is selected. Copy it with your keyboard.",
+      "pair": "{fg} on {bg}",
+      "contrast": "Contrast {ratio} to 1, {level}",
+      "swatches": {
+        "espresso": {
+          "name": "Deep Espresso",
+          "chip": "Dark ground",
+          "role": "Dark section backgrounds, primary text on light."
+        },
+        "cocoa": {
+          "name": "Cocoa Brown",
+          "chip": "Secondary",
+          "role": "Secondary text and hover states on light."
+        },
+        "taupe": {
+          "name": "Warm Taupe",
+          "chip": "Detail",
+          "role": "Dividers, small labels, quiet details."
+        },
+        "champagne": {
+          "name": "Champagne Beige",
+          "chip": "Accent",
+          "role": "Primary buttons and highlights on dark."
+        },
+        "ivory": {
+          "name": "Vanilla Ivory",
+          "chip": "Light ground",
+          "role": "Light section backgrounds, text on dark."
+        }
+      }
+    },
+    "type": {
+      "eyebrow": "Foundations · Typography",
+      "headingLead": "Light for presence.",
+      "headingKey": "Bold for the word that matters.",
+      "roles": {
+        "display": "Display",
+        "h1": "Heading 1",
+        "h2": "Heading 2",
+        "lead": "Lead",
+        "body": "Body",
+        "eyebrow": "Eyebrow"
+      },
+      "samples": {
+        "displayLead": "Time to",
+        "displayKey": "create",
+        "h1Lead": "Every event is a",
+        "h1Key": "first impression.",
+        "h2": "Conferences, launches and private celebrations",
+        "lead": "From the first concept sketch to the last guest leaving, one team carries the idea, so nothing is lost between suppliers.",
+        "body": "Body copy stays calm and readable. Lines are held near 65 characters, and Arabic is set one step larger, so both languages carry the same visual weight on the page.",
+        "eyebrow": "Events & Hospitality"
+      },
+      "fontCard": {
+        "label": "English · Montserrat",
+        "sampleLead": "Aa",
+        "sampleKey": "Aa",
+        "weights": "ExtraLight 200 · Light 300 · Regular 400 · Medium 500 · SemiBold 600"
+      }
+    },
+    "shape": {
+      "eyebrow": "Foundations · Shape & space",
+      "headingLead": "Sharp edges.",
+      "headingKey": "Generous space.",
+      "radius": "Radius",
+      "radiusNote": "4px is the default for buttons, cards and fields. Tags use 2px.",
+      "spacing": "Spacing · base 8",
+      "grid": "Grid",
+      "gridDesktop": "Desktop · 12 columns · 24px gaps",
+      "gridMobile": "Mobile · 4 columns · 16px gaps"
+    },
+    "motion": {
+      "eyebrow": "Foundations · Motion",
+      "headingLead": "Slow, smooth,",
+      "headingKey": "never bouncy.",
+      "tokens": {
+        "micro": {
+          "name": "Micro",
+          "desc": "Buttons, links and toggles. Owned by Motion."
+        },
+        "base": {
+          "name": "Base",
+          "desc": "Section and card reveals. Owned by GSAP."
+        },
+        "display": {
+          "name": "Display",
+          "desc": "Large headlines, letter by letter."
+        },
+        "stagger": {
+          "name": "Stagger",
+          "desc": "The gap between letters or words in a reveal."
+        }
+      },
+      "words": {
+        "line1": "We plan it.",
+        "line2": "We build it.",
+        "line3": "We launch it."
+      },
+      "demos": {
+        "words": "Word reveal",
+        "mask": "Mask reveal",
+        "parallax": "Parallax",
+        "magnetic": "Magnetic button",
+        "magneticButton": "Plan your event"
+      },
+      "replay": "Replay",
+      "replayLabel": "Replay the {demo}",
+      "scroll": "Scroll",
+      "hover": "Hover",
+      "statementLabel": "Scroll · the words colour in",
+      "marqueeLabel": "All 30 services"
+    },
+    "components": {
+      "eyebrow": "Components",
+      "headingLead": "Built once,",
+      "headingKey": "used everywhere.",
+      "buttons": "Buttons",
+      "onLight": "On light",
+      "onDark": "On dark",
+      "secondary": "View work",
+      "disabled": "Disabled",
+      "link": "Text link with an underline that draws in",
+      "labels": "Labels",
+      "labelsNote": "“In development” marks products we are still building, “Preview” their concept screens, and “Example” demonstration data.",
+      "fields": "Form fields",
+      "eventType": "Event type",
+      "options": {
+        "conference": "Conference",
+        "launch": "Product launch",
+        "private": "Private celebration"
+      },
+      "email": "Email",
+      "emailError": "Add the domain after the @, for example {example}",
+      "categories": "Category cards",
+      "categoriesNote": "On a computer, a card opens when you hover over it or tab to it. On a phone, the card in view opens as you scroll."
+    },
+    "patterns": {
+      "eyebrow": "Patterns",
+      "headingLead": "Quiet",
+      "headingKey": "details",
+      "lead": "Small marks that hold the pages together. Each has one job, and none of them is the point.",
+      "do": "Do",
+      "dont": "Don't",
+      "hoverHint": "Hover the image (mouse only).",
+      "items": {
+        "hairline": {
+          "name": "Hairline",
+          "do": "Divide lists and close section heads.",
+          "dont": "Box content in, or stack two rules."
+        },
+        "corners": {
+          "name": "Frame corners",
+          "do": "Mark one featured image per section, like a crop mark.",
+          "dont": "Frame every card, or put them around text."
+        },
+        "geometric": {
+          "name": "Gulf pattern",
+          "do": "Texture a dark section at 4%, behind everything.",
+          "dont": "Use it on light sections, or raise it until it reads as a picture."
+        },
+        "leak": {
+          "name": "Light leak",
+          "do": "Warm one corner of a dark section.",
+          "dont": "Use more than one per section, or put it behind body text."
+        },
+        "tick": {
+          "name": "Clock ticks",
+          "do": "Lead a section eyebrow. The hand points at the section's place on the page.",
+          "dont": "Use it as a loader, or twice in one section."
+        },
+        "kenBurns": {
+          "name": "Slow push-in",
+          "do": "Move slowly into a still while it crosses the screen.",
+          "dont": "Combine it with parallax on the same image."
+        },
+        "sweep": {
+          "name": "Hover sweep",
+          "do": "Cross a card's image once when the mouse arrives.",
+          "dont": "Loop it, or show it on touch screens."
+        },
+        "duotone": {
+          "name": "Duotone",
+          "do": "Unify Work card images. The colour returns on hover.",
+          "dont": "Use it on the hero or on product screenshots."
+        },
+        "divider": {
+          "name": "Marquee divider",
+          "do": "Join two sections with words already on the page.",
+          "dont": "Put new information in it: screen readers skip it."
+        }
+      }
+    },
+    "closing": {
+      "headingLead": "Approve the foundations,",
+      "headingKey": "then we build.",
+      "body": "Every section of the site will be assembled from the colours, type, spacing and motion on this page.",
+      "meta": "NO TIME Creative House · Styleguide, version 0.1",
+      "phase": "Phase 1 · Design foundations"
+    }
+  },
+  "notFound": {
+    "title": "This page doesn't exist.",
+    "back": "Back to home",
+    "body": "The link may be out of date, or the address mistyped. Start from what we do, or go back home.",
+    "metaTitle": "Page not found",
+    "services": "See our services"
+  },
+  "scenes": {
+    "draft": {
+      "s1": "TODO: shot 1 line",
+      "s2": "TODO: shot 2 line",
+      "s3": "TODO: shot 3 line",
+      "s4": "TODO: shot 4 line"
+    },
+    "events": {
+      "s1": "It starts before the lights come on.",
+      "s3": "Tables, flowers and candlelight, each in place.",
+      "s4": "The room is ready before the first guest walks in."
+    },
+    "creative": {
+      "s1": "A black box. Nothing in frame yet.",
+      "s3": "Every frame is planned before we roll.",
+      "s4": "Then the final cut, ready to show."
+    },
+    "marketing": {
+      "s1": "Every brand starts on a blank page.",
+      "s3": "Then words and images find their place.",
+      "s4": "And the brand is ready to post."
+    },
+    "print": {
+      "s1": "Paper, board, ribbon.",
+      "s3": "Printed, then folded into shape.",
+      "s4": "Closed, wrapped, ready to give."
+    },
+    "software": {
+      "s1": "Every platform starts with a cursor.",
+      "s2": "Lines become a layout.",
+      "s3": "The layout becomes a working product.",
+      "s4": "From idea to a live product."
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "updated": "Last updated:",
+    "contents": "On this page",
+    "description": {
+      "privacy": "What personal data NO TIME Creative House collects through this website, why, who processes it, and your rights.",
+      "terms": "The terms that apply when you use the NO TIME Creative House website.",
+      "cookies": "The cookies and similar storage this website uses, and your choices."
+    }
+  },
+  "credits": {
+    "eyebrow": "Credits",
+    "title": "Image credits",
+    "description": "The photographers whose licensed images appear on the NO TIME Creative House website.",
+    "intro": "Some photographs on this site are used under the Pexels and Unsplash licences. They are graded and cropped to the site's palette. Thank you to the photographers below.",
+    "on": "on {source}"
+  },
+  "reel": {
+    "open": "See the photos",
+    "title": "Showreel",
+    "description": "Photographs from our events, one after another: dressed tables, florals, hospitality and a heritage setting.",
+    "close": "Close the reel",
+    "pause": "Pause the reel",
+    "play": "Play the reel",
+    "previous": "Previous",
+    "next": "Next",
+    "frame": "{n} / {total}"
+  },
+  "servicesIndex": {
+    "closing": {
+      "title": "Not sure which service you need?",
+      "body": "Tell us the occasion and the date. One team will shape it with you and reply within one working day."
+    }
+  },
+  "workIndex": {
+    "metaTitle": "Our work: events, stands, hospitality and gifts",
+    "metaDescription": "An airline's pavilion at the Dubai Airshow, a football league's award nights, and photos of the rooms, hospitality and gifts we prepared.",
+    "metaFiltered": "Our work: {filter}",
+    "eyebrow": "Our work",
+    "headingLead": "Work we've done,",
+    "headingKey": "shown project by project.",
+    "intro": "A pavilion at the Dubai Airshow and a football league's award nights, with photos of the rooms, hospitality and gifts we prepared. Each client's name appears once they approve it.",
+    "filterLabel": "Filter the work",
+    "serviceFacet": "Service",
+    "marketFacet": "Market",
+    "allServices": "All services",
+    "allMarkets": "All markets",
+    "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+    "emptyTitle": "No project to show here yet.",
+    "emptyBody": "We list only work we can back with facts, so this page grows one project at a time. Clear a filter, or see what we do in this area.",
+    "showAll": "Show all work",
+    "exploreServices": "Explore our services",
+    "closing": {
+      "body": "Tell us the date and what you need. One team replies within one working day."
+    }
+  },
+  "workCase": {
+    "factsLabel": "Key facts",
+    "client": "Client",
+    "market": "Market",
+    "services": "Services",
+    "onThisPage": "On this page",
+    "scopeTitle": "The services behind it",
+    "scopeIntro": "Each one has its own section, with what we deliver.",
+    "next": "Next project",
+    "ctaTitle": "Planning something like this?",
+    "ctaBody": "Start with the services this project used, or tell us the date and what you need.",
+    "ctaQuote": "Request a quote",
+    "ctaCategory": "Explore {category}"
+  },
+  "aboutPage": {
+    "metaTitle": "About NO TIME, a creative house in Dubai",
+    "metaDescription": "NO TIME is a Dubai house for events, marketing, PR and production. One team carries each idea through strategy, creative, production and delivery, across eight markets.",
+    "title": "Ideas built where a brand meets its audience.",
+    "story1": "NO TIME is an events, marketing and PR house based in Dubai, working for clients in local, regional and global markets.",
+    "story2": "We start at the exact point where a brand meets its audience, then carry the idea all the way: strategy, creative, production and delivery, by one team.",
+    "story3": "That's why the work spans so much: an airline's pavilion at the Dubai Airshow, a majlis dressed for a heritage welcome and award nights for a football league.",
+    "story4": "Our name comes with a line we keep: it's time to start.",
+    "seeWork": "See the work",
+    "principlesEyebrow": "How we work",
+    "principlesTitle": "What stays the same on every project."
+  },
+  "productPage": {
+    "inDevelopment": "In development",
+    "hookInvitely": "The first minute at the door sets the tone for the whole evening.",
+    "hookSmartMenu": "Built for the hour when every table is full and the kitchen can't wait.",
+    "problemTitle": "The problem",
+    "featuresTitle": "What it does",
+    "screensTitle": "Concept screens",
+    "screensNote": "Concept screens with example data. The product is in development, so details may change.",
+    "registerTitle": "Be the first to hear when {product} is ready.",
+    "registerBody": "We're building it from our own event and hospitality work. Leave your details and we'll write to you when it's ready.",
+    "registerCta": "Register interest",
+    "otherProduct": "Also in development",
+    "softwareLink": "See our software services"
+  },
+  "contactPage": {
+    "metaTitle": "Request a quote",
+    "metaDescription": "Tell us about your event, campaign, production or platform. One team picks it up and replies within one working day.",
+    "eyebrow": "Contact",
+    "title": "Tell us what you're planning.",
+    "lead": "A few lines are enough to start: the occasion, the date and what you need. One team picks it up and replies within one working day.",
+    "formTitle": "Request a quote",
+    "directTitle": "Or write to us directly",
+    "emailLabel": "Email",
+    "copy": "Copy the address",
+    "copied": "Copied",
+    "whatsapp": "Message us on WhatsApp",
+    "base": "Based in Dubai",
+    "faqEyebrow": "Before you write",
+    "faqTitle": "Questions we're asked first",
+    "faq": {
+      "q1": "Do you work outside the UAE?",
+      "a1": "Yes. We're based in Dubai and work across the markets on our About page. Put the city in your brief and we'll plan around it.",
+      "q2": "How quickly do you reply, and can you work to a tight date?",
+      "a2": "We reply within one working day. Put your date in the brief, and we'll tell you honestly what can be done by then.",
+      "q3": "Can one team handle it from strategy to delivery?",
+      "a3": "Yes, that's how we work: one team carries the idea through strategy, creative, production and delivery, so nothing is lost between suppliers.",
+      "q4": "What do you need from us to prepare a proposal?",
+      "a4": "The occasion or goal, the date, the place, the audience, and a budget range if you have one. We ask the rest on a short call. We price each project once we understand it.",
+      "q5": "Do you work in Arabic and English?",
+      "a5": "Yes. We write, design and publish in both, and each language is written natively, not translated word for word."
+    }
+  },
+  "linksPage": {
+    "metaTitle": "Links",
+    "metaDescription": "NO TIME Creative House in one tap: request a quote, see the work, plan an event or a private celebration, or start a website or an app.",
+    "eyebrow": "Dubai · eight markets",
+    "title": "It's time to start.",
+    "lead": "Events, production, marketing, print and software, from one team in Dubai.",
+    "listLabel": "Quick links",
+    "whatsapp": {
+      "title": "Message us on WhatsApp",
+      "note": "The quickest way to reach the team"
+    },
+    "quote": {
+      "title": "Request a quote",
+      "note": "We reply within one working day"
+    },
+    "work": {
+      "title": "See our work",
+      "note": "Exhibition stands, award nights, rooms we dressed"
+    },
+    "celebrations": {
+      "title": "Events & private celebrations",
+      "note": "Galas, weddings and family evenings"
+    },
+    "software": {
+      "title": "Websites, apps & software",
+      "note": "Built in Arabic and English"
+    },
+    "email": "Or write to us"
+  },
+  "copyLink": {
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "failed": "Couldn't copy it. Copy the link from the address bar."
+  },
+  "workCollection": {
+    "photosLabel": "Photos from this work",
+    "note": "Every photo here is from work we did.",
+    "more": "All work"
+  },
+  "nav": {
+    "label": "Main menu",
+    "services": "Services",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "quote": "Get a quote",
+    "home": "NO TIME Creative House, home"
+  },
+  "megaMenu": {
+    "heading": "Six specialties under one roof.",
+    "intro": "Book a single service, or hand us the whole project.",
+    "allServices": "All {count} services",
+    "explore": "Explore the specialty"
+  },
+  "mobileMenu": {
+    "open": "Menu",
+    "close": "Close the menu",
+    "label": "Menu",
+    "services": "Services",
+    "whatsapp": "Message us on WhatsApp"
+  },
+  "waSheet": {
+    "title": "Message us on WhatsApp",
+    "intro": "Pick a topic and WhatsApp opens with your message ready.",
+    "close": "Close",
+    "general": "A general question",
+    "about": "Hello NO TIME, I’d like to ask about {topic}.",
+    "generalMessage": "Hello NO TIME, I have a question.",
+    "source": "I found you through {channel}.",
+    "yourMessage": "Your message",
+    "tag": "Temporary number",
+    "note": "Once the number is added, WhatsApp opens straight away with this message.",
+    "another": "Another topic",
+    "short": "WhatsApp"
+  },
+  "footer": {
+    "line": "A creative house in Dubai. Six specialties, one team.",
+    "specialties": "Specialties",
+    "company": "Company",
+    "contact": "Contact",
+    "whatsapp": "Message us on WhatsApp",
+    "address": "Dubai, United Arab Emirates",
+    "rights": "© {year} NO TIME Creative House",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "otherLanguage": "العربية",
+    "backToTop": "Back to top",
+    "instagram": "NO TIME on Instagram",
+    "facebook": "NO TIME on Facebook"
+  },
+  "langToggle": {
+    "label": "Language",
+    "en": "EN",
+    "ar": "ع",
+    "arName": "العربية",
+    "enName": "English"
+  }
+}

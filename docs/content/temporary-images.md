@@ -6,7 +6,15 @@ Updated 2026-11-16. This list stays in the repo. The site itself never says how 
 
 **Before launch, or as soon as the material arrives:** replace every temporary image below with a real NO TIME photo ([hostinger-deploy.md](../launch/hostinger-deploy.md) §0).
 
-## Rendered on the site
+## New build (notime-site, from 2026-12-17)
+
+The rows below are the files the new build uses. The older tables further down describe the November site and are kept for their sources.
+
+| Where | File | Source | Temporary? |
+|---|---|---|---|
+| Mega menu and mobile menu, one per specialty | `public/images/stock/<specialty>/menu.webp` (from the prototype's `img/px/e1, m1, w1, v2, r3, g2`) | Stock photos picked on the canvas | **Yes** |
+
+## Rendered on the site (November site)
 
 | Where | Slot | Source | Temporary? |
 |---|---|---|---|
