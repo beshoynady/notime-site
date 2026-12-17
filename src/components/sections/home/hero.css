@@ -1,0 +1,442 @@
+/*
+ * Home hero (prototype .hero / .m-hero). Desktop: the text on the ivory side, a champagne field
+ * and the collage that cycles through the six specialties every 33s, with the six-part index
+ * under it. Phones: the text, one photo with three thumbnails, and the specialty tabs.
+ * Sizes are the prototype's, in board pixels (--u, set on .home in home.css).
+ */
+
+/* ---------- phones (the 390 board) ---------- */
+.hm-hero {
+  position: relative;
+  padding: 36px 24px 28px;
+  background: var(--color-ivory);
+}
+.hm-hero h1 {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+:lang(en) .hm-hero h1 {
+  font-size: 36px;
+  letter-spacing: -0.025em;
+}
+.hm-hero-lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-cocoa);
+}
+.hm-hero-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 22px;
+}
+.hm-phone-photo {
+  position: relative;
+  height: 420px;
+  margin: 28px 0 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe));
+}
+.hm-phone-zoom {
+  position: absolute;
+  inset: -4%;
+  filter: sepia(0.1) saturate(0.92) contrast(1.03);
+  animation: hm-zoom 14s ease-in-out infinite alternate;
+}
+@keyframes hm-zoom {
+  to {
+    transform: scale(1.08);
+  }
+}
+.hm-phone-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 55%;
+  background: linear-gradient(rgb(46 32 23 / 0.64), rgb(46 32 23 / 0));
+}
+.hm-phone-name {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 22px;
+  top: 22px;
+  color: var(--color-ivory);
+}
+.hm-phone-name b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+  text-shadow: 0 2px 16px rgb(46 32 23 / 0.4);
+}
+.hm-phone-name span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-champagne);
+}
+.hm-phone-name span::before,
+.hm-more::before {
+  content: "";
+  width: 24px;
+  height: 1.5px;
+  background: var(--color-champagne);
+}
+.hm-phone-photo figcaption {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 14px;
+  inset-inline-start: 14px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgb(245 233 211 / 0.94);
+  font-size: 14px;
+  line-height: 1;
+}
+.hm-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.hm-thumbs > div {
+  position: relative;
+  height: 84px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hm-tabs {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  margin: 22px -24px 0;
+  padding: 0 24px 6px;
+  scrollbar-width: none;
+}
+.hm-tabs a {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  color: rgb(46 32 23 / 0.6);
+  white-space: nowrap;
+}
+.hm-tabs a::before {
+  content: "";
+  height: 2px;
+  background: rgb(99 71 49 / 0.18);
+}
+.hm-tabs a[data-on] {
+  color: var(--color-espresso);
+  font-weight: 600;
+}
+.hm-tabs a[data-on]::before {
+  background: linear-gradient(to left, var(--color-espresso) 55%, rgb(99 71 49 / 0.18) 55%);
+}
+:lang(en) .hm-tabs a[data-on]::before {
+  background: linear-gradient(to right, var(--color-espresso) 55%, rgb(99 71 49 / 0.18) 55%);
+}
+.hm-collage,
+.hm-index {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-phone-zoom {
+    animation: none;
+  }
+}
+
+/* ---------- desktop (the 1440 board) ---------- */
+/* Desktop-only photo wrapper; positioned here too so next/image fill always has a positioned parent. */
+.hm-ph {
+  position: absolute;
+}
+
+@media (min-width: 768px) {
+  .hm-hero {
+    /* 900px on the board, less the 80px header above it. */
+    height: calc(820 * var(--u));
+    padding: 0;
+    overflow: hidden;
+    --edge: max(calc(96 * var(--u)), calc((100% - 1344px) / 2 + 48px));
+  }
+  .hm-field {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 46%;
+    background: var(--color-champagne);
+  }
+  .hm-hero-text {
+    position: absolute;
+    z-index: 4;
+    top: calc(238 * var(--u));
+    inset-inline-start: var(--edge);
+    width: calc(548 * var(--u));
+  }
+  .hm-hero h1 {
+    font-size: calc(58 * var(--t));
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+  :lang(en) .hm-hero h1 {
+    font-size: calc(62 * var(--t));
+    line-height: 1.1;
+  }
+  .hm-hero-lead {
+    margin-top: calc(20 * var(--u));
+    font-size: calc(17 * var(--t));
+  }
+  .hm-hero-acts {
+    display: flex;
+    gap: 10px;
+    margin-top: calc(26 * var(--u));
+  }
+  .hm-phone-photo,
+  .hm-thumbs,
+  .hm-tabs {
+    display: none;
+  }
+
+  /* The collage: 700×640 at 92%, anchored to the inline end. */
+  .hm-collage {
+    display: block;
+    position: absolute;
+    top: calc(48 * var(--u));
+    inset-inline-end: var(--edge);
+    width: calc(700 * var(--u));
+    height: calc(640 * var(--u));
+    scale: 0.92;
+    transform-origin: 0 50%;
+  }
+  :lang(en) .hm-collage {
+    transform-origin: 100% 50%;
+  }
+  .hm-set {
+    position: absolute;
+    inset: 0;
+    animation: hm-setz 33s infinite step-end both;
+  }
+  .hm-fr {
+    position: absolute;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r);
+    background: color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe));
+    clip-path: inset(50% 50% 50% 50% round var(--r));
+    animation: hm-fr-sm 33s infinite both;
+  }
+  .hm-fr.lg {
+    inset-inline-start: 0;
+    top: 0;
+    width: calc(454 * var(--u));
+    height: calc(640 * var(--u));
+    --r: 16px;
+    animation-name: hm-fr-lg;
+  }
+  .hm-fr.sm {
+    inset-inline-start: calc(470 * var(--u));
+    width: calc(230 * var(--u));
+    height: calc(178 * var(--u));
+    --r: 12px;
+  }
+  .hm-fr.lg::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 48%;
+    background: linear-gradient(rgb(46 32 23 / 0.62), rgb(46 32 23 / 0));
+    pointer-events: none;
+  }
+  .hm-ph {
+    inset: -2%;
+    animation: hm-ph 33s infinite both;
+  }
+  .hm-fr figcaption {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgb(245 233 211 / 0.94);
+    color: var(--color-espresso);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 9px 14px;
+    border-radius: 999px;
+    opacity: 0;
+    animation: hm-cap 33s infinite both;
+  }
+
+  /* The specialty name over the big frame, word by word. */
+  .hm-names {
+    position: absolute;
+    z-index: 4;
+    top: calc(34 * var(--u));
+    inset-inline-start: calc(30 * var(--u));
+    width: calc(394 * var(--u));
+    height: calc(220 * var(--u));
+    pointer-events: none;
+  }
+  .hm-nm {
+    position: absolute;
+    inset: 0;
+  }
+  .hm-big {
+    margin: 0;
+    font-size: calc(36 * var(--t));
+    line-height: 1.25;
+    color: var(--color-ivory);
+    text-shadow: 0 2px 18px rgb(46 32 23 / 0.45);
+    letter-spacing: -0.005em;
+  }
+  :lang(en) .hm-big {
+    font-size: calc(34 * var(--t));
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .hm-wm {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.06em 0.04em 0.26em;
+    margin: -0.06em -0.04em -0.26em;
+    vertical-align: top;
+  }
+  .hm-wd {
+    display: inline-block;
+    font-weight: 300;
+    transform: translateY(110%);
+    filter: blur(8px);
+    opacity: 0;
+    animation: hm-wd 33s infinite both;
+  }
+  .hm-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    font-size: calc(15 * var(--t));
+    font-weight: 500;
+    color: var(--color-ivory);
+    opacity: 0;
+    animation: hm-more 33s infinite both;
+  }
+  .hm-more::before {
+    width: 28px;
+  }
+
+  /* The six-part index along the bottom: the current specialty's bar fills. */
+  .hm-index {
+    display: grid;
+    position: absolute;
+    z-index: 4;
+    inset-inline: 0;
+    bottom: calc(28 * var(--u));
+  }
+  .hm-index nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .hm-index a {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 44px;
+    font-size: calc(14 * var(--t));
+    color: rgb(46 32 23 / 0.62);
+    animation: hm-lab 33s infinite both;
+  }
+  .hm-index .bar {
+    height: 2px;
+    background: rgb(99 71 49 / 0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .hm-index .bar i {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 0;
+    background: var(--color-espresso);
+    animation: hm-fill 33s infinite linear both;
+  }
+}
+
+@keyframes hm-setz {
+  0% { z-index: 3; }
+  16.061% { z-index: 1; }
+  100% { z-index: 1; }
+}
+@keyframes hm-fr-lg {
+  0% { clip-path: inset(0 0 0 100% round var(--r)); transform: none; animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
+  4.091% { clip-path: inset(0 0 0 0 round var(--r)); }
+  15% { clip-path: inset(0 0 0 0 round var(--r)); transform: none; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
+  17.424% { clip-path: inset(0 0 100% 0 round var(--r)); transform: translateY(-24px); }
+  100% { clip-path: inset(0 0 100% 0 round var(--r)); }
+}
+@keyframes hm-fr-sm {
+  0% { clip-path: inset(100% 0 0 0 round var(--r)); transform: translateY(48px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  3.939% { clip-path: inset(0 0 0 0 round var(--r)); transform: none; }
+  15% { clip-path: inset(0 0 0 0 round var(--r)); transform: none; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
+  17.424% { clip-path: inset(0 0 100% 0 round var(--r)); transform: translateY(-24px); }
+  100% { clip-path: inset(0 0 100% 0 round var(--r)); }
+}
+@keyframes hm-ph {
+  0% { transform: scale(1.35); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  4.545% { transform: scale(1.1); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0); }
+  17.879% { transform: scale(1.02) translateX(var(--x)); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0); }
+  100% { transform: scale(1.35); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px); }
+}
+@keyframes hm-cap {
+  0%, 3.333% { opacity: 0; transform: translateY(10px); }
+  4.848%, 14.545% { opacity: 1; transform: none; }
+  15.758%, 100% { opacity: 0; }
+}
+@keyframes hm-wd {
+  0% { transform: translateY(110%); font-weight: 300; filter: blur(8px); opacity: 0; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  1.061% { opacity: 1; }
+  3.03% { transform: translateY(0); filter: blur(0); }
+  5.758% { font-weight: 700; }
+  14.394% { transform: translateY(0); font-weight: 700; filter: blur(0); opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
+  16.061% { transform: translateY(-70%); font-weight: 300; filter: blur(6px); opacity: 0; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+@keyframes hm-more {
+  0% { opacity: 0; transform: translateY(8px); }
+  1.515%, 11.061% { opacity: 1; transform: none; }
+  12.424%, 100% { opacity: 0; }
+}
+@keyframes hm-fill {
+  0% { width: 0; }
+  16.6% { width: 100%; }
+  16.7%, 100% { width: 0; }
+}
+@keyframes hm-lab {
+  0%, 16.6% { color: var(--color-espresso); font-weight: 600; }
+  16.7%, 100% { color: rgb(46 32 23 / 0.62); font-weight: 400; }
+}
+
+/* Reduced motion: the first set holds still, fully shown. */
+@media (prefers-reduced-motion: reduce) {
+  .hm-set, .hm-fr, .hm-ph, .hm-fr figcaption, .hm-wd, .hm-more, .hm-index a, .hm-index .bar i {
+    animation: none !important;
+  }
+  /* Only the first specialty's set and name stay. */
+  .hm-set ~ .hm-set, .hm-nm ~ .hm-nm {
+    display: none;
+  }
+  .hm-fr { clip-path: none; }
+  .hm-ph { transform: none; filter: none; }
+  .hm-fr figcaption, .hm-more { opacity: 1; }
+  .hm-wd { transform: none; filter: none; font-weight: 700; opacity: 1; }
+}
