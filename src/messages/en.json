@@ -734,5 +734,79 @@
     "ar": "ع",
     "arName": "العربية",
     "enName": "English"
+  },
+  "home": {
+    "hero": {
+      "title1": "Six specialties.",
+      "title2": "One team.",
+      "lead": "One Dubai team, from first idea to final delivery.",
+      "start": "Start your project",
+      "work": "See our work",
+      "explore": "Explore the services",
+      "index": "Specialties"
+    },
+    "about": {
+      "label": "About NO TIME",
+      "statement": "We shape ideas where your brand meets its audience.",
+      "lead": "Then we see each one through, from strategy and creative to production and delivery, under one roof.",
+      "body": "An events, marketing and PR agency based in Dubai, working across eight markets from the UAE to Egypt and Syria. The same team stays with each project from the first plan to the final handover.",
+      "marketsValue": "8",
+      "markets": "Markets we work in",
+      "servicesValue": "360°",
+      "services": "Integrated services",
+      "more": "Get to know us"
+    },
+    "specialties": {
+      "title": "Choose what your project needs.",
+      "lead": "Start with one specialty, or combine several under one timeline and one quote.",
+      "quote": "Get a quote",
+      "explore": "Explore the service"
+    },
+    "showcase": {
+      "title": "From screen to lens, everything made in-house.",
+      "lead": "Websites and dashboards, filming and reels, events and print, all from one team.",
+      "dashboard": "Dashboard",
+      "example": "Example",
+      "visits": "Visits",
+      "orders": "Orders",
+      "bookings": "Bookings",
+      "tag": "Dashboards and websites"
+    },
+    "journey": {
+      "title": "From first idea to launch day, with you at every step.",
+      "lead": "This is how our six specialties come together on one project. Start with a single service, or hand us the whole project: one timeline, one quote.",
+      "quote": "Get a quote for the full project"
+    },
+    "projects": {
+      "title": "Real projects, from idea to delivery.",
+      "all": "See all our work"
+    },
+    "caseStudy": {
+      "label": "Case study",
+      "title": "UAE Athletics Federation",
+      "sub": "One client. Six specialties. One team.",
+      "more": "See the full project",
+      "post": "Achievement post",
+      "caption": "Achievement posts after the Muscat Athletics Grand Prix"
+    },
+    "reels": {
+      "title": "Reels and motion graphics that stop the scroll.",
+      "lead": "We grow your accounts with consistent content, produce reels and motion graphics in-house, and run your paid ads with you, tracking every result.",
+      "play": "Play {title}"
+    },
+    "film": {
+      "title": "We film your occasions and design your motion graphics.",
+      "lead": "Short films of your celebrations, events and gatherings, and motion graphics for your ads and channels. This clip is from a promotional film we shot for Ultimate Power Solution."
+    },
+    "markets": {
+      "title": "Based in Dubai, working wherever you are.",
+      "lead": "We work with clients in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and Syria."
+    },
+    "close": {
+      "title": "Set the date. We’ll plan every second of it.",
+      "lead": "Tell us your date and your idea, and we’ll come back with a clear plan and a quote.",
+      "quote": "Get a quote",
+      "whatsapp": "Message us on WhatsApp"
+    }
   }
 }

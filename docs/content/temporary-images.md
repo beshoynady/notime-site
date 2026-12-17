@@ -13,6 +13,9 @@ The rows below are the files the new build uses. The older tables further down d
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Mega menu and mobile menu, one per specialty | `public/images/stock/<specialty>/menu.webp` (from the prototype's `img/px/e1, m1, w1, v2, r3, g2`) | Stock photos picked on the canvas | **Yes** |
+| Home hero collage (four frames per specialty) and the six specialty cards | `public/images/stock/<specialty>/menu.webp` and `hero-{1–4}.webp` (prototype `img/px`) | Stock photos picked on the canvas; captioned as services, never as projects | **Yes** |
+| Home screen-to-lens tunnel, Projects, UAEAF case study | `public/images/work/` (`uae-pro-league-2`, `egyptair-pavilion-1`, `private-celebrations-1`, `-8`, `heritage-5`, `post-sulaiman`, `post-mariam`, `post-fatima`) | Real NO TIME photos and posts from the prototype | No |
+| Home reels and film (posters and clips) | `public/images/work/{reel-mariam, reel-sulaiman, reel-salma, up-stand, showreel}.webp` and `public/video/*.webm` | Real NO TIME reels and the Ultimate Power Solution film | No |
 
 ## Rendered on the site (November site)
 
