@@ -82,6 +82,14 @@ export function SiteHeader() {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // The phone menu only exists below 1024px: widening the window past it closes the menu.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = (e: MediaQueryListEvent) => e.matches && setMobileOpen(false);
+    desktop.addEventListener("change", onChange);
+    return () => desktop.removeEventListener("change", onChange);
+  }, []);
+
   /** Opens the phone menu as a circle that grows from the menu button. */
   const openMobile = (button: HTMLButtonElement) => {
     const r = button.getBoundingClientRect();
