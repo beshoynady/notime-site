@@ -42,6 +42,7 @@ export function MarketsMap({ className }: { className?: string }) {
           <div
             key={m.slug}
             className={m.hq ? "km-pin hq" : "km-pin"}
+            data-market={m.slug}
             style={{ left: `${(m.x / 760) * 100}%`, top: `${(m.y / 460) * 100}%`, "--i": m.order } as CSSProperties}
           >
             <span>{m.name[locale]}</span>

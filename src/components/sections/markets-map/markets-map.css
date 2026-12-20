@@ -104,6 +104,16 @@
   line-height: 1.5;
   box-shadow: 0 8px 18px -10px rgb(46 32 23 / 0.5);
 }
+/* On phones the bigger labels of Kuwait and Bahrain would overlap (D224): Kuwait's rises above
+   its neighbours and Bahrain's leans left, clear of Qatar. */
+@media (max-width: 1023.98px) {
+  .km-pin[data-market="kuwait"] span {
+    transform: rotateZ(10deg) rotateX(-56deg) translateX(-50%) translateY(-80%);
+  }
+  .km-pin[data-market="bahrain"] span {
+    transform: rotateZ(10deg) rotateX(-56deg) translateX(-65%);
+  }
+}
 .km-pin.hq span {
   background: var(--color-espresso);
   color: var(--color-ivory);
