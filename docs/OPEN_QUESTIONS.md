@@ -79,3 +79,7 @@ Items that need an answer from Rand or the user before the related work can be b
 39. ~~**A pause control for moving media (WCAG 2.2.2, design change needed).**~~ Closed 2026-12-20: a pause/play button on each looping video. The CSS loops keep the reduced-motion setting (D228).
 40. ~~**Phone about, first paragraph.**~~ Closed 2026-12-20: 16px Cocoa on phones, as the prototype (D229).
 41. ~~**Phone hero "Explore the services".**~~ Closed 2026-12-20: a link to `#specialties`, with a soft glow for AA (D230).
+
+## Added in the new build, Phase 3 (2026-12-20)
+
+42. **About ring in Arabic: centred or as the AR board?** On the Arabic About board the whole ring sits about 160px left of centre and the centre NO shows beside the front card. This comes from how RTL places the absolutely positioned cards, not from the design (the English board is centred). The build centres it in both languages. Confirm, or ask for the offset.
