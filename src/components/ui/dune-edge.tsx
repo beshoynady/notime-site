@@ -31,13 +31,14 @@ export function DuneEdge({ shape = "rise", className }: { shape?: DuneShape; cla
 /**
  * The dune on top of a long page section: 120px tall on the 1440 board (scaled with the board
  * below 1440), and on phones the prototype's 34px crest when `phone` is set. It is filled
- * with the section's own `ground`.
+ * with the section's own `ground`. `over` lifts the desktop dune above a raised section before
+ * it (the showcase), as the prototype's journey dune does.
  */
-export function SectionDune({ shape, ground, phone = false }: { shape: DuneShape; ground: "ivory" | "champagne"; phone?: boolean }) {
+export function SectionDune({ shape, ground, phone = false, over = false }: { shape: DuneShape; ground: "ivory" | "champagne"; phone?: boolean; over?: boolean }) {
   const fill = ground === "ivory" ? "text-ivory" : "text-champagne";
   return (
     <>
-      <DuneEdge shape={shape} className={cn("z-[1] hidden md:-top-[min(119px,8.264vw)] md:block md:h-[min(120px,8.333vw)]", fill)} />
+      <DuneEdge shape={shape} className={cn(over ? "z-[3]" : "z-[1]", "hidden md:-top-[min(119px,8.264vw)] md:block md:h-[min(120px,8.333vw)]", fill)} />
       {phone && <DuneEdge shape="crest" className={cn("-top-[33px] z-[1] h-[34px] md:hidden", fill)} />}
     </>
   );

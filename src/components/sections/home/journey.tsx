@@ -23,7 +23,7 @@ export function Journey() {
 
   return (
     <section className="hm-sec hm-jr bg-champagne" data-reveal aria-labelledby="journey-title">
-      <SectionDune shape="ripple" ground="champagne" phone />
+      <SectionDune shape="ripple" ground="champagne" phone over />
       <div className="hm-board">
         <div className="hm-jr-head">
           <h2 id="journey-title" className="hm-h2 rv" style={revealDelay(0.08)}>

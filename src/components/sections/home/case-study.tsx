@@ -33,19 +33,22 @@ export function CaseStudy() {
           <p className="hm-cs-sub rv" style={revealDelay(0.2)}>
             {t("sub")}
           </p>
-          {/* On phones the deck comes before the scope; on desktop it stands beside the text. */}
-          <div className="hm-deck">
-            {caseStudyPosts.map((post, i) => (
-              <figure key={post.src} className={cn("hm-dk", side[i] === 0 ? "hm-dk-m" : "hm-dk-s")} style={{ "--side": side[i] } as CSSProperties}>
-                <div className="hm-dk-im">
-                  <Image src={post.src} alt={post.alt[locale]} fill sizes={side[i] === 0 ? "264px" : "220px"} className="object-cover" />
-                </div>
-                <figcaption className="rv" style={revealDelay(1.15)}>
-                  <b>{post.name[locale]}</b>
-                  <span>{t("post")}</span>
-                </figcaption>
-              </figure>
-            ))}
+          {/* On phones the deck comes before the scope; on desktop it stands beside the text.
+              The caption sits outside the rail, so on phones it stays under the posts. */}
+          <div className="hm-deck-wrap">
+            <div className="hm-deck">
+              {caseStudyPosts.map((post, i) => (
+                <figure key={post.src} className={cn("hm-dk", side[i] === 0 ? "hm-dk-m" : "hm-dk-s")} style={{ "--side": side[i] } as CSSProperties}>
+                  <div className="hm-dk-im">
+                    <Image src={post.src} alt={post.alt[locale]} fill sizes={side[i] === 0 ? "264px" : "220px"} className="object-cover" />
+                  </div>
+                  <figcaption className="rv" style={revealDelay(1.15)}>
+                    <b>{post.name[locale]}</b>
+                    <span>{t("post")}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
             <p className="hm-deck-cap rv" style={revealDelay(1.3)}>
               {t("caption")}
             </p>

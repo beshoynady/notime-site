@@ -12,6 +12,11 @@
   /* The board's text edge in full-width sections (hero, film): 96px on the board, centred above 1440. */
   --edge: max(calc(96 * var(--u)), calc((100cqw - 1344px) / 2 + 48px));
 }
+/* The English boards (desktop and phone) set the whole page 0.003em tighter, resolved at their 16px
+   root (hence rem); the Arabic ones do not. */
+:lang(en) .home {
+  letter-spacing: -0.003rem;
+}
 
 /* The 1440 board inside a full-width section. */
 .hm-board {
@@ -35,6 +40,7 @@
 .hm-lab {
   margin: 0 0 12px;
   font-size: 14px;
+  line-height: normal;
   color: var(--color-cocoa);
 }
 .hm-h2 {
@@ -82,7 +88,8 @@
   font-size: 15px;
   color: var(--color-cocoa);
 }
-.hm-about .hm-more-l {
+.hm-about .hm-more-l,
+.hm-fed .hm-more-l {
   margin-top: 18px;
 }
 
@@ -179,14 +186,17 @@
 .hm-step:first-child::before {
   background: var(--color-espresso);
 }
+/* The board sets no line-height on the step label, title and tag, so they keep "normal". */
 .hm-step small {
   display: block;
   font-size: 14px;
+  line-height: normal;
   color: var(--color-cocoa);
 }
 .hm-step h3 {
   margin: 2px 0 0;
   font-size: 19px;
+  line-height: normal;
   font-weight: 700;
 }
 .hm-step p {
@@ -198,6 +208,7 @@
 .hm-step-tag {
   display: inline-block;
   margin-top: 10px;
+  line-height: normal;
   padding: 6px 12px;
   border-radius: 999px;
   background: rgb(187 154 121 / 0.32);
@@ -274,6 +285,7 @@
 .hm-cs-sub {
   margin: 10px 0 0;
   font-size: 18px;
+  line-height: normal;
   font-weight: 600;
   color: var(--color-cocoa);
 }
@@ -302,19 +314,23 @@
   background: var(--color-espresso);
   box-shadow: 0 18px 30px -18px rgb(46 32 23 / 0.6);
 }
+/* The board leaves the deck's captions at line-height "normal" (desktop names set their own). */
 .hm-dk figcaption b {
   display: block;
   margin-top: 10px;
   font-size: 15px;
+  line-height: normal;
 }
 .hm-dk figcaption span {
   display: block;
   font-size: 14px;
+  line-height: normal;
   color: var(--color-cocoa);
 }
 .hm-deck-cap {
   margin: 8px 0 0;
   font-size: 14px;
+  line-height: normal;
   color: var(--color-cocoa);
 }
 .hm-cs {
@@ -389,7 +405,7 @@
 /* ---------- film (a picture: it stays dark, D201) ---------- */
 .hm-film {
   position: relative;
-  padding-bottom: 80px;
+  padding: 0 0 80px;
   background: var(--color-espresso);
   color: var(--color-ivory);
 }
@@ -723,6 +739,7 @@
     line-height: 1.6;
   }
   .hm-step-tag {
+    display: inline-flex;
     margin-top: 12px;
     background: rgb(46 32 23 / 0.08);
     font-size: calc(13 * var(--t));
@@ -814,7 +831,7 @@
     padding-top: calc(132 * var(--u));
     padding-inline-start: calc(96 * var(--u));
   }
-  .hm-fed-tx > :not(.hm-deck) {
+  .hm-fed-tx > :not(.hm-deck-wrap) {
     position: relative;
     z-index: 2;
   }
@@ -838,6 +855,7 @@
   }
   .hm-cs b {
     font-size: calc(15 * var(--t));
+    line-height: normal;
     font-weight: 600;
   }
   .hm-cs span {
@@ -846,12 +864,14 @@
   .hm-fed .hm-more-l {
     margin-top: calc(22 * var(--u));
   }
-  .hm-deck {
+  .hm-deck-wrap {
     position: absolute;
     z-index: 2;
     top: calc(214 * var(--u));
     inset-inline-end: calc(56 * var(--u));
     width: calc(700 * var(--u));
+  }
+  .hm-deck {
     gap: calc(12 * var(--u));
     margin: 0;
     padding: 0;
@@ -894,8 +914,8 @@
     margin-top: 2px;
   }
   .hm-deck-cap {
-    flex-basis: 100%;
-    margin: 22px 0 0;
+    /* 22px under the posts, plus the deck's row gap it had when it wrapped inside the deck. */
+    margin: calc(22px + 12 * var(--u)) 0 0;
     text-align: center;
     font-size: calc(15 * var(--t));
   }
@@ -1038,9 +1058,12 @@
   }
 
   /* close: the footer rises over its lower part */
+  /* On the board the call sits 180px down and the footer starts 593px down (it overlaps the
+     900px section there); the site footer follows this section instead. */
   .hm-close {
     height: auto;
-    padding: calc(100 * var(--u)) 0 calc(150 * var(--u));
+    min-height: calc(593 * var(--u));
+    padding: calc(180 * var(--u)) 0 calc(120 * var(--u));
   }
   .hm-close .hm-h2 {
     font-size: calc(60 * var(--t));
