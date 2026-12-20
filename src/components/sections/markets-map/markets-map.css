@@ -5,12 +5,16 @@
  *
  * --m is one drawing pixel of the 760×460 plane, already multiplied by the plane's scale:
  * 0.9 board pixels on desktop, 0.46px on phones (labels are bigger there: 23px vs 15px).
- * A page can set --m, --label, the height, and the plane's --km-ground and --km-dot for its ground
- * (About's plane is champagne on ivory).
+ * A page can set --m, --label, the height, and these (Home uses the defaults):
+ *   --km-ground, --km-dot     the plane's ground and dots (About's plane is champagne on ivory)
+ *   --km-dash, --km-flow      the arcs' dash rhythm and how far it flows per loop, in the arcs'
+ *                             pathLength of 100; --px on each arc is one drawing pixel in those units
+ *   --km-label-m, --km-label-pad-m   the phone label size (drawing pixels) and its padding
  */
 .km-map {
   --m: 0.46px;
-  --label: 23;
+  --label: var(--km-label-m, 23);
+  --label-pad: var(--km-label-pad-m, calc(var(--label) / 15 * 7 * var(--m)) calc(var(--label) / 15 * 12 * var(--m)));
   position: relative;
   height: 300px;
   margin: 6px calc(-1 * var(--pad, 24px)) 0;
@@ -20,6 +24,7 @@
   .km-map {
     --m: calc(0.9 * var(--u, 1px));
     --label: 15;
+    --label-pad: calc(7 * var(--m)) calc(12 * var(--m));
     height: calc(620 * var(--u, 1px));
     margin: 0;
   }
@@ -50,12 +55,12 @@
   fill: none;
   stroke: var(--color-cocoa);
   stroke-width: 2;
-  stroke-dasharray: 3 4;
+  stroke-dasharray: var(--km-dash, 3 4);
   animation: km-flow 2.6s linear infinite;
 }
 @keyframes km-flow {
   to {
-    stroke-dashoffset: -14;
+    stroke-dashoffset: var(--km-flow, -14);
   }
 }
 .km-pin {
@@ -104,7 +109,7 @@
   /* Stands the label upright over its pin; --lx/--ly nudge it where labels would meet. */
   transform: rotateZ(10deg) rotateX(-56deg) translate(var(--lx, -50%), var(--ly, 0));
   white-space: nowrap;
-  padding: calc(var(--label) / 15 * 7 * var(--m)) calc(var(--label) / 15 * 12 * var(--m));
+  padding: var(--label-pad);
   border-radius: 999px;
   background: var(--color-ivory);
   font-size: calc(var(--label) * var(--m));
@@ -173,6 +178,6 @@
     scale: 1;
   }
   .km-map[data-state] .km-plane path {
-    stroke-dasharray: 3 4;
+    stroke-dasharray: var(--km-dash, 3 4);
   }
 }

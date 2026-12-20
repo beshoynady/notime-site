@@ -82,4 +82,4 @@ Items that need an answer from Rand or the user before the related work can be b
 
 ## Added in the new build, Phase 3 (2026-12-20)
 
-42. **About ring in Arabic: centred or as the AR board?** On the Arabic About board the whole ring sits about 160px left of centre and the centre NO shows beside the front card. This comes from how RTL places the absolutely positioned cards, not from the design (the English board is centred). The build centres it in both languages. Confirm, or ask for the offset.
+42. ~~**About ring in Arabic: centred or as the AR board?**~~ Closed 2026-12-20: centred in both languages (D239).
