@@ -43,3 +43,12 @@ export function SectionDune({ shape, ground, phone = false, over = false }: { sh
     </>
   );
 }
+
+/**
+ * The dune on the lower edge of a section, filled with the next section's `ground`, so the next
+ * section seems to rise into this one (the About boards' edges): 60px on the 1440 board, scaled
+ * with it, and 34px on phones.
+ */
+export function NextDune({ ground }: { ground: "ivory" | "champagne" }) {
+  return <DuneEdge shape="crest" className={cn("-bottom-px z-[3] h-[34px] lg:h-[calc(60*var(--u))]", ground === "ivory" ? "text-ivory" : "text-champagne")} />;
+}

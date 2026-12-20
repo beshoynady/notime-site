@@ -11,7 +11,8 @@
  * - the film's frame opens from a rounded window to the full screen.
  */
 import { useRef, type ReactNode } from "react";
-import { gsap, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
+import { gsap, useGSAP } from "@/components/motion/gsap";
+import { pauseLoopsOffscreen, revealSections } from "@/components/motion/section-motion";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function HomeMotion({ children }: { children: ReactNode }) {
@@ -25,20 +26,8 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
       mm.add("(min-width: 1024px)", () => {
         el.dataset.motion = "";
-
-        // A section also reveals when keyboard focus reaches it first, so focus never lands on hidden content.
-        const reveal = (e: Event) => (e.currentTarget as HTMLElement).classList.add("is-in");
-        const sections = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-        sections.forEach((section) => {
-          ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => section.classList.add("is-in") });
-          section.addEventListener("focusin", reveal);
-        });
-
-        // Sections with endless CSS loops run them only while on screen (see home.css).
-        gsap.utils.toArray<HTMLElement>("[data-loop]").forEach((section) => {
-          const pause = (st: ScrollTrigger) => section.classList.toggle("is-off", !st.isActive);
-          ScrollTrigger.create({ trigger: section, start: "top bottom", end: "bottom top", onToggle: pause, onRefresh: pause });
-        });
+        const unreveal = revealSections(el);
+        pauseLoopsOffscreen(el);
 
         gsap.to(".hm-collage", {
           scale: 1.45,
@@ -79,8 +68,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
         return () => {
           delete el.dataset.motion;
-          sections.forEach((section) => section.removeEventListener("focusin", reveal));
-          el.querySelectorAll(".is-in").forEach((section) => section.classList.remove("is-in"));
+          unreveal();
         };
       });
 
@@ -90,7 +78,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div ref={root} className="home">
+    <div ref={root} className="home board">
       {children}
     </div>
   );

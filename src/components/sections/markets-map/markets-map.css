@@ -5,6 +5,8 @@
  *
  * --m is one drawing pixel of the 760×460 plane, already multiplied by the plane's scale:
  * 0.9 board pixels on desktop, 0.46px on phones (labels are bigger there: 23px vs 15px).
+ * A page can set --m, --label, the height, and the plane's --km-ground and --km-dot for its ground
+ * (About's plane is champagne on ivory).
  */
 .km-map {
   --m: 0.46px;
@@ -33,8 +35,8 @@
   transform: rotateX(56deg) rotateZ(-10deg);
   border-radius: calc(24 * var(--m));
   background:
-    radial-gradient(circle, rgb(99 71 49 / 0.32) calc(1.4 * var(--m)), transparent calc(1.6 * var(--m))) 0 0 / calc(22 * var(--m)) calc(22 * var(--m)),
-    linear-gradient(var(--color-ivory), color-mix(in srgb, var(--color-ivory) 72%, var(--color-champagne)));
+    radial-gradient(circle, var(--km-dot, rgb(99 71 49 / 0.32)) calc(1.4 * var(--m)), transparent calc(1.6 * var(--m))) 0 0 / calc(22 * var(--m)) calc(22 * var(--m)),
+    var(--km-ground, linear-gradient(var(--color-ivory), color-mix(in srgb, var(--color-ivory) 72%, var(--color-champagne))));
   box-shadow: 0 calc(60 * var(--m)) calc(80 * var(--m)) calc(-40 * var(--m)) rgb(46 32 23 / 0.45);
 }
 .km-plane svg {

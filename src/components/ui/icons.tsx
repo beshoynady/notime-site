@@ -70,6 +70,15 @@ export function WhatsAppIcon(props: IconProps) {
   );
 }
 
+/** The WhatsApp speech bubble alone, without the handset (the About close's button). */
+export function ChatIcon(props: IconProps) {
+  return (
+    <Svg fill="currentColor" stroke="none" {...props}>
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
+    </Svg>
+  );
+}
+
 /** The Instagram mark (outline). */
 export function InstagramIcon(props: IconProps) {
   return (

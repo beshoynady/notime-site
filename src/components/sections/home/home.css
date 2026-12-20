@@ -4,15 +4,10 @@
  * board pixel (it shrinks the board below 1440, as the prototype's zoom does) and --t is the
  * same for type, which never drops below 86.7%, so the board's 15px body text stays at 13px or more
  * (D225). Below 1248px, where the type outgrows the board, sections get room through --g.
+ * --u, --t and --g come from the shared `.board` class (globals.css).
  */
 
 .home {
-  container-type: inline-size;
-  --u: min(1px, 100cqw / 1440);
-  --t: clamp(0.867px, 100cqw / 1440, 1px);
-  /* How much bigger the type is than the board around it: 0 from 1248px up, so it only adds room
-     for the larger type between 1024 and 1248px and never changes the 1440 look. */
-  --g: calc(var(--t) - var(--u));
   /* The board's text edge in full-width sections (hero, film): 96px on the board, centred above 1440. */
   --edge: max(calc(96 * var(--u)), calc((100cqw - 1344px) / 2 + 48px));
   /* Phones and tablets (below 1024px) use the 390 board. Its 24px gutter widens on tablets so the

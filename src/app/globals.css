@@ -121,3 +121,17 @@
     background-position: 0 100%;
   }
 }
+
+/*
+ * The 1440 board's units, shared by the pages built from it (Home, About). --u is one board pixel
+ * (it shrinks the board below 1440, as the prototype's zoom does) and --t is the same for type,
+ * which never drops below 86.7%, so the board's 15px body text stays at 13px or more (D225).
+ * --g is how much bigger the type is than the board around it: 0 from 1248px up, so it only adds
+ * room for the larger type between 1024 and 1248px and never changes the 1440 look.
+ */
+.board {
+  container-type: inline-size;
+  --u: min(1px, 100cqw / 1440);
+  --t: clamp(0.867px, 100cqw / 1440, 1px);
+  --g: calc(var(--t) - var(--u));
+}
