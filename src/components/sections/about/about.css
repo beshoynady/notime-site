@@ -1,0 +1,927 @@
+/*
+ * About page styles, ported from the prototype (about.html / about-en.html at 1440, m-about.html /
+ * m-about-en.html at 390). Phones get the 390 board's values; from 1024px the page is the 1440
+ * board in board pixels (--u, --t from `.board`, D225). The board leaves most small text at
+ * line-height "normal", so the page does too.
+ */
+
+.about {
+  /* The phone board's 22px gutter, widening on tablets to a centred 640px column (as Home). */
+  --pad: 22px;
+  /* 1 in English, −1 in Arabic: the 3D turns (NO, fan, ring) mirror with the reading direction. */
+  --dir: 1;
+  /* One pixel of the NO's own drawing: 1px on phones, a board pixel on desktop. */
+  --nk: 1px;
+  line-height: normal;
+  /* The ring's side cards and the map plane reach past the screen edge; the board clips them. */
+  overflow-x: clip;
+}
+[dir="rtl"] .about {
+  --dir: -1;
+}
+@media (max-width: 1023.98px) {
+  .about {
+    --pad: max(22px, calc((100cqw - 640px) / 2));
+  }
+}
+
+/* ---------- shared (phones) ---------- */
+.ab-box {
+  position: relative;
+  padding-inline: var(--pad);
+}
+.ab-sec {
+  position: relative;
+  padding: 72px 0 96px;
+}
+.ab-lab {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--color-cocoa);
+}
+.ab-h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.22;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.ab-h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+:lang(ar) .ab-h1 {
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+:lang(ar) .ab-h2 {
+  font-size: 29px;
+  letter-spacing: -0.005em;
+}
+.ab-lead {
+  margin: 14px 0 0;
+  max-width: 56ch;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-cocoa);
+}
+.ab-btn {
+  min-height: 50px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 500;
+  gap: 10px;
+  transition: translate 0.5s var(--ease-out), background-color 0.3s, color 0.3s;
+}
+.ab-btn:hover {
+  translate: 0 -2px;
+}
+/* The contour lines over the hero and close grounds, as faint as on the board. */
+.ab-contours {
+  opacity: 0.35;
+}
+
+/* ---------- hero ---------- */
+.ab-hero {
+  position: relative;
+  padding: 40px 0 70px;
+  background: var(--color-ivory);
+}
+.ab-hero-in {
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+}
+.ab-stats {
+  display: flex;
+  gap: 36px;
+  max-width: 520px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(46 32 23 / 0.18);
+}
+.ab-stats b {
+  display: block;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 600;
+}
+.ab-stats span {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--color-cocoa);
+}
+.ab-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 24px;
+}
+.ab-acts .ab-btn {
+  padding: 0 10px;
+}
+/* The hero text rises in on load with CSS alone, so the heading (the LCP) never waits for script. */
+@media (prefers-reduced-motion: no-preference) {
+  .ab-in {
+    animation: ab-fade 0.9s ease var(--d, 0s) both, ab-rise 1.1s var(--ease-out) var(--d, 0s) both;
+  }
+}
+@keyframes ab-fade {
+  from { opacity: 0; }
+}
+@keyframes ab-rise {
+  from { transform: translateY(28px); }
+}
+
+/* ---------- the copper 3D NO (D220; the copper is for this mark only) ---------- */
+.nt3d {
+  order: -1;
+  position: relative;
+  width: 100%;
+  height: 300px;
+  perspective: calc(1400 * var(--nk));
+  display: grid;
+  place-items: center;
+}
+.nt3d-f {
+  animation: nt-float 8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+@keyframes nt-float {
+  to { transform: translateY(calc(-14 * var(--nk))); }
+}
+.nt3d-m {
+  position: relative;
+  width: 300px;
+  height: 146px;
+  transform-style: preserve-3d;
+  animation: nt-sway 14s cubic-bezier(0.45, 0, 0.55, 1) -3s infinite alternate;
+}
+@keyframes nt-sway {
+  from { transform: rotateX(9deg) rotateY(calc(22deg * var(--dir))); }
+  to { transform: rotateX(4deg) rotateY(calc(-22deg * var(--dir))); }
+}
+.nt3d-m svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* The face sits a little forward so the depth sorting never lets a layer cross it. */
+.nt3d-m .fr {
+  transform: translateZ(calc(6 * var(--nk)));
+}
+.nt3d-m .ly {
+  transform: translateZ(calc(var(--z) * -1.45 * var(--nk)));
+  animation: nt-ext 1s var(--ease-out) calc(1.2s + var(--z) * 18ms) both;
+}
+@keyframes nt-ext {
+  from { transform: translateZ(0); opacity: 0; }
+}
+.nt3d-m .fr-f {
+  animation: nt-fill 0.8s ease 0.9s both;
+}
+@keyframes nt-fill {
+  from { opacity: 0; }
+}
+.nt3d-m .fr-s {
+  animation: nt-fill 0.8s ease 1.6s both;
+}
+.nt3d-m .fr-r {
+  fill: none;
+  stroke: #f6cfa2;
+  stroke-opacity: 0.75;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  animation: nt-fill 0.8s ease 1.6s both;
+}
+/* The copper line that draws the outline first, then fades as the face fills. */
+.nt3d-m .fr-l {
+  fill: none;
+  stroke: #c27c4a;
+  stroke-width: 1.8;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: nt-draw 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both, nt-out 0.6s ease 1.7s forwards;
+}
+@keyframes nt-draw {
+  from { stroke-dashoffset: 1; }
+}
+@keyframes nt-out {
+  to { stroke-opacity: 0; }
+}
+.nt3d-sh {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: 240px;
+  height: 30px;
+  margin-left: -120px;
+  border-radius: 50%;
+  background: radial-gradient(rgb(74 44 24 / 0.3), rgb(74 44 24 / 0) 70%);
+  filter: blur(2px);
+  animation: nt-shd 14s cubic-bezier(0.45, 0, 0.55, 1) -3s infinite alternate;
+}
+@keyframes nt-shd {
+  50% { transform: scaleX(0.8); }
+}
+
+/* ---------- story ---------- */
+.ab-story {
+  background: var(--color-champagne);
+}
+.ab-story-in {
+  display: grid;
+  gap: 36px;
+}
+.ab-big {
+  margin: 26px 0 0;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.ab-sm {
+  margin: 18px 0 0;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-cocoa);
+}
+.ab-motto {
+  margin: 30px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid rgb(46 32 23 / 0.2);
+  font-size: 20px;
+  font-weight: 600;
+}
+/* Three project photos in a slowly turning 3D fan; it holds still while hovered. */
+.ab-fan {
+  position: relative;
+  height: 430px;
+  perspective: 1600px;
+}
+.ab-fan-g {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(14deg * var(--dir))) rotateX(4deg);
+  animation: ab-fan 10s ease-in-out infinite alternate;
+}
+@keyframes ab-fan {
+  to { transform: rotateY(calc(6deg * var(--dir))) rotateX(2deg); }
+}
+.ab-fan:hover .ab-fan-g {
+  animation-play-state: paused;
+}
+.ab-fan figure {
+  position: absolute;
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 40px 60px -30px rgb(46 32 23 / 0.55);
+}
+.ab-fan figcaption {
+  position: absolute;
+  inset-inline: 8px;
+  bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(245 233 211 / 0.94);
+  font-size: 13px;
+}
+.ab-fan figure:nth-child(1) {
+  inset-inline-start: 0;
+  top: 20px;
+  width: 220px;
+  height: 330px;
+  transform: translateZ(40px);
+}
+.ab-fan figure:nth-child(2) {
+  inset-inline-end: 0;
+  top: 0;
+  width: 120px;
+  height: 170px;
+  transform: translateZ(-30px);
+}
+.ab-fan figure:nth-child(3) {
+  inset-inline-end: 0;
+  top: 190px;
+  width: 120px;
+  height: 190px;
+  transform: translateZ(-10px);
+}
+
+/* ---------- the 3D ring ---------- */
+.ab-ring {
+  background: var(--color-ivory);
+  text-align: center;
+}
+.ab-ring .ab-lead {
+  margin-inline: auto;
+  color: rgb(46 32 23 / 0.8);
+}
+.ab-stage {
+  --rz: 190px;
+  position: relative;
+  height: 500px;
+  margin-top: 10px;
+  perspective: 1300px;
+  perspective-origin: 50% 30%;
+}
+.ab-ring-r {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  animation: ab-ring 54s linear infinite;
+}
+@keyframes ab-ring {
+  from { transform: rotateX(-11deg) rotateY(0); }
+  to { transform: rotateX(-11deg) rotateY(calc(-360deg * var(--dir))); }
+}
+/* The ring holds still while hovered, and while a card has keyboard focus. */
+.ab-stage:is(:hover, :focus-within) :is(.ab-ring-r, .ab-core) {
+  animation-play-state: paused;
+}
+.ab-cards {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+.ab-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 150px;
+  height: 210px;
+  margin: -105px 0 0 -75px;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--a)) translateZ(var(--rz));
+  text-align: start;
+}
+.ab-card a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+}
+.ab-cf,
+.ab-cb {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 0.7);
+}
+.ab-cf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(245 233 211 / 0.95) 10%, rgb(245 233 211 / 0.15) 60%);
+}
+/* The back: a dimmed mirror of the front, read through the card. */
+.ab-cb {
+  transform: rotateY(180deg);
+  background: rgb(245 233 211 / 0.28);
+}
+.ab-mi {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: scaleX(-1);
+}
+.ab-cb img {
+  opacity: 0.34;
+  filter: saturate(0.6);
+}
+.ab-mi::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(245 233 211 / 0.55) 10%, rgb(245 233 211 / 0) 60%);
+}
+.ab-mi .ab-card-tx {
+  opacity: 0.5;
+}
+.ab-cb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid rgb(99 71 49 / 0.22);
+  background: linear-gradient(115deg, rgb(46 32 23 / 0.16), rgb(46 32 23 / 0) 42%);
+}
+/* The board sets the card text in italics. */
+.ab-card-tx {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 16px;
+  bottom: 16px;
+  font-style: italic;
+}
+.ab-card-tx b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.ab-card-tx span {
+  display: none;
+}
+.ab-core {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 90px;
+  margin: -45px 0 0 -60px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  color: var(--color-cocoa);
+  font-size: 14px;
+  font-weight: 600;
+  animation: ab-core 54s linear infinite;
+}
+@keyframes ab-core {
+  from { transform: rotateY(0) rotateX(11deg); }
+  to { transform: rotateY(calc(360deg * var(--dir))) rotateX(11deg); }
+}
+.ab-core svg {
+  width: 96px;
+  height: 47px;
+  overflow: visible;
+  filter: drop-shadow(0 0 26px rgb(99 71 49 / 0.35));
+}
+.ab-core::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40px;
+  border-radius: 50%;
+  background: radial-gradient(rgb(99 71 49 / 0.14), rgb(99 71 49 / 0) 65%);
+}
+.ab-hint {
+  display: none;
+}
+
+/* ---------- process ---------- */
+.ab-proc {
+  background: var(--color-ivory);
+}
+.ab-steps {
+  position: relative;
+  margin-top: 36px;
+}
+.ab-steps svg {
+  display: none;
+}
+.ab-steps path {
+  fill: none;
+  stroke: var(--color-espresso);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+}
+/* Phones: a straight line down the dots. */
+.ab-steps ol {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  padding-inline-start: 34px;
+  list-style: none;
+}
+.ab-steps ol::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 9px;
+  width: 2px;
+  background: var(--color-espresso);
+}
+.ab-steps li {
+  position: relative;
+  padding: 0 0 28px;
+}
+.ab-steps i {
+  position: absolute;
+  top: 4px;
+  inset-inline-start: -34px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  border: 2px solid var(--color-espresso);
+}
+.ab-steps small {
+  display: block;
+  font-size: 15px;
+  color: var(--color-cocoa);
+}
+.ab-steps h3 {
+  margin: 6px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+.ab-steps p {
+  margin: 10px 0 0;
+  max-width: 30ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-cocoa);
+}
+
+/* ---------- principles ---------- */
+.ab-prin {
+  background: var(--color-champagne);
+}
+.ab-prin-l {
+  display: grid;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ab-prin-l li {
+  padding: 28px 0;
+  border-top: 1px solid rgb(46 32 23 / 0.22);
+}
+.ab-prin-l h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.ab-prin-l p {
+  margin: 10px 0 0;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-cocoa);
+}
+
+/* ---------- markets: the shared map, at the About board's size, on a champagne plane ---------- */
+.ab-mk {
+  background: var(--color-ivory);
+}
+.ab-mk-in {
+  display: grid;
+}
+.ab-mk .km-map {
+  --m: 0.5px;
+  --label: 22;
+  --km-ground: linear-gradient(var(--color-champagne), color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe)));
+  --km-dot: rgb(99 71 49 / 0.38);
+  height: 330px;
+  margin: 0;
+}
+
+/* ---------- close ---------- */
+.ab-close {
+  position: relative;
+  padding: 84px 0 80px;
+  background: var(--color-champagne);
+  text-align: center;
+}
+.ab-close-in {
+  z-index: 2;
+}
+/* The board's label is Taupe (1.8:1 here); darkened toward Cocoa only as far as AA needs. */
+.ab-close .ab-lab {
+  color: color-mix(in srgb, var(--color-cocoa) 85%, var(--color-taupe));
+}
+.ab-close .ab-h2 {
+  font-size: 42px;
+}
+.ab-close .ab-lead {
+  margin-inline: auto;
+  color: rgb(46 32 23 / 0.8);
+}
+.ab-close-acts {
+  display: grid;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 34px;
+}
+
+/* ==================== desktop: the 1440 board ==================== */
+@media (min-width: 1024px) {
+  .about {
+    --nk: var(--u);
+  }
+  .ab-box {
+    max-width: calc(1344 * var(--u));
+    margin-inline: auto;
+    padding-inline: calc(48 * var(--u));
+  }
+  .ab-sec {
+    padding: calc(120 * var(--u)) 0 calc(140 * var(--u));
+  }
+  .ab-lab {
+    margin-bottom: calc(18 * var(--u));
+    font-size: calc(15 * var(--t));
+  }
+  .ab-h1 {
+    font-size: calc(60 * var(--t));
+    line-height: 1.15;
+  }
+  .ab-h2 {
+    font-size: calc(46 * var(--t));
+    line-height: 1.22;
+  }
+  :lang(ar) .ab-h1 {
+    font-size: calc(56 * var(--t));
+  }
+  :lang(ar) .ab-h2 {
+    font-size: calc(44 * var(--t));
+  }
+  .ab-lead {
+    margin-top: calc(20 * var(--u));
+    font-size: calc(18 * var(--t));
+  }
+  .ab-btn {
+    min-height: 52px;
+    padding: 0 calc(26 * var(--u));
+    font-size: calc(16 * var(--t));
+  }
+  .ab-contours {
+    background-size: calc(1440 * var(--u)) auto;
+  }
+
+  /* hero: 900px on the board, less the 81px header above it. The board's hero meets the story
+     on a straight edge (its dune is drawn at the foot of the board instead). */
+  .ab-hero {
+    display: flex;
+    align-items: center;
+    min-height: calc(819 * var(--u));
+    padding: 0;
+  }
+  .ab-hero-in {
+    width: 100%;
+    grid-template-columns: 1fr calc(520 * var(--u));
+    align-items: center;
+    gap: calc(56 * var(--u));
+  }
+  .ab-stats {
+    gap: calc(48 * var(--u));
+    max-width: calc(520 * var(--u));
+    margin-top: calc(34 * var(--u));
+    padding-top: calc(24 * var(--u));
+  }
+  .ab-stats b {
+    font-size: calc(48 * var(--t));
+  }
+  .ab-stats span {
+    font-size: calc(15 * var(--t));
+  }
+  .ab-acts {
+    display: flex;
+    gap: 12px;
+    margin-top: calc(34 * var(--u));
+  }
+  .ab-acts .ab-btn {
+    padding: 0 calc(26 * var(--u));
+  }
+  .nt3d {
+    order: 0;
+    width: calc(520 * var(--u));
+    height: calc(560 * var(--u));
+  }
+  .nt3d-m {
+    width: calc(470 * var(--u));
+    height: calc(229 * var(--u));
+  }
+  .nt3d-sh {
+    bottom: calc(92 * var(--u));
+    width: calc(360 * var(--u));
+    height: calc(30 * var(--u));
+    margin-left: calc(-180 * var(--u));
+  }
+
+  /* story */
+  .ab-story-in {
+    grid-template-columns: 1fr calc(600 * var(--u));
+    gap: calc(72 * var(--u));
+    align-items: center;
+  }
+  .ab-big {
+    margin-top: calc(26 * var(--u));
+    font-size: calc(22 * var(--t));
+  }
+  .ab-sm {
+    margin-top: calc(18 * var(--u));
+    font-size: calc(17 * var(--t));
+  }
+  .ab-motto {
+    margin-top: calc(30 * var(--u));
+    padding-top: calc(22 * var(--u));
+    font-size: calc(20 * var(--t));
+  }
+  .ab-fan {
+    height: calc(600 * var(--u));
+    perspective: calc(1600 * var(--u));
+  }
+  .ab-fan figcaption {
+    inset-inline: calc(12 * var(--u)) auto;
+    bottom: calc(12 * var(--u));
+    padding: calc(8 * var(--u)) calc(12 * var(--u));
+    font-size: calc(14 * var(--t));
+  }
+  .ab-fan figure:nth-child(1) {
+    top: calc(30 * var(--u));
+    width: calc(360 * var(--u));
+    height: calc(480 * var(--u));
+    transform: translateZ(calc(40 * var(--u)));
+  }
+  .ab-fan figure:nth-child(2) {
+    width: calc(220 * var(--u));
+    height: calc(250 * var(--u));
+    transform: translateZ(calc(-30 * var(--u)));
+  }
+  .ab-fan figure:nth-child(3) {
+    top: calc(270 * var(--u));
+    width: calc(220 * var(--u));
+    height: calc(280 * var(--u));
+    transform: translateZ(calc(-10 * var(--u)));
+  }
+
+  /* ring */
+  .ab-stage {
+    --rz: calc(400 * var(--u));
+    height: calc(640 * var(--u));
+    margin-top: calc(10 * var(--u));
+    perspective: calc(1900 * var(--u));
+  }
+  .ab-ring-r {
+    top: 42%;
+  }
+  .ab-card {
+    width: calc(250 * var(--u));
+    height: calc(340 * var(--u));
+    margin: calc(-170 * var(--u)) 0 0 calc(-125 * var(--u));
+  }
+  .ab-card-tx {
+    inset-inline: calc(16 * var(--u));
+    bottom: calc(16 * var(--u));
+  }
+  .ab-card-tx b {
+    font-size: calc(18 * var(--t));
+  }
+  .ab-card-tx span {
+    display: block;
+    margin-top: calc(6 * var(--u));
+    font-size: calc(14 * var(--t));
+    line-height: 1.5;
+    color: rgb(46 32 23 / 0.82);
+  }
+  .ab-core {
+    width: calc(190 * var(--u));
+    height: calc(130 * var(--u));
+    margin: calc(-65 * var(--u)) 0 0 calc(-95 * var(--u));
+    gap: calc(12 * var(--u));
+    font-size: calc(18 * var(--t));
+  }
+  .ab-core svg {
+    width: calc(150 * var(--u));
+    height: calc(73 * var(--u));
+  }
+  /* The board's hint is espresso at 60% (4.0:1); 66% is the least that reaches AA. */
+  .ab-hint {
+    display: block;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: calc(14 * var(--t));
+    color: rgb(46 32 23 / 0.66);
+  }
+
+  /* process: the line runs through the four dots */
+  .ab-steps {
+    margin-top: calc(70 * var(--u));
+  }
+  .ab-steps svg {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    top: calc(22 * var(--u));
+    width: 100%;
+    height: calc(40 * var(--u));
+    overflow: visible;
+  }
+  .ab-steps ol {
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(28 * var(--u));
+    padding: 0;
+  }
+  .ab-steps ol::before {
+    content: none;
+  }
+  .ab-steps li {
+    padding: calc(78 * var(--u)) 0 0;
+  }
+  .ab-steps i {
+    top: calc(30 * var(--u));
+    inset-inline-start: 0;
+    width: calc(20 * var(--u));
+    height: calc(20 * var(--u));
+  }
+  .ab-steps small {
+    font-size: calc(15 * var(--t));
+  }
+  .ab-steps h3 {
+    margin-top: calc(6 * var(--u));
+    font-size: calc(26 * var(--t));
+  }
+  .ab-steps p {
+    margin-top: calc(10 * var(--u));
+    font-size: calc(17 * var(--t));
+  }
+
+  /* principles */
+  .ab-prin-l {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 calc(64 * var(--u));
+    margin-top: calc(56 * var(--u));
+  }
+  .ab-prin-l li {
+    padding: calc(28 * var(--u)) 0;
+  }
+  .ab-prin-l h3 {
+    font-size: calc(24 * var(--t));
+  }
+  .ab-prin-l p {
+    font-size: calc(17 * var(--t));
+  }
+
+  /* markets */
+  .ab-mk-in {
+    grid-template-columns: calc(440 * var(--t)) 1fr;
+    gap: calc(40 * var(--u));
+    align-items: center;
+  }
+  .ab-mk .km-map {
+    --m: var(--u);
+    --label: 15;
+    height: calc(560 * var(--u));
+  }
+
+  /* close */
+  .ab-close {
+    padding: calc(140 * var(--u)) 0 calc(120 * var(--u));
+  }
+  .ab-close .ab-h2 {
+    font-size: calc(72 * var(--t));
+  }
+  :lang(ar) .ab-close .ab-h2 {
+    font-size: calc(68 * var(--t));
+  }
+  .ab-close-acts {
+    display: flex;
+    gap: 12px;
+    margin-top: calc(34 * var(--u));
+  }
+
+  /* ---------- the reveal, once a section is in view (AboutMotion adds .is-in) ---------- */
+  .about[data-motion] [data-reveal] .rv {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease var(--d, 0s), transform 1.1s var(--ease-out) var(--d, 0s);
+  }
+  .about[data-motion] [data-reveal].is-in .rv {
+    opacity: 1;
+    transform: none;
+  }
+  /* Endless loops pause while their section is off screen (AboutMotion sets .is-off). */
+  .about[data-motion] [data-loop].is-off * {
+    animation-play-state: paused;
+  }
+  /* The process line waits undrawn; AboutMotion draws it with the scroll. */
+  .about[data-motion] .ab-steps path {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Reduced motion: every part at rest in its final state; the NO stands turned, without its sheen. */
+@media (prefers-reduced-motion: reduce) {
+  .about *,
+  .about *::before,
+  .about *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .nt3d-m {
+    transform: rotateX(8deg) rotateY(calc(22deg * var(--dir)));
+  }
+  .nt3d-m :is(.fr-l, .fr-s) {
+    display: none;
+  }
+}
