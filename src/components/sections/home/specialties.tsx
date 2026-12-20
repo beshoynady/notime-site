@@ -17,7 +17,7 @@ export function Specialties() {
   const header = useTranslations("header");
   const locale = useLocale() as Locale;
   return (
-    <section className="hm-sec hm-one bg-ivory" data-reveal aria-labelledby="specialties-title">
+    <section id="specialties" className="hm-sec hm-one bg-ivory" data-reveal aria-labelledby="specialties-title">
       <SectionDune shape="ripple" ground="ivory" phone />
       <div className="hm-one-head">
         <h2 id="specialties-title" className="hm-h2 rv" style={revealDelay(0.08)}>

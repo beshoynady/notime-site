@@ -74,16 +74,34 @@
   font-weight: 700;
   text-shadow: 0 2px 16px rgb(46 32 23 / 0.4);
 }
-.hm-phone-name span {
+.hm-phone-name a {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 10px;
+  /* A 44px tap height; the text sits where the 10px top margin put it. */
+  min-height: 44px;
+  margin-top: 0;
   font-size: 15px;
   font-weight: 500;
   color: var(--color-champagne);
 }
-.hm-phone-name span::before,
+/* The ring is ivory here: the default Cocoa would vanish on the photo. */
+.hm-phone-name a:focus-visible {
+  outline-color: var(--color-ivory);
+}
+/* A soft espresso glow behind the link only, so it reads over the bright chandelier (AA, D230). */
+.hm-phone-name a::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px -16px;
+  border-radius: 999px;
+  background: rgb(46 32 23 / 0.75);
+  filter: blur(12px);
+}
+.hm-phone-name a::before,
 .hm-more::before {
   content: "";
   width: 24px;

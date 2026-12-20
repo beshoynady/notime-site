@@ -79,10 +79,7 @@
 .hm-about .hm-h2 {
   font-size: 32px;
 }
-.hm-about .hm-lead-1 {
-  color: var(--color-espresso);
-  font-size: 17px;
-}
+/* The phone's first about paragraph is a plain lead (16px Cocoa, as the prototype, D229). */
 .hm-stats {
   display: flex;
   gap: 40px;
@@ -554,6 +551,7 @@
   }
   .hm-about .hm-lead-1 {
     margin: 0 0 14px;
+    color: var(--color-espresso);
     font-size: calc(20 * var(--t));
   }
   .hm-stats {

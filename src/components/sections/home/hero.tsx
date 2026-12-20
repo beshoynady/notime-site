@@ -111,9 +111,10 @@ export function Hero() {
         <div className="hm-phone-zoom">
           <Image src={first.frames[0].src} alt="" fill sizes="100vw" className="object-cover" />
         </div>
-        <div className="hm-phone-name" aria-hidden="true">
-          <b>{specialtyName(first.slug)[locale]}</b>
-          <span>{t("explore")}</span>
+        <div className="hm-phone-name">
+          {/* The name repeats the first tab below, so only the link is read out. */}
+          <b aria-hidden="true">{specialtyName(first.slug)[locale]}</b>
+          <a href="#specialties">{t("explore")}</a>
         </div>
         <figcaption>{first.frames[0].caption[locale]}</figcaption>
       </figure>
