@@ -6,6 +6,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { SectionDune } from "@/components/ui/dune-edge";
+import { ScrollRail } from "@/components/ui/scroll-rail";
 import { reels } from "@/content/home";
 import type { Locale } from "@/lib/locale";
 
@@ -23,7 +24,7 @@ export function Reels() {
           </h2>
           <p className="hm-lead">{t("lead")}</p>
         </div>
-        <div className="hm-reels-row">
+        <ScrollRail className="hm-reels-row" label={t("rail")}>
           {reels.map((reel, i) => (
             <figure key={reel.video} className="hm-reel" data-rise={17 + 7 * i} data-video-hover>
               <div className="hm-vid" data-badge={i > 0 || undefined}>
@@ -35,7 +36,7 @@ export function Reels() {
               </figcaption>
             </figure>
           ))}
-        </div>
+        </ScrollRail>
       </div>
     </section>
   );

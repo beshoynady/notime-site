@@ -8,6 +8,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { SectionDune } from "@/components/ui/dune-edge";
 import { MoreLink } from "@/components/ui/more-link";
+import { ScrollRail } from "@/components/ui/scroll-rail";
 import { caseStudyPosts, caseStudyScope } from "@/content/home";
 import { specialtyName } from "@/content/specialties";
 import { cn } from "@/lib/cn";
@@ -36,7 +37,7 @@ export function CaseStudy() {
           {/* On phones the deck comes before the scope; on desktop it stands beside the text.
               The caption sits outside the rail, so on phones it stays under the posts. */}
           <div className="hm-deck-wrap">
-            <div className="hm-deck">
+            <ScrollRail className="hm-deck" label={t("rail")}>
               {caseStudyPosts.map((post, i) => (
                 <figure key={post.src} className={cn("hm-dk", side[i] === 0 ? "hm-dk-m" : "hm-dk-s")} style={{ "--side": side[i] } as CSSProperties}>
                   <div className="hm-dk-im">
@@ -48,7 +49,7 @@ export function CaseStudy() {
                   </figcaption>
                 </figure>
               ))}
-            </div>
+            </ScrollRail>
             <p className="hm-deck-cap rv" style={revealDelay(1.3)}>
               {t("caption")}
             </p>
@@ -61,7 +62,7 @@ export function CaseStudy() {
               </div>
             ))}
           </div>
-          {/* TODO: replace placeholder: link the case study page once Work is designed (Rand's material). */}
+          {/* TODO: replace placeholder: point this at the case-study page once it exists; /work for now (D223). */}
           <MoreLink href="/work" className="hm-more-l rv" style={revealDelay(0.35)}>
             {t("more")}
           </MoreLink>

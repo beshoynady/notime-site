@@ -300,7 +300,12 @@
   font-weight: 600;
   color: var(--color-cocoa);
 }
-/* The phone rails (case study posts and reels) scroll sideways with snap. */
+/* The phone rails (case study posts and reels) scroll sideways with snap. While they overflow they
+   take focus (ScrollRail); the ring sits inside, since the rails run to the screen edge. */
+.hm-deck:focus-visible,
+.hm-reels-row:focus-visible {
+  outline-offset: -3px;
+}
 .hm-deck,
 .hm-reels-row {
   display: flex;
