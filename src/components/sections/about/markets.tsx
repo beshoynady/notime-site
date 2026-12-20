@@ -4,7 +4,7 @@
  */
 import { useTranslations } from "next-intl";
 import { MarketsMap } from "@/components/sections/markets-map/markets-map";
-import { revealDelay } from "@/lib/reveal";
+import { revealStep } from "@/lib/reveal";
 
 export function AboutMarkets() {
   const t = useTranslations("aboutPage.markets");
@@ -15,7 +15,7 @@ export function AboutMarkets() {
           <h2 id="markets-title" className="ab-h2 rv">
             {t("title")}
           </h2>
-          <p className="ab-lead rv" style={revealDelay(0.09)}>
+          <p className="ab-lead rv" style={revealStep(1)}>
             {t("lead")}
           </p>
         </div>

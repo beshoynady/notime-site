@@ -125,7 +125,7 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
               openWhatsApp();
             }}
             aria-haspopup="dialog"
-            className={buttonClass("outline", "lg", "w-full cursor-pointer border-cocoa/45 bg-transparent font-medium hover:bg-transparent hover:text-espresso")}
+            className={buttonClass("outline", "lg", "w-full border-cocoa/45 font-medium hover:bg-transparent hover:text-espresso")}
           >
             <WhatsAppIcon />
             {t("mobileMenu.whatsapp")}

@@ -10,7 +10,7 @@
  */
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/components/motion/gsap";
-import { pauseLoopsOffscreen, revealSections } from "@/components/motion/section-motion";
+import { pauseLoopsOffscreen, startBoardMotion } from "@/components/motion/section-motion";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function AboutMotion({ children }: { children: ReactNode }) {
@@ -20,26 +20,22 @@ export function AboutMotion({ children }: { children: ReactNode }) {
     () => {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
+      const restartLoops = pauseLoopsOffscreen(el);
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
-        el.dataset.motion = "";
-        const unreveal = revealSections(el);
-        pauseLoopsOffscreen(el);
+        const stopBoardMotion = startBoardMotion(el);
 
-        gsap.fromTo(
-          ".ab-steps path",
-          { strokeDashoffset: 1 },
-          { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".ab-steps", start: "top 85%", end: "bottom 55%", scrub: 0.6 } },
-        );
+        // Starts undrawn from about.css (so it never flashes drawn before this runs).
+        gsap.to(".ab-steps path", { strokeDashoffset: 0, ease: "none", scrollTrigger: { trigger: ".ab-steps", start: "top 85%", end: "bottom 55%", scrub: 0.6 } });
 
-        return () => {
-          delete el.dataset.motion;
-          unreveal();
-        };
+        return stopBoardMotion;
       });
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+        restartLoops();
+      };
     },
     { scope: root },
   );

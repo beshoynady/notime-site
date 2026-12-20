@@ -135,3 +135,7 @@
   --t: clamp(0.867px, 100cqw / 1440, 1px);
   --g: calc(var(--t) - var(--u));
 }
+/* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off). */
+[data-loop].is-off * {
+  animation-play-state: paused;
+}

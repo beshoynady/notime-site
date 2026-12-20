@@ -5,13 +5,15 @@
 export interface StoryPhoto {
   src: string;
   caption: "pavilion" | "majlis" | "awards";
+  /** The image `sizes`: the large photo is 360px wide on desktop (220px on phones), the small ones 220px (120px). */
+  sizes: string;
 }
 
 /** The fanned photos beside the story: the large one first, then the two small ones. */
 const storyPhotos: StoryPhoto[] = [
-  { src: "/images/work/egyptair-pavilion-1.webp", caption: "pavilion" },
-  { src: "/images/work/heritage-5.webp", caption: "majlis" },
-  { src: "/images/work/uae-pro-league-2.webp", caption: "awards" },
+  { src: "/images/work/egyptair-pavilion-1.webp", caption: "pavilion", sizes: "(min-width: 1024px) 360px, 220px" },
+  { src: "/images/work/heritage-5.webp", caption: "majlis", sizes: "(min-width: 1024px) 220px, 120px" },
+  { src: "/images/work/uae-pro-league-2.webp", caption: "awards", sizes: "(min-width: 1024px) 220px, 120px" },
 ];
 
 /** The story photos, in the fan's order. */

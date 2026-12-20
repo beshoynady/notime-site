@@ -9,7 +9,7 @@ import type { CSSProperties } from "react";
 import { listSpecialties, specialtyHref } from "@/content/specialties";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
-import { revealDelay } from "@/lib/reveal";
+import { revealStep } from "@/lib/reveal";
 import { NextDune } from "@/components/ui/dune-edge";
 import { NoMark } from "./no-mark";
 
@@ -36,26 +36,25 @@ export function AboutRing() {
         <h2 id="ring-title" className="ab-h2 rv">
           {t("title")}
         </h2>
-        <p className="ab-lead rv" style={revealDelay(0.09)}>
+        <p className="ab-lead rv" style={revealStep(1)}>
           {t("lead")}
         </p>
         <div className="ab-stage">
           <div className="ab-ring-r">
             <ul className="ab-cards">
-              {specialties.map((sp, i) => (
-                <li key={sp.slug} className="ab-card" style={{ "--a": `${(360 / specialties.length) * i}deg` } as CSSProperties}>
-                  <Link href={specialtyHref(sp.slug)}>
-                    <span className="ab-cf">
-                      <Face image={sp.menuImage} name={sp.name[locale]} line={sp.line[locale]} />
-                    </span>
-                    <span className="ab-cb" aria-hidden="true">
-                      <span className="ab-mi">
-                        <Face image={sp.menuImage} name={sp.name[locale]} line={sp.line[locale]} />
+              {specialties.map((sp, i) => {
+                const face = <Face image={sp.menuImage} name={sp.name[locale]} line={sp.line[locale]} />;
+                return (
+                  <li key={sp.slug} className="ab-card" style={{ "--a": `${(360 / specialties.length) * i}deg` } as CSSProperties}>
+                    <Link href={specialtyHref(sp.slug)}>
+                      <span className="ab-cf">{face}</span>
+                      <span className="ab-cb" aria-hidden="true">
+                        <span className="ab-mi">{face}</span>
                       </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
             <div className="ab-core" aria-hidden="true">
               <NoMark fill="var(--color-espresso)" />

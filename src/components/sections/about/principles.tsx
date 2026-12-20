@@ -1,7 +1,7 @@
 /** The principles: four things that stay the same on every project, in two columns on desktop. */
 import { useTranslations } from "next-intl";
 import { NextDune } from "@/components/ui/dune-edge";
-import { revealDelay } from "@/lib/reveal";
+import { revealStep } from "@/lib/reveal";
 
 /** The four principles, in order (their copy is under aboutPage.principles.items). */
 const principles = ["oneRoof", "conceptToGuest", "bilingual", "eightMarkets"] as const;
@@ -16,7 +16,7 @@ export function AboutPrinciples() {
         </h2>
         <ul className="ab-prin-l">
           {principles.map((key, i) => (
-            <li key={key} className="rv" style={revealDelay(0.09 * i)}>
+            <li key={key} className="rv" style={revealStep(i)}>
               <h3>{t(`items.${key}.name`)}</h3>
               <p>{t(`items.${key}.text`)}</p>
             </li>

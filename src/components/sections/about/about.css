@@ -201,15 +201,10 @@
   }
 }
 .nt3d-m .fr-f {
-  animation: nt-fill 0.8s ease 0.9s both;
+  animation: ab-fade 0.8s ease 0.9s both;
 }
-@keyframes nt-fill {
-  from {
-    opacity: 0;
-  }
-}
-.nt3d-m .fr-s {
-  animation: nt-fill 0.8s ease 1.6s both;
+.nt3d-m :is(.fr-s, .fr-r) {
+  animation: ab-fade 0.8s ease 1.6s both;
 }
 .nt3d-m .fr-r {
   fill: none;
@@ -217,7 +212,6 @@
   stroke-opacity: 0.75;
   stroke-width: 1.2;
   vector-effect: non-scaling-stroke;
-  animation: nt-fill 0.8s ease 1.6s both;
 }
 /* The copper line that draws the outline first, then fades as the face fills. */
 .nt3d-m .fr-l {
@@ -349,7 +343,8 @@
   background: var(--color-ivory);
   text-align: center;
 }
-.ab-ring .ab-lead {
+.ab-ring .ab-lead,
+.ab-close .ab-lead {
   margin-inline: auto;
   color: rgb(46 32 23 / 0.8);
 }
@@ -418,10 +413,14 @@
   backface-visibility: hidden;
   box-shadow: 0 30px 50px -24px rgb(0 0 0 / 0.7);
 }
-.ab-cf::after {
+.ab-cf::after,
+.ab-mi::after,
+.ab-cb::after {
   content: "";
   position: absolute;
   inset: 0;
+}
+.ab-cf::after {
   background: linear-gradient(to top, rgb(245 233 211 / 0.95) 10%, rgb(245 233 211 / 0.15) 60%);
 }
 /* The back: a dimmed mirror of the front, read through the card. */
@@ -440,18 +439,12 @@
   filter: saturate(0.6);
 }
 .ab-mi::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   background: linear-gradient(to top, rgb(245 233 211 / 0.55) 10%, rgb(245 233 211 / 0) 60%);
 }
 .ab-mi .ab-card-tx {
   opacity: 0.5;
 }
 .ab-cb::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   border-radius: 16px;
   border: 1px solid rgb(99 71 49 / 0.22);
   background: linear-gradient(115deg, rgb(46 32 23 / 0.16), rgb(46 32 23 / 0) 42%);
@@ -647,10 +640,6 @@
 .ab-close .ab-h2 {
   font-size: 42px;
 }
-.ab-close .ab-lead {
-  margin-inline: auto;
-  color: rgb(46 32 23 / 0.8);
-}
 .ab-close-acts {
   display: grid;
   justify-content: center;
@@ -728,7 +717,8 @@
   .ab-stats span {
     font-size: calc(15 * var(--t));
   }
-  .ab-acts {
+  .ab-acts,
+  .ab-close-acts {
     display: flex;
     gap: 12px;
     margin-top: calc(34 * var(--u));
@@ -856,6 +846,7 @@
   .ab-steps svg {
     display: block;
     position: absolute;
+    scale: var(--dir) 1; /* the line is drawn left to right; Arabic mirrors it so it draws from the right */
     inset-inline: 0;
     top: calc(22 * var(--u));
     width: 100%;
@@ -928,11 +919,6 @@
   :lang(ar) .ab-close .ab-h2 {
     font-size: calc(68 * var(--t));
   }
-  .ab-close-acts {
-    display: flex;
-    gap: 12px;
-    margin-top: calc(34 * var(--u));
-  }
 
   /* ---------- the reveal, once a section is in view (AboutMotion adds .is-in) ---------- */
   .about[data-motion] [data-reveal] .rv {
@@ -945,10 +931,6 @@
   .about[data-motion] [data-reveal].is-in .rv {
     opacity: 1;
     transform: none;
-  }
-  /* Endless loops pause while their section is off screen (AboutMotion sets .is-off). */
-  .about[data-motion] [data-loop].is-off * {
-    animation-play-state: paused;
   }
   /* The process line waits undrawn; AboutMotion draws it with the scroll. */
   .about[data-motion] .ab-steps path {

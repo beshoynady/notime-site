@@ -12,7 +12,7 @@
  */
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/components/motion/gsap";
-import { pauseLoopsOffscreen, revealSections } from "@/components/motion/section-motion";
+import { pauseLoopsOffscreen, startBoardMotion } from "@/components/motion/section-motion";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function HomeMotion({ children }: { children: ReactNode }) {
@@ -22,12 +22,11 @@ export function HomeMotion({ children }: { children: ReactNode }) {
     () => {
       const el = root.current;
       if (!el || prefersReducedMotion()) return;
+      const restartLoops = pauseLoopsOffscreen(el);
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
-        el.dataset.motion = "";
-        const unreveal = revealSections(el);
-        pauseLoopsOffscreen(el);
+        const stopBoardMotion = startBoardMotion(el);
 
         gsap.to(".hm-collage", {
           scale: 1.45,
@@ -66,13 +65,13 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: ".hm-film", start: "top bottom", end: "top top", scrub: true } },
         );
 
-        return () => {
-          delete el.dataset.motion;
-          unreveal();
-        };
+        return stopBoardMotion;
       });
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+        restartLoops();
+      };
     },
     { scope: root },
   );

@@ -24,7 +24,7 @@ export function Close() {
           <ButtonLink href="/contact" size="lg" className="px-7 font-medium">
             {header("quote")}
           </ButtonLink>
-          <WhatsAppButton className={buttonClass("outline", "lg", "cursor-pointer bg-transparent px-7 font-medium")}>
+          <WhatsAppButton className={buttonClass("outline", "lg", "px-7 font-medium")}>
             <WhatsAppIcon className="lg:hidden" />
             {menu("whatsapp")}
           </WhatsAppButton>

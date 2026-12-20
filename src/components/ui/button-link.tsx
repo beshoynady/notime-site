@@ -10,11 +10,12 @@ import { cn } from "@/lib/cn";
 type Variant = "solid" | "outline";
 type Size = "sm" | "md" | "lg" | "header";
 
-const base = "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,color,translate] duration-300 ease-out motion-reduce:transition-none";
+const base =
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap transition-[background-color,color,translate] duration-300 ease-out motion-reduce:transition-none";
 
 const variants: Record<Variant, string> = {
   solid: "bg-espresso text-ivory",
-  outline: "border border-espresso/45 text-espresso hover:bg-espresso hover:text-ivory",
+  outline: "border border-espresso/45 bg-transparent text-espresso hover:bg-espresso hover:text-ivory",
 };
 
 const sizes: Record<Size, string> = {

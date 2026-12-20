@@ -7,7 +7,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { NextDune } from "@/components/ui/dune-edge";
 import { listStoryPhotos } from "@/content/about";
-import { revealDelay } from "@/lib/reveal";
+import { revealStep } from "@/lib/reveal";
 
 export function AboutStory() {
   const t = useTranslations("aboutPage.story");
@@ -18,13 +18,13 @@ export function AboutStory() {
           <h2 id="story-title" className="ab-h2 rv">
             {t("title")}
           </h2>
-          <p className="ab-big rv" style={revealDelay(0.09)}>
+          <p className="ab-big rv" style={revealStep(1)}>
             {t("big")}
           </p>
-          <p className="ab-sm rv" style={revealDelay(0.18)}>
+          <p className="ab-sm rv" style={revealStep(2)}>
             {t("small")}
           </p>
-          <p className="ab-motto rv" style={revealDelay(0.27)}>
+          <p className="ab-motto rv" style={revealStep(3)}>
             {t("motto")}
           </p>
         </div>
@@ -32,7 +32,7 @@ export function AboutStory() {
           <div className="ab-fan-g">
             {listStoryPhotos().map((photo) => (
               <figure key={photo.src}>
-                <Image src={photo.src} alt="" fill sizes="(min-width: 1024px) 360px, 220px" className="object-cover" />
+                <Image src={photo.src} alt="" fill sizes={photo.sizes} className="object-cover" />
                 <figcaption>{t(photo.caption)}</figcaption>
               </figure>
             ))}

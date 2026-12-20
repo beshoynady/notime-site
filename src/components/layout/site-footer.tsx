@@ -50,7 +50,7 @@ export function SiteFooter() {
             <ButtonLink href="/contact" size="sm">
               {tHeader("quote")}
             </ButtonLink>
-            <WhatsAppButton className={buttonClass("outline", "sm", "cursor-pointer bg-transparent")}>
+            <WhatsAppButton className={buttonClass("outline", "sm")}>
               <WhatsAppIcon />
               <span>{tSheet("short")}</span>
             </WhatsAppButton>
