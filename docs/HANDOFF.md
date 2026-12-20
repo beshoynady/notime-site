@@ -2,9 +2,24 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 2 (Home) built, checked against the prototype at 1440 and 390 (AR and EN), through the plan §9 done checks, and updated with the lead's answers to OQ 34–41 (D223–D230: desktop from 1024, phone layout below, the AA and pause fixes). Report: `docs/review/phase2-report.md`; screenshots in `docs/review/phase2/`. Phase 1 report: `docs/review/phase1-report.md`.
-- **Last code commit:** `403557b` (bottom bar label reaches the client). The docs commit with this file follows it.
-- **Next action:** the owner reviews the updated `docs/review/phase2-report.md` (section "Fixes from the lead's answers") and the screenshots at 1440, 1024, 768 and 390. After the OK, Phase 3 (About) starts, beginning with the markets-map server-component refactor. Don't start About before that.
+- **Step:** Phase 3 (About, `docs/prompts/phase3.md`) is mostly done. Step 1 (markets map as a server component) is done, and About is built and checked against the prototype at 1440 and 390, AR and EN. Section tops match the boards to the pixel; the differences are logged as D233–D237 and OQ 42. Prettier was added (D238). Decisions D231–D238.
+- **Last code commit:** `fe850d0` (Prettier). The docs commit with this file follows it.
+- **Next action (Phase 3, still to do, in this order):**
+  1. Run the `simplify` skill on the About work (`src/components/sections/about/`, `src/app/[locale]/about/page.tsx`, `src/components/motion/section-motion.ts`), then `npm run format`.
+  2. Check About at 1024 and 768 (AR, EN): let any section that breaks between 1024 and 1238 grow, without changing 1440.
+  3. Do a keyboard pass and a reduced-motion pass on About: ring cards focusable with the ring paused, focus rings visible, no hidden text before scroll, and the NO at rest under reduced motion.
+  4. Run a fresh-subagent design review against the prototype and a WCAG 2.2 AA review; fix High and Medium findings.
+  5. Run `npx tsc --noEmit`, `npm run lint`, `npm test` and `npm run build`; `/en/about` and `/ar/about` must stay static.
+  6. Save full-page screenshots at 1440, 1024, 768 and 390, AR and EN, to `docs/review/phase3/about-{ar,en}-{w}.png`.
+  7. Write `docs/review/phase3-report.md` (one screen, English).
+  8. Update README.md in **both English and Arabic**, with AR and EN screenshots (owner request, 2026-12-20; the global `create-readme` skill is installed).
+  Then stop. Don't start Contact.
+- **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The owner wants a proposal of which rules go in the global `~/.claude/CLAUDE.md` and which in the project's, and approves it before anything is written there.
+
+## Phase 3 notes
+
+- About sections: `src/components/sections/about/` (one component per section, CSS in `about.css`). `AboutMotion` owns the ScrollTriggers; the NO (`no-mark.tsx`), fan and ring are CSS loops. Copy: `aboutPage` in the messages files; story photos: `src/content/about.ts`.
+- Screenshot tooling (scratch, not in the repo): render with headless Chrome via playwright-core; serve the prototype with `python -m http.server 8800 --bind 127.0.0.1` from `assets-inbox/canvas-2026-12-16/prototype`. The dev site must be opened on `localhost`, not `127.0.0.1` (Next dev blocks hydration from 127.0.0.1).
 
 ## Phase 2 notes
 
