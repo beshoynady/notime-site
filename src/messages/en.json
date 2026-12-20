@@ -699,6 +699,9 @@
     "services": "Services",
     "whatsapp": "Message us on WhatsApp"
   },
+  "bottomBar": {
+    "label": "Quick contact"
+  },
   "waSheet": {
     "title": "Message us on WhatsApp",
     "intro": "Pick a topic and WhatsApp opens with your message ready.",
@@ -743,7 +746,7 @@
       "start": "Start your project",
       "work": "See our work",
       "explore": "Explore the services",
-      "index": "Specialties"
+      "index": "Our specialties"
     },
     "about": {
       "label": "About NO TIME",

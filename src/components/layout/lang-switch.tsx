@@ -32,7 +32,7 @@ export function LangSwitch({ size, className }: { size: keyof typeof sizes; clas
             {t(locale)}
           </span>
         ) : (
-          <Link key={locale} href={pathname} locale={locale} lang={locale} hrefLang={locale} aria-label={t(`${locale}Name`)} className={cn(cell, "transition-colors hover:bg-espresso/7")}>
+          <Link key={locale} href={pathname} locale={locale} lang={locale} hrefLang={locale} aria-label={`${t(locale)} (${t(`${locale}Name`)})`} className={cn(cell, "transition-colors hover:bg-espresso/7 focus-visible:-outline-offset-2")}>
             {t(locale)}
           </Link>
         );

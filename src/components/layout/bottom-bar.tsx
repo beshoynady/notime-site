@@ -14,13 +14,13 @@ export function BottomBar() {
   const t = useTranslations();
   if (usePathname() === "/contact") return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-45 grid grid-cols-[1fr_56px] gap-2.5 border-t border-espresso/12 bg-ivory/96 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-16px_rgb(46_32_23/0.4)] lg:hidden">
+    <aside aria-label={t("bottomBar.label")} className="fixed inset-x-0 bottom-0 z-45 grid grid-cols-[1fr_56px] gap-2.5 border-t border-espresso/12 bg-ivory/96 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-10px_24px_-16px_rgb(46_32_23/0.4)] lg:hidden">
       <ButtonLink href="/contact" size="lg">
         {t("header.quote")}
       </ButtonLink>
       <WhatsAppButton label={t("waSheet.short")} className="flex cursor-pointer items-center justify-center rounded-full bg-espresso text-ivory">
         <WhatsAppIcon />
       </WhatsAppButton>
-    </div>
+    </aside>
   );
 }

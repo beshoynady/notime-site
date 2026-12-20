@@ -77,7 +77,8 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
                 <b className="text-lg leading-[1.35] font-semibold">{sp.name[locale]}</b>
                 <span className="mobile-menu-plus" aria-hidden="true" />
               </button>
-              <div className="mobile-menu-drawer" id={`mobile-menu-${sp.slug}`}>
+              {/* A closed drawer is inert, so its hidden links take no focus and aren't read out. */}
+              <div className="mobile-menu-drawer" id={`mobile-menu-${sp.slug}`} inert={!isOpen}>
                 <div>
                   <p className="mt-0 mb-1.5 text-[15px] leading-[1.6] text-espresso/78">{sp.line[locale]}</p>
                   <ul className="m-0 list-none p-0">

@@ -1081,6 +1081,20 @@
     clip-path: inset(0 0 0 0 round 18px);
     transform: none;
   }
+  /* The clip would cut an outside focus ring, so on the photo cards an ivory ring is drawn inside,
+     above the photo and its shade. */
+  .hm-oc:focus-visible {
+    outline: none;
+  }
+  .hm-oc:focus-visible::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    z-index: 3;
+    border: 2px solid var(--color-ivory);
+    border-radius: 13px;
+    pointer-events: none;
+  }
   .home[data-motion] [data-reveal] :is(.hm-oc, .hm-bt) img {
     transform: scale(1.22);
     transition: transform 1.8s var(--ease-out) var(--d, 0s);

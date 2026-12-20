@@ -26,8 +26,12 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       mm.add("(min-width: 768px)", () => {
         el.dataset.motion = "";
 
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((section) => {
+        // A section also reveals when keyboard focus reaches it first, so focus never lands on hidden content.
+        const reveal = (e: Event) => (e.currentTarget as HTMLElement).classList.add("is-in");
+        const sections = gsap.utils.toArray<HTMLElement>("[data-reveal]");
+        sections.forEach((section) => {
           ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => section.classList.add("is-in") });
+          section.addEventListener("focusin", reveal);
         });
 
         // Sections with endless CSS loops run them only while on screen (see home.css).
@@ -75,6 +79,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
         return () => {
           delete el.dataset.motion;
+          sections.forEach((section) => section.removeEventListener("focusin", reveal));
           el.querySelectorAll(".is-in").forEach((section) => section.classList.remove("is-in"));
         };
       });

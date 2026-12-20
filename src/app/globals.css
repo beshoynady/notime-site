@@ -83,6 +83,13 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+  /* A focused element scrolls clear of the sticky header, and on phones of the bottom bar. */
+  html {
+    scroll-padding-top: 88px;
+    @media (width < 64rem) {
+      scroll-padding-bottom: 96px;
+    }
+  }
   /* Latin runs inside Arabic text use Montserrat, as the prototype's .lat does. */
   .lat {
     font-family: var(--font-latin);
