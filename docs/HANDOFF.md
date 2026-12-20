@@ -2,9 +2,16 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 1 done (plan, foundation, UI kit, chrome, bare Home). Report: `docs/review/phase1-report.md`; screenshots in `docs/review/phase1/`.
-- **Last code commit:** `406ad03` (simplify pass). The docs commit with this file follows it.
-- **Next action:** the lead reviews the Phase 1 report; then Phase 2 (Home) from the plan.
+- **Step:** Phase 2 (Home) built and checked against the prototype at 1440 and 390, AR and EN. Report: `docs/review/phase2-report.md`; screenshots in `docs/review/phase2/`. Phase 1 report: `docs/review/phase1-report.md`.
+- **Last code commit:** `6c3804d` (Home sections and scroll motion). The docs commits follow it.
+- **Next action:** finish the Phase 2 done checks: the `simplify` pass (stopped by the usage limit), the fresh-subagent design and accessibility review, the keyboard and reduced-motion pass, and a look at 1024 and 1280. Then the owner reviews the report, and Phase 3 (About) starts. Don't start About before that.
+
+## Phase 2 notes
+
+- Home sections: `src/components/sections/home/` (one component per section, CSS in `home.css`, `hero.css`, `showcase.css`). `HomeMotion` owns every ScrollTrigger on the page.
+- Desktop sizes use board pixels: `calc(N * var(--u))` for geometry and `calc(N * var(--t))` for type, set on `.home`. Phones use the 390 board's px values.
+- The markets map (`src/components/sections/markets-map/`) is ready for About to reuse.
+- Review screenshots: start the dev server, emulate reduced motion, scroll the page once so lazy images load, then take the full-page shot.
 
 ## Where things are
 
@@ -12,7 +19,7 @@
 - i18n: `src/i18n/` (routing, request, navigation) and `src/proxy.ts`. The locale comes from `next/root-params`, so pages stay static.
 - Tokens and base styles: `src/app/globals.css`. Fonts: `src/app/fonts.ts` with the files in `src/app/fonts/`.
 - Copy: `src/messages/{en,ar}.json` (the old copy, updated to eight markets, plus the canvas chrome strings).
-- Data: `src/content/specialties.ts`. Contact: `src/config/contact.ts` (WhatsApp number and phone are placeholders).
+- Data: `src/content/specialties.ts`, `src/content/home.ts`, `src/content/markets.ts`. Contact: `src/config/contact.ts` (WhatsApp number and phone are placeholders).
 - Pure logic and tests: `src/lib/` (`npm test`).
 - UI kit: `src/components/ui/`. Chrome: `src/components/layout/`. Motion base: `src/components/motion/`.
 - Nav list (header, phone menu, footer): `src/config/nav.ts`.

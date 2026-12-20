@@ -69,3 +69,7 @@ Items that need an answer from Rand or the user before the related work can be b
 31. **Page-transition timing.** The canvas board loops slowly for the demo (1.6s in, 1.2s hold, 1.6s out). The build uses 0.8s in and 0.8s out with a short hold. Confirm the feel.
 32. **Tablet widths (768–1023px).** There is no board for these. The build shows the phone header and menu there (the desktop nav needs about 800px). Confirm.
 33. **Taupe text contrast.** The phone menu's «الخدمات» / "Services" label is taupe #BB9A79 on ivory (about 2.3:1, under the 4.5:1 minimum for 14px text). Kept as designed; a darker shade would pass.
+
+## Added in the new build, Phase 2 (2026-12-20)
+34. **"See the full project" on the Home case study.** There is no UAEAF case study page yet, so the link goes to `/work` (marked TODO). Should it wait for a case study page in the Work phase, or stay on `/work`?
+35. **Phone map labels.** On the 390 map, the Kuwait and Bahrain labels touch, exactly as in the prototype. Keep them as designed, or nudge them apart?
