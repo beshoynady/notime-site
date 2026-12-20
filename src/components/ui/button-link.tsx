@@ -10,8 +10,7 @@ import { cn } from "@/lib/cn";
 type Variant = "solid" | "outline";
 type Size = "sm" | "md" | "lg" | "header";
 
-const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,color,translate] duration-300 ease-out motion-reduce:transition-none";
+const base = "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-[background-color,color,translate] duration-300 ease-out motion-reduce:transition-none";
 
 const variants: Record<Variant, string> = {
   solid: "bg-espresso text-ivory",

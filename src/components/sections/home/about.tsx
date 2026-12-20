@@ -7,7 +7,6 @@ import { SectionDune } from "@/components/ui/dune-edge";
 import { MoreLink } from "@/components/ui/more-link";
 import { revealDelay } from "@/lib/reveal";
 
-
 export function About() {
   const t = useTranslations("home.about");
   return (

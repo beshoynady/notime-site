@@ -390,70 +390,204 @@
 }
 
 @keyframes hm-setz {
-  0% { z-index: 3; }
-  16.061% { z-index: 1; }
-  100% { z-index: 1; }
+  0% {
+    z-index: 3;
+  }
+  16.061% {
+    z-index: 1;
+  }
+  100% {
+    z-index: 1;
+  }
 }
 @keyframes hm-fr-lg {
-  0% { clip-path: inset(0 0 0 100% round var(--r)); transform: none; animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1); }
-  4.091% { clip-path: inset(0 0 0 0 round var(--r)); }
-  15% { clip-path: inset(0 0 0 0 round var(--r)); transform: none; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
-  17.424% { clip-path: inset(0 0 100% 0 round var(--r)); transform: translateY(-24px); }
-  100% { clip-path: inset(0 0 100% 0 round var(--r)); }
+  0% {
+    clip-path: inset(0 0 0 100% round var(--r));
+    transform: none;
+    animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1);
+  }
+  4.091% {
+    clip-path: inset(0 0 0 0 round var(--r));
+  }
+  15% {
+    clip-path: inset(0 0 0 0 round var(--r));
+    transform: none;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+  }
+  17.424% {
+    clip-path: inset(0 0 100% 0 round var(--r));
+    transform: translateY(-24px);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0 round var(--r));
+  }
 }
 @keyframes hm-fr-sm {
-  0% { clip-path: inset(100% 0 0 0 round var(--r)); transform: translateY(48px); animation-timing-function: var(--ease-out); }
-  3.939% { clip-path: inset(0 0 0 0 round var(--r)); transform: none; }
-  15% { clip-path: inset(0 0 0 0 round var(--r)); transform: none; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
-  17.424% { clip-path: inset(0 0 100% 0 round var(--r)); transform: translateY(-24px); }
-  100% { clip-path: inset(0 0 100% 0 round var(--r)); }
+  0% {
+    clip-path: inset(100% 0 0 0 round var(--r));
+    transform: translateY(48px);
+    animation-timing-function: var(--ease-out);
+  }
+  3.939% {
+    clip-path: inset(0 0 0 0 round var(--r));
+    transform: none;
+  }
+  15% {
+    clip-path: inset(0 0 0 0 round var(--r));
+    transform: none;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+  }
+  17.424% {
+    clip-path: inset(0 0 100% 0 round var(--r));
+    transform: translateY(-24px);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0 round var(--r));
+  }
 }
 @keyframes hm-ph {
-  0% { transform: scale(1.35); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px); animation-timing-function: var(--ease-out); }
-  4.545% { transform: scale(1.1); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0); }
-  17.879% { transform: scale(1.02) translateX(var(--x)); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0); }
-  100% { transform: scale(1.35); filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px); }
+  0% {
+    transform: scale(1.35);
+    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px);
+    animation-timing-function: var(--ease-out);
+  }
+  4.545% {
+    transform: scale(1.1);
+    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0);
+  }
+  17.879% {
+    transform: scale(1.02) translateX(var(--x));
+    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0);
+  }
+  100% {
+    transform: scale(1.35);
+    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px);
+  }
 }
 @keyframes hm-cap {
-  0%, 3.333% { opacity: 0; transform: translateY(10px); }
-  4.848%, 14.545% { opacity: 1; transform: none; }
-  15.758%, 100% { opacity: 0; }
+  0%,
+  3.333% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  4.848%,
+  14.545% {
+    opacity: 1;
+    transform: none;
+  }
+  15.758%,
+  100% {
+    opacity: 0;
+  }
 }
 @keyframes hm-wd {
-  0% { transform: translateY(110%); font-weight: 300; filter: blur(8px); opacity: 0; animation-timing-function: var(--ease-out); }
-  1.061% { opacity: 1; }
-  3.03% { transform: translateY(0); filter: blur(0); }
-  5.758% { font-weight: 700; }
-  14.394% { transform: translateY(0); font-weight: 700; filter: blur(0); opacity: 1; animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0); }
-  16.061% { transform: translateY(-70%); font-weight: 300; filter: blur(6px); opacity: 0; }
-  100% { transform: translateY(110%); opacity: 0; }
+  0% {
+    transform: translateY(110%);
+    font-weight: 300;
+    filter: blur(8px);
+    opacity: 0;
+    animation-timing-function: var(--ease-out);
+  }
+  1.061% {
+    opacity: 1;
+  }
+  3.03% {
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  5.758% {
+    font-weight: 700;
+  }
+  14.394% {
+    transform: translateY(0);
+    font-weight: 700;
+    filter: blur(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
+  }
+  16.061% {
+    transform: translateY(-70%);
+    font-weight: 300;
+    filter: blur(6px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
 }
 @keyframes hm-more {
-  0% { opacity: 0; transform: translateY(8px); }
-  1.515%, 11.061% { opacity: 1; transform: none; }
-  12.424%, 100% { opacity: 0; }
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  1.515%,
+  11.061% {
+    opacity: 1;
+    transform: none;
+  }
+  12.424%,
+  100% {
+    opacity: 0;
+  }
 }
 @keyframes hm-fill {
-  0% { width: 0; }
-  16.6% { width: 100%; }
-  16.7%, 100% { width: 0; }
+  0% {
+    width: 0;
+  }
+  16.6% {
+    width: 100%;
+  }
+  16.7%,
+  100% {
+    width: 0;
+  }
 }
 @keyframes hm-lab {
-  0%, 16.6% { color: var(--color-espresso); font-weight: 600; }
-  16.7%, 100% { color: var(--color-cocoa); font-weight: 400; }
+  0%,
+  16.6% {
+    color: var(--color-espresso);
+    font-weight: 600;
+  }
+  16.7%,
+  100% {
+    color: var(--color-cocoa);
+    font-weight: 400;
+  }
 }
 
 /* Reduced motion: the first set holds still, fully shown. */
 @media (prefers-reduced-motion: reduce) {
-  .hm-set, .hm-fr, .hm-ph, .hm-fr figcaption, .hm-wd, .hm-more, .hm-index a, .hm-index .bar i {
+  .hm-set,
+  .hm-fr,
+  .hm-ph,
+  .hm-fr figcaption,
+  .hm-wd,
+  .hm-more,
+  .hm-index a,
+  .hm-index .bar i {
     animation: none !important;
   }
   /* Only the first specialty's set and name stay. */
-  .hm-set ~ .hm-set, .hm-nm ~ .hm-nm {
+  .hm-set ~ .hm-set,
+  .hm-nm ~ .hm-nm {
     display: none;
   }
-  .hm-fr { clip-path: none; }
-  .hm-ph { transform: none; filter: none; }
-  .hm-fr figcaption, .hm-more { opacity: 1; }
-  .hm-wd { transform: none; filter: none; font-weight: 700; opacity: 1; }
+  .hm-fr {
+    clip-path: none;
+  }
+  .hm-ph {
+    transform: none;
+    filter: none;
+  }
+  .hm-fr figcaption,
+  .hm-more {
+    opacity: 1;
+  }
+  .hm-wd {
+    transform: none;
+    filter: none;
+    font-weight: 700;
+    opacity: 1;
+  }
 }

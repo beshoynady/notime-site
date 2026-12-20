@@ -34,7 +34,13 @@ export function Projects() {
           {projects.map((project, i) => (
             <figure key={project.src} className={cn("hm-bt", i === 0 && "hm-bt-big")} style={revealDelay(0.2 + 0.1 * i)}>
               <div className="hm-bt-img">
-                <Image src={project.src} alt={project.alt[locale]} fill sizes={i === 0 ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 310px, 50vw"} className="object-cover" />
+                <Image
+                  src={project.src}
+                  alt={project.alt[locale]}
+                  fill
+                  sizes={i === 0 ? "(min-width: 1024px) 620px, 100vw" : "(min-width: 1024px) 310px, 50vw"}
+                  className="object-cover"
+                />
               </div>
               <figcaption>
                 <b>{project.title[locale]}</b>

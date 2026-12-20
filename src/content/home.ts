@@ -123,7 +123,10 @@ export const journey: JourneyStep[] = [
   },
   {
     title: l("Event and launch", "الفعالية والإطلاق"),
-    text: l("We set up the venue, décor and hospitality for launch day, then report back on the results.", "نجهّز يوم الإطلاق بالمكان والديكور والضيافة، ثم نرفع لكم تقريرًا بالنتائج."),
+    text: l(
+      "We set up the venue, décor and hospitality for launch day, then report back on the results.",
+      "نجهّز يوم الإطلاق بالمكان والديكور والضيافة، ثم نرفع لكم تقريرًا بالنتائج.",
+    ),
     specialty: "events-hospitality",
   },
 ];
@@ -141,7 +144,10 @@ export const projects: Project[] = [
     src: "/images/work/uae-pro-league-2.webp",
     alt: l("Pre-match ceremony at the UAE Super Cup", "حفل ما قبل مباراة كأس السوبر الإماراتي"),
     title: l("UAE Pro League", "رابطة المحترفين الإماراتية"),
-    line: l("Tournament events and award ceremonies, from tournament branding to delivery on the pitch.", "فعاليات البطولات وحفلات التتويج، من هوية البطولة إلى التنفيذ في الملعب."),
+    line: l(
+      "Tournament events and award ceremonies, from tournament branding to delivery on the pitch.",
+      "فعاليات البطولات وحفلات التتويج، من هوية البطولة إلى التنفيذ في الملعب.",
+    ),
   },
   {
     src: "/images/work/egyptair-pavilion-1.webp",

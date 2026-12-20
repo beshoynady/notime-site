@@ -81,11 +81,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <>
       <div ref={content}>{children}</div>
-      <div
-        ref={cover}
-        aria-hidden="true"
-        className="pointer-events-none invisible fixed inset-x-0 top-0 z-[90] h-[calc(100vh+240px)] text-champagne"
-      >
+      <div ref={cover} aria-hidden="true" className="pointer-events-none invisible fixed inset-x-0 top-0 z-[90] h-[calc(100vh+240px)] text-champagne">
         <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="absolute top-0 block h-[120px] w-full fill-current">
           <path d="M0,120 L0,70 C240,10 480,100 760,56 C1040,12 1240,96 1440,40 L1440,120 Z" />
         </svg>

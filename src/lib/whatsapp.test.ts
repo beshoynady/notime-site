@@ -21,9 +21,7 @@ describe("waHref", () => {
   });
 
   it("strips spaces, plus and dashes and encodes the text", () => {
-    expect(waHref("+971 50-123 4567", "Hello NO TIME, a question?")).toBe(
-      "https://wa.me/971501234567?text=Hello%20NO%20TIME%2C%20a%20question%3F",
-    );
+    expect(waHref("+971 50-123 4567", "Hello NO TIME, a question?")).toBe("https://wa.me/971501234567?text=Hello%20NO%20TIME%2C%20a%20question%3F");
   });
 
   it("accepts Arabic digits", () => {
@@ -53,9 +51,17 @@ describe("topicMessage", () => {
 
 describe("buildMessage", () => {
   it("puts the greeting, then one line per filled field, then the closing", () => {
-    expect(buildMessage("Hello", [["Name", " Sara "], ["Company", ""], ["Email", undefined]], "From Instagram")).toBe(
-      "Hello\n\nName: Sara\n\nFrom Instagram",
-    );
+    expect(
+      buildMessage(
+        "Hello",
+        [
+          ["Name", " Sara "],
+          ["Company", ""],
+          ["Email", undefined],
+        ],
+        "From Instagram",
+      ),
+    ).toBe("Hello\n\nName: Sara\n\nFrom Instagram");
   });
 
   it("is just the greeting when nothing is filled", () => {

@@ -54,7 +54,9 @@
   animation: km-flow 2.6s linear infinite;
 }
 @keyframes km-flow {
-  to { stroke-dashoffset: -14; }
+  to {
+    stroke-dashoffset: -14;
+  }
 }
 .km-pin {
   position: absolute;
@@ -89,7 +91,10 @@
   animation: km-pulse 2.4s ease-out infinite;
 }
 @keyframes km-pulse {
-  to { transform: scale(4.2); opacity: 0; }
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
 }
 .km-pin span {
   position: absolute;
@@ -137,15 +142,25 @@
   animation-delay: calc(var(--i) * 110ms);
 }
 .km-map[data-state="on"] .km-plane path {
-  animation: km-draw 1.1s var(--ease-out) backwards, km-flow 2.6s linear infinite;
+  animation:
+    km-draw 1.1s var(--ease-out) backwards,
+    km-flow 2.6s linear infinite;
   animation-delay: calc(var(--i) * 110ms + 150ms), calc(var(--i) * 110ms + 1.25s);
 }
 @keyframes km-drop {
-  from { scale: 0; translate: 0 0 70px; }
+  from {
+    scale: 0;
+    translate: 0 0 70px;
+  }
 }
 @keyframes km-draw {
-  from { stroke-dasharray: 0 100; stroke-dashoffset: 0; }
-  to { stroke-dasharray: 100 0; }
+  from {
+    stroke-dasharray: 0 100;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 100 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

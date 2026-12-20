@@ -29,8 +29,10 @@ export default function HomePage() {
   return (
     <HomeMotion>
       <Hero />
-      {/* eslint-disable-next-line @next/next/no-img-element -- a 1440×1800 decorative SVG, drifted by GSAP */}
-      <div className="hm-lines" aria-hidden="true"><img src="/images/brand/contours.svg" alt="" loading="lazy" /></div>
+      <div className="hm-lines" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a 1440×1800 decorative SVG, drifted by GSAP */}
+        <img src="/images/brand/contours.svg" alt="" loading="lazy" />
+      </div>
       <About />
       <Specialties />
       <Showcase />

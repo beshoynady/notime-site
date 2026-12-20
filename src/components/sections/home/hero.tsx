@@ -77,11 +77,7 @@ export function Hero() {
             {set.frames.map((frame, j) => {
               const d = delay(turn(i) + 0.16 * j);
               return (
-                <figure
-                  key={frame.src}
-                  className={j === 0 ? "hm-fr lg" : "hm-fr sm"}
-                  style={{ ...d, ...(j > 0 && { top: `calc(${smallTops[j - 1]} * var(--u))` }) }}
-                >
+                <figure key={frame.src} className={j === 0 ? "hm-fr lg" : "hm-fr sm"} style={{ ...d, ...(j > 0 && { top: `calc(${smallTops[j - 1]} * var(--u))` }) }}>
                   <div className="hm-ph" style={{ ...d, "--x": drift[j] } as CSSProperties}>
                     <Image src={frame.src} alt="" fill sizes={j === 0 ? "420px" : "212px"} className="object-cover" />
                   </div>

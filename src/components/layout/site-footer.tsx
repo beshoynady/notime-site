@@ -22,7 +22,8 @@ import { WhatsAppButton } from "./whatsapp-sheet";
 /** Footer link with the prototype's underline that draws in on hover and marks the current page. */
 const linkClass = "link-underline aria-[current=page]:font-semibold";
 const heading = "mt-0 mb-3.5 text-sm font-semibold text-cocoa";
-const social = "grid size-11 place-items-center rounded-full border border-espresso/30 transition-[background-color,color,border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-espresso hover:bg-espresso hover:text-ivory motion-reduce:transition-none";
+const social =
+  "grid size-11 place-items-center rounded-full border border-espresso/30 transition-[background-color,color,border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-espresso hover:bg-espresso hover:text-ivory motion-reduce:transition-none";
 
 export function SiteFooter() {
   const t = useTranslations("footer");

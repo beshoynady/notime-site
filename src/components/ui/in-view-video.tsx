@@ -43,16 +43,22 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
       else video.pause();
     };
 
-    const approach = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      setNear(true);
-      if (touch) setWarm(true); // touch screens play in view, so they need the whole file
-      approach.disconnect();
-    }, { rootMargin: "300px 0px" });
-    const view = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    }, { threshold: play === "auto" ? 0.25 : 0.6 });
+    const approach = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setNear(true);
+        if (touch) setWarm(true); // touch screens play in view, so they need the whole file
+        approach.disconnect();
+      },
+      { rootMargin: "300px 0px" },
+    );
+    const view = new IntersectionObserver(
+      ([e]) => {
+        visible = e.isIntersecting;
+        sync();
+      },
+      { threshold: play === "auto" ? 0.25 : 0.6 },
+    );
     approach.observe(video);
     view.observe(video);
 

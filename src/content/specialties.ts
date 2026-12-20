@@ -5,13 +5,7 @@
  */
 import type { Localized } from "./types";
 
-export type SpecialtySlug =
-  | "events-hospitality"
-  | "marketing-brand"
-  | "software-digital"
-  | "creative-production"
-  | "pr-influencers"
-  | "production-print-gifts";
+export type SpecialtySlug = "events-hospitality" | "marketing-brand" | "software-digital" | "creative-production" | "pr-influencers" | "production-print-gifts";
 
 export interface SpecialtyService {
   /** The id of the service's section on its specialty page. */

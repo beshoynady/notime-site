@@ -15,12 +15,7 @@ function focusablesIn(root: HTMLElement): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>(focusable)].filter((el) => el.offsetParent !== null || el === document.activeElement);
 }
 
-export function useDialog(
-  panel: RefObject<HTMLElement | null>,
-  open: boolean,
-  onClose: () => void,
-  opts: { initialFocus?: () => HTMLElement | null | undefined } = {},
-) {
+export function useDialog(panel: RefObject<HTMLElement | null>, open: boolean, onClose: () => void, opts: { initialFocus?: () => HTMLElement | null | undefined } = {}) {
   const scroll = useSmoothScroll();
   // Latest callbacks, so a parent re-render never re-runs the open/close effect.
   const latest = useRef({ onClose, initialFocus: opts.initialFocus });

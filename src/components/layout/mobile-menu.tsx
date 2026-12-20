@@ -73,7 +73,11 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
                 onClick={() => setExpanded(isOpen ? null : sp.slug)}
                 className="grid min-h-[72px] w-full cursor-pointer grid-cols-[52px_1fr_24px] items-center gap-3.5 border-0 bg-transparent py-2.5 text-start"
               >
-                {seen ? <Image src={sp.menuImage} alt="" width={52} height={52} className="size-[52px] rounded-[10px] object-cover saturate-90" /> : <span className="size-[52px]" />}
+                {seen ? (
+                  <Image src={sp.menuImage} alt="" width={52} height={52} className="size-[52px] rounded-[10px] object-cover saturate-90" />
+                ) : (
+                  <span className="size-[52px]" />
+                )}
                 <b className="text-lg leading-[1.35] font-semibold">{sp.name[locale]}</b>
                 <span className="mobile-menu-plus" aria-hidden="true" />
               </button>
@@ -120,7 +124,9 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
               onClose();
               openWhatsApp();
             }}
-            aria-haspopup="dialog" className={buttonClass("outline", "lg", "w-full cursor-pointer border-cocoa/45 bg-transparent font-medium hover:bg-transparent hover:text-espresso")}>
+            aria-haspopup="dialog"
+            className={buttonClass("outline", "lg", "w-full cursor-pointer border-cocoa/45 bg-transparent font-medium hover:bg-transparent hover:text-espresso")}
+          >
             <WhatsAppIcon />
             {t("mobileMenu.whatsapp")}
           </button>
