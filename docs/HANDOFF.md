@@ -3,8 +3,8 @@
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
 - **Step:** Phase 2 (Home) built and checked against the prototype at 1440 and 390, AR and EN. Report: `docs/review/phase2-report.md`; screenshots in `docs/review/phase2/`. Phase 1 report: `docs/review/phase1-report.md`.
-- **Last code commit:** `6c3804d` (Home sections and scroll motion). The docs commits follow it.
-- **Next action:** finish the Phase 2 done checks: the `simplify` pass (stopped by the usage limit), the fresh-subagent design and accessibility review, the keyboard and reduced-motion pass, and a look at 1024 and 1280. Then the owner reviews the report, and Phase 3 (About) starts. Don't start About before that.
+- **Last code commit:** `559ec07` (Home simplify pass). The docs commit with this file follows it.
+- **Next action:** finish the Phase 2 done checks (plan §9): a fresh-subagent design review and accessibility review of Home (High and Medium findings fixed), the keyboard and reduced-motion pass, and a look at 1024 and 1280. Then the owner reviews `docs/review/phase2-report.md`, and Phase 3 (About) starts. Don't start About before that.
 
 ## Phase 2 notes
 
