@@ -1,6 +1,6 @@
 /**
  * The eight markets on About: the shared markets map (D219) beside About's own heading and lead.
- * The map is the same component as on Home; about.css only sets its size and its champagne plane.
+ * The map is the same component as on Home; about.css only sets its size and its champagne sheet.
  */
 import { useTranslations } from "next-intl";
 import { MarketsMap } from "@/components/sections/markets-map/markets-map";

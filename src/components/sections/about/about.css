@@ -609,18 +609,8 @@
 }
 .ab-mk .km-map {
   --m: 0.5px;
-  --km-label-m: 22;
-  --km-label-pad-m: calc(9 * var(--m)) calc(16 * var(--m));
   --km-ground: linear-gradient(var(--color-champagne), color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe)));
-  --km-dot: rgb(99 71 49 / 0.38);
   height: 330px;
-  margin: 0;
-}
-/* The About board's arcs have no pathLength, so its 6/8 dashes and 28 flow are drawing pixels.
-   Set on the arcs themselves, where --px (one drawing pixel in pathLength units) is defined. */
-.ab-mk .km-plane path {
-  --km-dash: calc(6 * var(--px)) calc(8 * var(--px));
-  --km-flow: calc(-28 * var(--px));
 }
 
 /* ---------- close ---------- */

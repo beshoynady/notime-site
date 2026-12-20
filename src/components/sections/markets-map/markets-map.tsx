@@ -1,43 +1,71 @@
 /**
- * The eight-market map (D219), shared by Home and About. Dubai is the base; when the map scrolls
- * into view the arcs draw out to the other seven markets one by one and their pins drop in.
- * Reduced motion shows the finished map. The map is decorative (aria-hidden): the section's text
- * names the markets. Everything renders on the server; MapReveal only starts the animation.
+ * The eight-market map (D219, redesigned in D242), shared by Home and About: the real region drawn
+ * as dots on a sheet tilted back in 3D, the eight market countries darker, Dubai's pin pulsing as
+ * the base. Each market's label stands on a stem above its city; neighbours stand at different
+ * heights, so none overlap and all stay inside the sheet. When the map scrolls into view the land
+ * ripples out from Dubai, the arcs draw out one by one and each pin drops, raises its stem and
+ * shows its label. Reduced motion shows the finished map. The map is decorative (aria-hidden): the
+ * section's text names the markets. Everything renders on the server; MapReveal only starts the
+ * motion.
  */
 import "./markets-map.css";
 import { useLocale } from "next-intl";
 import type { CSSProperties } from "react";
 import { headquarters, listMarkets } from "@/content/markets";
+import { graticule, landDots, marketDots } from "@/content/markets-land";
 import { quadraticLength } from "@/lib/arc-length";
 import type { Locale } from "@/lib/locale";
 import { MapReveal } from "./map-reveal";
+
+/** The sheet's drawing size; pins and arcs use these coordinates. */
+const W = 760;
+const H = 460;
 
 export function MarketsMap({ className }: { className?: string }) {
   const locale = useLocale() as Locale;
   const hq = headquarters();
   const markets = listMarkets();
+  // The land ripple starts at Dubai.
+  const origin = { "--km-ox": `${(hq.x / W) * 100}%`, "--km-oy": `${(hq.y / H) * 100}%` } as CSSProperties;
 
   return (
     <MapReveal className={className}>
-      <div className="km-plane" dir="ltr">
-        <svg viewBox="0 0 760 460">
+      <div className="km-plane" dir="ltr" style={origin}>
+        <svg className="km-land" viewBox={`0 0 ${W} ${H}`}>
+          {graticule.meridians.map((x) => (
+            <line key={`x${x}`} x1={x} y1={0} x2={x} y2={H} />
+          ))}
+          {graticule.parallels.map((y) => (
+            <line key={`y${y}`} x1={0} y1={y} x2={W} y2={y} />
+          ))}
+          <path className="km-dots" d={landDots} />
+          <path className="km-dots km-ours" d={marketDots} />
+        </svg>
+        <svg className="km-arcs" viewBox={`0 0 ${W} ${H}`}>
           {markets.map((m) => {
             if (!m.arc) return null;
+            const d = `M${hq.x},${hq.y} Q${m.arc.cx},${m.arc.cy} ${m.x},${m.y}`;
             // Each arc has a pathLength of 100 for the draw-in; --px is one drawing pixel in those
-            // units, so a page can also set its dashes in drawing pixels (About, D240).
+            // units, so the dashes and the travelling light keep their size on every arc.
             const px = 100 / quadraticLength(hq, { x: m.arc.cx, y: m.arc.cy }, m);
-            const style = { "--i": m.order - 1, "--px": px.toFixed(4) } as CSSProperties;
-            return <path key={m.slug} pathLength={100} style={style} d={`M${hq.x},${hq.y} Q${m.arc.cx},${m.arc.cy} ${m.x},${m.y}`} />;
+            const style = { "--i": m.order, "--px": px.toFixed(4) } as CSSProperties;
+            return (
+              <g key={m.slug} style={style}>
+                <path className="km-arc" pathLength={100} d={d} />
+                <path className="km-light" pathLength={100} d={d} />
+              </g>
+            );
           })}
         </svg>
         {markets.map((m) => (
           <div
             key={m.slug}
             className={m.hq ? "km-pin hq" : "km-pin"}
-            data-market={m.slug}
-            style={{ left: `${(m.x / 760) * 100}%`, top: `${(m.y / 460) * 100}%`, "--i": m.order } as CSSProperties}
+            style={{ left: `${(m.x / W) * 100}%`, top: `${(m.y / H) * 100}%`, "--i": m.order, "--lift": m.label.lift, "--dx": m.label.dx } as CSSProperties}
           >
-            <span>{m.name[locale]}</span>
+            <span className="km-flag" data-side={m.label.side}>
+              <span className="km-label">{m.name[locale]}</span>
+            </span>
           </div>
         ))}
       </div>

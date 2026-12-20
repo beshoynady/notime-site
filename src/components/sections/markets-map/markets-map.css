@@ -1,23 +1,23 @@
 /*
- * The eight-market map (D219, prototype .km-map). A dotted plane tilted back in 3D, Dubai's pin
- * pulsing as the base, arcs that draw from Dubai to the seven other markets, and pins that drop
- * in. Labels counter-rotate so they stand upright facing the viewer.
+ * The eight-market map (D219, D242). A 760×460 sheet tilted back in 3D: a faint 5° grid, the land
+ * as dots (the market countries darker), dashed arcs from Dubai, and pins whose labels stand
+ * upright on stems, facing the viewer.
  *
- * --m is one drawing pixel of the 760×460 plane, already multiplied by the plane's scale:
- * 0.9 board pixels on desktop, 0.46px on phones (labels are bigger there: 23px vs 15px).
- * A page can set --m, --label, the height, and these (Home uses the defaults):
- *   --km-ground, --km-dot     the plane's ground and dots (About's plane is champagne on ivory)
- *   --km-dash, --km-flow      the arcs' dash rhythm and how far it flows per loop, in the arcs'
- *                             pathLength of 100; --px on each arc is one drawing pixel in those units
- *   --km-label-m, --km-label-pad-m   the phone label size (drawing pixels) and its padding
+ * --m is one drawing pixel of the sheet, already multiplied by its scale: 0.9 board pixels on
+ * desktop, 0.46px on phones (labels are bigger there: 22px vs 15px). A page sets --m and the
+ * height for its layout, and --km-ground for the sheet's colour on its section.
+ * --km-tilt is the sheet's tilt (a little flatter on phones, where the labels are bigger); MapReveal
+ * adds --km-lean with the scroll, and the labels follow both.
  */
 .km-map {
   --m: 0.46px;
-  --label: var(--km-label-m, 23);
-  --label-pad: var(--km-label-pad-m, calc(var(--label) / 15 * 7 * var(--m)) calc(var(--label) / 15 * 12 * var(--m)));
+  --label: 22;
+  --label-pad: calc(9 * var(--m)) calc(16 * var(--m));
+  --km-tilt: 46deg;
+  --km-lean: 0deg;
+  --km-turn: calc(var(--km-tilt) + var(--km-lean));
   position: relative;
   height: 300px;
-  margin: 6px calc(-1 * var(--pad, 24px)) 0;
   perspective: 1300px;
 }
 @media (min-width: 1024px) {
@@ -25,8 +25,8 @@
     --m: calc(0.9 * var(--u, 1px));
     --label: 15;
     --label-pad: calc(7 * var(--m)) calc(12 * var(--m));
+    --km-tilt: 52deg;
     height: calc(620 * var(--u, 1px));
-    margin: 0;
   }
 }
 .km-plane {
@@ -37,12 +37,12 @@
   height: calc(460 * var(--m));
   margin: calc(-230 * var(--m)) 0 0 calc(-380 * var(--m));
   transform-style: preserve-3d;
-  transform: rotateX(56deg) rotateZ(-10deg);
+  transform: rotateX(var(--km-turn)) rotateZ(-10deg);
   border-radius: calc(24 * var(--m));
-  background:
-    radial-gradient(circle, var(--km-dot, rgb(99 71 49 / 0.32)) calc(1.4 * var(--m)), transparent calc(1.6 * var(--m))) 0 0 / calc(22 * var(--m)) calc(22 * var(--m)),
-    var(--km-ground, linear-gradient(var(--color-ivory), color-mix(in srgb, var(--color-ivory) 72%, var(--color-champagne))));
-  box-shadow: 0 calc(60 * var(--m)) calc(80 * var(--m)) calc(-40 * var(--m)) rgb(46 32 23 / 0.45);
+  background: var(--km-ground, linear-gradient(var(--color-ivory), color-mix(in srgb, var(--color-ivory) 72%, var(--color-champagne))));
+  box-shadow:
+    inset 0 0 0 1px rgb(99 71 49 / 0.14),
+    0 calc(60 * var(--m)) calc(80 * var(--m)) calc(-40 * var(--m)) rgb(46 32 23 / 0.45);
 }
 .km-plane svg {
   position: absolute;
@@ -51,18 +51,42 @@
   height: 100%;
   overflow: visible;
 }
-.km-plane path {
+
+/* The ground: grid lines and land dots. */
+.km-land line {
+  stroke: rgb(99 71 49 / 0.13);
+  stroke-width: 1;
+}
+.km-dots {
   fill: none;
+  stroke: rgb(99 71 49 / 0.3);
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}
+.km-dots.km-ours {
+  stroke: rgb(99 71 49 / 0.7);
+}
+
+/* The arcs: 6/8px dashes that flow out from Dubai, and a pulse that runs along them now and then.
+   --px (set per arc) is one drawing pixel in the arc's pathLength of 100. */
+.km-arc,
+.km-light {
+  fill: none;
+  stroke-linecap: round;
+}
+.km-arc {
   stroke: var(--color-cocoa);
   stroke-width: 2;
-  stroke-dasharray: var(--km-dash, 3 4);
-  animation: km-flow 2.6s linear infinite;
+  stroke-dasharray: calc(6 * var(--px)) calc(8 * var(--px));
 }
-@keyframes km-flow {
-  to {
-    stroke-dashoffset: var(--km-flow, -14);
-  }
+.km-light {
+  stroke: var(--color-espresso);
+  stroke-width: 3.4;
+  stroke-dasharray: calc(18 * var(--px)) 200;
+  opacity: 0;
 }
+
+/* Pins: a dot on the sheet; Dubai's is larger, in Cocoa, with a pulse. */
 .km-pin {
   position: absolute;
   transform-style: preserve-3d;
@@ -93,21 +117,40 @@
   position: absolute;
   border-radius: 50%;
   border: 2px solid var(--color-cocoa);
-  animation: km-pulse 2.4s ease-out infinite;
 }
-@keyframes km-pulse {
-  to {
-    transform: scale(4.2);
-    opacity: 0;
-  }
-}
-.km-pin span {
+
+/* The flag stands upright over its pin (it undoes the sheet's turn and tilt): a stem rising --lift
+   and leaning --dx (drawing pixels at the desktop label size, scaled with the label so neighbours
+   stay clear), with the label on top, to the stem's side. */
+.km-flag {
+  --s: calc(var(--label) / 15 * var(--m));
+  --rise: calc(var(--lift) * var(--s));
+  --lean: calc(var(--dx) * var(--s));
+  --lx: -50%;
   position: absolute;
   left: 0;
-  bottom: calc(12 * var(--m));
+  bottom: 0;
+  width: 0;
+  height: 0;
   transform-origin: 0 100%;
-  /* Stands the label upright over its pin; --lx/--ly nudge it where labels would meet. */
-  transform: rotateZ(10deg) rotateX(-56deg) translate(var(--lx, -50%), var(--ly, 0));
+  transform: rotateZ(10deg) rotateX(calc(-1 * var(--km-turn)));
+}
+.km-flag::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.5 * max(1px, 1.6 * var(--m)));
+  bottom: 0;
+  width: max(1px, calc(1.6 * var(--m)));
+  height: hypot(var(--rise), var(--lean));
+  background: rgb(46 32 23 / 0.5);
+  transform-origin: 50% 100%;
+  rotate: atan2(var(--lean), var(--rise));
+}
+.km-label {
+  position: absolute;
+  bottom: var(--rise);
+  left: var(--lean);
+  translate: var(--lx) 0;
   white-space: nowrap;
   padding: var(--label-pad);
   border-radius: 999px;
@@ -117,45 +160,86 @@
   line-height: 1.5;
   box-shadow: 0 8px 18px -10px rgb(46 32 23 / 0.5);
 }
-/* On phones the bigger labels of Kuwait and Bahrain would overlap (D224): Kuwait's rises above
-   its neighbours and Bahrain's leans left, clear of Qatar. */
-@media (max-width: 1023.98px) {
-  .km-pin[data-market="kuwait"] span {
-    --ly: -80%;
-  }
-  .km-pin[data-market="bahrain"] span {
-    --lx: -65%;
-  }
+.km-flag[data-side="left"] {
+  --lx: calc(-100% + 14 * var(--m));
 }
-.km-pin.hq span {
+.km-flag[data-side="right"] {
+  --lx: calc(-14 * var(--m));
+}
+.km-pin.hq .km-label {
   background: var(--color-espresso);
   color: var(--color-ivory);
 }
 
-/* Before the map is in view the pins wait and the arcs are undrawn. Scale and translate only:
-   opacity would flatten the standing labels. */
-.km-map[data-state="pre"] .km-pin {
-  scale: 0;
+/* ---------- motion (never under reduced motion: the map then simply shows, finished) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .km-pin.hq::after {
+    animation: km-pulse 2.4s ease-out infinite;
+  }
+  .km-arc {
+    animation: km-flow 2.6s linear infinite;
+  }
+
+  /* Before the map is in view (MapReveal sets "pre") everything waits: no land, no arcs, no pins.
+     The pins hide with visibility: opacity would flatten the standing flags, and a pin scaled up
+     from 0 is drawn from a blurred texture in Chrome. */
+  .km-map[data-state="pre"] .km-land {
+    clip-path: circle(0% at var(--km-ox) var(--km-oy));
+  }
+  .km-map[data-state="pre"] .km-arc {
+    stroke-dasharray: 0 100;
+    animation: none;
+  }
+  .km-map[data-state="pre"] .km-pin {
+    visibility: hidden;
+  }
+
+  /* Then one sequence: the land ripples out from Dubai and Dubai's pin lands; each arc draws out
+     (--i is its order) and, as it lands, its pin drops and its flag (stem and label) swings up.
+     Afterwards the dashes flow and a pulse runs out along each arc in turn. */
+  .km-map[data-state="on"] .km-land {
+    animation: km-ripple 2.2s cubic-bezier(0.45, 0, 0.25, 1) backwards;
+  }
+  .km-map[data-state="on"] .km-arc {
+    animation:
+      km-draw 0.9s var(--ease-out) backwards,
+      km-flow 2.6s linear infinite;
+    animation-delay: calc(var(--i) * 180ms + 600ms), calc(var(--i) * 180ms + 1.5s);
+  }
+  .km-map[data-state="on"] .km-light {
+    opacity: 1;
+    animation: km-light 4.2s ease-in-out infinite backwards;
+    animation-delay: calc(var(--i) * 520ms + 3.4s);
+  }
+  .km-map[data-state="on"] .km-pin {
+    --at: calc(var(--i) * 180ms + 1.35s);
+    animation: km-drop 0.7s var(--ease-out) var(--at) backwards;
+  }
+  .km-map[data-state="on"] .km-pin.hq {
+    --at: 0.25s;
+  }
+  .km-map[data-state="on"] .km-flag {
+    animation: km-raise 1.1s var(--ease-out) var(--at) backwards;
+  }
 }
-.km-map[data-state="pre"] .km-plane path {
-  stroke-dasharray: 0 100;
-  animation: none;
+@keyframes km-pulse {
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
 }
-.km-map[data-state="on"] .km-pin {
-  scale: 1;
-  animation: km-drop 0.8s var(--ease-out) backwards;
-  animation-delay: calc(var(--i) * 110ms);
+@keyframes km-flow {
+  to {
+    stroke-dashoffset: calc(-28 * var(--px));
+  }
 }
-.km-map[data-state="on"] .km-plane path {
-  animation:
-    km-draw 1.1s var(--ease-out) backwards,
-    km-flow 2.6s linear infinite;
-  animation-delay: calc(var(--i) * 110ms + 150ms), calc(var(--i) * 110ms + 1.25s);
-}
-@keyframes km-drop {
+/* A clip, not a mask: masks are ignored inside the 3D sheet. --km-ox/--km-oy is Dubai. */
+@keyframes km-ripple {
   from {
-    scale: 0;
-    translate: 0 0 70px;
+    clip-path: circle(0% at var(--km-ox) var(--km-oy));
+  }
+  to {
+    clip-path: circle(120% at var(--km-ox) var(--km-oy));
   }
 }
 @keyframes km-draw {
@@ -167,17 +251,30 @@
     stroke-dasharray: 100 0;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .km-map .km-pin,
-  .km-map .km-plane path,
-  .km-pin.hq::after {
-    animation: none !important;
+/* Plain lengths: Chrome won't interpolate a calc() dash offset. 40 hides the pulse before Dubai on
+   every arc (it is at most 40 long, on the shortest arc); -100 is past the arc's end. */
+@keyframes km-light {
+  0% {
+    stroke-dashoffset: 40px;
   }
-  .km-map[data-state] .km-pin {
-    scale: 1;
+  45%,
+  100% {
+    stroke-dashoffset: -100px;
   }
-  .km-map[data-state] .km-plane path {
-    stroke-dasharray: var(--km-dash, 3 4);
+}
+/* Hidden until its turn (visibility flips on as soon as the drop starts), then falls onto the sheet. */
+@keyframes km-drop {
+  from {
+    visibility: hidden;
+    translate: 0 0 80px;
+  }
+}
+/* The flag lies flat on the sheet as its pin lands, then swings upright. (The label itself never
+   animates: inside the standing flag Chrome draws a label that is scaled to 0, clipped away or
+   fading as a dark box.) */
+@keyframes km-raise {
+  0%,
+  35% {
+    transform: rotateZ(10deg) rotateX(0deg);
   }
 }
