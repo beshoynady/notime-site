@@ -9,7 +9,7 @@ Branch `build/foundation`, commits `8d90367` to the commit that adds this report
 - **Markets map (D219):** `src/components/sections/markets-map/`, reusable for About. A tilted plane, Dubai as HQ, arcs from Dubai, pins that drop in, upright labels.
 - **Shared UI:** `SectionDune` and four new dune shapes (`dune-edge.tsx`), `MoreLink`, `InViewVideo` (loads near view, pauses out of view, hover-play turns into in-view play on touch).
 - **Data and copy:** `src/content/home.ts`, `src/content/markets.ts`, a `home` namespace in both messages files. Media: real work photos and clips in `public/images/work/` and `public/video/`; stock hero frames in `public/images/stock/` (listed in `docs/content/temporary-images.md`).
-- **Screenshots:** `docs/review/phase2/home-{ar,en}-{1440,390}.png` (final state, reduced motion).
+- **Screenshots:** `docs/review/phase2/home-{ar,en}-{1440,390}.png` (final state, reduced motion; refreshed after the done-check fixes), plus `home-{ar,en}-1024.png` for OQ 36.
 
 ## Decisions (one line each)
 
@@ -32,10 +32,28 @@ Branch `build/foundation`, commits `8d90367` to the commit that adds this report
 - Reels: the first one autoplays in view and all pause out of view, as the brief asks; on touch the others play in view instead of on hover.
 - The phone map's Kuwait and Bahrain labels touch, exactly as in the prototype (OQ 35).
 
-## Not done yet (carry into the next session)
+## Done checks (plan §9), 2026-12-20
 
-- The fresh-subagent design and accessibility review, and the keyboard and reduced-motion pass (plan §9).
-- Check 1024 and 1280 widths (plan risk 1, OQ 32).
+Fresh subagents ran a design review against the prototype and a WCAG 2.2 AA review; I ran the keyboard and reduced-motion passes and looked at 1024 and 1280. `tsc`, `lint`, `npm test` (26 passed) are clean after the fixes.
+
+**Fixed (commits `68fabe6`, `0a2e092`, `62a1a17`):**
+- Keyboard: Tab from Services now enters the open mega menu (it used to pass Work, About, Contact, the switch and the quote button first).
+- Phone menu: closed specialty drawers are inert, so their ~30 hidden links no longer take focus or get read out.
+- Focus rings: the specialty cards draw theirs inside the card (the reveal clip hid it); the language switch keeps its ring inside the box.
+- Focus never lands on unrevealed content: a section reveals when focus reaches it.
+- Focused items scroll clear of the sticky header and the phone bottom bar.
+- Names: the language links start with their visible label ("EN (English)"); the hero index nav is "Our specialties", distinct from the footer's; the bottom bar is a labelled landmark.
+- Design: the journey dune sits above the showcase again; the phone film is full bleed; the phone case-study caption sits under its rail; the close section matches the board's spacing (call at 180px, footer at 593px); line-heights the boards leave at "normal", the step tag as inline-flex, and the English boards' tracking, so text wraps line for line as on the board (measured against the prototype).
+
+**Keyboard and reduced motion:** tab order, skip link and focus rings are right in EN and AR at 1440 and 390. The mega menu, phone menu and WhatsApp sheet trap focus, close on Esc and return focus (also menu → sheet → Esc, which lands on the menu button). Under reduced motion no text is hidden before scrolling, no video plays, no CSS animation runs, Lenis is off and GSAP leaves no inline styles.
+
+**1280:** fine in EN and AR (exact zoom of the board).
+
+**Left for the owner:**
+- **768–1238px is broken (High, OQ 36):** text outgrows the scaled board at 1024 and badly at 800. The fix needs a decision (A, B or C); screenshots `phase2/home-{en,ar}-1024.png`.
+- Design changes the accessibility review asks for: hero index link contrast (OQ 37), a shade behind the film heading (OQ 38), a pause control for moving media (OQ 39), the phone hero overlay line (OQ 41).
+- Phone about's first paragraph colour and size (OQ 40).
+- Low, not done: the phone side-scrollers (reels, case-study posts) have no keyboard focus stop of their own; adding `tabindex` would also add a useless stop on desktop, so this waits for the tablet decision.
 
 ## Simplify pass
 
@@ -45,7 +63,7 @@ Deferred, each a wider refactor with visual risk: Home sections on `SectionShell
 
 ## Open questions (added to docs/OPEN_QUESTIONS.md)
 
-34, the case study link target. 35, the phone map labels. Still open: 26 (WhatsApp number), 32 (tablet widths).
+34, the case study link target. 35, the phone map labels. 36–41 from the done checks (above). Still open: 26 (WhatsApp number), 32 (tablet widths).
 
 ## Proposed next phase
 
