@@ -89,3 +89,21 @@ export function FacebookIcon(props: IconProps) {
     </Svg>
   );
 }
+
+/** Solid play triangle, for the video pause/play toggle. */
+export function PlayIcon(props: IconProps) {
+  return (
+    <Svg stroke="none" fill="currentColor" {...props}>
+      <path d="M8 5v14l11-7z" />
+    </Svg>
+  );
+}
+
+/** Two solid bars, for the video pause/play toggle. */
+export function PauseIcon(props: IconProps) {
+  return (
+    <Svg stroke="none" fill="currentColor" {...props}>
+      <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+    </Svg>
+  );
+}

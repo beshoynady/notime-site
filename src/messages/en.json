@@ -702,6 +702,10 @@
   "bottomBar": {
     "label": "Quick contact"
   },
+  "video": {
+    "pause": "Pause video",
+    "play": "Play video"
+  },
   "waSheet": {
     "title": "Message us on WhatsApp",
     "intro": "Pick a topic and WhatsApp opens with your message ready.",

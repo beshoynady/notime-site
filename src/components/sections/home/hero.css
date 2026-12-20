@@ -128,7 +128,8 @@
   gap: 10px;
   min-height: 44px;
   font-size: 14px;
-  color: rgb(46 32 23 / 0.6);
+  /* Cocoa, not the board's faded espresso, so the resting tabs pass AA (D226). */
+  color: var(--color-cocoa);
   white-space: nowrap;
 }
 .hm-tabs a::before {
@@ -352,7 +353,8 @@
     gap: 10px;
     min-height: 44px;
     font-size: calc(14 * var(--t));
-    color: rgb(46 32 23 / 0.62);
+    /* Cocoa, not the board's faded espresso, so the resting links pass AA (D226). */
+    color: var(--color-cocoa);
     animation: hm-lab 33s infinite both;
   }
   .hm-index .bar {
@@ -422,7 +424,7 @@
 }
 @keyframes hm-lab {
   0%, 16.6% { color: var(--color-espresso); font-weight: 600; }
-  16.7%, 100% { color: rgb(46 32 23 / 0.62); font-weight: 400; }
+  16.7%, 100% { color: var(--color-cocoa); font-weight: 400; }
 }
 
 /* Reduced motion: the first set holds still, fully shown. */

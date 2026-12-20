@@ -7,15 +7,29 @@
  * screens, which have no hover, it plays while it is mostly in view instead. Under reduced motion
  * nothing plays by itself: the poster shows, and hover still plays. The poster and the source
  * both wait until the video comes near.
+ *
+ * Every video has a small pause/play button (WCAG 2.2.2, D228). A visitor's choice wins: a video
+ * they paused stays paused, and one they started plays whenever it is in view. The parent places
+ * the button with `toggleClassName` (it must be a positioned box).
  */
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { PauseIcon, PlayIcon } from "@/components/ui/icons";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { cn } from "@/lib/cn";
 
-export function InViewVideo({ src, poster, play = "auto" }: { src: string; poster: string; play?: "auto" | "hover" }) {
+type Choice = "paused" | "playing" | null;
+
+export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { src: string; poster: string; play?: "auto" | "hover"; toggleClassName?: string }) {
+  const t = useTranslations("video");
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
-  // A hover-only video fetches just its metadata until it is first hovered.
+  // A hover-only video fetches just its metadata until it is first hovered (or played).
   const [warm, setWarm] = useState(play === "auto");
+  const [playing, setPlaying] = useState(false);
+  // The visitor's own choice from the button, and the effect's sync, for the click handler.
+  const choice = useRef<Choice>(null);
+  const syncRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const video = ref.current;
@@ -25,11 +39,13 @@ export function InViewVideo({ src, poster, play = "auto" }: { src: string; poste
     let visible = false;
     let hovered = false;
 
-    /** Plays or pauses to match the current visibility and hover. */
+    /** Plays or pauses to match visibility, hover and the visitor's choice. */
     const sync = () => {
-      if (visible && (playsInView || hovered)) video.play().catch(() => {});
+      const wanted = choice.current === "playing" || (choice.current !== "paused" && (playsInView || hovered));
+      if (visible && wanted) video.play().catch(() => {});
       else video.pause();
     };
+    syncRef.current = sync;
 
     const approach = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -68,21 +84,47 @@ export function InViewVideo({ src, poster, play = "auto" }: { src: string; poste
     };
   }, [play]);
 
+  /** The button: pauses a playing video, or plays a paused one, and remembers the choice. */
+  const toggle = () => {
+    choice.current = playing ? "paused" : "playing";
+    if (!playing) setWarm(true);
+    syncRef.current();
+  };
+
   return (
-    <video
-      ref={ref}
-      src={near ? src : undefined}
-      // Posters are fetched at once, so the poster waits for the approach too.
-      poster={near ? poster : undefined}
-      muted
-      loop
-      playsInline
-      preload={!near ? "none" : warm ? "auto" : "metadata"}
-      aria-hidden="true"
-      // Marks a playing video, so a play badge can step aside.
-      onPlaying={(e) => (e.currentTarget.dataset.playing = "")}
-      onPause={(e) => delete e.currentTarget.dataset.playing}
-      className="block size-full object-cover"
-    />
+    <>
+      <video
+        ref={ref}
+        src={near ? src : undefined}
+        // Posters are fetched at once, so the poster waits for the approach too.
+        poster={near ? poster : undefined}
+        muted
+        loop
+        playsInline
+        preload={!near ? "none" : warm ? "auto" : "metadata"}
+        aria-hidden="true"
+        // Marks a playing video, so a play badge can step aside and the button shows pause.
+        onPlaying={(e) => {
+          e.currentTarget.dataset.playing = "";
+          setPlaying(true);
+        }}
+        onPause={(e) => {
+          delete e.currentTarget.dataset.playing;
+          setPlaying(false);
+        }}
+        className="block size-full object-cover"
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? t("pause") : t("play")}
+        className={cn(
+          "vid-toggle absolute z-[3] grid size-9 cursor-pointer place-items-center rounded-full bg-espresso/60 text-ivory ring-1 ring-ivory/35 backdrop-blur-sm transition-[opacity,background-color] duration-300 hover:bg-espresso/85 focus-visible:outline-ivory motion-reduce:transition-none",
+          toggleClassName,
+        )}
+      >
+        {playing ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
+      </button>
+    </>
   );
 }

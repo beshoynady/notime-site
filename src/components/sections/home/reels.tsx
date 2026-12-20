@@ -27,7 +27,7 @@ export function Reels() {
           {reels.map((reel, i) => (
             <figure key={reel.video} className="hm-reel" data-rise={17 + 7 * i} data-video-hover>
               <div className="hm-vid" data-badge={i > 0 || undefined}>
-                <InViewVideo src={reel.video} poster={reel.poster} play={i === 0 ? "auto" : "hover"} />
+                <InViewVideo src={reel.video} poster={reel.poster} play={i === 0 ? "auto" : "hover"} toggleClassName="end-2.5 top-2.5" />
               </div>
               <figcaption>
                 <b className={reel.title.en === reel.title.ar ? "lat" : undefined}>{reel.title[locale]}</b>
