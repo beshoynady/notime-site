@@ -10,7 +10,7 @@ import { AboutMotion } from "@/components/sections/about/about-motion";
 import { AboutClose } from "@/components/sections/about/close";
 import { AboutHero } from "@/components/sections/about/hero";
 import { AboutMarkets } from "@/components/sections/about/markets";
-import { NoMarkDefs } from "@/components/sections/about/no-mark";
+import { LogoDefs } from "@/components/sections/about/logo-mark";
 import { AboutPrinciples } from "@/components/sections/about/principles";
 import { AboutProcess } from "@/components/sections/about/process";
 import { AboutRing } from "@/components/sections/about/ring";
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
 export default function AboutPage() {
   return (
     <AboutMotion>
-      <NoMarkDefs />
+      <LogoDefs />
       <AboutHero />
       <AboutStory />
       <AboutRing />

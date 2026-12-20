@@ -1,14 +1,14 @@
 /**
  * The About hero: label, the heading (the page's LCP, shown at once), the lead, two figures (eight
- * markets, D219; 360° services) and two buttons, beside the copper 3D NO (D220). On phones the NO
- * stands above the text. The text plays a CSS entrance on load, so it never waits for JavaScript.
+ * markets, D219; 360° services) and two buttons, beside the 3D NO TIME logo (D243). On phones the
+ * logo stands above the text. The text plays a CSS entrance on load, so it never waits for JavaScript.
  */
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ContourLayer } from "@/components/ui/contour-layer";
 import { ArrowIcon } from "@/components/ui/icons";
 import { revealStep } from "@/lib/reveal";
-import { NoMark3D } from "./no-mark";
+import { Logo3D } from "./logo-mark";
 
 export function AboutHero() {
   const t = useTranslations("aboutPage.hero");
@@ -45,7 +45,7 @@ export function AboutHero() {
             </ButtonLink>
           </div>
         </div>
-        <NoMark3D />
+        <Logo3D />
       </div>
     </section>
   );

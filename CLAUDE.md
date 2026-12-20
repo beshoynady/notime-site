@@ -20,7 +20,7 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
   - D217: Products hidden.
   - D218: Instagram and Facebook links.
   - D219: eight markets and the Home map.
-  - D220: the copper 3D NO.
+  - D243: the About hero's 3D NO TIME logo in the brand file's colours (no copper; replaces D220).
   - D225: Home uses the desktop board from 1024px and the phone layout below it.
 - **Other docs:**
   - Spec: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
@@ -101,7 +101,7 @@ There is no backend: no server actions, no route handlers that receive data, no 
 
 - Fonts: Montserrat (EN), Alexandria (AR).
 - **Light grounds only (D201):** sections sit on Ivory or Champagne. Espresso and Cocoa are for text, lines and buttons, never a section background.
-- The 3D NO mark uses the copper of the Facebook cover logo (D220). This is for that mark only.
+- The logo, flat or in 3D, uses only the brand file's own colours, as in the company profile (D243). No copper.
 
 ## Performance
 

@@ -11,7 +11,7 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 import { revealStep } from "@/lib/reveal";
 import { NextDune } from "@/components/ui/dune-edge";
-import { NoMark } from "./no-mark";
+import { NoMark } from "./logo-mark";
 
 /** A card's face: the photo, then the name and its one line. */
 function Face({ image, name, line }: { image: string; name: string; line: string }) {
