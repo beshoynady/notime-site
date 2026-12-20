@@ -14,13 +14,14 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
   - Prototype: https://claude.ai/artifact/5uWANdYt5RsqkRvY9Rp6DL
   - Canvas: https://claude.ai/artifact/QdCdYfAkSvRdf6UepLXLYM
 - **Build brief:** [docs/design/build/README.md](docs/design/build/README.md).
-- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D220). Latest ones that shape the build:
+- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D230). Latest ones that shape the build:
   - D201: light grounds only.
   - D213: frontend only.
   - D217: Products hidden.
   - D218: Instagram and Facebook links.
   - D219: eight markets and the Home map.
   - D220: the copper 3D NO.
+  - D225: Home uses the desktop board from 1024px and the phone layout below it.
 - **Other docs:**
   - Spec: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
   - Open items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)
