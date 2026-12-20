@@ -157,6 +157,10 @@ export function SiteHeader() {
               {t("nav.services")}
               <ChevronIcon className={cn("transition-transform duration-500 ease-out", megaOpen && "rotate-180")} />
             </button>
+            {/* The mega menu follows its button, so Tab goes from Services into the open menu. It is
+                placed against the header (absolute), so leaving the header closes it. */}
+            <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} />
+            <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} />
             {companyLinks.map((item) => (
               <NavLink key={item.href} href={item.href} onClick={closeMega} className="aria-[current=page]:font-semibold">
                 {t(`nav.${item.key}`)}
@@ -169,12 +173,6 @@ export function SiteHeader() {
               {t("header.quote")}
             </Link>
           </div>
-        </div>
-
-        {/* The mega menu lives in the header so leaving the header closes it. Desktop only. */}
-        <div className="hidden lg:block">
-          <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} />
-          <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} />
         </div>
       </header>
       <MobileMenu id="mobile-menu" open={mobileOpen} originX={menuOriginX} onClose={closeMobile} />
