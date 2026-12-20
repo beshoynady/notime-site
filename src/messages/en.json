@@ -759,14 +759,12 @@
     "specialties": {
       "title": "Choose what your project needs.",
       "lead": "Start with one specialty, or combine several under one timeline and one quote.",
-      "quote": "Get a quote",
       "explore": "Explore the service"
     },
     "showcase": {
       "title": "From screen to lens, everything made in-house.",
       "lead": "Websites and dashboards, filming and reels, events and print, all from one team.",
       "dashboard": "Dashboard",
-      "example": "Example",
       "visits": "Visits",
       "orders": "Orders",
       "bookings": "Bookings",
@@ -804,9 +802,7 @@
     },
     "close": {
       "title": "Set the date. We’ll plan every second of it.",
-      "lead": "Tell us your date and your idea, and we’ll come back with a clear plan and a quote.",
-      "quote": "Get a quote",
-      "whatsapp": "Message us on WhatsApp"
+      "lead": "Tell us your date and your idea, and we’ll come back with a clear plan and a quote."
     }
   }
 }

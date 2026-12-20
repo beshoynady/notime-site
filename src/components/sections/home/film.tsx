@@ -5,8 +5,8 @@
  */
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
+import { revealDelay } from "@/lib/reveal";
 
 export function Film() {
   const t = useTranslations("home.film");
@@ -17,10 +17,10 @@ export function Film() {
         <InViewVideo src="/video/showreel.webm" poster="/images/work/showreel.webp" />
       </div>
       <div className="hm-film-text">
-        <h2 id="film-title" className="hm-h2 rv" style={{ "--d": "0.08s" } as CSSProperties}>
+        <h2 id="film-title" className="hm-h2 rv" style={revealDelay(0.08)}>
           {t("title")}
         </h2>
-        <p className="rv" style={{ "--d": "0.2s" } as CSSProperties}>
+        <p className="rv" style={revealDelay(0.2)}>
           {t("lead")}
         </p>
       </div>

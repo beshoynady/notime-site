@@ -5,15 +5,17 @@
  * it leaves. `play="auto"` plays whenever it is in view (the first reel, the film).
  * `play="hover"` plays while the pointer is over its `[data-video-hover]` parent; on touch
  * screens, which have no hover, it plays while it is mostly in view instead. Under reduced motion
- * nothing plays by itself: the poster shows, and hover still plays.
+ * nothing plays by itself: the poster shows, and hover still plays. The poster and the source
+ * both wait until the video comes near.
  */
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
-import { cn } from "@/lib/cn";
 
-export function InViewVideo({ src, poster, play = "auto", className }: { src: string; poster: string; play?: "auto" | "hover"; className?: string }) {
+export function InViewVideo({ src, poster, play = "auto" }: { src: string; poster: string; play?: "auto" | "hover" }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
+  // A hover-only video fetches just its metadata until it is first hovered.
+  const [warm, setWarm] = useState(play === "auto");
 
   useEffect(() => {
     const video = ref.current;
@@ -32,6 +34,7 @@ export function InViewVideo({ src, poster, play = "auto", className }: { src: st
     const approach = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       setNear(true);
+      if (touch) setWarm(true); // touch screens play in view, so they need the whole file
       approach.disconnect();
     }, { rootMargin: "300px 0px" });
     const view = new IntersectionObserver(([e]) => {
@@ -41,9 +44,10 @@ export function InViewVideo({ src, poster, play = "auto", className }: { src: st
     approach.observe(video);
     view.observe(video);
 
-    const host = play === "hover" && !touch ? (video.closest<HTMLElement>("[data-video-hover]") ?? video.parentElement) : null;
+    const host = play === "hover" && !touch ? video.closest<HTMLElement>("[data-video-hover]") : null;
     const enter = () => {
       hovered = true;
+      setWarm(true);
       sync();
     };
     const leave = () => {
@@ -68,16 +72,17 @@ export function InViewVideo({ src, poster, play = "auto", className }: { src: st
     <video
       ref={ref}
       src={near ? src : undefined}
-      poster={poster}
+      // Posters are fetched at once, so the poster waits for the approach too.
+      poster={near ? poster : undefined}
       muted
       loop
       playsInline
-      preload={near ? "auto" : "none"}
+      preload={!near ? "none" : warm ? "auto" : "metadata"}
       aria-hidden="true"
       // Marks a playing video, so a play badge can step aside.
       onPlaying={(e) => (e.currentTarget.dataset.playing = "")}
       onPause={(e) => delete e.currentTarget.dataset.playing}
-      className={cn("block size-full object-cover", className)}
+      className="block size-full object-cover"
     />
   );
 }

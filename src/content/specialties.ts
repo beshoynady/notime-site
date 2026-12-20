@@ -150,6 +150,11 @@ export function getSpecialty(slug: string): Specialty | undefined {
   return specialties.find((sp) => sp.slug === slug);
 }
 
+/** A specialty's display name, by slug (the slug type guarantees it exists). */
+export function specialtyName(slug: SpecialtySlug): Localized<string> {
+  return getSpecialty(slug)!.name;
+}
+
 /** The number of services across the six (the mega menu's "All 35 services"). */
 export function serviceCount(): number {
   return specialties.reduce((n, sp) => n + sp.services.length, 0);

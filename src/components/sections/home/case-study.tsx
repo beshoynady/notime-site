@@ -8,11 +8,12 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { SectionDune } from "@/components/ui/dune-edge";
 import { MoreLink } from "@/components/ui/more-link";
-import { caseStudyPosts, caseStudyScope, specialtyName } from "@/content/home";
+import { caseStudyPosts, caseStudyScope } from "@/content/home";
+import { specialtyName } from "@/content/specialties";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locale";
+import { revealDelay } from "@/lib/reveal";
 
-const d = (s: number) => ({ "--d": `${s.toFixed(2)}s` }) as CSSProperties;
 /** The deck's order: the start post, the large middle one, the end post. */
 const side = [1, 0, -1];
 
@@ -26,10 +27,10 @@ export function CaseStudy() {
       <div className="hm-board">
         <div className="hm-fed-tx">
           <p className="hm-lab rv">{t("label")}</p>
-          <h2 id="case-title" className="hm-h2 rv" style={d(0.08)}>
+          <h2 id="case-title" className="hm-h2 rv" style={revealDelay(0.08)}>
             {t("title")}
           </h2>
-          <p className="hm-cs-sub rv" style={d(0.2)}>
+          <p className="hm-cs-sub rv" style={revealDelay(0.2)}>
             {t("sub")}
           </p>
           {/* On phones the deck comes before the scope; on desktop it stands beside the text. */}
@@ -39,26 +40,26 @@ export function CaseStudy() {
                 <div className="hm-dk-im">
                   <Image src={post.src} alt={post.alt[locale]} fill sizes={side[i] === 0 ? "264px" : "220px"} className="object-cover" />
                 </div>
-                <figcaption className="rv" style={d(1.15)}>
+                <figcaption className="rv" style={revealDelay(1.15)}>
                   <b>{post.name[locale]}</b>
                   <span>{t("post")}</span>
                 </figcaption>
               </figure>
             ))}
-            <p className="hm-deck-cap rv" style={d(1.3)}>
+            <p className="hm-deck-cap rv" style={revealDelay(1.3)}>
               {t("caption")}
             </p>
           </div>
           <div className="hm-cs">
             {caseStudyScope.map((row, i) => (
-              <div key={row.specialty} className="rv" style={d(0.3 + 0.07 * i)}>
+              <div key={row.specialty} className="rv" style={revealDelay(0.3 + 0.07 * i)}>
                 <b>{specialtyName(row.specialty)[locale]}</b>
                 <span>{row.line[locale]}</span>
               </div>
             ))}
           </div>
           {/* TODO: replace placeholder: link the case study page once Work is designed (Rand's material). */}
-          <MoreLink href="/work" className="hm-more-l rv" style={d(0.35)}>
+          <MoreLink href="/work" className="hm-more-l rv" style={revealDelay(0.35)}>
             {t("more")}
           </MoreLink>
         </div>

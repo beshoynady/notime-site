@@ -10,6 +10,8 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 
 export function Close() {
   const t = useTranslations("home.close");
+  const header = useTranslations("header");
+  const menu = useTranslations("mobileMenu");
   return (
     <section className="hm-sec hm-close bg-ivory" aria-labelledby="close-title">
       <SectionDune shape="swell" ground="ivory" />
@@ -20,11 +22,11 @@ export function Close() {
         <p className="hm-lead">{t("lead")}</p>
         <div className="hm-close-acts">
           <ButtonLink href="/contact" size="lg" className="px-7 font-medium">
-            {t("quote")}
+            {header("quote")}
           </ButtonLink>
           <WhatsAppButton className={buttonClass("outline", "lg", "cursor-pointer bg-transparent px-7 font-medium")}>
             <WhatsAppIcon className="md:hidden" />
-            {t("whatsapp")}
+            {menu("whatsapp")}
           </WhatsAppButton>
         </div>
       </div>

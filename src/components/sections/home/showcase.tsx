@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { SectionDune } from "@/components/ui/dune-edge";
+import { revealDelay } from "@/lib/reveal";
 
 /** The tunnel photos, in board pixels from the prototype: box, depth offset and loop delay. */
 const tunnel = [
@@ -58,6 +59,7 @@ function Viewfinder({ className, timecode }: { className: string; timecode?: boo
 
 export function Showcase() {
   const t = useTranslations("home.showcase");
+  const common = useTranslations("common");
   // The example figures, shared by both dashboards.
   const tileList = (bar: boolean) => (
     <div className="hm-db-tiles">
@@ -77,13 +79,13 @@ export function Showcase() {
   );
 
   return (
-    <section className="hm-sec hm-sh bg-ivory" data-reveal aria-labelledby="showcase-title">
+    <section className="hm-sec hm-sh bg-ivory" data-reveal data-loop aria-labelledby="showcase-title">
       <SectionDune shape="ripple" phone ground="ivory" />
       <div className="hm-sh-head">
-        <h2 id="showcase-title" className="hm-h2 rv" style={{ "--d": "0.08s" } as CSSProperties}>
+        <h2 id="showcase-title" className="hm-h2 rv" style={revealDelay(0.08)}>
           {t("title")}
         </h2>
-        <p className="hm-lead rv" style={{ "--d": "0.2s" } as CSSProperties}>
+        <p className="hm-lead rv" style={revealDelay(0.2)}>
           {t("lead")}
         </p>
       </div>
@@ -123,7 +125,7 @@ export function Showcase() {
                     <div className="hm-db-top">
                       {brand}
                       <span>{t("dashboard")}</span>
-                      <em>{t("example")}</em>
+                      <em>{common("example")}</em>
                     </div>
                     <div className="hm-db-body">
                       <div className="hm-db-side">
@@ -169,7 +171,7 @@ export function Showcase() {
           <div className="hm-dbp-top">
             {brand}
             <span>{t("dashboard")}</span>
-            <em>{t("example")}</em>
+            <em>{common("example")}</em>
           </div>
           {tileList(false)}
           <svg viewBox="0 0 262 92">

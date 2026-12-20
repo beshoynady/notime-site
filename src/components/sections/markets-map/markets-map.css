@@ -82,7 +82,6 @@
 .km-pin.hq::after {
   content: "";
   position: absolute;
-  box-sizing: border-box;
   border-radius: 50%;
   border: 2px solid var(--color-cocoa);
   animation: km-pulse 2.4s ease-out infinite;

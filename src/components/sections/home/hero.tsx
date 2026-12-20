@@ -10,7 +10,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { heroSets } from "@/content/home";
-import { getSpecialty, listSpecialties, specialtyHref } from "@/content/specialties";
+import { listSpecialties, specialtyHref, specialtyName } from "@/content/specialties";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 
@@ -27,7 +27,7 @@ export function Hero() {
   const first = heroSets[0];
 
   return (
-    <section className="hm-hero" aria-labelledby="hero-title">
+    <section className="hm-hero" data-loop aria-labelledby="hero-title">
       <div className="hm-field" aria-hidden="true" />
 
       <div className="hm-hero-text">
@@ -48,10 +48,10 @@ export function Hero() {
       </div>
 
       {/* Desktop: the collage. */}
-      <div className="hm-collage hm-hero-out" aria-hidden="true">
+      <div className="hm-collage" aria-hidden="true">
         <div className="hm-names">
           {heroSets.map((set, i) => {
-            const name = getSpecialty(set.slug)!.name[locale];
+            const name = specialtyName(set.slug)[locale];
             return (
               <div key={set.slug} className="hm-nm">
                 <p className="hm-big">
@@ -75,7 +75,7 @@ export function Hero() {
         {heroSets.map((set, i) => (
           <div key={set.slug} className="hm-set" style={delay(turn(i))}>
             {set.frames.map((frame, j) => {
-              const d = delay(turn(i) + (j === 0 ? 0 : 0.16 * j));
+              const d = delay(turn(i) + 0.16 * j);
               return (
                 <figure
                   key={frame.src}
@@ -83,7 +83,7 @@ export function Hero() {
                   style={{ ...d, ...(j > 0 && { top: `calc(${smallTops[j - 1]} * var(--u))` }) }}
                 >
                   <div className="hm-ph" style={{ ...d, "--x": drift[j] } as CSSProperties}>
-                    <Image src={frame.src} alt="" fill sizes={j === 0 ? "420px" : "212px"} loading={i === 0 ? "eager" : "lazy"} className="object-cover" />
+                    <Image src={frame.src} alt="" fill sizes={j === 0 ? "420px" : "212px"} className="object-cover" />
                   </div>
                   <figcaption style={d}>{frame.caption[locale]}</figcaption>
                 </figure>
@@ -100,7 +100,7 @@ export function Hero() {
               <span className="bar">
                 <i style={delay(turn(i))} />
               </span>
-              {getSpecialty(set.slug)!.name[locale]}
+              {specialtyName(set.slug)[locale]}
             </Link>
           ))}
         </nav>
@@ -109,10 +109,10 @@ export function Hero() {
       {/* Phones: one photo, three thumbnails, the tabs. */}
       <figure className="hm-phone-photo">
         <div className="hm-phone-zoom">
-          <Image src={first.frames[0].src} alt="" fill sizes="100vw" loading="eager" className="object-cover" />
+          <Image src={first.frames[0].src} alt="" fill sizes="100vw" className="object-cover" />
         </div>
         <div className="hm-phone-name" aria-hidden="true">
-          <b>{getSpecialty(first.slug)!.name[locale]}</b>
+          <b>{specialtyName(first.slug)[locale]}</b>
           <span>{t("explore")}</span>
         </div>
         <figcaption>{first.frames[0].caption[locale]}</figcaption>

@@ -22,7 +22,9 @@ Branch `build/foundation`, commits `8d90367` to the commit that adds this report
 - The phone film is a dark picture block with the still only (no video on phones); this is the board's look, read as an image, not a section ground (D201).
 - "See the full project" goes to `/work` with a TODO until the case study page exists.
 - Motion (the library) is not used on Home: every hover is a plain CSS transition.
-- Eager images: the first hero set and the phone hero photo. Everything else is lazy; the LCP is the hero text.
+- Hero images are lazy too: the desktop collage is hidden on phones and the phone photo on desktop, so eager would download the hidden copy. Both are in view at load, so they still load at once; the LCP is the hero text.
+- Videos fetch their poster and source only when near; hover reels fetch metadata only until first hovered.
+- The endless CSS loops (hero, showcase, map) pause while their section is off screen (`data-loop`).
 
 ## Differences from the prototype, and why
 
@@ -32,9 +34,14 @@ Branch `build/foundation`, commits `8d90367` to the commit that adds this report
 
 ## Not done yet (carry into the next session)
 
-- The `simplify` review pass (four agents) was cut off by the usage limit; finish it and apply the fixes.
 - The fresh-subagent design and accessibility review, and the keyboard and reduced-motion pass (plan §9).
 - Check 1024 and 1280 widths (plan risk 1, OQ 32).
+
+## Simplify pass
+
+Applied: one `revealDelay` helper, `specialtyName` beside `getSpecialty`, shared message keys reused, the `--ease-out` token, one `--edge`, the derived arc order, the phone rails grouped, dead CSS removed, the lighter video loading and the off-screen pause above. Phones are pixel-identical before and after; desktop changes only where photos were still loading.
+
+Deferred, each a wider refactor with visual risk: Home sections on `SectionShell` (its wrapper div breaks the Home grids), a `SectionHeading` component, `Tag` for the step and "Example" pills, one `--dir` variable in place of the `:lang(en)` direction overrides, one arrow-nudge utility, reveal zoom on `scale` so hover rules aren't repeated, `SectionDune` on `--u`, one global reduced-motion rule, and a server-rendered markets map (do this one when About reuses it).
 
 ## Open questions (added to docs/OPEN_QUESTIONS.md)
 

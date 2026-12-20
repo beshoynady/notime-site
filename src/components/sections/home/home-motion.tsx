@@ -4,6 +4,7 @@
  * Everything on Home that scroll drives, in one place (GSAP + ScrollTrigger; desktop only, and
  * nothing under reduced motion, which keeps the final state):
  * - sections marked `data-reveal` get `.is-in` once they are well in view (CSS plays the reveal);
+ * - sections marked `data-loop` get `.is-off` while off screen, which pauses their CSS loops;
  * - the hero collage grows, blurs and fades as the hero scrolls away;
  * - the contour lines drift up behind the page;
  * - elements marked `data-rise="N"` rise in, scrubbed, from N% into their entry;
@@ -29,7 +30,13 @@ export function HomeMotion({ children }: { children: ReactNode }) {
           ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => section.classList.add("is-in") });
         });
 
-        gsap.to(".hm-hero-out", {
+        // Sections with endless CSS loops run them only while on screen (see home.css).
+        gsap.utils.toArray<HTMLElement>("[data-loop]").forEach((section) => {
+          const pause = (st: ScrollTrigger) => section.classList.toggle("is-off", !st.isActive);
+          ScrollTrigger.create({ trigger: section, start: "top bottom", end: "bottom top", onToggle: pause, onRefresh: pause });
+        });
+
+        gsap.to(".hm-collage", {
           scale: 1.45,
           y: 60,
           opacity: 0,

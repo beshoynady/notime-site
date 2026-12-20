@@ -9,6 +9,8 @@
   container-type: inline-size;
   --u: min(1px, 100cqw / 1440);
   --t: clamp(0.86px, 100cqw / 1440, 1px);
+  /* The board's text edge in full-width sections (hero, film): 96px on the board, centred above 1440. */
+  --edge: max(calc(96 * var(--u)), calc((100cqw - 1344px) / 2 + 48px));
 }
 
 /* The 1440 board inside a full-width section. */
@@ -170,7 +172,6 @@
   top: 4px;
   width: 16px;
   height: 16px;
-  box-sizing: border-box;
   border-radius: 50%;
   background: var(--color-champagne);
   border: 2px solid var(--color-espresso);
@@ -276,7 +277,9 @@
   font-weight: 600;
   color: var(--color-cocoa);
 }
-.hm-deck {
+/* The phone rails (case study posts and reels) scroll sideways with snap. */
+.hm-deck,
+.hm-reels-row {
   display: flex;
   gap: 12px;
   overflow-x: auto;
@@ -339,16 +342,6 @@
 }
 
 /* ---------- reels ---------- */
-.hm-reels-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  margin: 26px -24px 0;
-  padding: 0 24px 8px;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 24px;
-  scrollbar-width: none;
-}
 .hm-reel {
   flex: 0 0 208px;
   margin: 0;
@@ -477,7 +470,6 @@
 
   .hm-sec {
     padding: 0;
-    box-sizing: border-box;
     height: calc(900 * var(--u));
   }
   .hm-lab {
@@ -571,9 +563,6 @@
   }
   .hm-one-side .hm-lead {
     max-width: calc(440 * var(--u));
-  }
-  .hm-one-quote {
-    margin: 0;
   }
   .hm-cards {
     position: relative;
@@ -764,8 +753,7 @@
     gap: 18px;
     margin: 0;
   }
-  .hm-bt,
-  .hm-bt-big {
+  .hm-bt {
     grid-column: auto;
     border-radius: 18px;
     overflow: hidden;
@@ -774,8 +762,7 @@
   .hm-bt-big {
     grid-row: span 2;
   }
-  .hm-bt .hm-bt-img,
-  .hm-bt-big .hm-bt-img {
+  .hm-bt .hm-bt-img {
     position: absolute;
     inset: 0;
     height: auto;
@@ -1012,7 +999,7 @@
     margin: 0;
     padding: 0;
     bottom: calc(120 * var(--u));
-    inset-inline-start: max(calc(96 * var(--u)), calc((100% - 1440px) / 2 + 96px));
+    inset-inline-start: var(--edge);
     max-width: calc(640 * var(--u));
   }
   .hm-film .hm-h2 {
@@ -1071,6 +1058,10 @@
   }
 
   /* ---------- the reveal: once a section is in view (GSAP adds .is-in) ---------- */
+  /* Endless loops pause while their section is off screen (HomeMotion sets .is-off). */
+  .home[data-motion] [data-loop].is-off * {
+    animation-play-state: paused;
+  }
   .home[data-motion] [data-reveal] .rv {
     opacity: 0;
     transform: translateY(34px);

@@ -3,11 +3,10 @@
  * 360° services) and a link to About. It rises over the hero on its dune edge.
  */
 import { useTranslations } from "next-intl";
-import type { CSSProperties } from "react";
 import { SectionDune } from "@/components/ui/dune-edge";
 import { MoreLink } from "@/components/ui/more-link";
+import { revealDelay } from "@/lib/reveal";
 
-const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 export function About() {
   const t = useTranslations("home.about");
@@ -17,28 +16,28 @@ export function About() {
       <div className="hm-about-in">
         <div>
           <p className="hm-lab rv">{t("label")}</p>
-          <h2 id="about-title" className="hm-h2 rv" style={d(0.08)}>
+          <h2 id="about-title" className="hm-h2 rv" style={revealDelay(0.08)}>
             {t("statement")}
           </h2>
         </div>
         <div>
-          <p className="hm-lead hm-lead-1 rv" style={d(0.2)}>
+          <p className="hm-lead hm-lead-1 rv" style={revealDelay(0.2)}>
             {t("lead")}
           </p>
-          <p className="hm-lead rv" style={d(0.2)}>
+          <p className="hm-lead rv" style={revealDelay(0.2)}>
             {t("body")}
           </p>
           <div className="hm-stats">
-            <div className="hm-stat rv" style={d(0.32)}>
+            <div className="hm-stat rv" style={revealDelay(0.32)}>
               <b className="lat">{t("marketsValue")}</b>
               <span>{t("markets")}</span>
             </div>
-            <div className="hm-stat rv" style={d(0.42)}>
+            <div className="hm-stat rv" style={revealDelay(0.42)}>
               <b className="lat">{t("servicesValue")}</b>
               <span>{t("services")}</span>
             </div>
           </div>
-          <MoreLink href="/about" className="hm-more-l rv" style={d(0.52)}>
+          <MoreLink href="/about" className="hm-more-l rv" style={revealDelay(0.52)}>
             {t("more")}
           </MoreLink>
         </div>

@@ -35,7 +35,7 @@ export function MarketsMap({ className }: { className?: string }) {
         <svg viewBox="0 0 760 460">
           {listMarkets().map(
             (m) =>
-              m.arc && <path key={m.slug} pathLength={100} style={{ "--i": m.arc.order } as CSSProperties} d={`M${hq.x},${hq.y} Q${m.arc.cx},${m.arc.cy} ${m.x},${m.y}`} />,
+              m.arc && <path key={m.slug} pathLength={100} style={{ "--i": m.order - 1 } as CSSProperties} d={`M${hq.x},${hq.y} Q${m.arc.cx},${m.arc.cy} ${m.x},${m.y}`} />,
           )}
         </svg>
         {listMarkets().map((m) => (

@@ -283,9 +283,6 @@
 @keyframes hm-rec {
   50% { opacity: 0.15; }
 }
-.hm-tc {
-  display: none;
-}
 .hm-shd {
   display: none;
 }
@@ -407,13 +404,10 @@
     to { transform: translate3d(0, 10px, 24px); }
   }
   .hm-sh-vf {
-    position: absolute;
-    z-index: 4;
     left: calc(64 * var(--u));
     right: calc(64 * var(--u));
     top: calc(296 * var(--u));
     bottom: calc(150 * var(--u));
-    pointer-events: none;
   }
   .hm-sh-vf i {
     width: 34px;
@@ -430,7 +424,6 @@
     height: 8px;
   }
   .hm-tc {
-    display: block;
     position: absolute;
     bottom: 14px;
     right: 50px;

@@ -14,19 +14,19 @@ export interface Market {
   /** Pin drop order (Dubai first). */
   order: number;
   /** The arc's control point, from Dubai to this market. Dubai has none. */
-  arc?: { cx: number; cy: number; order: number };
+  arc?: { cx: number; cy: number };
   hq?: boolean;
 }
 
 const markets: Market[] = [
-  { slug: "egypt", name: { en: "Egypt", ar: "مصر" }, x: 80, y: 175, order: 1, arc: { cx: 335, cy: 85, order: 0 } },
-  { slug: "saudi-arabia", name: { en: "Saudi Arabia", ar: "السعودية" }, x: 320, y: 265, order: 2, arc: { cx: 455, cy: 158, order: 1 } },
-  { slug: "kuwait", name: { en: "Kuwait", ar: "الكويت" }, x: 350, y: 70, order: 3, arc: { cx: 470, cy: -20, order: 2 } },
-  { slug: "qatar", name: { en: "Qatar", ar: "قطر" }, x: 470, y: 168, order: 4, arc: { cx: 530, cy: 78, order: 3 } },
+  { slug: "egypt", name: { en: "Egypt", ar: "مصر" }, x: 80, y: 175, order: 1, arc: { cx: 335, cy: 85 } },
+  { slug: "saudi-arabia", name: { en: "Saudi Arabia", ar: "السعودية" }, x: 320, y: 265, order: 2, arc: { cx: 455, cy: 158 } },
+  { slug: "kuwait", name: { en: "Kuwait", ar: "الكويت" }, x: 350, y: 70, order: 3, arc: { cx: 470, cy: -20 } },
+  { slug: "qatar", name: { en: "Qatar", ar: "قطر" }, x: 470, y: 168, order: 4, arc: { cx: 530, cy: 78 } },
   { slug: "uae", name: { en: "Dubai, UAE", ar: "دبي، الإمارات" }, x: 590, y: 248, order: 0, hq: true },
-  { slug: "oman", name: { en: "Oman", ar: "عُمان" }, x: 655, y: 340, order: 6, arc: { cx: 622.5, cy: 158, order: 5 } },
-  { slug: "bahrain", name: { en: "Bahrain", ar: "البحرين" }, x: 400, y: 124, order: 7, arc: { cx: 495, cy: 34, order: 6 } },
-  { slug: "syria", name: { en: "Syria", ar: "سوريا" }, x: 196, y: 40, order: 8, arc: { cx: 393, cy: -50, order: 7 } },
+  { slug: "oman", name: { en: "Oman", ar: "عُمان" }, x: 655, y: 340, order: 6, arc: { cx: 622.5, cy: 158 } },
+  { slug: "bahrain", name: { en: "Bahrain", ar: "البحرين" }, x: 400, y: 124, order: 7, arc: { cx: 495, cy: 34 } },
+  { slug: "syria", name: { en: "Syria", ar: "سوريا" }, x: 196, y: 40, order: 8, arc: { cx: 393, cy: -50 } },
 ];
 
 /** All eight markets, Dubai included. */

@@ -6,7 +6,7 @@
  * Photos: the hero frames are stock (temporary, docs/content/temporary-images.md). Projects, the
  * case study and the reels use only NO TIME's own photos and videos (D106).
  */
-import { getSpecialty, type SpecialtySlug } from "./specialties";
+import type { SpecialtySlug } from "./specialties";
 import type { Localized } from "./types";
 
 /** Shorthand for a localized string. */
@@ -232,8 +232,3 @@ export const reels: Reel[] = [
     line: l("Daily reels from their stand at an energy exhibition", "ريلز يومية من جناحهم في معرض الطاقة"),
   },
 ];
-
-/** The specialty's display name, for tags that name one. */
-export function specialtyName(slug: SpecialtySlug): Localized<string> {
-  return getSpecialty(slug)!.name;
-}

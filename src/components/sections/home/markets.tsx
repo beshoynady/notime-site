@@ -9,7 +9,7 @@ import { MarketsMap } from "@/components/sections/markets-map/markets-map";
 export function Markets() {
   const t = useTranslations("home.markets");
   return (
-    <section className="hm-sec hm-km bg-champagne" aria-labelledby="markets-title">
+    <section className="hm-sec hm-km bg-champagne" data-loop aria-labelledby="markets-title">
       <SectionDune shape="drift" ground="champagne" />
       <div className="hm-km-in">
         <div>

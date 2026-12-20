@@ -7,8 +7,10 @@ import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { SectionDune } from "@/components/ui/dune-edge";
-import { journey, specialtyName } from "@/content/home";
+import { journey } from "@/content/home";
+import { specialtyName } from "@/content/specialties";
 import type { Locale } from "@/lib/locale";
+import { revealDelay } from "@/lib/reveal";
 
 export function Journey() {
   const t = useTranslations("home.journey");
@@ -24,14 +26,14 @@ export function Journey() {
       <SectionDune shape="ripple" ground="champagne" phone />
       <div className="hm-board">
         <div className="hm-jr-head">
-          <h2 id="journey-title" className="hm-h2 rv" style={{ "--d": "0.08s" } as CSSProperties}>
+          <h2 id="journey-title" className="hm-h2 rv" style={revealDelay(0.08)}>
             {t("title")}
           </h2>
           <div className="hm-jr-side">
-            <p className="hm-lead rv" style={{ "--d": "0.2s" } as CSSProperties}>
+            <p className="hm-lead rv" style={revealDelay(0.2)}>
               {t("lead")}
             </p>
-            <div className="hm-acts rv hidden md:block" style={{ "--d": "0.35s" } as CSSProperties}>
+            <div className="hm-acts rv hidden md:block" style={revealDelay(0.35)}>
               {quote("px-6 hover:bg-cocoa")}
             </div>
           </div>
@@ -41,7 +43,7 @@ export function Journey() {
         </svg>
         <ol className="hm-steps">
           {journey.map((step, i) => (
-            <li key={i} className="hm-step rv" style={{ "--n": i, "--d": `${(0.85 + 0.32 * i).toFixed(2)}s` } as CSSProperties}>
+            <li key={i} className="hm-step rv" style={{ ...revealDelay(0.85 + 0.32 * i), "--n": i } as CSSProperties}>
               <small className="lat">{String(i + 1).padStart(2, "0")}</small>
               <h3>{step.title[locale]}</h3>
               <p>{step.text[locale]}</p>
