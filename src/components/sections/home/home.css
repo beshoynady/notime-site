@@ -15,10 +15,8 @@
   --g: calc(var(--t) - var(--u));
   /* The board's text edge in full-width sections (hero, film): 96px on the board, centred above 1440. */
   --edge: max(calc(96 * var(--u)), calc((100cqw - 1344px) / 2 + 48px));
-}
-/* Phones and tablets (below 1024px) use the 390 board. Its 24px gutter widens on tablets so the
-   content stands in a centred 640px column; full-bleed rails and pictures still reach the edges. */
-.home {
+  /* Phones and tablets (below 1024px) use the 390 board. Its 24px gutter widens on tablets so the
+     content stands in a centred 640px column; full-bleed rails and pictures still reach the edges. */
   --pad: 24px;
 }
 @media (max-width: 1023.98px) {
@@ -48,7 +46,7 @@
 /* ---------- shared type (phones) ---------- */
 .hm-sec {
   position: relative;
-  padding: 72px var(--pad, 24px) 88px;
+  padding: 72px var(--pad) 88px;
   scroll-margin-top: 68px;
 }
 .hm-lab {
@@ -311,10 +309,10 @@
   display: flex;
   gap: 12px;
   overflow-x: auto;
-  margin: 26px calc(-1 * var(--pad, 24px)) 0;
-  padding: 0 var(--pad, 24px) 8px;
+  margin: 26px calc(-1 * var(--pad)) 0;
+  padding: 0 var(--pad) 8px;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--pad, 24px);
+  scroll-padding-inline: var(--pad);
   scrollbar-width: none;
 }
 .hm-dk {
@@ -405,11 +403,8 @@
 }
 /* On those reels the pause/play button waits out of sight (still focusable) until the reel plays,
    is hovered or gets focus, so the resting card shows the one badge the design has. */
-.hm-vid[data-badge]:not(:has(video[data-playing])) .vid-toggle:not(:focus-visible) {
+.hm-reel:not(:hover) .hm-vid[data-badge] .vid-toggle:not([data-playing], :focus-visible) {
   opacity: 0;
-}
-.hm-reel:hover .vid-toggle {
-  opacity: 1;
 }
 .hm-reel figcaption {
   margin-top: 10px;
@@ -445,15 +440,14 @@
   height: 50%;
   background: linear-gradient(rgb(46 32 23 / 0), var(--color-espresso));
 }
-.hm-film-frame video,
-.hm-film-frame .vid-toggle {
+.hm-film-frame video {
   display: none;
 }
 .hm-film-text {
   position: relative;
   z-index: 2;
   margin-top: -90px;
-  padding-inline: var(--pad, 24px);
+  padding-inline: var(--pad);
 }
 .hm-film-text p {
   margin: 14px 0 0;
@@ -464,7 +458,7 @@
 
 /* ---------- markets ---------- */
 .hm-km {
-  padding: 64px var(--pad, 24px) 24px;
+  padding: 64px var(--pad) 24px;
   overflow: hidden;
 }
 
@@ -474,16 +468,16 @@
   text-align: center;
 }
 .hm-close .hm-h2 {
-  padding-inline: var(--pad, 24px);
+  padding-inline: var(--pad);
   font-size: 32px;
 }
 .hm-close .hm-lead {
-  padding-inline: var(--pad, 24px);
+  padding-inline: var(--pad);
 }
 .hm-close-acts {
   display: grid;
   gap: 10px;
-  margin: 26px var(--pad, 24px) 0;
+  margin: 26px var(--pad) 0;
 }
 
 /* ==================== desktop: the 1440 board ==================== */
@@ -713,7 +707,7 @@
     gap: 48px;
   }
   .hm-jr {
-    height: calc(900 * var(--u) + 900 * var(--g));
+    height: calc(900 * var(--t));
   }
   .hm-jr .hm-h2 {
     font-size: calc(46 * var(--t));
@@ -981,7 +975,8 @@
     gap: calc(60 * var(--u));
   }
   .hm-reels {
-    height: calc(900 * var(--u) + 260 * var(--g));
+    --room: calc(260 * var(--g)); /* extra room for the larger type below 1248px */
+    height: calc(900 * var(--u) + var(--room));
   }
   .hm-reels .hm-h2 {
     max-width: calc(560 * var(--t));
@@ -993,7 +988,7 @@
   .hm-reels-row {
     position: absolute;
     z-index: 2;
-    top: calc(330 * var(--u) + 260 * var(--g));
+    top: calc(330 * var(--u) + var(--room));
     inset-inline: calc(96 * var(--u));
     gap: 28px;
     justify-content: space-between;
@@ -1052,9 +1047,6 @@
   }
   .hm-film-frame video {
     display: block;
-  }
-  .hm-film-frame .vid-toggle {
-    display: grid;
   }
   .hm-film-toggle {
     bottom: calc(120 * var(--u));

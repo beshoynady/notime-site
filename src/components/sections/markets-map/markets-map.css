@@ -94,7 +94,8 @@
   left: 0;
   bottom: calc(12 * var(--m));
   transform-origin: 0 100%;
-  transform: rotateZ(10deg) rotateX(-56deg) translateX(-50%);
+  /* Stands the label upright over its pin; --lx/--ly nudge it where labels would meet. */
+  transform: rotateZ(10deg) rotateX(-56deg) translate(var(--lx, -50%), var(--ly, 0));
   white-space: nowrap;
   padding: calc(var(--label) / 15 * 7 * var(--m)) calc(var(--label) / 15 * 12 * var(--m));
   border-radius: 999px;
@@ -108,10 +109,10 @@
    its neighbours and Bahrain's leans left, clear of Qatar. */
 @media (max-width: 1023.98px) {
   .km-pin[data-market="kuwait"] span {
-    transform: rotateZ(10deg) rotateX(-56deg) translateX(-50%) translateY(-80%);
+    --ly: -80%;
   }
   .km-pin[data-market="bahrain"] span {
-    transform: rotateZ(10deg) rotateX(-56deg) translateX(-65%);
+    --lx: -65%;
   }
 }
 .km-pin.hq span {

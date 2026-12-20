@@ -18,8 +18,6 @@ import { PauseIcon, PlayIcon } from "@/components/ui/icons";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
 
-type Choice = "paused" | "playing" | null;
-
 export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { src: string; poster: string; play?: "auto" | "hover"; toggleClassName?: string }) {
   const t = useTranslations("video");
   const ref = useRef<HTMLVideoElement>(null);
@@ -27,9 +25,8 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
   // A hover-only video fetches just its metadata until it is first hovered (or played).
   const [warm, setWarm] = useState(play === "auto");
   const [playing, setPlaying] = useState(false);
-  // The visitor's own choice from the button, and the effect's sync, for the click handler.
-  const choice = useRef<Choice>(null);
-  const syncRef = useRef<() => void>(() => {});
+  // The visitor's choice from the button: true plays, false pauses, null leaves it to the rules.
+  const choice = useRef<boolean | null>(null);
 
   useEffect(() => {
     const video = ref.current;
@@ -41,11 +38,10 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
 
     /** Plays or pauses to match visibility, hover and the visitor's choice. */
     const sync = () => {
-      const wanted = choice.current === "playing" || (choice.current !== "paused" && (playsInView || hovered));
+      const wanted = choice.current ?? (playsInView || hovered);
       if (visible && wanted) video.play().catch(() => {});
       else video.pause();
     };
-    syncRef.current = sync;
 
     const approach = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -86,9 +82,9 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
 
   /** The button: pauses a playing video, or plays a paused one, and remembers the choice. */
   const toggle = () => {
-    choice.current = playing ? "paused" : "playing";
-    if (!playing) setWarm(true);
-    syncRef.current();
+    choice.current = !playing;
+    if (playing) ref.current?.pause();
+    else ref.current?.play().catch(() => {});
   };
 
   return (
@@ -103,23 +99,19 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
         playsInline
         preload={!near ? "none" : warm ? "auto" : "metadata"}
         aria-hidden="true"
-        // Marks a playing video, so a play badge can step aside and the button shows pause.
-        onPlaying={(e) => {
-          e.currentTarget.dataset.playing = "";
-          setPlaying(true);
-        }}
-        onPause={(e) => {
-          delete e.currentTarget.dataset.playing;
-          setPlaying(false);
-        }}
+        // Marks a playing video (and its button), so a play badge can step aside.
+        data-playing={playing || undefined}
+        onPlaying={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         className="block size-full object-cover"
       />
       <button
         type="button"
         onClick={toggle}
         aria-label={playing ? t("pause") : t("play")}
+        data-playing={playing || undefined}
         className={cn(
-          "vid-toggle absolute z-[3] grid size-9 cursor-pointer place-items-center rounded-full bg-espresso/60 text-ivory ring-1 ring-ivory/35 backdrop-blur-sm transition-[opacity,background-color] duration-300 hover:bg-espresso/85 focus-visible:outline-ivory motion-reduce:transition-none",
+          "vid-toggle absolute z-[3] grid size-9 cursor-pointer place-items-center rounded-full bg-espresso/75 text-ivory ring-1 ring-ivory/35 transition-[opacity,background-color] duration-300 hover:bg-espresso/85 focus-visible:outline-ivory motion-reduce:transition-none",
           toggleClassName,
         )}
       >

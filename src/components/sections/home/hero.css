@@ -8,7 +8,7 @@
 /* ---------- phones (the 390 board) ---------- */
 .hm-hero {
   position: relative;
-  padding: 36px var(--pad, 24px) 28px;
+  padding: 36px var(--pad) 28px;
   background: var(--color-ivory);
 }
 .hm-hero h1 {
@@ -80,9 +80,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  /* A 44px tap height; the text sits where the 10px top margin put it. */
-  min-height: 44px;
-  margin-top: 0;
+  min-height: 44px; /* tap height */
   font-size: 15px;
   font-weight: 500;
   color: var(--color-champagne);
@@ -135,8 +133,8 @@
   display: flex;
   gap: 18px;
   overflow-x: auto;
-  margin: 22px calc(-1 * var(--pad, 24px)) 0;
-  padding: 0 var(--pad, 24px) 6px;
+  margin: 22px calc(-1 * var(--pad)) 0;
+  padding: 0 var(--pad) 6px;
   scrollbar-width: none;
 }
 .hm-tabs a {

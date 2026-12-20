@@ -14,7 +14,7 @@ export function Film() {
     <section className="hm-sec hm-film" data-reveal aria-labelledby="film-title">
       <div className="hm-film-frame">
         <Image src="/images/work/showreel.webp" alt="" fill sizes="100vw" className="object-cover" />
-        <InViewVideo src="/video/showreel.webm" poster="/images/work/showreel.webp" toggleClassName="hm-film-toggle" />
+        <InViewVideo src="/video/showreel.webm" poster="/images/work/showreel.webp" toggleClassName="hm-film-toggle max-lg:hidden" />
       </div>
       <div className="hm-film-text">
         <h2 id="film-title" className="hm-h2 rv" style={revealDelay(0.08)}>

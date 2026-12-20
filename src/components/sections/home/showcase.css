@@ -171,7 +171,7 @@
 .hm-shp {
   position: relative;
   height: 380px;
-  margin: 30px calc(-1 * var(--pad, 24px)) 0;
+  margin: 30px calc(-1 * var(--pad)) 0;
   perspective: 1100px;
   overflow: hidden;
 }
@@ -294,10 +294,11 @@
 }
 
 @media (min-width: 1024px) {
-  /* Below 1238px the larger heading needs room: the stage moves down and the section grows (--g). */
+  /* Below 1248px the larger heading needs room: the stage moves down and the section grows (--g). */
   .hm-sh {
     z-index: 2;
-    height: calc(900 * var(--u) + 160 * var(--g));
+    --room: calc(160 * var(--g));
+    height: calc(900 * var(--u) + var(--room));
     padding: 0;
     overflow: hidden;
   }
@@ -325,7 +326,7 @@
   }
   .hm-shd {
     display: block;
-    top: calc(160 * var(--g));
+    top: var(--room);
   }
   .hm-sh-floor {
     position: absolute;
