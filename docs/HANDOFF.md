@@ -2,14 +2,15 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 2 (Home) built, checked against the prototype at 1440 and 390 (AR and EN), and through the plan §9 done checks (design and accessibility reviews, keyboard, reduced motion, 1024 and 1280). Report: `docs/review/phase2-report.md`; screenshots in `docs/review/phase2/`. Phase 1 report: `docs/review/phase1-report.md`.
-- **Last code commit:** `62a1a17` (design review fixes). The docs commit with this file follows it.
-- **Next action:** the owner reviews `docs/review/phase2-report.md` and decides OQ 36 (Home between 768 and 1238px; options A/B/C, A recommended) and OQs 37–41. Apply those decisions to Home, then Phase 3 (About) starts. Don't start About before that.
+- **Step:** Phase 2 (Home) built, checked against the prototype at 1440 and 390 (AR and EN), through the plan §9 done checks, and updated with the lead's answers to OQ 34–41 (D223–D230: desktop from 1024, phone layout below, the AA and pause fixes). Report: `docs/review/phase2-report.md`; screenshots in `docs/review/phase2/`. Phase 1 report: `docs/review/phase1-report.md`.
+- **Last code commit:** `403557b` (bottom bar label reaches the client). The docs commit with this file follows it.
+- **Next action:** the owner reviews the updated `docs/review/phase2-report.md` (section "Fixes from the lead's answers") and the screenshots at 1440, 1024, 768 and 390. After the OK, Phase 3 (About) starts, beginning with the markets-map server-component refactor. Don't start About before that.
 
 ## Phase 2 notes
 
 - Home sections: `src/components/sections/home/` (one component per section, CSS in `home.css`, `hero.css`, `showcase.css`). `HomeMotion` owns every ScrollTrigger on the page.
-- Desktop sizes use board pixels: `calc(N * var(--u))` for geometry and `calc(N * var(--t))` for type, set on `.home`. Phones use the 390 board's px values.
+- Desktop (from 1024px, D225) sizes use board pixels: `calc(N * var(--u))` for geometry and `calc(N * var(--t))` for type, set on `.home`. `--g` (= `--t` − `--u`, 0 from 1248px) is the extra room the larger type needs at 1024–1248. Phones and tablets use the 390 board's px values, with `--pad` as the gutter (24px, widening to a centred 640px column on tablets).
+- Looping videos use `InViewVideo` (it has its own pause/play button, D228); sideways phone rails use `ScrollRail`.
 - The markets map (`src/components/sections/markets-map/`) is ready for About to reuse.
 - Review screenshots: start the dev server, emulate reduced motion, scroll the page once so lazy images load, hide the Next dev indicator (`nextjs-portal`), then take the full-page shot.
 - `SectionDune` takes `over` to lift its desktop dune above a raised section before it (the journey over the showcase).
