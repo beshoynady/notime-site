@@ -38,10 +38,10 @@ export function Hero() {
         </h1>
         <p className="hm-hero-lead">{t("lead")}</p>
         <div className="hm-hero-acts">
-          <ButtonLink href="/contact" className="max-md:min-h-[52px] max-md:px-3">
+          <ButtonLink href="/contact" className="max-lg:min-h-[52px] max-lg:px-3">
             {t("start")}
           </ButtonLink>
-          <ButtonLink href="/work" variant="outline" className="max-md:min-h-[52px] max-md:px-3">
+          <ButtonLink href="/work" variant="outline" className="max-lg:min-h-[52px] max-lg:px-3">
             {t("work")}
           </ButtonLink>
         </div>

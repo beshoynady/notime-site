@@ -28,7 +28,7 @@ export function Specialties() {
             {t("lead")}
           </p>
           {/* Desktop puts the quote button here; phones get it under the list. */}
-          <ButtonLink href="/contact" size="lg" className="rv hidden px-7 font-medium md:inline-flex" style={revealDelay(0.35)}>
+          <ButtonLink href="/contact" size="lg" className="rv hidden px-7 font-medium lg:inline-flex" style={revealDelay(0.35)}>
             {header("quote")}
           </ButtonLink>
         </div>
@@ -37,7 +37,7 @@ export function Specialties() {
         {listSpecialties().map((sp, i) => (
           <Link key={sp.slug} href={specialtyHref(sp.slug)} className="hm-oc" style={revealDelay(0.25 + 0.09 * i)}>
             <span className="hm-oc-img">
-              <Image src={sp.menuImage} alt="" fill sizes="(min-width: 768px) 420px, 92px" className="object-cover" />
+              <Image src={sp.menuImage} alt="" fill sizes="(min-width: 1024px) 420px, 92px" className="object-cover" />
             </span>
             <div className="hm-oc-tx">
               <h3>{sp.name[locale]}</h3>
@@ -50,7 +50,7 @@ export function Specialties() {
           </Link>
         ))}
       </div>
-      <ButtonLink href="/contact" size="lg" className="hm-one-quote w-full font-medium md:hidden">
+      <ButtonLink href="/contact" size="lg" className="hm-one-quote w-full font-medium lg:hidden">
         {header("quote")}
       </ButtonLink>
     </section>

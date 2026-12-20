@@ -171,7 +171,7 @@
 .hm-shp {
   position: relative;
   height: 380px;
-  margin: 30px -24px 0;
+  margin: 30px calc(-1 * var(--pad, 24px)) 0;
   perspective: 1100px;
   overflow: hidden;
 }
@@ -293,10 +293,11 @@
   position: absolute;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
+  /* Below 1238px the larger heading needs room: the stage moves down and the section grows (--g). */
   .hm-sh {
     z-index: 2;
-    height: calc(900 * var(--u));
+    height: calc(900 * var(--u) + 160 * var(--g));
     padding: 0;
     overflow: hidden;
   }
@@ -312,16 +313,19 @@
   }
   .hm-sh .hm-h2 {
     font-size: calc(44 * var(--t));
-    max-width: calc(620 * var(--u));
+    /* The heading keeps its width and the lead gives way, so "in-house" never breaks at 1024. */
+    flex: none;
+    max-width: calc(620 * var(--t));
   }
   .hm-sh .hm-lead {
-    max-width: calc(430 * var(--u));
+    max-width: calc(430 * var(--t));
   }
   .hm-shp {
     display: none;
   }
   .hm-shd {
     display: block;
+    top: calc(160 * var(--g));
   }
   .hm-sh-floor {
     position: absolute;

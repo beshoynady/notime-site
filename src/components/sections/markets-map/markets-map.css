@@ -11,10 +11,10 @@
   --label: 23;
   position: relative;
   height: 300px;
-  margin: 6px -24px 0;
+  margin: 6px calc(-1 * var(--pad, 24px)) 0;
   perspective: 1300px;
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .km-map {
     --m: calc(0.9 * var(--u, 1px));
     --label: 15;

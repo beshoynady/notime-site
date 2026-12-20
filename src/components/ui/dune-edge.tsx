@@ -38,8 +38,8 @@ export function SectionDune({ shape, ground, phone = false, over = false }: { sh
   const fill = ground === "ivory" ? "text-ivory" : "text-champagne";
   return (
     <>
-      <DuneEdge shape={shape} className={cn(over ? "z-[3]" : "z-[1]", "hidden md:-top-[min(119px,8.264vw)] md:block md:h-[min(120px,8.333vw)]", fill)} />
-      {phone && <DuneEdge shape="crest" className={cn("-top-[33px] z-[1] h-[34px] md:hidden", fill)} />}
+      <DuneEdge shape={shape} className={cn(over ? "z-[3]" : "z-[1]", "hidden lg:-top-[min(119px,8.264vw)] lg:block lg:h-[min(120px,8.333vw)]", fill)} />
+      {phone && <DuneEdge shape="crest" className={cn("-top-[33px] z-[1] h-[34px] lg:hidden", fill)} />}
     </>
   );
 }

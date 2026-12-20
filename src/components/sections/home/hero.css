@@ -8,7 +8,7 @@
 /* ---------- phones (the 390 board) ---------- */
 .hm-hero {
   position: relative;
-  padding: 36px 24px 28px;
+  padding: 36px var(--pad, 24px) 28px;
   background: var(--color-ivory);
 }
 .hm-hero h1 {
@@ -117,8 +117,8 @@
   display: flex;
   gap: 18px;
   overflow-x: auto;
-  margin: 22px -24px 0;
-  padding: 0 24px 6px;
+  margin: 22px calc(-1 * var(--pad, 24px)) 0;
+  padding: 0 var(--pad, 24px) 6px;
   scrollbar-width: none;
 }
 .hm-tabs a {
@@ -162,7 +162,7 @@
   position: absolute;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hm-hero {
     /* 900px on the board, less the 80px header above it. */
     height: calc(820 * var(--u));

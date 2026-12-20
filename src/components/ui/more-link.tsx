@@ -11,7 +11,7 @@ export function MoreLink({ className, children, ...rest }: ComponentProps<typeof
   return (
     <Link
       className={cn(
-        "group inline-flex min-h-11 items-center gap-2.5 border-b border-espresso/35 text-base font-medium md:gap-2 md:border-current md:text-[15px]",
+        "group inline-flex min-h-11 items-center gap-2.5 border-b border-espresso/35 text-base font-medium lg:gap-2 lg:border-current lg:text-[15px]",
         className,
       )}
       {...rest}

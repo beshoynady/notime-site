@@ -33,7 +33,7 @@ export function Journey() {
             <p className="hm-lead rv" style={revealDelay(0.2)}>
               {t("lead")}
             </p>
-            <div className="hm-acts rv hidden md:block" style={revealDelay(0.35)}>
+            <div className="hm-acts rv hidden lg:block" style={revealDelay(0.35)}>
               {quote("px-6 hover:bg-cocoa")}
             </div>
           </div>
@@ -51,7 +51,7 @@ export function Journey() {
             </li>
           ))}
         </ol>
-        {quote("min-h-[52px] w-full text-base md:hidden")}
+        {quote("min-h-[52px] w-full text-base lg:hidden")}
       </div>
     </section>
   );

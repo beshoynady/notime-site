@@ -23,7 +23,7 @@ export function HomeMotion({ children }: { children: ReactNode }) {
       if (!el || prefersReducedMotion()) return;
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 768px)", () => {
+      mm.add("(min-width: 1024px)", () => {
         el.dataset.motion = "";
 
         // A section also reveals when keyboard focus reaches it first, so focus never lands on hidden content.

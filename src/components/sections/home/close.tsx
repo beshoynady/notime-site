@@ -25,7 +25,7 @@ export function Close() {
             {header("quote")}
           </ButtonLink>
           <WhatsAppButton className={buttonClass("outline", "lg", "cursor-pointer bg-transparent px-7 font-medium")}>
-            <WhatsAppIcon className="md:hidden" />
+            <WhatsAppIcon className="lg:hidden" />
             {menu("whatsapp")}
           </WhatsAppButton>
         </div>
