@@ -980,5 +980,10 @@
       "title": "Set the date. We’ll plan every second of it.",
       "lead": "Tell us your date and your idea, and we’ll come back with a clear plan and a quote."
     }
+  },
+  "specialtyPage": {
+    "crumbsLabel": "Breadcrumb",
+    "services": "Services",
+    "replay": "Play the scene again"
   }
 }

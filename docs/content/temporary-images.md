@@ -50,6 +50,15 @@ The rows below are the files the new build uses. The older tables further down d
 | Every other scene layer (Events hall and majlis, Software) | `src: null` | Nothing renders; the scene's code drawing is the visual | Real or graded files can be added later (`scenes/images.ts`) |
 | Home hero, category openings, service sections | none | Code-driven scenes and drawings (`ServiceDrawing`, the decorative patterns) | No |
 
+## Events page, new build (Phase 5, D263–D265)
+
+| Where | File | Source | Temporary? |
+|---|---|---|---|
+| Hero film | `public/video/ai/ev-01-hall.webm`, poster `public/images/ai/ev-01-hall.webp` | Google Flow clip (D202), mood imagery, no tag | **Yes** (Rand's footage of a hall being set) |
+| Conferences frame | `public/video/ai/ev-02-conference.webm`, poster `public/images/ai/ev-02-conference.webp`; inset `work/uae-pro-league/uae-pro-league-2` | Flow clip (mood) · real profile photo | **Yes** for the clip · No |
+| Launches frame | `public/images/ai/ev-03-launch.webp` | Flow still (mood) | **Yes** (a real NO TIME launch) |
+| Exhibitions, galas, hospitality, stage frames | `work/egyptair-pavilion`, `smith-gulf`, `sandoz`, `private-celebrations`, `catering`, `heritage` | Real profile photos, no client named | No |
+
 ## In the data, not rendered yet
 
 These slots exist for later use. Nothing on the site shows them today.

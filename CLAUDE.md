@@ -14,7 +14,7 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
   - Prototype: https://claude.ai/artifact/5uWANdYt5RsqkRvY9Rp6DL
   - Canvas: https://claude.ai/artifact/QdCdYfAkSvRdf6UepLXLYM
 - **Build brief:** [docs/design/build/README.md](docs/design/build/README.md).
-- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D230). Latest ones that shape the build:
+- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D272). Latest ones that shape the build:
   - D201: light grounds only.
   - D213: frontend only.
   - D217: Products hidden.
@@ -22,6 +22,8 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
   - D219: eight markets and the Home map.
   - D243: the About hero's 3D NO TIME logo in the brand file's colours (no copper; replaces D220).
   - D225: Home uses the desktop board from 1024px and the phone layout below it.
+  - D248: the quote brief: inline errors with focus on the first one, and one row list (`quoteRows`) for the preview and the sent message.
+  - D263: one specialty page template; each page is data in `src/content/specialty-pages.ts`, plus any frame or film kind its board needs.
 - **Other docs:**
   - Spec: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
   - Open items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)

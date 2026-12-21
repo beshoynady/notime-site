@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { gsap } from "@/components/motion/gsap";
 import { useSmoothScroll } from "@/components/motion/smooth-scroll";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { hashTargetTop } from "@/lib/hash-target";
 
 /** The wave edges' height in px (the board's 120px edges). */
 const EDGE = 120;
@@ -36,11 +37,11 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const covering = useRef(false);
   const scroll = useSmoothScroll();
 
-  /** Lets the wave leave upward and the page rise in; the scroll starts at the top. */
+  /** Lets the wave leave upward and the page rise in, at the top or at the link's #section. */
   const reveal = useCallback(() => {
     if (!covering.current || !cover.current) return;
     covering.current = false;
-    scroll.scrollTo(0, { immediate: true });
+    scroll.scrollTo(hashTargetTop() ?? 0, { immediate: true });
     gsap
       .timeline({ delay: 0.15 })
       .to(mark.current, { opacity: 0, duration: 0.25 })

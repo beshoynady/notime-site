@@ -2,10 +2,10 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 4 (Contact) is **approved and closed**. The follow-up from `docs/prompts/phase4-fixes.md` is done (2026-12-21): OQ 44 (D254), the test-number note (D255, see "Before the first push"), the `--text-min` / `--error-color` tokens (D256), and the footer email that breaks only before the @ (D257), then `simplify`, all checks and the refreshed shots. The specialty pages are not started here: Events (Phase 5) is being built in parallel in `E:\NO Time\notime-site-events` on `build/events`. Don't touch that folder or branch, and don't merge it.
-- **Last commit:** the commit that updates this file. The last code commit is `7e7878b` (simplify pass on the follow-up). `tsc`, lint, `format:check`, tests (55) and build all ran after it; every locale route is static.
-- **Report:** [docs/review/phase4-report.md](review/phase4-report.md), with a "Follow-up" section. Shots: `docs/review/phase4/`.
-- **Next action:** wait for the lead. Phase 5 runs in the other worktree.
+- **Step:** Phase 5 integration (2026-12-22): Events (`build/events` at `6139f5e`, approved) is merged into `build/foundation` with `--no-ff`, from `docs/prompts/phase5-merge.md`. Contact (Phase 4) was approved at `cd098e8`. The worktree `E:\NO Time\notime-site-events` and the branch `build/events` stay in place until the owner says they can go.
+- **Last commit:** the merge commit. Integration steps follow as small commits.
+- **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`) and [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`).
+- **Next action:** finish the integration steps, then wait for the lead. The other five specialty pages wait for their own prompt.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
@@ -13,6 +13,23 @@
 ## Before the first push
 
 - **The owner's personal test number is in the history (D255).** `201122455010` / +20 112 245 5010 is in `src/config/contact.ts`, `docs/DECISIONS.md` (D253, D255), the Phase 4 report and this file, from commit `61bbe03` on. Before the GitHub repo is created, ask the owner whether to clean it out of the history. Nothing has been rewritten yet.
+
+## Phase 5 notes (Events, the specialty template)
+
+- **Route:** `src/app/[locale]/services/[slug]/page.tsx`. Only built pages prerender (`generateStaticParams`); any other slug is a 404 (D270).
+- **Data:** `src/content/specialty-pages.ts` (+ test). Names and service anchors stay in `specialties.ts`.
+- **Sections:** `src/components/sections/specialty/` (hero, hero-film, way, services-story, frame-visuals, faq, close, specialty-motion, `specialty.css`).
+- **Numerals:** `src/lib/numerals.ts` (+ test). **Messages:** the `specialtyPage` key (breadcrumb label, "Services", the replay button).
+- **Media:** `public/video/ai/ev-0{1,2}-*.webm`, `public/images/ai/ev-0{1,2,3}-*.webp`.
+- **Shared files it changed:** `layout/page-transition.tsx` lands on the link's #section after a page change (D268), with the lookup in `src/lib/hash-target.ts`; `layout/bottom-bar.tsx` sends `?need=<slug>` on a specialty page (D269).
+- **Ports used by that session:** dev on `localhost:3220`, prototype on `127.0.0.1:8820`.
+
+### Adding the next specialty page
+
+1. Add its entry to `pages` in `specialty-pages.ts`, from its prototype file (`marketing.html` and so on), one story per service in the menu's order.
+2. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add a kind to `frame-visuals.tsx` (and a film kind to `hero-film.tsx`) with its CSS in `specialty.css`.
+3. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
+4. The tests check the anchors, the points, the files and the image folders.
 
 ## Phase 4 notes
 
