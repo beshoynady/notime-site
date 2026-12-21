@@ -12,8 +12,26 @@
  */
 import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
+import { syncSvgLoops } from "@/components/motion/loops";
 import { startBoardMotion } from "@/components/motion/section-motion";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { hashTarget } from "@/lib/hash-target";
+
+/**
+ * Rests a frame out of sight or wakes it. CSS and SVG loops follow its `.is-off` (globals.css,
+ * syncSvgLoops). A video does not: the frames are stacked, so it stays "in view" for its own
+ * observer, and the story pauses it here, playing it again only if it was playing.
+ */
+function restFrame(frame: HTMLElement, off: boolean, held: WeakSet<HTMLVideoElement>) {
+  frame.classList.toggle("is-off", off);
+  syncSvgLoops(frame);
+  const video = frame.querySelector("video");
+  if (!video) return;
+  if (off && !video.paused) {
+    video.pause();
+    held.add(video);
+  } else if (!off && held.delete(video)) video.play().catch(() => {});
+}
 
 /**
  * Holds the story and keeps its state in step with the scroll. `line` is the reading line, as a
@@ -25,6 +43,7 @@ function trackStory(story: HTMLElement, line: number, framesCount: boolean): () 
   const frames = Array.from(story.querySelectorAll<HTMLElement>("[data-story-frame]"));
   const at = `top ${line * 100}%`;
   let inView = false;
+  const held = new WeakSet<HTMLVideoElement>();
 
   // One trigger per text (and per frame on phones): active once it has crossed the line.
   const crossed = (els: HTMLElement[]) => els.map((trigger) => ScrollTrigger.create({ trigger, start: at, end: "max", onToggle: update }));
@@ -38,12 +57,19 @@ function trackStory(story: HTMLElement, line: number, framesCount: boolean): () 
     texts.forEach((text, i) => text.classList.toggle("is-on", i === current));
     frames.forEach((frame, i) => {
       frame.classList.toggle("is-past", i < current);
-      // Only the current frame is in sight; the rest rest (globals.css pauses `.is-off` loops).
-      frame.classList.toggle("is-off", !inView || i !== current);
+      // Only the current frame is in sight; the others rest.
+      restFrame(frame, !inView || i !== current, held);
     });
   }
 
   story.dataset.pin = "";
+  // A video its own observer starts behind the current frame goes straight back to rest.
+  const unguard = frames.map((frame) => {
+    const video = frame.querySelector("video");
+    const guard = () => frame.classList.contains("is-off") && restFrame(frame, true, held);
+    video?.addEventListener("playing", guard);
+    return () => video?.removeEventListener("playing", guard);
+  });
   textMarks = crossed(texts);
   if (framesCount) frameMarks = crossed(frames);
   ScrollTrigger.create({
@@ -68,7 +94,11 @@ function trackStory(story: HTMLElement, line: number, framesCount: boolean): () 
   return () => {
     delete story.dataset.pin;
     texts.forEach((text) => text.classList.remove("is-on"));
-    frames.forEach((frame) => frame.classList.remove("is-past", "is-off"));
+    unguard.forEach((stop) => stop());
+    frames.forEach((frame) => {
+      frame.classList.remove("is-past");
+      restFrame(frame, false, held);
+    });
   };
 }
 
@@ -93,8 +123,8 @@ export function SpecialtyMotion({ children }: { children: ReactNode }) {
       mm.add("(max-width: 1023.98px)", () => trackStory(story, 0.62, true));
 
       // Holding the story changes its height, so a page opened at a #service lands there again.
-      const target = location.hash ? el.querySelector(`[id="${CSS.escape(decodeURIComponent(location.hash.slice(1)))}"]`) : null;
-      target?.scrollIntoView();
+      // (Native, as the browser's own landing: Lenis is not ready this early on a fresh load.)
+      hashTarget()?.scrollIntoView();
 
       return () => mm.revert();
     },

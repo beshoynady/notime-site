@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { gsap } from "@/components/motion/gsap";
 import { useSmoothScroll } from "@/components/motion/smooth-scroll";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { hashTargetTop } from "@/lib/hash-target";
 
 /** The wave edges' height in px (the board's 120px edges). */
 const EDGE = 120;
@@ -25,13 +26,6 @@ function internalTarget(e: MouseEvent, current: string): string | null {
   // Same page (a #section link or the page you are on): no cover.
   if (url.pathname === current) return null;
   return url.pathname + url.search + url.hash;
-}
-
-/** Where the page's #section starts (less its scroll margin), or null without one. */
-function hashTargetTop(): number | null {
-  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-  if (!target) return null;
-  return target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
 }
 
 export function PageTransition({ children }: { children: ReactNode }) {

@@ -21,8 +21,8 @@ interface HeroFilmProps {
   replayLabel: string;
 }
 
-/** "idle" before the first play, "running" while the scene plays, "paused" by the visitor, "done" on the last frame. */
-type FilmState = "idle" | "running" | "paused" | "done";
+/** "still" before the first play and on the last frame, "running" while the scene plays, "paused" by the visitor. */
+type FilmState = "still" | "running" | "paused";
 
 export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps) {
   const t = useTranslations("video");
@@ -30,7 +30,7 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
   const clip = useRef<HTMLVideoElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
   const [near, setNear] = useState(false);
-  const [state, setState] = useState<FilmState>("idle");
+  const [state, setState] = useState<FilmState>("still");
   // Each request to play the scene from the top (the first view, every replay) bumps this.
   const [takes, setTakes] = useState(0);
 
@@ -82,20 +82,20 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
     };
   }, []);
 
+  const running = state === "running";
+
   /** Pauses the running scene, or lets a paused one carry on. */
   const togglePause = () => {
-    if (state === "running") clip.current?.pause();
+    if (running) clip.current?.pause();
     else clip.current?.play().catch(() => {});
-    setState(state === "running" ? "paused" : "running");
+    setState(running ? "paused" : "running");
   };
 
   /** The clip has ended on its last frame. The pause button goes, so its focus moves to replay. */
   const ended = () => {
     if (replay.current?.parentElement?.contains(document.activeElement)) replay.current.focus();
-    setState("done");
+    setState("still");
   };
-
-  const moving = state === "running" || state === "paused";
 
   return (
     <div className="sp-film-w sp-in" style={revealDelay(0.18)}>
@@ -108,7 +108,7 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
         </div>
       </div>
       <div className="sp-film-btns">
-        {moving && <PauseButton playing={state === "running"} label={state === "running" ? t("pause") : t("play")} onClick={togglePause} className="static" />}
+        {state !== "still" && <PauseButton playing={running} label={running ? t("pause") : t("play")} onClick={togglePause} className="static" />}
         <button ref={replay} type="button" className="sp-replay" onClick={playScene}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />

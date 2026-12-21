@@ -33,7 +33,7 @@ export type FrameVisual =
   | { kind: "beams"; photo: CaptionedPhoto };
 
 /** One service in the pinned story. */
-export interface ServiceStory {
+interface ServiceStory {
   /** Matches the service's `anchor` in `specialties.ts` (the section id the menus link to). */
   anchor: string;
   promise: Localized<string>;
@@ -44,15 +44,14 @@ export interface ServiceStory {
 }
 
 /**
- * The hero's film. `video`: a clip that plays once when it comes into view and holds its last
- * frame, while the captions take turns over it; the replay button starts it again.
+ * The hero's film: a clip that plays once when it comes into view and holds its last frame, while
+ * the captions take turns over it; the replay button starts it again.
  */
-export interface HeroFilm {
-  kind: "video";
+interface FilmData {
   video: string;
   poster: string;
-  /** Shown one after another; the last one stays. */
-  captions: Localized<string>[];
+  /** Three lines shown one after another (specialty.css times them); the last one stays. */
+  captions: [Localized<string>, Localized<string>, Localized<string>];
 }
 
 export interface SpecialtyPage {
@@ -64,7 +63,7 @@ export interface SpecialtyPage {
     quote: Localized<string>;
     /** The button down to the services ("See the six services"). */
     browse: Localized<string>;
-    film: HeroFilm;
+    film: FilmData;
   };
   way: { title: Localized<string>; steps: { title: Localized<string>; text: Localized<string> }[] };
   services: { title: Localized<string>; lead: Localized<string>; stories: ServiceStory[] };
@@ -95,7 +94,6 @@ const events: SpecialtyPage = {
     quote: l("Get a quote for your event", "اطلبوا عرض سعر لفعاليتكم"),
     browse: l("See the six services", "تصفّحوا الخدمات الست"),
     film: {
-      kind: "video",
       // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.
       video: "/video/ai/ev-01-hall.webm",
       poster: "/images/ai/ev-01-hall.webp",

@@ -9,7 +9,7 @@
 .specialty {
   --pad: 22px;
   --k: 1px;
-  /* 1 in English, −1 in Arabic: the stack of photos tilts and slides the reading way. */
+  /* 1 in English, −1 in Arabic: the photo stack and the light sweep move the reading way. */
   --dir: 1;
   /* The frames' champagne mat, around the picture. */
   --fp: 12px;
@@ -528,9 +528,12 @@
     transform: scale(1.12) translateY(-2%);
   }
 }
+/* The light crosses from 40% before the start edge to 120% (160% of the photo = 400% of its own
+   width), moved by transform so it stays off the main thread; it runs the other way in Arabic. */
 .sp-sweep {
   position: absolute;
-  inset: -20% auto -20% -40%;
+  inset-block: -20%;
+  inset-inline-start: -40%;
   width: 40%;
   background: linear-gradient(100deg, transparent, rgb(245 233 211 / 0.32), transparent);
   transform: skewX(-14deg);
@@ -539,11 +542,11 @@
 }
 @keyframes sp-sweep {
   0% {
-    inset-inline-start: -40%;
+    transform: translateX(0) skewX(-14deg);
   }
   55%,
   100% {
-    inset-inline-start: 120%;
+    transform: translateX(calc(400% * var(--dir))) skewX(-14deg);
   }
 }
 

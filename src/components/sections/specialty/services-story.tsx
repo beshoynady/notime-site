@@ -57,7 +57,7 @@ export function ServicesStory({ specialty, services, locale }: { specialty: Spec
                   </ul>
                   {story.note && <p className="sp-note">{story.note[locale]}</p>}
                 </article>
-                <ServiceFrame visual={story.visual} locale={locale} order={i * 2} />
+                <ServiceFrame visual={story.visual} locale={locale} index={i} />
               </div>
             );
           })}

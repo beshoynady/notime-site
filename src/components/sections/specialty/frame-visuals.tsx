@@ -9,7 +9,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { LoopToggle } from "@/components/ui/loop-toggle";
-import type { CaptionedPhoto, FrameVisual as Visual } from "@/content/specialty-pages";
+import type { CaptionedPhoto, FrameVisual } from "@/content/specialty-pages";
 import type { Locale } from "@/lib/locale";
 
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
@@ -26,7 +26,7 @@ function Captioned({ photo, locale, sizes = FRAME_SIZES, className, style }: { p
 }
 
 /** A looping video, with a real photo pinned to its lower corner. */
-function VideoInset({ visual, locale }: { visual: Extract<Visual, { kind: "video-inset" }>; locale: Locale }) {
+function VideoInset({ visual, locale }: { visual: Extract<FrameVisual, { kind: "video-inset" }>; locale: Locale }) {
   return (
     <div className="sp-v sp-v-inset">
       <InViewVideo src={visual.video} poster={visual.poster} toggleClassName="sp-v-btn" />
@@ -109,7 +109,7 @@ function Beams({ photo, locale }: { photo: CaptionedPhoto; locale: Locale }) {
       <i className="sp-beam" aria-hidden="true" />
       <div className="sp-meter" aria-hidden="true">
         {METER.map((style, i) => (
-          <span key={i} style={style as CSSProperties} />
+          <span key={i} style={style} />
         ))}
       </div>
       <span className="sp-v-tag" aria-hidden="true">
@@ -120,7 +120,7 @@ function Beams({ photo, locale }: { photo: CaptionedPhoto; locale: Locale }) {
 }
 
 /** The frame's picture for its kind. */
-function VisualByKind({ visual, locale }: { visual: Visual; locale: Locale }) {
+function VisualByKind({ visual, locale }: { visual: FrameVisual; locale: Locale }) {
   switch (visual.kind) {
     case "video-inset":
       return <VideoInset visual={visual} locale={locale} />;
@@ -140,12 +140,13 @@ function VisualByKind({ visual, locale }: { visual: Visual; locale: Locale }) {
 /**
  * A service's frame: the champagne mat with its picture. Frames with endless CSS loops are a
  * `data-loop` section of their own, with the pause button in the picture's top end corner; the
- * story pauses the frames that are out of sight.
+ * story pauses the frames that are out of sight. `index` is the service's place: the frame sits
+ * just before its text in the phone order (texts take the odd places, frames the even ones).
  */
-export function ServiceFrame({ visual, locale, order }: { visual: Visual; locale: Locale; order: number }) {
+export function ServiceFrame({ visual, locale, index }: { visual: FrameVisual; locale: Locale; index: number }) {
   const loops = visual.kind !== "video-inset";
   return (
-    <div className="sp-frame" data-story-frame data-loop={loops || undefined} style={{ "--o": order } as CSSProperties}>
+    <div className="sp-frame" data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
       <VisualByKind visual={visual} locale={locale} />
       {loops && <LoopToggle className="sp-v-btn" />}
     </div>
