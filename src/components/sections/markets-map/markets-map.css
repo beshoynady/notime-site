@@ -172,12 +172,6 @@
   color: var(--color-ivory);
 }
 
-/* The pause button (D244) in the map box's bottom corner, on the end side, past the sheet. */
-.km-loop-btn {
-  inset-inline-end: 0;
-  bottom: 0;
-}
-
 /* ---------- motion (never under reduced motion: the map then simply shows, finished) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .km-pin.hq::after {

@@ -38,7 +38,7 @@ export function AboutStory() {
               </figure>
             ))}
           </div>
-          <LoopToggle className="ab-loop-btn" />
+          <LoopToggle className="end-0 bottom-0" />
         </div>
       </div>
       <NextDune ground="ivory" />

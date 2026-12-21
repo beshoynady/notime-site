@@ -9,7 +9,7 @@
  * end side.
  */
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { syncSvgLoops } from "@/components/motion/loops";
 import { PauseButton } from "@/components/ui/pause-button";
 import { cn } from "@/lib/cn";
@@ -19,13 +19,14 @@ export function LoopToggle({ className }: { className?: string }) {
   const [paused, setPaused] = useState(false);
 
   /** Pauses or restarts every loop in the button's section. */
-  const toggle = (button: HTMLButtonElement) => {
-    const section = button.closest<HTMLElement>("[data-loop]");
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
+    const section = e.currentTarget.closest<HTMLElement>("[data-loop]");
     if (!section) return;
-    section.toggleAttribute("data-paused", !paused);
+    const next = !paused;
+    section.toggleAttribute("data-paused", next);
     syncSvgLoops(section);
-    setPaused(!paused);
+    setPaused(next);
   };
 
-  return <PauseButton playing={!paused} label={paused ? t("play") : t("pause")} onClick={(e) => toggle(e.currentTarget)} className={cn("motion-reduce:hidden", className)} />;
+  return <PauseButton playing={!paused} label={paused ? t("play") : t("pause")} onClick={toggle} className={cn("motion-reduce:hidden", className)} />;
 }

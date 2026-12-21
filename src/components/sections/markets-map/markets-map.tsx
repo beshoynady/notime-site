@@ -5,8 +5,8 @@
  * heights, so none overlap and all stay inside the sheet. When the map scrolls into view the land
  * ripples out from Dubai, the arcs draw out one by one and each pin drops, raises its stem and
  * shows its label. Reduced motion shows the finished map. The drawing is decorative (aria-hidden):
- * the section's text names the markets. Its pause button stops the flowing arcs and pulses (D244). Everything renders on the server; MapReveal only starts the
- * motion.
+ * the section's text names the markets. Its pause button stops the flowing arcs and pulses
+ * (D244). Everything renders on the server; MapReveal only starts the motion.
  */
 import "./markets-map.css";
 import { useLocale } from "next-intl";
@@ -70,7 +70,7 @@ export function MarketsMap({ className }: { className?: string }) {
           </div>
         ))}
       </div>
-      <LoopToggle className="km-loop-btn" />
+      <LoopToggle className="km-loop-btn end-0 bottom-0" />
     </MapReveal>
   );
 }

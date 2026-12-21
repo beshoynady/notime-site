@@ -8,49 +8,55 @@
  * is set at once, with no movement.
  */
 import type { FocusEvent, ReactNode } from "react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
+import { gsap } from "@/components/motion/gsap";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 
-/** The ring's loop length in ms (`ab-ring` and `ab-core` in about.css). */
-const LOOP_MS = 54_000;
-/** How long the turn to a focused card takes. */
-const TURN_MS = 700;
+/** The signed time from `from` to `to` on a loop of `length`, the short way round (within ±length/2). */
+function shortestDelta(from: number, to: number, length: number) {
+  const delta = (to - from) % length;
+  if (delta > length / 2) return delta - length;
+  if (delta < -length / 2) return delta + length;
+  return delta;
+}
 
 export function RingStage({ children }: { children: ReactNode }) {
-  const turn = useRef(0);
+  // The loops' playhead while a turn runs; GSAP tweens it.
+  const playhead = useRef({ time: 0 });
+  useEffect(() => () => void gsap.killTweensOf(playhead.current), []);
 
-  /** Brings the focused card to the front. */
+  /** Brings the keyboard-focused card to the front. */
   const faceCard = (e: FocusEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
     const card = target.closest<HTMLElement>(".ab-card");
-    const ring = e.currentTarget.querySelector<HTMLElement>(".ab-ring-r");
-    const core = e.currentTarget.querySelector<HTMLElement>(".ab-core");
-    if (!card || !ring || !core || !target.matches(":focus-visible")) return;
+    if (!card || !target.matches(":focus-visible")) return;
+    const ring = e.currentTarget.querySelector<HTMLElement>(".ab-ring-r")!;
+    const core = e.currentTarget.querySelector<HTMLElement>(".ab-core")!;
     const angle = parseFloat(card.style.getPropertyValue("--a"));
-    const loops = [...ring.getAnimations(), ...core.getAnimations()];
 
-    if (!loops.length) {
+    if (prefersReducedMotion()) {
       ring.style.transform = `rotateY(${-angle}deg)`;
       core.style.transform = `rotateY(${angle}deg)`;
       return;
     }
 
-    // The ring turns rotateY(-360deg × --dir) over the loop, so a card faces front at this point
-    // of it (both loops share one clock).
-    const rtl = getComputedStyle(ring).getPropertyValue("--dir").trim() === "-1";
-    const at = ((rtl ? 360 - angle : angle) / 360) * LOOP_MS;
+    // Both loops share one clock. The ring turns rotateY(-360deg × --dir) over a loop, so the card
+    // faces front at this point of it.
+    const loops = [...ring.getAnimations(), ...core.getAnimations()];
+    const length = Number(loops[0].effect!.getComputedTiming().duration);
+    const rtl = Number(getComputedStyle(ring).getPropertyValue("--dir")) < 0;
+    const at = ((rtl ? 360 - angle : angle) / 360) * length;
     // One loop ahead, so a turn backwards never runs before the loop's start.
-    const from = (Number(loops[0].currentTime) % LOOP_MS) + LOOP_MS;
-    const delta = ((((at - from) % LOOP_MS) + 1.5 * LOOP_MS) % LOOP_MS) - LOOP_MS / 2;
-    const start = performance.now();
+    const from = (Number(loops[0].currentTime) % length) + length;
 
-    cancelAnimationFrame(turn.current);
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / TURN_MS);
-      const eased = 1 - (1 - t) ** 3;
-      loops.forEach((loop) => (loop.currentTime = from + delta * eased));
-      if (t < 1) turn.current = requestAnimationFrame(step);
-    };
-    turn.current = requestAnimationFrame(step);
+    gsap.killTweensOf(playhead.current);
+    playhead.current.time = from;
+    gsap.to(playhead.current, {
+      time: from + shortestDelta(from, at, length),
+      duration: 0.7,
+      ease: "power3.out",
+      onUpdate: () => loops.forEach((loop) => (loop.currentTime = playhead.current.time)),
+    });
   };
 
   return (

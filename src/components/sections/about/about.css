@@ -483,15 +483,11 @@
   display: none;
 }
 
-/* The loops' pause buttons (D244): a quiet corner on the end side of the hero, the fan and the
-   ring, clear of every text, card and photo. */
+/* The hero's and the ring's pause buttons (D244): the bottom corner on the end side, in the
+   gutter, clear of every text and card. (The fan's sits in its own box's corner.) */
 .ab-loop-btn {
   inset-inline-end: var(--pad);
   bottom: 16px;
-}
-.ab-fan .ab-loop-btn {
-  inset-inline-end: 0;
-  bottom: 0;
 }
 .ab-ring .ab-loop-btn {
   bottom: 0;
