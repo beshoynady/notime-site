@@ -208,7 +208,7 @@
   left: 50%;
   width: 240px;
   height: 22px;
-  margin-left: -120px;
+  translate: -50% 0;
   border-radius: 50%;
   background: radial-gradient(rgb(46 32 23 / 0.26), rgb(46 32 23 / 0) 70%);
   filter: blur(2px);
@@ -396,7 +396,8 @@
   inset: 0;
 }
 .ab-cf::after {
-  background: linear-gradient(to top, rgb(245 233 211 / 0.95) 10%, rgb(245 233 211 / 0.15) 60%);
+  /* 0.97 up to a quarter of the card keeps every title at AA over its photo. */
+  background: linear-gradient(to top, rgb(245 233 211 / 0.97) 25%, rgb(245 233 211 / 0.15) 60%);
 }
 /* The back: a dimmed mirror of the front, read through the card. */
 .ab-cb {
@@ -619,6 +620,9 @@
 .ab-close .ab-h2 {
   font-size: 42px;
 }
+:lang(ar) .ab-close .ab-h2 {
+  font-size: 40px;
+}
 .ab-close-acts {
   display: grid;
   justify-content: center;
@@ -725,7 +729,6 @@
     bottom: calc(150 * var(--u));
     width: calc(440 * var(--u));
     height: calc(34 * var(--u));
-    margin-left: calc(-220 * var(--u));
   }
 
   /* story */

@@ -16,11 +16,12 @@ import { LoopToggle } from "@/components/ui/loop-toggle";
 import { NoMark } from "./logo-mark";
 import { RingStage } from "./ring-stage";
 
-/** A card's face: the photo, then the name and its one line. */
+/** A card's face: the photo, then the name and its one line. The front card stands forward in 3D, so
+ * its photo shows wider than the card (about 317px on desktop, 176px on phones): `sizes` asks for that. */
 function Face({ image, name, line }: { image: string; name: string; line: string }) {
   return (
     <>
-      <Image src={image} alt="" fill sizes="(min-width: 1024px) 250px, 150px" className="object-cover" />
+      <Image src={image} alt="" fill sizes="(min-width: 1024px) 320px, 180px" className="object-cover" />
       <span className="ab-card-tx">
         <b>{name}</b>
         <span>{line}</span>

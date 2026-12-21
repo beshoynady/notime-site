@@ -152,7 +152,8 @@ export function SiteHeader() {
                 setMegaOpen((open) => !open);
               }}
               onMouseEnter={() => later(true, 120)}
-              className={cn("flex min-h-11 cursor-pointer items-center gap-1.5", megaOpen && "font-semibold")}
+              // px-1.5: the board's button keeps the browser's default 6px side padding.
+              className={cn("flex min-h-11 cursor-pointer items-center gap-1.5 px-1.5", megaOpen && "font-semibold")}
             >
               {t("nav.services")}
               <ChevronIcon className={cn("transition-transform duration-500 ease-out", megaOpen && "rotate-180")} />
