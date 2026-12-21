@@ -105,5 +105,5 @@ From `docs/prompts/phase4-fixes.md`, commits `8663ef9` to the commit that update
   - The 12px labels inside Home's Example dashboard drawing: raising them would change how they look.
 - **Checks:** `tsc`, lint, `format:check`, tests (55) and `build` are clean, and every locale route is static.
 - **Shots refreshed:** `{en,ar}-1024-step1` and every 390 view, which all show the footer.
-- **D258, tile content at the top:** below 1387px a tile beside a taller one keeps the 4px gap under its title and leaves the extra room at the bottom. This was measured in every tile at 1386, 1300, 1248, 1200, 1100 and 1024, AR and EN. 1440 is pixel-identical with and without the change.
+- **D258, tile content at the top (owner):** a tile beside a taller one keeps the 4px gap under its title and leaves the extra room at the bottom, at every desktop width. It was measured in every tile from 1024 to 1440, AR and EN. At 1440 it changes only the Arabic "Print & Gifts" tile, which the board stretched; the owner approved that change.
 

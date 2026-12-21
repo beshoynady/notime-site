@@ -810,14 +810,14 @@ button.q-row {
     -webkit-line-clamp: 2;
     font-size: max(var(--text-min), calc(13.5 * var(--t)));
   }
+  /* A tile beside a taller one keeps its content at the top, with the usual gap under its title,
+     instead of stretching its rows (D258, owner: at every desktop width). */
+  .q-tile {
+    align-content: start;
+  }
   /* Below a 1387px board (13 / 13.5 of 1440) the --text-min floor makes this line relatively
-     larger, so a tile may grow by a line instead of cutting one 1440 shows whole (D254). The
-     content then sits at the top, so a tile beside a taller one keeps the usual gap under its
-     title instead of stretching its rows (D258). */
+     larger, so a tile may grow by a line instead of cutting one 1440 shows whole (D254). */
   @container (width < 1387px) {
-    .q-tile {
-      align-content: start;
-    }
     .q-tile span {
       -webkit-line-clamp: 3;
     }
