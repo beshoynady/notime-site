@@ -810,6 +810,14 @@ button.q-row {
     -webkit-line-clamp: 2;
     font-size: max(var(--text-min), calc(13.5 * var(--t)));
   }
+  /* Below 1440 the line is relatively bigger (the --text-min floor holds it up to about 1390px,
+     and --t to 1248px), so a tile may grow by a line: nothing is cut there that 1440 doesn't cut
+     too (D254, the D225 rule). The 1440 look stays as the board has it. */
+  @media (max-width: 1439.98px) {
+    .q-tile span {
+      -webkit-line-clamp: 3;
+    }
+  }
   .q-two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
