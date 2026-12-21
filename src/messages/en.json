@@ -608,7 +608,7 @@
       "title": "Six specialties, led by one team.",
       "lead": "Each specialty has its own people, all working from one plan, so your event, campaign, website and print arrive with one identity and one standard.",
       "core": "One team",
-      "hint": "Hover to pause"
+      "hint": "Hover or press pause"
     },
     "process": {
       "title": "Strategy to delivery, with the same team.",
@@ -773,6 +773,10 @@
   "video": {
     "pause": "Pause video",
     "play": "Play video"
+  },
+  "loops": {
+    "pause": "Pause animation",
+    "play": "Play animation"
   },
   "waSheet": {
     "title": "Message us on WhatsApp",

@@ -83,4 +83,4 @@ Items that need an answer from Rand or the user before the related work can be b
 ## Added in the new build, Phase 3 (2026-12-20)
 
 42. ~~**About ring in Arabic: centred or as the AR board?**~~ Closed 2026-12-20: centred in both languages (D239).
-43. **A pause control for the About ring and story fan (WCAG 2.2.2, design change needed).** The ring (54s loop) and the photo fan (10s loop) stop on hover, focus or reduced motion, but touch and keyboard users can't stop them. D228 kept CSS loops on the reduced-motion setting only, but the a11y review rates this Medium. Options: (a) one small pause/play button per section, with the "Hover to pause" hint reworded; (b) stop each loop after a few turns; (c) keep D228 as it is. Needs the owner's OK because (a) adds a visible control.
+43. ~~**A pause control for the About ring and story fan (WCAG 2.2.2).**~~ Closed 2026-12-21: the owner chose one small pause button per section with a loop, also on the map and the hero logo (D244).

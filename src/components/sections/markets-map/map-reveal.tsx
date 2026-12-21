@@ -25,7 +25,7 @@ export function MapReveal({ className, children }: { className?: string; childre
   });
 
   return (
-    <div ref={root} className={cn("km-map", className)} aria-hidden="true">
+    <div ref={root} className={cn("km-map", className)}>
       {children}
     </div>
   );

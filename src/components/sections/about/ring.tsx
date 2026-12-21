@@ -1,7 +1,8 @@
 /**
  * The 3D ring: the six specialties as cards turning slowly round one team (the NO at the centre).
  * Each card leads to its specialty. The ring holds still while hovered or while a card has keyboard
- * focus; each card's back is a dimmed mirror of its front, hidden from screen readers.
+ * focus, and turns a focused card to the front (RingStage); its pause button stops it for good
+ * (D244). Each card's back is a dimmed mirror of its front, hidden from screen readers.
  */
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -11,7 +12,9 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 import { revealStep } from "@/lib/reveal";
 import { NextDune } from "@/components/ui/dune-edge";
+import { LoopToggle } from "@/components/ui/loop-toggle";
 import { NoMark } from "./logo-mark";
+import { RingStage } from "./ring-stage";
 
 /** A card's face: the photo, then the name and its one line. */
 function Face({ image, name, line }: { image: string; name: string; line: string }) {
@@ -39,7 +42,7 @@ export function AboutRing() {
         <p className="ab-lead rv" style={revealStep(1)}>
           {t("lead")}
         </p>
-        <div className="ab-stage">
+        <RingStage>
           <div className="ab-ring-r">
             <ul className="ab-cards">
               {specialties.map((sp, i) => {
@@ -61,8 +64,10 @@ export function AboutRing() {
               <span>{t("core")}</span>
             </div>
           </div>
-        </div>
+        </RingStage>
         <p className="ab-hint">{t("hint")}</p>
+        {/* Outside the stage, so the button's own hover and focus never hold the ring still. */}
+        <LoopToggle className="ab-loop-btn" />
       </div>
       <NextDune ground="ivory" />
     </section>

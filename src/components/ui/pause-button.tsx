@@ -1,0 +1,30 @@
+/**
+ * The small round pause/play button (D228), shared by looping videos and the endless CSS loops
+ * (D244) so there is only one look: 36px, Espresso with a faint ivory ring, a pause or play icon.
+ * The caller places it with `className` (inside a positioned box) and swaps the label.
+ */
+import type { ComponentProps } from "react";
+import { PauseIcon, PlayIcon } from "@/components/ui/icons";
+import { cn } from "@/lib/cn";
+
+type PauseButtonProps = Omit<ComponentProps<"button">, "children" | "type"> & {
+  /** Shows the pause icon while the thing it controls is moving, the play icon while it rests. */
+  playing: boolean;
+  label: string;
+};
+
+export function PauseButton({ playing, label, className, ...rest }: PauseButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className={cn(
+        "vid-toggle absolute z-[3] grid size-9 cursor-pointer place-items-center rounded-full bg-espresso/75 text-ivory ring-1 ring-ivory/35 transition-[opacity,background-color] duration-300 hover:bg-espresso/85 focus-visible:outline-ivory motion-reduce:transition-none",
+        className,
+      )}
+      {...rest}
+    >
+      {playing ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
+    </button>
+  );
+}

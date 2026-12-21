@@ -14,8 +14,8 @@ import { routing } from "@/i18n/routing";
 import { cn } from "@/lib/cn";
 import { localeDir } from "@/lib/locale";
 
-/** The message groups client components read (the chrome and the video toggle); the rest stays on the server. */
-const clientNamespaces = ["nav", "header", "megaMenu", "mobileMenu", "waSheet", "langToggle", "bottomBar", "video"] as const;
+/** The message groups client components read (the chrome and the pause buttons); the rest stays on the server. */
+const clientNamespaces = ["nav", "header", "megaMenu", "mobileMenu", "waSheet", "langToggle", "bottomBar", "video", "loops"] as const;
 
 /** Both locales are built ahead of time. */
 export function generateStaticParams() {

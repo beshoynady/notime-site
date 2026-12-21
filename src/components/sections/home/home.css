@@ -463,6 +463,10 @@
 .hm-km .km-map {
   margin: 6px calc(-1 * var(--pad)) 0;
 }
+/* Its pause button stays in the gutter. */
+.hm-km .km-loop-btn {
+  inset-inline-end: var(--pad);
+}
 
 /* ---------- close ---------- */
 .hm-close {
@@ -1102,6 +1106,9 @@
   }
   .hm-km .km-map {
     margin: 0;
+  }
+  .hm-km .km-loop-btn {
+    inset-inline-end: 0;
   }
   .hm-km-in {
     position: relative;

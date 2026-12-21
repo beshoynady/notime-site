@@ -1,11 +1,12 @@
 /**
  * The story: one team from the first idea to the big day, the range of the work, and the line the
  * name comes with. Beside it, three real project photos stand in a slowly turning 3D fan (it holds
- * still while hovered).
+ * still while hovered, and its pause button stops it, D244).
  */
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { NextDune } from "@/components/ui/dune-edge";
+import { LoopToggle } from "@/components/ui/loop-toggle";
 import { listStoryPhotos } from "@/content/about";
 import { revealStep } from "@/lib/reveal";
 
@@ -37,6 +38,7 @@ export function AboutStory() {
               </figure>
             ))}
           </div>
+          <LoopToggle className="ab-loop-btn" />
         </div>
       </div>
       <NextDune ground="ivory" />

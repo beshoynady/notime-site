@@ -14,9 +14,8 @@
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { PauseIcon, PlayIcon } from "@/components/ui/icons";
+import { PauseButton } from "@/components/ui/pause-button";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
-import { cn } from "@/lib/cn";
 
 export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { src: string; poster: string; play?: "auto" | "hover"; toggleClassName?: string }) {
   const t = useTranslations("video");
@@ -111,18 +110,7 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
         onPause={() => setPlaying(false)}
         className="block size-full object-cover"
       />
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={playing ? t("pause") : t("play")}
-        data-playing={playing || undefined}
-        className={cn(
-          "vid-toggle absolute z-[3] grid size-9 cursor-pointer place-items-center rounded-full bg-espresso/75 text-ivory ring-1 ring-ivory/35 transition-[opacity,background-color] duration-300 hover:bg-espresso/85 focus-visible:outline-ivory motion-reduce:transition-none",
-          toggleClassName,
-        )}
-      >
-        {playing ? <PauseIcon size={14} /> : <PlayIcon size={14} />}
-      </button>
+      <PauseButton playing={playing} label={playing ? t("pause") : t("play")} onClick={toggle} data-playing={playing || undefined} className={toggleClassName} />
     </>
   );
 }

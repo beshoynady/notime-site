@@ -1,12 +1,13 @@
 /**
  * The About hero: label, the heading (the page's LCP, shown at once), the lead, two figures (eight
  * markets, D219; 360° services) and two buttons, beside the 3D NO TIME logo (D243). On phones the
- * logo stands above the text. The text plays a CSS entrance on load, so it never waits for JavaScript.
+ * logo stands above the text; a pause button in the corner stops its float and turn (D244). The text plays a CSS entrance on load, so it never waits for JavaScript.
  */
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ContourLayer } from "@/components/ui/contour-layer";
 import { ArrowIcon } from "@/components/ui/icons";
+import { LoopToggle } from "@/components/ui/loop-toggle";
 import { revealStep } from "@/lib/reveal";
 import { Logo3D } from "./logo-mark";
 
@@ -47,6 +48,7 @@ export function AboutHero() {
         </div>
         <Logo3D />
       </div>
+      <LoopToggle className="ab-loop-btn" />
     </section>
   );
 }

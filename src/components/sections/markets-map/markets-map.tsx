@@ -4,8 +4,8 @@
  * the base. Each market's label stands on a stem above its city; neighbours stand at different
  * heights, so none overlap and all stay inside the sheet. When the map scrolls into view the land
  * ripples out from Dubai, the arcs draw out one by one and each pin drops, raises its stem and
- * shows its label. Reduced motion shows the finished map. The map is decorative (aria-hidden): the
- * section's text names the markets. Everything renders on the server; MapReveal only starts the
+ * shows its label. Reduced motion shows the finished map. The drawing is decorative (aria-hidden):
+ * the section's text names the markets. Its pause button stops the flowing arcs and pulses (D244). Everything renders on the server; MapReveal only starts the
  * motion.
  */
 import "./markets-map.css";
@@ -15,6 +15,7 @@ import { headquarters, listMarkets } from "@/content/markets";
 import { graticule, landDots, marketDots } from "@/content/markets-land";
 import { quadraticLength } from "@/lib/arc-length";
 import type { Locale } from "@/lib/locale";
+import { LoopToggle } from "@/components/ui/loop-toggle";
 import { MapReveal } from "./map-reveal";
 
 /** The sheet's drawing size; pins and arcs use these coordinates. */
@@ -30,7 +31,7 @@ export function MarketsMap({ className }: { className?: string }) {
 
   return (
     <MapReveal className={className}>
-      <div className="km-plane" dir="ltr" style={origin}>
+      <div className="km-plane" dir="ltr" style={origin} aria-hidden="true">
         <svg className="km-land" viewBox={`0 0 ${W} ${H}`}>
           {graticule.meridians.map((x) => (
             <line key={`x${x}`} x1={x} y1={0} x2={x} y2={H} />
@@ -69,6 +70,7 @@ export function MarketsMap({ className }: { className?: string }) {
           </div>
         ))}
       </div>
+      <LoopToggle className="km-loop-btn" />
     </MapReveal>
   );
 }

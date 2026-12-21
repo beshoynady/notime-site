@@ -246,7 +246,7 @@
   font-size: 20px;
   font-weight: 600;
 }
-/* Three project photos in a slowly turning 3D fan; it holds still while hovered. */
+/* Three project photos in a slowly turning 3D fan; it holds still while its photos are hovered. */
 .ab-fan {
   position: relative;
   height: 430px;
@@ -272,7 +272,7 @@
     transform: rotateY(calc(6deg * var(--dir))) rotateX(2deg);
   }
 }
-.ab-fan:hover .ab-fan-g {
+.ab-fan-g:hover {
   animation-play-state: paused;
 }
 .ab-fan figure {
@@ -480,6 +480,20 @@
 }
 .ab-hint {
   display: none;
+}
+
+/* The loops' pause buttons (D244): a quiet corner on the end side of the hero, the fan and the
+   ring, clear of every text, card and photo. */
+.ab-loop-btn {
+  inset-inline-end: var(--pad);
+  bottom: 16px;
+}
+.ab-fan .ab-loop-btn {
+  inset-inline-end: 0;
+  bottom: 0;
+}
+.ab-ring .ab-loop-btn {
+  bottom: 0;
 }
 
 /* ---------- process ---------- */
@@ -698,6 +712,14 @@
   }
   .ab-logo-f {
     width: 100%;
+  }
+  /* The hero's pause button lines up with the content column's end; the ring's with its box. */
+  .ab-hero > .ab-loop-btn {
+    inset-inline-end: calc((100% - min(100%, 1344 * var(--u))) / 2 + 48 * var(--u));
+    bottom: calc(40 * var(--u));
+  }
+  .ab-ring .ab-loop-btn {
+    inset-inline-end: calc(48 * var(--u));
   }
   .ab-logo-sh {
     bottom: calc(150 * var(--u));

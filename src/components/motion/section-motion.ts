@@ -3,6 +3,7 @@
  * GSAP matchMedia or context, so their ScrollTriggers are reverted with it.
  */
 import { ScrollTrigger } from "@/components/motion/gsap";
+import { syncSvgLoops } from "@/components/motion/loops";
 
 /**
  * Sections marked `data-reveal` get `.is-in` once they are well in view, and the page CSS plays
@@ -26,23 +27,21 @@ export function revealSections(root: HTMLElement): () => void {
 
 /**
  * Sections marked `data-loop` get `.is-off` while off screen, which pauses their endless CSS loops
- * (globals.css), and their SVG (SMIL) animations pause too. Runs at every width: phones save the
- * most. Returns a cleanup that restarts everything.
+ * (globals.css), and their SVG (SMIL) animations pause too. A section the visitor paused stays
+ * paused when it comes back (syncSvgLoops). Runs at every width: phones save the most. Returns a
+ * cleanup that restarts everything.
  */
 export function pauseLoopsOffscreen(root: HTMLElement): () => void {
-  const loops = Array.from(root.querySelectorAll<HTMLElement>("[data-loop]")).map((section) => ({
-    section,
-    svgs: Array.from(section.querySelectorAll<SVGSVGElement>("svg:has(animate, animateTransform)")),
-  }));
-  const setRunning = ({ section, svgs }: (typeof loops)[number], running: boolean) => {
-    section.classList.toggle("is-off", !running);
-    svgs.forEach((svg) => (running ? svg.unpauseAnimations() : svg.pauseAnimations()));
+  const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-loop]"));
+  const setOnScreen = (section: HTMLElement, onScreen: boolean) => {
+    section.classList.toggle("is-off", !onScreen);
+    syncSvgLoops(section);
   };
-  loops.forEach((loop) => {
-    const pause = (st: ScrollTrigger) => setRunning(loop, st.isActive);
-    ScrollTrigger.create({ trigger: loop.section, start: "top bottom", end: "bottom top", onToggle: pause, onRefresh: pause });
+  sections.forEach((section) => {
+    const pause = (st: ScrollTrigger) => setOnScreen(section, st.isActive);
+    ScrollTrigger.create({ trigger: section, start: "top bottom", end: "bottom top", onToggle: pause, onRefresh: pause });
   });
-  return () => loops.forEach((loop) => setRunning(loop, true));
+  return () => sections.forEach((section) => setOnScreen(section, true));
 }
 
 /**

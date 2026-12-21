@@ -135,7 +135,11 @@
   --t: clamp(0.867px, 100cqw / 1440, 1px);
   --g: calc(var(--t) - var(--u));
 }
-/* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off). */
-[data-loop].is-off * {
-  animation-play-state: paused;
+/* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off) and
+   while the visitor has paused them (LoopToggle sets data-paused, D244). It must win over every
+   `animation` shorthand in the sections (the shorthand resets the play state), hence !important. */
+[data-loop]:is(.is-off, [data-paused]) *,
+[data-loop]:is(.is-off, [data-paused]) *::before,
+[data-loop]:is(.is-off, [data-paused]) *::after {
+  animation-play-state: paused !important;
 }
