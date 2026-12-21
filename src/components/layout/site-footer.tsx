@@ -87,7 +87,7 @@ export function SiteFooter() {
           <h3 className={heading}>{t("contact")}</h3>
           <ul className="m-0 grid list-none gap-2.5 p-0">
             <li>
-              <a href={`mailto:${contact.email}`} className={`${linkClass} lat`} dir="ltr">
+              <a href={`mailto:${contact.email}`} className={`${linkClass} lat [overflow-wrap:anywhere]`} dir="ltr">
                 {contact.email}
               </a>
             </li>

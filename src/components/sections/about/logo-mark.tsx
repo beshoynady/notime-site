@@ -19,34 +19,22 @@ const logoTransform = "translate(0,807) scale(0.1,-0.1)";
 const ESPRESSO = "#311F16";
 const TAUPE = "#C19875";
 
+/** Blends two hex colours: t = 0 gives `from`, t = 1 gives `to`. */
+function mix(from: string, to: string, t: number) {
+  const channel = (hex: string, i: number) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16);
+  const rgb = [0, 1, 2].map((i) => Math.round(channel(from, i) + (channel(to, i) - channel(from, i)) * t));
+  return `#${rgb.map((c) => c.toString(16).padStart(2, "0")).join("")}`;
+}
+
 /**
- * The depth behind the face, front to back: each layer is a darker step of the NO's and TIME's own
- * colour, so the sides read as the same material turning away from the light.
+ * The depth behind the face, front to back: 22 layers, each a darker step of the NO's and TIME's
+ * own colour, so both halves' sides read as the same material turning away from the light.
  */
-const depth: [no: string, time: string][] = [
-  ["#5A3B29", "#A27E5E"],
-  ["#573928", "#9F7B5C"],
-  ["#553727", "#9C795A"],
-  ["#523625", "#987658"],
-  ["#503424", "#957356"],
-  ["#4D3223", "#927154"],
-  ["#4B3022", "#8F6E51"],
-  ["#482F20", "#8B6B4F"],
-  ["#452D1F", "#88694D"],
-  ["#432B1E", "#85664B"],
-  ["#40291D", "#826349"],
-  ["#3E281B", "#7E6147"],
-  ["#3B261A", "#7B5E45"],
-  ["#392419", "#785B43"],
-  ["#362218", "#755941"],
-  ["#332116", "#71563F"],
-  ["#311F15", "#6E533C"],
-  ["#2E1D14", "#6B513A"],
-  ["#2C1B13", "#684E38"],
-  ["#291A11", "#644B36"],
-  ["#271810", "#614934"],
-  ["#24160F", "#5E4632"],
-];
+const LAYERS = 22;
+const depth = Array.from({ length: LAYERS }, (_, i) => {
+  const t = i / (LAYERS - 1);
+  return [mix("#2A1A12", "#170E09", t), mix("#A27E5E", "#5E4632", t)] as const;
+});
 
 /** The shared outlines, hidden; place once per page before anything that uses them. */
 export function LogoDefs() {

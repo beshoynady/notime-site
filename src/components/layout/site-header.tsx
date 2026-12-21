@@ -162,7 +162,12 @@ export function SiteHeader() {
             <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} />
             <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} />
             {companyLinks.map((item) => (
-              <NavLink key={item.href} href={item.href} onClick={closeMega} className="aria-[current=page]:font-semibold">
+              <NavLink
+                key={item.href}
+                href={item.href}
+                onClick={closeMega}
+                className="aria-[current=page]:pb-1 aria-[current=page]:font-semibold aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-espresso)]"
+              >
                 {t(`nav.${item.key}`)}
               </NavLink>
             ))}
