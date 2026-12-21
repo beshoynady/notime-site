@@ -4,15 +4,16 @@
  * upright on stems, facing the viewer.
  *
  * --m is one drawing pixel of the sheet, already multiplied by its scale: 0.9 board pixels on
- * desktop, 0.46px on phones (labels are bigger there: 22px vs 15px). A page sets --m and the
- * height for its layout, and --km-ground for the sheet's colour on its section.
+ * desktop, 0.46px on phones. A page sets --m and the height for its layout, and --km-ground for
+ * the sheet's colour on its section. Labels are 15 drawing pixels on desktop and 11px on phones,
+ * whatever the sheet's scale, so they stay readable.
  * --km-tilt is the sheet's tilt (a little flatter on phones, where the labels are bigger); MapReveal
  * adds --km-lean with the scroll, and the labels follow both.
  */
 .km-map {
   --m: 0.46px;
-  --label: 22;
-  --label-pad: calc(9 * var(--m)) calc(16 * var(--m));
+  --label-size: 11px;
+  --label-pad: 0.41em 0.73em;
   --km-tilt: 46deg;
   --km-lean: 0deg;
   --km-turn: calc(var(--km-tilt) + var(--km-lean));
@@ -23,8 +24,8 @@
 @media (min-width: 1024px) {
   .km-map {
     --m: calc(0.9 * var(--u, 1px));
-    --label: 15;
-    --label-pad: calc(7 * var(--m)) calc(12 * var(--m));
+    --label-size: calc(15 * var(--m));
+    --label-pad: 0.47em 0.8em;
     --km-tilt: 52deg;
     height: calc(620 * var(--u, 1px));
   }
@@ -123,7 +124,7 @@
    and leaning --dx (drawing pixels at the desktop label size, scaled with the label so neighbours
    stay clear), with the label on top, to the stem's side. */
 .km-flag {
-  --s: calc(var(--label) / 15 * var(--m));
+  --s: calc(var(--label-size) / 15);
   --rise: calc(var(--lift) * var(--s));
   --lean: calc(var(--dx) * var(--s));
   --lx: -50%;
@@ -155,7 +156,7 @@
   padding: var(--label-pad);
   border-radius: 999px;
   background: var(--color-ivory);
-  font-size: calc(var(--label) * var(--m));
+  font-size: var(--label-size);
   font-weight: 600;
   line-height: 1.5;
   box-shadow: 0 8px 18px -10px rgb(46 32 23 / 0.5);
