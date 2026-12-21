@@ -2,12 +2,19 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 3 (About) is **closed** and waiting for the lead's review. Done 2026-12-21, from `docs/prompts/phase3-close.md`: the owner's OQ 43 answer as D244 (a shared pause button on every endless loop: About hero logo, story fan, ring, and the map on Home and About); every open review item fixed (map labels, Oman at 390, the ring turning to a focused card, the Low items); the `simplify` pass; all checks; the shots; the report; the README section (D241).
-- **Last commit:** the commit that updates this file. The last code commit is `f61a8f7` (simplify pass). `tsc`, lint, `format:check`, tests (29) and build all ran after it; `/en/about` and `/ar/about` are static.
-- **Report:** [docs/review/phase3-report.md](review/phase3-report.md). Shots: `docs/review/phase3/`. Map labels on phones stay at 11px: no label set fits every view at 12px.
-- **Next action:** wait for the lead's review of the Phase 3 report. Don't start Contact until the lead gives the go and `docs/prompts/phase4.md` is ready.
+- **Step:** Phase 4 (Contact) is **done** and waiting for the lead's review. Done 2026-12-21, from `docs/prompts/phase4.md`: the logic tests first, the page, the owner's test WhatsApp number (D253), the AA and design reviews with every High/Medium fixed, the `simplify` pass, all checks, the shots, the report, D245–D253 and the README row. The specialty pages are not started.
+- **Last commit:** the commit that updates this file. The last code commit is `f1ccccb` (simplify pass). `tsc`, lint, `format:check`, tests (55) and build all ran after it; `/en/contact` and `/ar/contact` are static.
+- **Report:** [docs/review/phase4-report.md](review/phase4-report.md). Shots: `docs/review/phase4/`.
+- **Next action:** wait for the lead's review of the Phase 4 report. Phase 5 (specialty template on Events) has its prompt in `docs/prompts/phase5-events.md`; start it only on the lead's go.
+- **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
+
+## Phase 4 notes
+
+- **Contact sections:** `src/components/sections/contact/` (CSS in `contact.css`, same board units as Home and About). `QuoteBrief` holds the brief's state; the steps get `StepProps` from `brief-step.tsx`. Focus moves in one effect by field `name` (the `Brief` keys), so a new field needs a `name`.
+- **Message:** `buildQuoteMessage` in `src/lib/quote-brief.ts` builds the one text used by the preview, Copy and `wa.me`. The visit's channel comes from `readLeadChannel` / `useLeadChannelName` (`layout/lead-channel-capture.tsx`).
+- **Review scripts (scratch):** `shot.mjs` (`--step=N`, `--sent`, `--ar`; stubs `window.open` so no shot loads wa.me) and `check.mjs` (keyboard and message check; it stubs `window.open` too).
 
 ## Phase 3 notes
 

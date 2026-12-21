@@ -2,18 +2,19 @@
 
 ## Pages built so far
 
-Home and About are built from the approved design, in English (`/en`) and Arabic (`/ar`, right to left). Full-page screenshots, with motion at rest:
+Home, About and Contact are built from the approved design, in English (`/en`) and Arabic (`/ar`, right to left). Full-page screenshots, with motion at rest:
 
 | Page  | English                                                                                    | Arabic                                                                                     |
 | ----- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
 | Home  | [1440](docs/review/phase3/home-en-1440.png) · [390](docs/review/phase3/home-en-390.png)    | [1440](docs/review/phase3/home-ar-1440.png) · [390](docs/review/phase3/home-ar-390.png)    |
 | About | [1440](docs/review/phase3/about-en-1440.png) · [390](docs/review/phase3/about-en-390.png) | [1440](docs/review/phase3/about-ar-1440.png) · [390](docs/review/phase3/about-ar-390.png) |
+| Contact | [1440](docs/review/phase4/en-1440-step1.png) · [390](docs/review/phase4/en-390-step1.png) · [sent](docs/review/phase4/en-1440-sent.png) | [1440](docs/review/phase4/ar-1440-step1.png) · [390](docs/review/phase4/ar-390-step1.png) · [sent](docs/review/phase4/ar-1440-sent.png) |
 
 <div dir="rtl" lang="ar">
 
 ### الصفحات الجاهزة حتى الآن
 
-صفحتا الرئيسية و«من نحن» مبنيتان من التصميم المعتمد، بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار). لقطات الصفحات كاملة موجودة في الجدول أعلاه، على عرض 1440 للشاشات الكبيرة و390 للجوال.
+صفحات الرئيسية و«من نحن» و«تواصلوا معنا» مبنية من التصميم المعتمد، بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار). لقطات الصفحات كاملة موجودة في الجدول أعلاه، على عرض 1440 للشاشات الكبيرة و390 للجوال.
 
 </div>
 
