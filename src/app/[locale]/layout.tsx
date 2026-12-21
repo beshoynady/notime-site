@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { alexandriaArabic, alexandriaLatin, montserrat } from "@/app/fonts";
 import { BottomBar } from "@/components/layout/bottom-bar";
+import { LeadChannelCapture } from "@/components/layout/lead-channel-capture";
 import { PageTransition } from "@/components/layout/page-transition";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/cn";
 import { localeDir } from "@/lib/locale";
 
 /** The message groups client components read (the chrome and the pause buttons); the rest stays on the server. */
-const clientNamespaces = ["nav", "header", "megaMenu", "mobileMenu", "waSheet", "langToggle", "bottomBar", "video", "loops"] as const;
+const clientNamespaces = ["nav", "header", "megaMenu", "mobileMenu", "waSheet", "langToggle", "bottomBar", "video", "loops", "leadChannels"] as const;
 
 /** Both locales are built ahead of time. */
 export function generateStaticParams() {
@@ -56,6 +57,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
                 <SiteFooter />
               </PageTransition>
               <BottomBar />
+              <LeadChannelCapture />
             </WhatsAppProvider>
           </SmoothScroll>
         </NextIntlClientProvider>

@@ -792,6 +792,17 @@
     "another": "Another topic",
     "short": "WhatsApp"
   },
+  "leadChannels": {
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "facebook": "Facebook",
+    "tiktok": "TikTok",
+    "snapchat": "Snapchat",
+    "x": "X",
+    "youtube": "YouTube",
+    "google": "Google",
+    "print": "a printed QR code"
+  },
   "footer": {
     "line": "A creative house in Dubai. Six specialties, one team.",
     "specialties": "Specialties",

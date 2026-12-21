@@ -792,6 +792,17 @@
     "another": "موضوع آخر",
     "short": "واتساب"
   },
+  "leadChannels": {
+    "instagram": "إنستغرام",
+    "linkedin": "لينكدإن",
+    "facebook": "فيسبوك",
+    "tiktok": "تيك توك",
+    "snapchat": "سناب شات",
+    "x": "منصّة إكس",
+    "youtube": "يوتيوب",
+    "google": "جوجل",
+    "print": "رمز QR مطبوع"
+  },
   "footer": {
     "line": "وكالة إبداعية في دبي. ستة تخصصات يجمعها فريق واحد.",
     "specialties": "التخصصات",
