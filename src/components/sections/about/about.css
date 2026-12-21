@@ -289,7 +289,7 @@
   padding: 6px 10px;
   border-radius: 999px;
   background: rgb(245 233 211 / 0.94);
-  font-size: 13px;
+  font-size: var(--text-min);
 }
 .ab-fan figure:nth-child(1) {
   inset-inline-start: 0;

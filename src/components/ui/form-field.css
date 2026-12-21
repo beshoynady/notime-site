@@ -41,7 +41,7 @@
   border-color: var(--color-espresso);
 }
 .fld-input[aria-invalid="true"] {
-  border-color: rgb(150 60 40);
+  border-color: var(--error-color);
 }
 textarea.fld-input {
   min-height: 120px;
@@ -54,7 +54,7 @@ textarea.fld-input {
   font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
-  color: rgb(150 60 40);
+  color: var(--error-color);
 }
 @media (prefers-reduced-motion: reduce) {
   .fld-input {

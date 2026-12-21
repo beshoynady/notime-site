@@ -1,7 +1,7 @@
 /*
  * Contact page styles, ported from the prototype (contact.html / contact-en.html at 1440,
  * m-contact.html / m-contact-en.html at 390). Phones get the 390 board's values; from 1024px the
- * page is the 1440 board in board pixels (--u, --t from `.board`, D225). No text goes under 13px.
+ * page is the 1440 board in board pixels (--u, --t from `.board`, D225). No text goes under --text-min (13px).
  */
 
 .contact {
@@ -145,7 +145,7 @@
   height: 26px;
   border-radius: 50%;
   border: 1.5px solid rgb(99 71 49 / 0.5);
-  font-size: 13px;
+  font-size: var(--text-min);
   font-weight: 600;
   transition:
     background-color 0.4s,
@@ -577,7 +577,7 @@
 .q-bar small {
   display: block;
   margin-top: 2px;
-  font-size: 13px;
+  font-size: var(--text-min);
   color: var(--color-champagne);
 }
 .q-chat {
@@ -624,7 +624,7 @@
   position: absolute;
   bottom: 8px;
   inset-inline-end: 14px;
-  font-size: 13px;
+  font-size: var(--text-min);
   color: var(--color-cocoa);
 }
 
@@ -656,7 +656,7 @@ button.q-row {
 }
 .q-row > span:first-child {
   flex-basis: 100%;
-  font-size: 13px;
+  font-size: var(--text-min);
   color: var(--color-cocoa);
 }
 .q-row b {
@@ -808,7 +808,7 @@ button.q-row {
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    font-size: max(13px, calc(13.5 * var(--t)));
+    font-size: max(var(--text-min), calc(13.5 * var(--t)));
   }
   .q-two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -844,7 +844,7 @@ button.q-row {
     font-size: calc(15 * var(--t));
   }
   .q-msg {
-    font-size: max(13px, calc(14.5 * var(--t)));
+    font-size: max(var(--text-min), calc(14.5 * var(--t)));
   }
   .q-okb {
     flex-direction: row;
@@ -857,7 +857,7 @@ button.q-row {
     top: 110px;
   }
   .q-sl {
-    font-size: max(13px, calc(14 * var(--t)));
+    font-size: max(var(--text-min), calc(14 * var(--t)));
   }
   .q-chat {
     min-height: calc(330 * var(--u));

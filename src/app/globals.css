@@ -123,6 +123,17 @@
 }
 
 /*
+ * Shared values that are not brand tokens (D256). --text-min is the smallest text on the site:
+ * board sizes under it are raised to it (AA, D246). --error-color is the one colour for field
+ * errors, a dark brick at 5.9:1 on ivory; it sits outside @theme so it never becomes a
+ * colour utility next to the five brand colours.
+ */
+:root {
+  --text-min: 13px;
+  --error-color: rgb(150 60 40);
+}
+
+/*
  * The 1440 board's units, shared by the pages built from it (Home, About). --u is one board pixel
  * (it shrinks the board below 1440, as the prototype's zoom does) and --t is the same for type,
  * which never drops below 86.7%, so the board's 15px body text stays at 13px or more (D225).

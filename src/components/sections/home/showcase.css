@@ -155,7 +155,7 @@
   border-radius: 999px;
   background: rgb(46 32 23 / 0.94);
   color: var(--color-ivory);
-  font-size: 13px;
+  font-size: var(--text-min);
   font-weight: 500;
   box-shadow: 0 10px 20px -10px rgb(13 8 5 / 0.5);
   left: 50%;
@@ -217,7 +217,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--text-min);
 }
 .hm-dbp-top em {
   margin-inline-start: auto;
@@ -470,7 +470,7 @@
     top: 14px;
     left: 50px;
     gap: 8px;
-    font-size: 13px;
+    font-size: var(--text-min);
   }
   .hm-sh-vf .hm-rec::before {
     width: 8px;
@@ -480,7 +480,7 @@
     position: absolute;
     bottom: 14px;
     right: 50px;
-    font-size: 13px;
+    font-size: var(--text-min);
     letter-spacing: 0.08em;
     color: rgb(46 32 23 / 0.7);
   }
