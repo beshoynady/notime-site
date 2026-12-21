@@ -496,6 +496,8 @@
   overflow: hidden;
   box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.7);
   backface-visibility: hidden;
+  /* Its own layer, so its caption stays with its photo when nothing moves (reduced motion). */
+  isolation: isolate;
   animation: sp-stack 12s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 @keyframes sp-stack {

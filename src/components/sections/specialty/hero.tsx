@@ -2,12 +2,11 @@
  * A specialty page's hero: the breadcrumb, the specialty's name (the page's LCP, shown at once),
  * the lead and two buttons (the quote, with the specialty chosen, and down to the services),
  * beside the film. On phones the film comes first. The text rises in with CSS alone, so it never
- * waits for script. A dune at the foot rises into "the way".
+ * waits for script. It meets "the way" on a straight edge, as the board shows (D271).
  */
 import { useTranslations } from "next-intl";
 import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { ContourLayer } from "@/components/ui/contour-layer";
-import { NextDune } from "@/components/ui/dune-edge";
 import { ArrowIcon } from "@/components/ui/icons";
 import type { Specialty } from "@/content/specialties";
 import { quoteHref, type SpecialtyPage } from "@/content/specialty-pages";
@@ -49,7 +48,6 @@ export function SpecialtyHero({ specialty, page, locale }: { specialty: Specialt
         </div>
         <HeroFilm video={hero.film.video} poster={hero.film.poster} captions={hero.film.captions.map((c) => c[locale])} replayLabel={t("replay")} />
       </div>
-      <NextDune ground="champagne" />
     </section>
   );
 }
