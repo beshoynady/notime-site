@@ -10,6 +10,10 @@
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
 
+## Before the first push
+
+- **The owner's personal test number is in the history (D255).** `201122455010` / +20 112 245 5010 is in `src/config/contact.ts`, `docs/DECISIONS.md` (D253, D255), the Phase 4 report and this file, from commit `61bbe03` on. Before the GitHub repo is created, ask the owner whether to clean it out of the history. Nothing has been rewritten yet.
+
 ## Phase 4 notes
 
 - **Contact sections:** `src/components/sections/contact/` (CSS in `contact.css`, same board units as Home and About). `QuoteBrief` holds the brief's state; the steps get `StepProps` from `brief-step.tsx`. Focus moves in one effect by field `name` (the `Brief` keys), so a new field needs a `name`.

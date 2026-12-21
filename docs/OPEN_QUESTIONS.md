@@ -87,4 +87,4 @@ Items that need an answer from Rand or the user before the related work can be b
 
 ## Added in the new build, Phase 4 (2026-12-21)
 
-44. **Tile lines cut on the desktop board.** On the 1440 board the brief's tiles clamp their line to two lines, so "Marketing & Social Media" ends in "…"; between 1024 and 1248px more of them do. Phones show every line in full (D248). Showing them in full on desktop too would make some tiles a little taller than the board. Keep the clamp, or show every line?
+44. ~~**Tile lines cut on the desktop board.**~~ Closed 2026-12-21: the lead kept the board's two-line clamp at 1440; below 1440 a tile may grow by one line, so none is cut there that 1440 keeps whole (D254).
