@@ -142,11 +142,12 @@ function VisualByKind({ visual, locale }: { visual: FrameVisual; locale: Locale 
  * `data-loop` section of their own, with the pause button in the picture's top end corner; the
  * story pauses the frames that are out of sight. `index` is the service's place: the frame sits
  * just before its text in the phone order (texts take the odd places, frames the even ones).
+ * `titleId` names the frame after its service, so its pause button says which frame it stops.
  */
-export function ServiceFrame({ visual, locale, index }: { visual: FrameVisual; locale: Locale; index: number }) {
+export function ServiceFrame({ visual, locale, index, titleId }: { visual: FrameVisual; locale: Locale; index: number; titleId: string }) {
   const loops = visual.kind !== "video-inset";
   return (
-    <div className="sp-frame" data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
+    <div className="sp-frame" role="group" aria-labelledby={titleId} data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
       <VisualByKind visual={visual} locale={locale} />
       {loops && <LoopToggle className="sp-v-btn" />}
     </div>

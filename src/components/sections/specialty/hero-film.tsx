@@ -107,6 +107,8 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
           ))}
         </div>
       </div>
+      {/* The line that stays, for screen readers (the film itself is hidden from them). */}
+      <p className="sr-only">{captions[captions.length - 1]}</p>
       <div className="sp-film-btns">
         {state !== "still" && <PauseButton playing={running} label={running ? t("pause") : t("play")} onClick={togglePause} className="static" />}
         <button ref={replay} type="button" className="sp-replay" onClick={playScene}>

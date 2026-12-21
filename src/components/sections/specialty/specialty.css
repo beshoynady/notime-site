@@ -164,7 +164,8 @@
   bottom: 0;
   min-height: 200px;
   padding: 90px 20px 22px;
-  background: linear-gradient(to top, rgb(46 32 23 / 0.92), rgb(46 32 23 / 0));
+  /* The board's gradient, held at full strength behind the lines (AA for 21–28px text, D272). */
+  background: linear-gradient(to top, rgb(46 32 23 / 0.92), rgb(46 32 23 / 0.92) 25%, rgb(46 32 23 / 0));
   color: var(--color-ivory);
 }
 .sp-cap p {
@@ -192,7 +193,9 @@
 .sp-film[data-play] .sp-cap p:last-child {
   animation: sp-cap-in 1s ease 6.8s both;
 }
-.sp-film[data-paused] .sp-cap p {
+/* Paused with the clip (WCAG 2.2.2). As specific as the rules above, and after them: their
+   `animation` shorthand would otherwise set the lines running again. */
+.sp-film[data-paused] .sp-cap p:nth-child(n) {
   animation-play-state: paused;
 }
 @keyframes sp-cap {
@@ -830,6 +833,8 @@
   .sp-cap {
     min-height: calc(200 * var(--u));
     padding: calc(120 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
+    /* Held higher: below 1440 the scaled line wraps to two and reaches up the box. */
+    background: linear-gradient(to top, rgb(46 32 23 / 0.92), rgb(46 32 23 / 0.92) 55%, rgb(46 32 23 / 0));
   }
   .sp-cap p {
     inset-inline: calc(36 * var(--u));
