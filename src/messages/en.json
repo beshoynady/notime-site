@@ -679,17 +679,101 @@
   "contactPage": {
     "metaTitle": "Request a quote",
     "metaDescription": "Tell us about your event, campaign, production or platform. One team picks it up and replies within one working day.",
-    "eyebrow": "Contact",
-    "title": "Tell us what you're planning.",
-    "lead": "A few lines are enough to start: the occasion, the date and what you need. One team picks it up and replies within one working day.",
-    "formTitle": "Request a quote",
-    "directTitle": "Or write to us directly",
-    "emailLabel": "Email",
-    "copy": "Copy the address",
-    "copied": "Copied",
-    "whatsapp": "Message us on WhatsApp",
-    "base": "Based in Dubai",
-    "faqEyebrow": "Before you write",
+    "hero": {
+      "label": "Request a quote",
+      "title": "Tell us what you're planning.",
+      "lead": "Three short steps, and your brief reaches us on WhatsApp. We reply within one working day."
+    },
+    "brief": {
+      "progressLabel": "Request a quote",
+      "steps": {
+        "services": "Services",
+        "project": "Project",
+        "details": "Your details"
+      },
+      "optional": "(optional)",
+      "services": {
+        "title": "What do you need?",
+        "hint": "Choose one service or more.",
+        "whole": "The whole project",
+        "wholeLine": "All six specialties, run by one team."
+      },
+      "project": {
+        "title": "About the project",
+        "start": "When do you want to start?",
+        "starts": {
+          "month": "Within a month",
+          "quarter": "In 1 to 3 months",
+          "later": "In more than 3 months",
+          "undecided": "Not decided yet"
+        },
+        "place": "Where will it take place?",
+        "placePlaceholder": "Dubai, Abu Dhabi, Riyadh…",
+        "details": "Tell us about your project",
+        "detailsPlaceholder": "The occasion, the date, the place and the audience."
+      },
+      "details": {
+        "title": "How do we reach you?",
+        "name": "Your name",
+        "company": "Company",
+        "whatsapp": "WhatsApp number",
+        "email": "Email",
+        "privacy": "We use your details only to reply to you.",
+        "privacyLink": "Privacy policy"
+      },
+      "back": "Back",
+      "next": "Next",
+      "send": "Send on WhatsApp",
+      "errors": {
+        "needsRequired": "Choose at least one service.",
+        "startRequired": "Choose when you'd like to start.",
+        "nameRequired": "Please add your name.",
+        "whatsappRequired": "Please add a WhatsApp number we can reach.",
+        "whatsappInvalid": "Check the number: it should have 8 to 15 digits.",
+        "emailInvalid": "Check the email address, for example name@company.com."
+      },
+      "sent": {
+        "title": "Your message is ready on WhatsApp.",
+        "text": "Press send in WhatsApp and it reaches us. We reply within one working day.",
+        "open": "Open WhatsApp again",
+        "copy": "Copy the message",
+        "copied": "Copied",
+        "again": "Send another request"
+      },
+      "preview": {
+        "label": "Your message, as we’ll receive it",
+        "subtitle": "Your request reaches us here, on WhatsApp",
+        "now": "now"
+      },
+      "message": {
+        "hi": "Hello NO TIME, I’d like to request a quote.",
+        "separator": ", ",
+        "rows": {
+          "needs": "Services",
+          "start": "Start",
+          "place": "Place",
+          "details": "Details",
+          "name": "Name",
+          "company": "Company",
+          "email": "Email"
+        }
+      }
+    },
+    "direct": {
+      "title": "Or reach us directly",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "base": "Based in Dubai",
+      "baseValue": "Dubai, United Arab Emirates"
+    },
+    "after": {
+      "title": "What happens after you send it",
+      "steps": {
+        "reply": "We read your brief and reply within one working day.",
+        "call": "A short call to understand the details, the date and the budget.",
+        "plan": "A clear plan and a quote for your project."
+      }
+    },
     "faqTitle": "Questions we're asked first",
     "faq": {
       "q1": "Do you work outside the UAE?",

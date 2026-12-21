@@ -1,0 +1,88 @@
+/*
+ * The FAQ list from the prototype (`.qa`), phone sizes first (the 390 board), then the 1440 board
+ * in board pixels when the page sets --t (Home, About, Contact use `.board`).
+ */
+.faq {
+  border-top: 1px solid rgb(46 32 23 / 0.2);
+}
+.faq-item {
+  border-bottom: 1px solid rgb(46 32 23 / 0.2);
+}
+.faq-q {
+  margin: 0;
+  font: inherit;
+}
+.faq-q button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-height: 64px;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--color-espresso);
+  text-align: start;
+  cursor: pointer;
+}
+/* The plus turns into a minus as the answer opens. */
+.faq-plus {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.faq-plus::before,
+.faq-plus::after {
+  content: "";
+  position: absolute;
+  inset: 8px 0 auto;
+  height: 2px;
+  background: var(--color-espresso);
+  transition: transform 0.5s var(--ease-out);
+}
+.faq-plus::after {
+  transform: rotate(90deg);
+}
+.faq-item[data-open] .faq-plus::after {
+  transform: rotate(0);
+}
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease-out);
+}
+.faq-item[data-open] .faq-a {
+  grid-template-rows: 1fr;
+}
+.faq-a > div {
+  overflow: hidden;
+}
+.faq-a p {
+  margin: 0 0 24px;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-cocoa);
+}
+@media (min-width: 1024px) {
+  .faq-q button {
+    min-height: 72px;
+    font-size: calc(20 * var(--t, 1px));
+  }
+  .faq-a p {
+    font-size: calc(17 * var(--t, 1px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-plus::before,
+  .faq-plus::after,
+  .faq-a {
+    transition: none;
+  }
+}

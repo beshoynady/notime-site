@@ -1,0 +1,64 @@
+/*
+ * The quote brief's fields, from the prototype (`.q-f`, `.q-lb`, `.q-in`, `.q-err`). Pages scale
+ * the label and error type on desktop; the inputs stay at 16px so phones never zoom in.
+ */
+.fld {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+.fld-label {
+  font-size: 15px;
+  color: var(--color-espresso);
+}
+.fld-label em {
+  font-style: normal;
+  font-size: 14px;
+  color: var(--color-cocoa);
+}
+.fld-input {
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 12px;
+  /* The prototype's 20% Espresso edge reads 1.6:1; 49% is the least that reaches 3:1 (D246). */
+  border: 1px solid rgb(46 32 23 / 0.49);
+  background: rgb(255 251 244 / 0.8);
+  font: inherit;
+  font-size: 16px;
+  color: var(--color-espresso);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.fld-input::placeholder {
+  /* The prototype's 60% Cocoa reads 3.0:1; 78% is the least that reaches 4.5:1 (D246). */
+  color: rgb(99 71 49 / 0.78);
+  opacity: 1;
+}
+.fld-input:focus-visible {
+  outline: 2px solid var(--color-cocoa);
+  outline-offset: 2px;
+  border-color: var(--color-espresso);
+  box-shadow: 0 0 0 3px rgb(187 154 121 / 0.35);
+}
+.fld-input[aria-invalid="true"] {
+  border-color: rgb(150 60 40);
+}
+textarea.fld-input {
+  min-height: 120px;
+  padding: 14px 16px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.fld-error {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgb(150 60 40);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fld-input {
+    transition: none;
+  }
+}
