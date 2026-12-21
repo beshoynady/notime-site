@@ -8,7 +8,11 @@ Two fresh-subagent reviews ran on 2026-12-21 against the prototype (1440 and 390
 - The current page's nav link has the board's 2px Espresso underline (`inset 0 -2px 0`, 4px padding).
 - No sideways scroll at 320px or under the WCAG text-spacing test: the footer email may wrap, and the hero and close action columns use `minmax(0, 1fr)`.
 
-## Still open, in order
+## Fixed in the phase 3 close (2026-12-21)
+
+Every item below is fixed (`697fa69`, `9dbfa43`, `801fc38`, `f61a8f7`); item 4 became D244. Map labels at 390 stay at 11px, because no label set fits every view at 12px. See [phase3-report.md](phase3-report.md).
+
+## The items, as found
 
 1. **High. Map: Qatar's label covers Kuwait's pin** in every view, and on phones Kuwait's label touches Qatar's. Kuwait's pin sits on screen just above-left of Qatar's, so Qatar's label can't go left, and Dubai's label blocks the right. The fix moves several Gulf labels together (`label` in `src/content/markets.ts`). Check by measuring every view (About 1440/1024/390 and Home 1440/390, EN and AR): no label on a label, a pin or another stem, and every label inside `.km-map`. The scratch label search needs about 30 iterations a minute on the dev server.
 2. **Medium. Map at 390: Oman's label runs past the sheet** (x 336–389, map ends at 368). Turn it to the start side or centre it on phones.
