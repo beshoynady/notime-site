@@ -122,7 +122,8 @@
 /* the progress */
 .q-steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, …) lets a long step name wrap at 320px instead of running out of the card. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0;
   padding: 16px 18px;
@@ -169,6 +170,16 @@
 }
 .q-steps li:last-child::after {
   display: none;
+}
+.q-steps span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Below the 390 board there is no room for the connecting lines. */
+@media (max-width: 359.98px) {
+  .q-steps li::after {
+    display: none;
+  }
 }
 .q-card[data-sent] .q-steps {
   visibility: hidden;
@@ -268,12 +279,10 @@
   font-weight: 600;
   line-height: 1.4;
 }
+/* On phones a tile shows its whole line (nothing is cut on the 390 board, and at 320px or with
+   wider text spacing a clamp would hide words). The desktop board clamps it to two lines. */
 .q-tile span {
-  display: -webkit-box;
   margin-top: 4px;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--color-cocoa);
@@ -431,11 +440,11 @@
 .q-stamp-fill {
   fill: var(--color-espresso);
 }
+/* The glow lies over the mark, as on the board, so the NO's middle reads lighter. */
 .q-stamp::after {
   content: "";
   position: absolute;
   inset: -50px -30px;
-  z-index: -1;
   border-radius: 50%;
   background: radial-gradient(rgb(187 154 121 / 0.3), rgb(187 154 121 / 0) 65%);
 }
@@ -743,8 +752,10 @@ button.q-row {
   .ct-hero {
     padding: calc(69 * var(--u)) 0 calc(140 * var(--u));
   }
+  /* In type units: the heading keeps its 1440 line breaks when the type floor (--t) holds it
+     larger than the board around it, between 1024 and 1248px. */
   .q-head {
-    max-width: calc(760 * var(--u));
+    max-width: calc(760 * var(--t));
   }
   .q-grid {
     grid-template-columns: minmax(0, 1fr) calc(420 * var(--u));
@@ -797,6 +808,10 @@ button.q-row {
     font-size: calc(16 * var(--t));
   }
   .q-tile span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     font-size: max(13px, calc(13.5 * var(--t)));
   }
   .q-two {
@@ -815,8 +830,25 @@ button.q-row {
   }
 
   .q-stamp {
-    width: 210px;
-    height: 102px;
+    width: calc(210 * var(--u));
+    height: calc(102 * var(--u));
+  }
+  .q-ok-title {
+    font-size: calc(30 * var(--t));
+  }
+  .q-ok-text,
+  .q-note {
+    font-size: calc(17 * var(--t));
+  }
+  .q-ch {
+    padding: 0 calc(16 * var(--u));
+    font-size: calc(15 * var(--t));
+  }
+  .q-bar b {
+    font-size: calc(15 * var(--t));
+  }
+  .q-msg {
+    font-size: max(13px, calc(14.5 * var(--t)));
   }
   .q-okb {
     flex-direction: row;

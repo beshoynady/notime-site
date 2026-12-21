@@ -26,20 +26,19 @@
   font: inherit;
   font-size: 16px;
   color: var(--color-espresso);
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
+  transition: border-color 0.3s;
 }
 .fld-input::placeholder {
   /* The prototype's 60% Cocoa reads 3.0:1; 78% is the least that reaches 4.5:1 (D246). */
   color: rgb(99 71 49 / 0.78);
   opacity: 1;
 }
+/* One ring: the site's 2px Cocoa focus outline with the Espresso edge (the board's faint 3px
+   taupe glow, 1.3:1, is left out so the field doesn't wear two rings). */
 .fld-input:focus-visible {
   outline: 2px solid var(--color-cocoa);
   outline-offset: 2px;
   border-color: var(--color-espresso);
-  box-shadow: 0 0 0 3px rgb(187 154 121 / 0.35);
 }
 .fld-input[aria-invalid="true"] {
   border-color: rgb(150 60 40);

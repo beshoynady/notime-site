@@ -41,7 +41,7 @@ export function BriefProject({ step, current, brief, error, onChange }: { step: 
         id="q-place"
         label={t("project.place")}
         optional={t("optional")}
-        autoComplete="address-level2"
+        autoComplete="off"
         placeholder={t("project.placePlaceholder")}
         value={brief.place}
         onChange={(e) => onChange("place", e.target.value)}

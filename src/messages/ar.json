@@ -689,7 +689,8 @@
       "steps": {
         "services": "الخدمة",
         "project": "المشروع",
-        "details": "بياناتكم"
+        "details": "بياناتكم",
+        "done": "(مكتملة)"
       },
       "optional": "(اختياري)",
       "services": {

@@ -40,7 +40,12 @@ export function FormField(props: InputFieldProps | TextareaFieldProps) {
     <div className="fld">
       <label className="fld-label" htmlFor={id}>
         {label}
-        {optional && <em> {optional}</em>}
+        {optional && (
+          <>
+            {" "}
+            <em>{optional}</em>
+          </>
+        )}
       </label>
       {multiline ? (
         <textarea id={id} className={inputClass} {...described} {...(control as TextareaHTMLAttributes<HTMLTextAreaElement>)} />

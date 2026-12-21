@@ -689,7 +689,8 @@
       "steps": {
         "services": "Services",
         "project": "Project",
-        "details": "Your details"
+        "details": "Your details",
+        "done": "(done)"
       },
       "optional": "(optional)",
       "services": {

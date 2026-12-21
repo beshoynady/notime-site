@@ -4,7 +4,8 @@
  * The sent state (D221.2, D222.3–5): the NO stamp draws itself, then "Your message is ready on
  * WhatsApp.", the copy button and "Send another request". With a number it also offers to open
  * WhatsApp again; without one it shows the «رقم مؤقت» tag and the sheet's approved note instead.
- * Its heading takes the focus when it appears, inside the card's status region.
+ * Its heading takes the focus when it appears, which announces it (a live region as well would
+ * read it twice).
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -42,9 +43,9 @@ export function BriefSent({ message, href, onAgain }: { message: string; href: s
           <path className="q-stamp-line" transform={LOGO_TRANSFORM} d={NO_PATH} pathLength={1} />
         </svg>
       </div>
-      <h3 className="q-ok-title" tabIndex={-1} data-sent-title>
+      <h2 className="q-ok-title" tabIndex={-1} data-sent-title>
         {t("title")}
-      </h3>
+      </h2>
       <p className="q-ok-text">{t("text")}</p>
       {!href && (
         <p className="q-note">

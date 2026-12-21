@@ -142,9 +142,7 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
           <BriefDetails step={2} current={step} brief={brief} errors={errors} onChange={update} />
           <BriefNav step={step} lastStep={LAST_STEP} onBack={() => goTo(step - 1)} />
         </form>
-        <div className="q-ok" role="status">
-          {sent && <BriefSent message={sentMessage} href={waHref(contact.whatsapp, sentMessage)} onAgain={startAgain} />}
-        </div>
+        <div className="q-ok">{sent && <BriefSent message={sentMessage} href={waHref(contact.whatsapp, sentMessage)} onAgain={startAgain} />}</div>
       </div>
       <MessagePreview hi={labels.hi} rows={quoteRows(brief, labels)} closing={channelLine(labels, channel)} glow={edited}>
         {direct}
