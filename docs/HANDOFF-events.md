@@ -19,7 +19,7 @@ Kept apart from `docs/HANDOFF.md`, which the Contact session owns. It's merged i
 
 ## Touches shared files
 
-- `src/components/layout/page-transition.tsx`: lands on the link's #section after a page change (D268).
+- `src/components/layout/page-transition.tsx`: lands on the link's #section after a page change (D268), with the lookup in the new `src/lib/hash-target.ts`.
 - `src/components/layout/bottom-bar.tsx`: the quote button links `?need=<slug>` on a specialty page (D269).
 
 ## Adding the next specialty page
@@ -28,3 +28,15 @@ Kept apart from `docs/HANDOFF.md`, which the Contact session owns. It's merged i
 2. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add a kind to `frame-visuals.tsx` (and a film kind to `hero-film.tsx`) with its CSS in `specialty.css`.
 3. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
 4. The tests check the anchors, the points, the files and the image folders.
+
+## At the merge (from the simplify review)
+
+Kept out of this branch because they change files the other sessions own; each is small.
+
+- Move `quoteHref` next to `parseNeed` in `src/lib/quote-brief.ts` (the Contact session's file), with a round-trip test.
+- Let `specialtyFromPath` (`src/lib/locale.ts`) return a checked slug, so the bottom bar and the WhatsApp sheet drop `?? ""`.
+- One shared `l()` in `src/content/types.ts` for `home.ts` and `specialty-pages.ts`.
+- One `.board[data-motion] [data-reveal] .rv` rule in `globals.css` for the four page copies (home, about, contact, specialty).
+- A `useNear` hook for the 300px lazy-load observer that `in-view-video.tsx` and `hero-film.tsx` both have; a `ReplayIcon` in `icons.tsx` for the film's inline icon.
+- A shared close section: Home, About and the specialty page now each have one.
+- Fold `FaqList` and the specialty FAQ only if they ever differ (they don't: D260).
