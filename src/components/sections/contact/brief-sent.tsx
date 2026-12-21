@@ -8,7 +8,7 @@
  * read it twice).
  */
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { ChatIcon } from "@/components/ui/icons";
 import { LOGO_TRANSFORM, NO_PATH, NO_VIEWBOX } from "@/components/ui/no-mark";
 import { Tag } from "@/components/ui/tag";
@@ -16,7 +16,7 @@ import { Tag } from "@/components/ui/tag";
 /** How long "Copied" shows before the button reads "Copy the message" again. */
 const COPIED_FOR_MS = 1600;
 
-export function BriefSent({ message, href, onAgain }: { message: string; href: string | null; onAgain: () => void }) {
+export function BriefSent({ message, href, titleRef, onAgain }: { message: string; href: string | null; titleRef: Ref<HTMLHeadingElement>; onAgain: () => void }) {
   const t = useTranslations("contactPage.brief.sent");
   const sheet = useTranslations("waSheet");
   const [copied, setCopied] = useState(false);
@@ -43,7 +43,7 @@ export function BriefSent({ message, href, onAgain }: { message: string; href: s
           <path className="q-stamp-line" transform={LOGO_TRANSFORM} d={NO_PATH} pathLength={1} />
         </svg>
       </div>
-      <h2 className="q-ok-title" tabIndex={-1} data-sent-title>
+      <h2 ref={titleRef} className="q-ok-title" tabIndex={-1}>
         {t("title")}
       </h2>
       <p className="q-ok-text">{t("text")}</p>
@@ -55,12 +55,12 @@ export function BriefSent({ message, href, onAgain }: { message: string; href: s
       )}
       <div className="q-okb">
         {href && (
-          <button type="button" className="q-open" onClick={() => window.open(href, "_blank", "noopener")}>
+          <button type="button" onClick={() => window.open(href, "_blank", "noopener")}>
             <ChatIcon />
             <span>{t("open")}</span>
           </button>
         )}
-        <button type="button" className="q-copy" onClick={copy}>
+        <button type="button" onClick={copy}>
           <span aria-live="polite">{copied ? t("copied") : t("copy")}</span>
         </button>
       </div>

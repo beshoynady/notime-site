@@ -8,7 +8,6 @@
   /* The phone board's 22px gutter, widening on tablets to a centred 640px column (as Home). */
   --pad: 22px;
   /* The prototype's form red (6.4:1 on the card). */
-  --q-error: rgb(150 60 40);
   line-height: normal;
 }
 @media (max-width: 1023.98px) {
@@ -381,8 +380,8 @@
     transform 0.5s var(--ease-out),
     background-color 0.3s;
 }
-.q-back {
-  min-height: 48px !important;
+.q-nav .q-back {
+  min-height: 48px;
   padding: 0 18px;
   border: 1px solid rgb(46 32 23 / 0.3);
   background: none;
@@ -412,9 +411,6 @@
   padding: 40px;
   text-align: center;
   pointer-events: none;
-}
-.q-ok:empty {
-  visibility: hidden;
 }
 .q-ok > * {
   pointer-events: auto;
@@ -824,8 +820,8 @@ button.q-row {
     min-height: 54px;
     font-size: calc(16 * var(--t));
   }
-  .q-back {
-    min-height: 54px !important;
+  .q-nav .q-back {
+    min-height: 54px;
     padding: 0 calc(22 * var(--u));
   }
 

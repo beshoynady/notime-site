@@ -4,7 +4,7 @@
  * messages files and are passed in, so this module holds no copy of its own.
  */
 import { listSpecialties, type SpecialtySlug } from "@/content/specialties";
-import { buildMessage, normalizeDigits } from "./whatsapp";
+import { buildMessage, normalizeDigits, sourceLine } from "./whatsapp";
 
 /** The seven tiles, in the canvas order: the six specialties, then the whole project. */
 export const NEEDS = [...listSpecialties().map((s) => s.slug), "whole"] as readonly (SpecialtySlug | "whole")[];
@@ -30,7 +30,7 @@ export interface Brief {
 export const emptyBrief = (): Brief => ({ needs: [], start: "month", place: "", details: "", name: "", company: "", whatsapp: "", email: "" });
 
 /** Service anchors that were renamed, old → new, so a link already shared still preselects its tile. */
-const RENAMED_ANCHORS: Readonly<Record<string, string>> = { "print-store": "print-ordering" };
+const RENAMED_ANCHORS: ReadonlyMap<string, string> = new Map([["print-store", "print-ordering"]]);
 
 /** Each service anchor → the specialty it belongs to, for the old `?service=` links. */
 const SERVICE_NEED: ReadonlyMap<string, SpecialtySlug> = new Map(listSpecialties().flatMap((s) => s.services.map((sv) => [sv.anchor, s.slug] as const)));
@@ -48,14 +48,16 @@ export function parseNeed(search: string): Need | null {
   if (direct) return direct;
   const service = query.get("service");
   if (!service) return null;
-  const anchor = Object.hasOwn(RENAMED_ANCHORS, service) ? RENAMED_ANCHORS[service] : service;
-  return SERVICE_NEED.get(anchor) ?? null;
+  return SERVICE_NEED.get(RENAMED_ANCHORS.get(service) ?? service) ?? null;
 }
 
 /** The fields a step can block on, and the message key of each error (`contactPage.errors`). */
 export type BriefField = "needs" | "start" | "name" | "whatsapp" | "email";
 export type BriefError = "needsRequired" | "startRequired" | "nameRequired" | "whatsappRequired" | "whatsappInvalid" | "emailInvalid";
 export type BriefErrors = Partial<Record<BriefField, BriefError>>;
+
+/** Sets one field of the brief (the step components' change handler). */
+export type UpdateBrief = <K extends keyof Brief>(field: K, value: Brief[K]) => void;
 
 /** The fields each step checks, in the order they appear on screen. */
 const STEP_FIELDS: readonly (readonly BriefField[])[] = [["needs"], ["start"], ["name", "whatsapp", "email"]];
@@ -135,7 +137,7 @@ export function quoteRows(brief: Brief, labels: QuoteLabels): QuoteRow[] {
 }
 
 /** The channel line that closes the message, or null when the visit shows no channel (D222.6). */
-export const channelLine = (labels: QuoteLabels, channel?: string | null): string | null => (channel ? labels.source.replace("{channel}", channel) : null);
+export const channelLine = (labels: QuoteLabels, channel?: string | null): string | null => (channel ? sourceLine(labels.source, channel) : null);
 
 /** The brief as one WhatsApp message: exactly what the live preview shows, without its blank bars. */
 export function buildQuoteMessage(brief: Brief, labels: QuoteLabels, channel?: string | null): string {

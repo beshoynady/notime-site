@@ -8,20 +8,27 @@
 import { useTranslations } from "next-intl";
 import { FormField } from "@/components/ui/form-field";
 import { Link } from "@/i18n/navigation";
-import type { Brief, BriefErrors } from "@/lib/quote-brief";
-import { BriefStep } from "./brief-step";
+import { BriefStep, useErrorText, type StepProps } from "./brief-step";
 
-type Update = <K extends keyof Brief>(field: K, value: Brief[K]) => void;
-
-export function BriefDetails({ step, current, brief, errors, onChange }: { step: number; current: number; brief: Brief; errors: BriefErrors; onChange: Update }) {
+export function BriefDetails({ step, current, brief, errors, onChange }: StepProps) {
   const t = useTranslations("contactPage.brief");
-  const error = (field: keyof BriefErrors) => (errors[field] ? t(`errors.${errors[field]}`) : undefined);
+  const error = useErrorText(errors);
   return (
     <BriefStep step={step} current={current} title={t("details.title")}>
       <div className="q-two">
-        <FormField id="q-name" label={t("details.name")} autoComplete="name" required value={brief.name} error={error("name")} onChange={(e) => onChange("name", e.target.value)} />
+        <FormField
+          id="q-name"
+          name="name"
+          label={t("details.name")}
+          autoComplete="name"
+          required
+          value={brief.name}
+          error={error("name")}
+          onChange={(e) => onChange("name", e.target.value)}
+        />
         <FormField
           id="q-company"
+          name="company"
           label={t("details.company")}
           optional={t("optional")}
           autoComplete="organization"
@@ -31,6 +38,7 @@ export function BriefDetails({ step, current, brief, errors, onChange }: { step:
       </div>
       <FormField
         id="q-whatsapp"
+        name="whatsapp"
         label={t("details.whatsapp")}
         type="tel"
         inputMode="tel"
@@ -45,6 +53,7 @@ export function BriefDetails({ step, current, brief, errors, onChange }: { step:
       />
       <FormField
         id="q-email"
+        name="email"
         label={t("details.email")}
         optional={t("optional")}
         type="email"

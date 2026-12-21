@@ -16,6 +16,9 @@ export interface TopicLabels {
 /** Fills one `{key}` slot in a message template. */
 const fill = (template: string, key: string, value: string) => template.replace(`{${key}}`, value);
 
+/** The closing "I found you through {channel}." line, in the caller's words. */
+export const sourceLine = (template: string, channel: string) => fill(template, "channel", channel);
+
 /** Turns Arabic-Indic (٠–٩) and Persian (۰–۹) digits into ASCII, so a number typed on an Arabic keyboard still works. */
 export function normalizeDigits(value: string): string {
   return value.replace(/[٠-٩۰-۹]/g, (d) => String(d.charCodeAt(0) & 0xf));
@@ -39,7 +42,7 @@ export function waHref(number: string | null | undefined, text: string): string 
  */
 export function topicMessage(topic: string | null, labels: TopicLabels, channel?: string | null): string {
   const message = topic ? fill(labels.about, "topic", topic) : labels.general;
-  return channel ? `${message} ${fill(labels.source, "channel", channel)}` : message;
+  return channel ? `${message} ${sourceLine(labels.source, channel)}` : message;
 }
 
 /**

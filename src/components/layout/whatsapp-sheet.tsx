@@ -13,7 +13,7 @@ import { ArrowIcon, CloseIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Tag } from "@/components/ui/tag";
 import { contact } from "@/config/contact";
 import { listSpecialties } from "@/content/specialties";
-import { readLeadChannel } from "@/components/layout/lead-channel-capture";
+import { useLeadChannelName } from "@/components/layout/lead-channel-capture";
 import { useDialog } from "@/hooks/use-dialog";
 import { usePathname } from "@/i18n/navigation";
 import { specialtyFromPath, type Locale } from "@/lib/locale";
@@ -46,12 +46,7 @@ function WhatsAppSheet({ onClose }: { onClose: () => void }) {
   const current = specialtyFromPath(usePathname());
   const panel = useRef<HTMLDivElement>(null);
   const [preview, setPreview] = useState<string | null>(null);
-  // The sheet mounts only once it is opened, so the visit's channel can be read as it renders.
-  const tChannel = useTranslations("leadChannels");
-  const [channel] = useState(() => {
-    const key = readLeadChannel();
-    return key ? tChannel(key) : null;
-  });
+  const channel = useLeadChannelName();
 
   const focusFirst = useCallback(() => panel.current?.querySelector<HTMLElement>("[data-current], .wa-sheet-topic"), []);
   useDialog(panel, true, onClose, { initialFocus: focusFirst });

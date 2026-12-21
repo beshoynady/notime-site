@@ -9,13 +9,25 @@
  */
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { flushSync } from "react-dom";
-import { readLeadChannel } from "@/components/layout/lead-channel-capture";
+import { useLeadChannelName } from "@/components/layout/lead-channel-capture";
 import { contact } from "@/config/contact";
 import { listSpecialties } from "@/content/specialties";
 import type { Locale } from "@/lib/locale";
+import {
+  buildQuoteMessage,
+  channelLine,
+  emptyBrief,
+  parseNeed,
+  quoteRows,
+  START_CHOICES,
+  validateBrief,
+  type Brief,
+  type BriefField,
+  type BriefErrors,
+  type QuoteLabels,
+  type UpdateBrief,
+} from "@/lib/quote-brief";
 import { revealDelay } from "@/lib/reveal";
-import { buildQuoteMessage, channelLine, emptyBrief, parseNeed, quoteRows, START_CHOICES, validateBrief, type Brief, type BriefErrors, type QuoteLabels } from "@/lib/quote-brief";
 import { waHref } from "@/lib/whatsapp";
 import { BriefDetails } from "./brief-details";
 import { BriefNav } from "./brief-nav";
@@ -27,6 +39,12 @@ import { MessagePreview } from "./message-preview";
 
 /** The last step's index (steps are 0, 1, 2). */
 const LAST_STEP = 2;
+
+/** The form control each step opens on (its `name`). */
+const STEP_FIRST: readonly BriefField[] = ["needs", "start", "name"];
+
+/** What takes the focus after a render: a form control by name, or the sent state's heading. */
+type FocusTarget = { name: BriefField | "sent" };
 
 /** The message words for this locale, read once from the messages files and the specialty data. */
 function useQuoteLabels(): QuoteLabels {
@@ -46,103 +64,101 @@ function useQuoteLabels(): QuoteLabels {
   );
 }
 
-/** The visit's channel in this locale's words ("Instagram", «إنستغرام»), or null. */
-function useChannelName() {
-  const t = useTranslations("leadChannels");
-  return () => {
-    const key = readLeadChannel();
-    return key ? t(key) : null;
-  };
+/** Focuses a form control by name; in a group (tiles, radios) the checked one, else the first. */
+function focusControl(form: HTMLFormElement | null, name: string) {
+  const item = form?.elements.namedItem(name);
+  if (item instanceof RadioNodeList) {
+    const controls = Array.from(item) as HTMLInputElement[];
+    (controls.find((control) => control.checked) ?? controls[0])?.focus();
+  } else if (item instanceof HTMLElement) {
+    item.focus();
+  }
 }
 
 export function QuoteBrief({ direct }: { direct: ReactNode }) {
   const labels = useQuoteLabels();
-  const channelName = useChannelName();
+  const channel = useLeadChannelName();
   const [brief, setBrief] = useState<Brief>(emptyBrief);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<BriefErrors>({});
-  const [sentMessage, setSentMessage] = useState<string | null>(null);
-  const [channel, setChannel] = useState<string | null>(null);
-  // Values glow in the preview as they change, but not on the first render.
+  const [sent, setSent] = useState(false);
+  // Values glow in the preview as they change, but not on the first render or a preselect.
   const [edited, setEdited] = useState(false);
-  const card = useRef<HTMLDivElement>(null);
+  const [focusTarget, setFocusTarget] = useState<FocusTarget | null>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const sentTitle = useRef<HTMLHeadingElement>(null);
 
-  // A `?need=` link preselects its tile; the channel is only known in the browser.
+  // The form is inert once sent, so the message on screen is always the one that was sent.
+  const message = buildQuoteMessage(brief, labels, channel);
+  const href = waHref(contact.whatsapp, message);
+
+  // A `?need=` link preselects its tile; the URL is only known in the browser.
   useEffect(() => {
     const need = parseNeed(location.search);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL and storage exist only after hydration
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL exists only after hydration
     if (need) setBrief((current) => ({ ...current, needs: [need] }));
-    setChannel(channelName());
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
   }, []);
 
+  // Focus moves after the render that shows its target (a new step, an error, the sent state).
+  useEffect(() => {
+    if (focusTarget?.name === "sent") sentTitle.current?.focus();
+    else if (focusTarget) focusControl(form.current, focusTarget.name);
+  }, [focusTarget]);
+
   /** Changes one field and clears its error, as the prototype does while typing. */
-  const update = <K extends keyof Brief>(field: K, value: Brief[K]) => {
+  const update: UpdateBrief = (field, value) => {
     setBrief((current) => ({ ...current, [field]: value }));
-    setErrors((current) => (field in current ? { ...current, [field]: undefined } : current));
+    setErrors((current) => (current[field as BriefField] ? { ...current, [field]: undefined } : current));
     setEdited(true);
   };
 
-  /** Moves focus to the first control of the step, or of its first error. */
-  const focusIn = (selector: string) => card.current?.querySelector<HTMLElement>(selector)?.focus();
-
-  /** Shows a step's errors and focuses the first one; returns whether the step can go on. */
-  const check = (stepToCheck?: number) => {
+  /** Shows the errors of a step (or of the whole brief) and focuses the first; true when there are none. */
+  const passes = (stepToCheck?: number) => {
     const found = validateBrief(brief, stepToCheck);
-    flushSync(() => setErrors(found));
-    if (Object.keys(found).length === 0) return true;
-    // Radios can't carry aria-invalid, so the start choice marks itself with data-invalid.
-    focusIn("[aria-invalid='true'], [data-invalid]");
-    return false;
+    setErrors(found);
+    const first = Object.keys(found)[0] as BriefField | undefined;
+    if (first) setFocusTarget({ name: first });
+    return !first;
   };
 
-  /** Shows step `next` and puts focus on its first control. */
+  /** Shows step `next` with focus on its first control. */
   const goTo = (next: number) => {
-    flushSync(() => {
-      setStep(next);
-      setErrors({});
-    });
-    focusIn(`[data-step="${next}"] :is(input:checked, input:not([type="radio"]), textarea)`);
+    setStep(next);
+    setErrors({});
+    setFocusTarget({ name: STEP_FIRST[next] });
   };
 
   /** Next on steps 1 and 2 (also on Enter); send on step 3. */
   const submit = (event: FormEvent) => {
     event.preventDefault();
     if (step < LAST_STEP) {
-      if (check(step)) goTo(step + 1);
+      if (passes(step)) goTo(step + 1);
       return;
     }
-    if (!check()) return;
-    const name = channelName();
-    const message = buildQuoteMessage(brief, labels, name);
-    const href = waHref(contact.whatsapp, message);
+    if (!passes()) return;
     // Opened inside the click, so the browser lets the new tab through.
     if (href) window.open(href, "_blank", "noopener");
-    flushSync(() => {
-      setChannel(name);
-      setSentMessage(message);
-    });
-    card.current?.querySelector<HTMLElement>("[data-sent-title]")?.focus();
+    setSent(true);
+    setFocusTarget({ name: "sent" });
   };
 
   /** Back to step 1 with the same answers, as the prototype does. */
   const startAgain = () => {
-    flushSync(() => setSentMessage(null));
+    setSent(false);
     goTo(0);
   };
 
-  const sent = sentMessage !== null;
   return (
     <div className="q-grid">
-      <div ref={card} className="q-card ct-rise" data-sent={sent || undefined} style={revealDelay(0.18)}>
+      <div className="q-card ct-rise" data-sent={sent || undefined} style={revealDelay(0.18)}>
         <BriefProgress step={step} />
-        <form className="q-form" noValidate onSubmit={submit} inert={sent}>
-          <BriefServices step={0} current={step} needs={brief.needs} error={errors.needs} onChange={(needs) => update("needs", needs)} />
-          <BriefProject step={1} current={step} brief={brief} error={errors.start} onChange={update} />
+        <form ref={form} className="q-form" noValidate onSubmit={submit} inert={sent}>
+          <BriefServices step={0} current={step} brief={brief} errors={errors} onChange={update} />
+          <BriefProject step={1} current={step} brief={brief} errors={errors} onChange={update} />
           <BriefDetails step={2} current={step} brief={brief} errors={errors} onChange={update} />
           <BriefNav step={step} lastStep={LAST_STEP} onBack={() => goTo(step - 1)} />
         </form>
-        <div className="q-ok">{sent && <BriefSent message={sentMessage} href={waHref(contact.whatsapp, sentMessage)} onAgain={startAgain} />}</div>
+        <div className="q-ok">{sent && <BriefSent message={message} href={href} titleRef={sentTitle} onAgain={startAgain} />}</div>
       </div>
       <MessagePreview hi={labels.hi} rows={quoteRows(brief, labels)} closing={channelLine(labels, channel)} glow={edited}>
         {direct}

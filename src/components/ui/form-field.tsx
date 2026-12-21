@@ -35,7 +35,7 @@ type TextareaFieldProps = FieldFrame & { multiline: true } & Omit<TextareaHTMLAt
 export function FormField(props: InputFieldProps | TextareaFieldProps) {
   const { id, label, optional, error, className, multiline, ...control } = props;
   const inputClass = cn("fld-input", className);
-  const described = error ? { "aria-invalid": true, "aria-describedby": errorId(id) } : {};
+  const described = { "aria-invalid": error ? true : undefined, "aria-describedby": error ? errorId(id) : undefined };
   return (
     <div className="fld">
       <label className="fld-label" htmlFor={id}>

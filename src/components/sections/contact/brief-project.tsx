@@ -6,15 +6,14 @@
  */
 import { useTranslations } from "next-intl";
 import { errorId, FieldError, FormField } from "@/components/ui/form-field";
-import { START_CHOICES, type Brief, type BriefError } from "@/lib/quote-brief";
-import { BriefStep } from "./brief-step";
+import { START_CHOICES } from "@/lib/quote-brief";
+import { BriefStep, useErrorText, type StepProps } from "./brief-step";
 
 const START_ERROR_ID = errorId("q-start");
 
-type Update = <K extends keyof Brief>(field: K, value: Brief[K]) => void;
-
-export function BriefProject({ step, current, brief, error, onChange }: { step: number; current: number; brief: Brief; error?: BriefError; onChange: Update }) {
+export function BriefProject({ step, current, brief, errors, onChange }: StepProps) {
   const t = useTranslations("contactPage.brief");
+  const error = useErrorText(errors)("start");
   return (
     <BriefStep step={step} current={current} title={t("project.title")}>
       <fieldset className="q-start" aria-describedby={error ? START_ERROR_ID : undefined}>
@@ -22,23 +21,16 @@ export function BriefProject({ step, current, brief, error, onChange }: { step: 
         <div className="q-when">
           {START_CHOICES.map((choice) => (
             <label key={choice} className="q-ch">
-              <input
-                type="radio"
-                name="start"
-                value={choice}
-                className="sr-only"
-                checked={brief.start === choice}
-                onChange={() => onChange("start", choice)}
-                data-invalid={error ? true : undefined}
-              />
+              <input type="radio" name="start" value={choice} className="sr-only" checked={brief.start === choice} onChange={() => onChange("start", choice)} />
               {t(`project.starts.${choice}`)}
             </label>
           ))}
         </div>
-        <FieldError id={START_ERROR_ID}>{error && t(`errors.${error}`)}</FieldError>
+        <FieldError id={START_ERROR_ID}>{error}</FieldError>
       </fieldset>
       <FormField
         id="q-place"
+        name="place"
         label={t("project.place")}
         optional={t("optional")}
         autoComplete="off"
@@ -48,6 +40,7 @@ export function BriefProject({ step, current, brief, error, onChange }: { step: 
       />
       <FormField
         id="q-details"
+        name="details"
         multiline
         label={t("project.details")}
         optional={t("optional")}

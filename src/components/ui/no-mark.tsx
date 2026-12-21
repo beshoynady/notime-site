@@ -3,7 +3,6 @@
  * path is in the logo file's coordinates; `LOGO_TRANSFORM` places it, and the NO alone fills a
  * 1162×566 frame. About's 3D logo and the Contact preview's avatar and stamp draw it.
  */
-import type { SVGProps } from "react";
 
 /** The NO's outline, in the logo file's coordinates. */
 export const NO_PATH =
@@ -16,9 +15,9 @@ export const LOGO_TRANSFORM = "translate(0,807) scale(0.1,-0.1)";
 export const NO_VIEWBOX = "0 0 1162 566";
 
 /** The NO alone, filled with the current colour. Decorative: the text beside it names NO TIME. */
-export function NoGlyph(props: SVGProps<SVGSVGElement>) {
+export function NoGlyph() {
   return (
-    <svg viewBox={NO_VIEWBOX} fill="currentColor" aria-hidden="true" {...props}>
+    <svg viewBox={NO_VIEWBOX} fill="currentColor" aria-hidden="true">
       <path transform={LOGO_TRANSFORM} d={NO_PATH} />
     </svg>
   );
