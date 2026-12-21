@@ -59,7 +59,8 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
       </div>
 
       <div className="px-5 pt-[22px] pb-7">
-        <p className="mobile-menu-item mt-0 mb-1.5 text-sm text-taupe" style={order(0)}>
+        {/* The board's taupe reads 2.3:1 here; 65% Cocoa is the least that reaches AA, 4.5:1 (D247). */}
+        <p className="mobile-menu-item mt-0 mb-1.5 text-sm text-[color-mix(in_srgb,var(--color-cocoa)_65%,var(--color-taupe))]" style={order(0)}>
           {t("mobileMenu.services")}
         </p>
         {specialties.map((sp, i) => {

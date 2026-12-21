@@ -1,7 +1,7 @@
 /**
  * "Or reach us directly", under the preview: email as a plain mailto (D213), WhatsApp through the
- * site's WhatsApp sheet, and the Dubai base. While there is no number (OQ 26) the WhatsApp row
- * shows the prototype's sample number with the «رقم مؤقت» tag (D221, D222.4).
+ * site's WhatsApp sheet, and the Dubai base. While the number is a test one, or missing, the
+ * WhatsApp row carries the «رقم مؤقت» tag (D221, D222.4, D253).
  */
 import { useTranslations } from "next-intl";
 import { WhatsAppButton } from "@/components/layout/whatsapp-sheet";
@@ -11,7 +11,7 @@ import { contact } from "@/config/contact";
 export function ReachUs() {
   const t = useTranslations("contactPage.direct");
   const sheet = useTranslations("waSheet");
-  const number = contact.whatsapp ? `+${contact.whatsapp}` : "+971 5X XXX XXXX"; // TODO: replace placeholder (OQ 26)
+  const number = contact.whatsapp ? contact.whatsappDisplay : "+971 5X XXX XXXX"; // TODO: replace placeholder (OQ 26)
   return (
     <div className="q-alt">
       <p className="q-sl">{t("title")}</p>
@@ -26,7 +26,7 @@ export function ReachUs() {
         <b className="lat" dir="ltr">
           {number}
         </b>
-        {!contact.whatsapp && <Tag>{sheet("tag")}</Tag>}
+        {(!contact.whatsapp || contact.whatsappIsTemporary) && <Tag>{sheet("tag")}</Tag>}
       </WhatsAppButton>
       <div className="q-row">
         <span>{t("base")}</span>
