@@ -3,14 +3,16 @@
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
 - **Step:** Phase 3 (About) is in its last checks. Done this session (2026-12-20/21): the lead's answers (D239–D241, OQ 42 closed); the `simplify` pass on About (`6aeb19d`); About at 1024 and 768 (its markets stack below 1240px, the story fan keeps its phone width on tablets); the keyboard and reduced-motion pass (clean, no changes needed); `tsc`, lint, `format:check`, tests (29) and build are clean, and `/en/about` and `/ar/about` are static. Two owner requests came in on a call and are built: the **markets map redesign** for Home and About (D242) and the **About hero's 3D NO TIME logo** in the brand file's colours, replacing the copper NO (D243; `CLAUDE.md` updated, no copper anywhere).
-- **Last code commit:** `eb6179a` (the 3D logo). The docs commit with this file follows it.
-- **Next action (Phase 3, still to do, in this order):**
-  1. Finish the two fresh-subagent reviews of About (design against the prototype, WCAG 2.2 AA; D242 and D243 are owner-approved changes, not deviations) and fix the High and Medium findings.
-  2. Re-run `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test`, `npm run build`.
+- **Last commit:** `cd1b47d` (review findings). The last code commit is `3f9b83e`: the first review fixes (the NO's depth colours, the active nav underline, no sideways scroll at 320px).
+- **Reviews done (2026-12-21):** the design critique and the WCAG 2.2 AA audit are back. What's still open is in [docs/review/phase3-review-findings.md](review/phase3-review-findings.md), in order.
+- **Next action (Phase 3, in this order):**
+  1. Fix the open review items in `docs/review/phase3-review-findings.md`. First the map labels (Qatar's label covers Kuwait's pin, and Oman's runs off the sheet on phones), then turning the ring to the focused card, then the Low items. The ring and fan pause control waits for the owner (OQ 43). Ask the owner about it at the start.
+  2. Re-run `npx tsc --noEmit`, `npm run lint`, `npm run format:check`, `npm test`, `npm run build`. `/en/about` and `/ar/about` must stay static.
   3. Save full-page shots (reduced motion) to `docs/review/phase3/`: `about-{ar,en}-{1440,1024,768,390}.png` and `home-{ar,en}-{1440,390}.png`.
-  4. Write `docs/review/phase3-report.md` (one screen, English, the Phase 2 report's shape). Include D242/D243 as owner changes.
-  5. README: add only a short "Pages built so far" section (Home and About) in English and Arabic with the 1440 and 390 shots (D241). The full bilingual README comes in the last phase.
-  Then stop. Don't start Contact (its prompt, `docs/prompts/phase4.md`, comes after the lead reviews the report).
+  4. Write `docs/review/phase3-report.md`: one screen, in English, the Phase 2 report's shape. Include D242 and D243 as owner changes, the stacked markets below 1240, the tablet fan, the simplify pass and what it skipped, the review results and the checks.
+  5. README: add only a short "Pages built so far" section (Home and About), in English and Arabic, with the 1440 and 390 shots (D241). The full bilingual README comes in the last phase.
+  Then stop. Don't start Contact: its prompt, `docs/prompts/phase4.md`, comes after the lead reviews the report.
+- **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
 
 ## Phase 3 notes
