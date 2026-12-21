@@ -123,8 +123,9 @@
 }
 
 /*
- * Shared values that are not brand tokens (D256). --text-min is the smallest text on the site:
- * board sizes under it are raised to it (AA, D246). --error-color is the one colour for field
+ * Shared values that are not brand tokens (D256). --text-min is the smallest text size the pages use:
+ * small board text is raised to it for AA (D246). It is kept apart from the tag size (--text-tag)
+ * on purpose: one is a legibility floor, the other a design size that may change. --error-color is the one colour for field
  * errors, a dark brick at 5.9:1 on ivory; it sits outside @theme so it never becomes a
  * colour utility next to the five brand colours.
  */

@@ -1,7 +1,7 @@
 /*
  * Contact page styles, ported from the prototype (contact.html / contact-en.html at 1440,
  * m-contact.html / m-contact-en.html at 390). Phones get the 390 board's values; from 1024px the
- * page is the 1440 board in board pixels (--u, --t from `.board`, D225). No text goes under --text-min (13px).
+ * page is the 1440 board in board pixels (--u, --t from `.board`, D225). No text goes under --text-min.
  */
 
 .contact {
@@ -810,10 +810,9 @@ button.q-row {
     -webkit-line-clamp: 2;
     font-size: max(var(--text-min), calc(13.5 * var(--t)));
   }
-  /* Below 1440 the line is relatively bigger (the --text-min floor holds it up to about 1390px,
-     and --t to 1248px), so a tile may grow by a line: nothing is cut there that 1440 doesn't cut
-     too (D254, the D225 rule). The 1440 look stays as the board has it. */
-  @media (max-width: 1439.98px) {
+  /* Below a 1387px board (13 / 13.5 of 1440) the --text-min floor makes this line relatively
+     larger, so a tile may grow by a line instead of cutting one 1440 shows whole (D254). */
+  @container (width < 1387px) {
     .q-tile span {
       -webkit-line-clamp: 3;
     }

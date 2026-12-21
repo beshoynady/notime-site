@@ -5,6 +5,7 @@
  */
 import { useTranslations } from "next-intl";
 import { WhatsAppButton } from "@/components/layout/whatsapp-sheet";
+import { EmailAddress } from "@/components/ui/email-address";
 import { Tag } from "@/components/ui/tag";
 import { contact } from "@/config/contact";
 
@@ -18,7 +19,7 @@ export function ReachUs() {
       <a className="q-row" href={`mailto:${contact.email}`}>
         <span>{t("email")}</span>
         <b className="lat" dir="ltr">
-          {contact.email}
+          <EmailAddress />
         </b>
       </a>
       <WhatsAppButton className="q-row">

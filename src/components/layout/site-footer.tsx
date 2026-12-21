@@ -7,6 +7,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { ButtonLink, buttonClass } from "@/components/ui/button-link";
 import { DuneEdge } from "@/components/ui/dune-edge";
+import { EmailAddress } from "@/components/ui/email-address";
 import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
 import { contact } from "@/config/contact";
@@ -24,9 +25,6 @@ const linkClass = "link-underline aria-[current=page]:font-semibold";
 const heading = "mt-0 mb-3.5 text-sm font-semibold text-cocoa";
 const social =
   "grid size-11 place-items-center rounded-full border border-espresso/30 transition-[background-color,color,border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-espresso hover:bg-espresso hover:text-ivory motion-reduce:transition-none";
-
-/** The inbox split at the @, so the address can wrap only there. */
-const [mailbox, domain] = contact.email.split("@");
 
 export function SiteFooter() {
   const t = useTranslations("footer");
@@ -90,10 +88,8 @@ export function SiteFooter() {
           <h3 className={heading}>{t("contact")}</h3>
           <ul className="m-0 grid list-none gap-2.5 p-0">
             <li>
-              {/* A narrow column may break the address only before the @, never inside it (D257). */}
               <a href={`mailto:${contact.email}`} className={`${linkClass} lat`} dir="ltr">
-                {mailbox}
-                <wbr />@{domain}
+                <EmailAddress />
               </a>
             </li>
             <li>
