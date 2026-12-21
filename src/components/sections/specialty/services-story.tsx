@@ -1,0 +1,68 @@
+/**
+ * The services as one story (D209). On desktop the texts run down the start side beside a rail
+ * with a stop per service, and the frames hold still in the middle of the screen on the end side:
+ * each service's text comes into focus as it passes (the others dim) and its frame slides up over
+ * the last one, which steps back. On phones each frame holds at the top while its text passes
+ * under it. The holding is CSS `sticky`; SpecialtyMotion sets which service is current and fills
+ * the rail. Without that (reduced motion, no script) each frame sits beside, or above, its text.
+ * Each service's text carries its menu anchor, so the mega menu's links land on it.
+ */
+import type { CSSProperties } from "react";
+import type { Specialty } from "@/content/specialties";
+import type { SpecialtyPage } from "@/content/specialty-pages";
+import type { Locale } from "@/lib/locale";
+import { serviceNumeral } from "@/lib/numerals";
+import { revealStep } from "@/lib/reveal";
+import { ServiceFrame } from "./frame-visuals";
+
+/** The id of the services section (the hero's "See the six services" button jumps to it). */
+export const SERVICES_ID = "services";
+
+export function ServicesStory({ specialty, services, locale }: { specialty: Specialty; services: SpecialtyPage["services"]; locale: Locale }) {
+  return (
+    <section id={SERVICES_ID} className="sp-sec sp-sv" aria-labelledby="sp-sv-title">
+      <div className="sp-box">
+        <div data-reveal>
+          <h2 id="sp-sv-title" className="sp-h2 rv">
+            {services.title[locale]}
+          </h2>
+          <p className="sp-lead rv" style={revealStep(1)}>
+            {services.lead[locale]}
+          </p>
+        </div>
+        <div className="sp-story" data-story>
+          <div className="sp-rail" aria-hidden="true">
+            <b />
+          </div>
+          {services.stories.map((story, i) => {
+            const title = specialty.services.find((s) => s.anchor === story.anchor)?.title[locale];
+            return (
+              // A row is only a wrapper (display: contents): its text and frame sit in the story's
+              // own grid, so every frame can hold until the story ends.
+              <div key={story.anchor} className="sp-row">
+                <article id={story.anchor} className="sp-tx" data-story-text data-reveal aria-labelledby={`${story.anchor}-title`} style={{ "--o": i * 2 + 1 } as CSSProperties}>
+                  <span className="sp-num lat rv">{serviceNumeral(i, locale)}</span>
+                  <h3 id={`${story.anchor}-title`} className="rv" style={revealStep(1)}>
+                    {title}
+                  </h3>
+                  <p className="sp-pr rv" style={revealStep(2)}>
+                    {story.promise[locale]}
+                  </p>
+                  <ul>
+                    {story.points[locale].map((point, j) => (
+                      <li key={j} className="rv" style={revealStep(3 + j * 0.5)}>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  {story.note && <p className="sp-note">{story.note[locale]}</p>}
+                </article>
+                <ServiceFrame visual={story.visual} locale={locale} order={i * 2} />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
