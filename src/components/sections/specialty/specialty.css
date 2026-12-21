@@ -53,9 +53,11 @@
   letter-spacing: -0.02em;
 }
 :lang(ar) .sp-h1 {
+  font-size: 36px;
   letter-spacing: -0.01em;
 }
 :lang(ar) .sp-h2 {
+  font-size: 29px;
   letter-spacing: -0.005em;
 }
 .sp-lead {
@@ -333,6 +335,9 @@
   font-size: 27px;
   line-height: 1.25;
   font-weight: 700;
+}
+:lang(ar) .sp-tx h3 {
+  font-size: 26px;
 }
 .sp-pr {
   margin: 16px 0 0;
@@ -733,6 +738,9 @@
 }
 .sp-close .sp-h2 {
   font-size: 32px;
+}
+:lang(ar) .sp-close .sp-h2 {
+  font-size: 31px;
 }
 .sp-close .sp-lead {
   margin-inline: auto;
