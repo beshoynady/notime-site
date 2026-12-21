@@ -84,3 +84,10 @@ Items that need an answer from Rand or the user before the related work can be b
 
 42. ~~**About ring in Arabic: centred or as the AR board?**~~ Closed 2026-12-20: centred in both languages (D239).
 43. ~~**A pause control for the About ring and story fan (WCAG 2.2.2).**~~ Closed 2026-12-21: the owner chose one small pause button per section with a loop, also on the map and the hero logo (D244).
+
+
+## Added in the new build, Phase 5 (Events, parallel branch, 2026-12-21)
+
+50. **Loop buttons on the services' frames (D266).** D244 says a loop button never covers a photo. Inside a held frame there is no free corner on phones (the mat is 12px), so each frame's button sits on its picture's top end corner, as the video buttons do (D228). Options: (a) keep it; (b) one button for the whole story, placed beside the section heading (it scrolls away while the frames hold); (c) on desktop move it onto the 40px mat, on phones keep the corner.
+51. **"Creative Production" in the Events FAQ.** The fifth answer says "part of our Creative Production services" / «خدمات الإنتاج الإبداعي», but the specialty is now called Visual Production / «الإنتاج المرئي». Built as the prototype says. Change the answer to the current name?
+52. **The phone header over a held frame.** On phones the frame holds 10px from the top. The site header hides while scrolling down, but it comes back while scrolling up and then covers the top of the held frame (about 58px). The prototype's header doesn't follow the scroll, so the board doesn't show this. Options: (a) keep it; (b) move the held frame down under the header while the header shows.

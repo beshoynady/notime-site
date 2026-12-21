@@ -983,7 +983,6 @@
   "specialtyPage": {
     "crumbsLabel": "مسار التصفح",
     "services": "الخدمات",
-    "replay": "أعيدوا المشهد",
-    "storyLabel": "الخدمات، واحدة تلو الأخرى"
+    "replay": "أعيدوا المشهد"
   }
 }

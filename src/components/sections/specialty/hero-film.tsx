@@ -28,6 +28,7 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
   const t = useTranslations("video");
   const film = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
+  const replay = useRef<HTMLButtonElement>(null);
   const [near, setNear] = useState(false);
   const [state, setState] = useState<FilmState>("idle");
   // Each request to play the scene from the top (the first view, every replay) bumps this.
@@ -88,21 +89,18 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
     setState(state === "running" ? "paused" : "running");
   };
 
+  /** The clip has ended on its last frame. The pause button goes, so its focus moves to replay. */
+  const ended = () => {
+    if (replay.current?.parentElement?.contains(document.activeElement)) replay.current.focus();
+    setState("done");
+  };
+
   const moving = state === "running" || state === "paused";
 
   return (
     <div className="sp-film-w sp-in" style={revealDelay(0.18)}>
       <div ref={film} className="sp-film" data-paused={state === "paused" || undefined} aria-hidden="true">
-        <video
-          ref={clip}
-          src={near ? video : undefined}
-          poster={poster}
-          muted
-          playsInline
-          preload={near ? "auto" : "none"}
-          onEnded={() => setState("done")}
-          className="sp-film-video"
-        />
+        <video ref={clip} src={near ? video : undefined} poster={poster} muted playsInline preload={near ? "auto" : "none"} onEnded={ended} className="sp-film-video" />
         <div className="sp-cap">
           {captions.map((caption, i) => (
             <p key={i}>{caption}</p>
@@ -111,7 +109,7 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
       </div>
       <div className="sp-film-btns">
         {moving && <PauseButton playing={state === "running"} label={state === "running" ? t("pause") : t("play")} onClick={togglePause} className="static" />}
-        <button type="button" className="sp-replay" onClick={playScene}>
+        <button ref={replay} type="button" className="sp-replay" onClick={playScene}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
             <path d="M3 3v5h5" />

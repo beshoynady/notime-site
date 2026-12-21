@@ -983,7 +983,6 @@
   "specialtyPage": {
     "crumbsLabel": "Breadcrumb",
     "services": "Services",
-    "replay": "Play the scene again",
-    "storyLabel": "The services, one by one"
+    "replay": "Play the scene again"
   }
 }
