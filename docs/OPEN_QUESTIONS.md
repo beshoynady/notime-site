@@ -59,16 +59,16 @@ Items that need an answer from Rand or the user before the related work can be b
 25. **Arabic fallback faces at 400/500 (technical, not a client question).** On every Arabic page, the lead text and the buttons swap from the site-wide Alexandria fallback faces about 4–9% narrow, so text moves a few pixels when the brand font arrives (CLS 0.0012 on the Arabic home at 1440; the intro used to hide it there, D156). Recalibrating those bands means re-measuring them on the site's Arabic text across pages, so it waits for the performance pass (Task 16). Until then `e2e/cls.spec.ts` allows 0.002 in Arabic.
 
 ## Added with the quote brief (D211, 2026-12-16)
-26. **WhatsApp number for the quote brief and the WhatsApp sheet.** Every send uses it; until it arrives the prototype shows the message with a placeholder tag.
+26. **WhatsApp number for the quote brief and the WhatsApp sheet.** Still open. Every send uses it. Since 2026-12-21 the site uses the owner's test number in Egypt, with the «رقم مؤقت» tag, until the company's official number arrives (D252, D253).
 27. ~~**Email copy of each quote request.**~~ Closed 2026-12-16: the site is frontend only (D213), so requests go to WhatsApp only.
-28. **Budget question.** The brief does not ask for a budget. Should it offer budget ranges? Your call; leaving it out keeps the form short.
+28. ~~**Budget question.**~~ Closed 2026-12-21: the brief asks no budget (D211, D245).
 
 ## Added in the new build, Phase 1 (2026-12-17)
 29. **"All 35 services" in the mega menu.** The prototype leaves this link empty and there is no all-services page. It points at the Home specialties for now (`/#specialties`). Where should it go?
 30. **Arabic grammar in the WhatsApp sheet.** The prototype's message reads «أودّ الاستفسار عن العلاقات العامة والمؤثرون»; after «عن» the genitive is «والمؤثرين». The build uses «والمؤثرين» in the message only (the name stays «والمؤثرون» everywhere else). Confirm.
 31. **Page-transition timing.** The canvas board loops slowly for the demo (1.6s in, 1.2s hold, 1.6s out). The build uses 0.8s in and 0.8s out with a short hold. Confirm the feel.
 32. ~~**Tablet widths (768–1023px).**~~ Closed 2026-12-20: Home uses the phone layout below 1024px, in a centred 640px column, to match the phone header and menu (D225).
-33. **Taupe text contrast.** The phone menu's «الخدمات» / "Services" label is taupe #BB9A79 on ivory (about 2.3:1, under the 4.5:1 minimum for 14px text). Kept as designed; a darker shade would pass.
+33. ~~**Taupe text contrast.**~~ Closed 2026-12-21: the phone menu's Services label is 65% Cocoa with 35% Taupe, 4.52:1 (D247).
 
 ## Added in the new build, Phase 2 (2026-12-20)
 34. ~~**"See the full project" on the Home case study.**~~ Closed 2026-12-20: stays on `/work`, with a TODO naming the future case-study page (D223).
@@ -84,3 +84,7 @@ Items that need an answer from Rand or the user before the related work can be b
 
 42. ~~**About ring in Arabic: centred or as the AR board?**~~ Closed 2026-12-20: centred in both languages (D239).
 43. ~~**A pause control for the About ring and story fan (WCAG 2.2.2).**~~ Closed 2026-12-21: the owner chose one small pause button per section with a loop, also on the map and the hero logo (D244).
+
+## Added in the new build, Phase 4 (2026-12-21)
+
+44. **Tile lines cut on the desktop board.** On the 1440 board the brief's tiles clamp their line to two lines, so "Marketing & Social Media" ends in "…"; between 1024 and 1248px more of them do. Phones show every line in full (D248). Showing them in full on desktop too would make some tiles a little taller than the board. Keep the clamp, or show every line?

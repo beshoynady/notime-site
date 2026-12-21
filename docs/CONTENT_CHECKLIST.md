@@ -10,7 +10,7 @@ Status values: **Missing** · **Requested** · **Received** · **Approved** · *
 | 4 | Client logos **and permission to use them** | Written permission needed for each logo. | Missing |
 | 5 | Testimonials | Real quotes with name, title, company, and consent. | Missing |
 | 6 | Past-work details | Per project: Challenge → Idea → Execution → Result, date, location, client (if publishable). Drafts from the 2026 profile: `docs/content/case-studies.md`. Placeholder keys: `work.todo.title`, `work.todo.summary`. | Missing |
-| 7 | Contact info and social URLs | **Email: `info@notimehub.com`** (D89, in `src/config/contact.ts`). Instagram and Facebook added 2026-12-17 (D218). Still needed: phone, WhatsApp number. | Partial |
+| 7 | Contact info and social URLs | **Email: `info@notimehub.com`** (D89, in `src/config/contact.ts`). Instagram and Facebook added 2026-12-17 (D218). Still needed: phone, the company's WhatsApp number (a test number is in place for now, D253). | Partial |
 | 8 | Dubai trade license details | **Legal name "NO TIME", address "Dubai, United Arab Emirates"** (D89, `src/config/legal.ts`). The licence may give a longer name (e.g. "NO TIME … L.L.C."): a one-line change in `legal.legalName`. Still needed: licence number and issuing authority (placeholder key `footer.licence`). | Partial |
 | 9 | Domain | **`notimehub.com`**, apex canonical, `www` redirects to it (D90). Still needed: DNS access for Hostinger and Resend (`docs/launch/hostinger-deploy.md`, `docs/launch/email-dns.md`). | Partial |
 | 10 | Approved list of 30 services | Approved 2026-11-07 (DECISIONS D56): `docs/content/services-list.md`, live in `src/content/services.ts` (status `approved`). | Approved |
