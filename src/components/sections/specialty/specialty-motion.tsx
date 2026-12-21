@@ -92,6 +92,10 @@ export function SpecialtyMotion({ children }: { children: ReactNode }) {
       });
       mm.add("(max-width: 1023.98px)", () => trackStory(story, 0.62, true));
 
+      // Holding the story changes its height, so a page opened at a #service lands there again.
+      const target = location.hash ? el.querySelector(`[id="${CSS.escape(decodeURIComponent(location.hash.slice(1)))}"]`) : null;
+      target?.scrollIntoView();
+
       return () => mm.revert();
     },
     { scope: root },

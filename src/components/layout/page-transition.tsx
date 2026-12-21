@@ -27,6 +27,13 @@ function internalTarget(e: MouseEvent, current: string): string | null {
   return url.pathname + url.search + url.hash;
 }
 
+/** Where the page's #section starts (less its scroll margin), or null without one. */
+function hashTargetTop(): number | null {
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (!target) return null;
+  return target.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+}
+
 export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -36,11 +43,11 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const covering = useRef(false);
   const scroll = useSmoothScroll();
 
-  /** Lets the wave leave upward and the page rise in; the scroll starts at the top. */
+  /** Lets the wave leave upward and the page rise in, at the top or at the link's #section. */
   const reveal = useCallback(() => {
     if (!covering.current || !cover.current) return;
     covering.current = false;
-    scroll.scrollTo(0, { immediate: true });
+    scroll.scrollTo(hashTargetTop() ?? 0, { immediate: true });
     gsap
       .timeline({ delay: 0.15 })
       .to(mark.current, { opacity: 0, duration: 0.25 })
