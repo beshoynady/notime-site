@@ -4,9 +4,9 @@ Kept apart from `docs/HANDOFF.md`, which the Contact session owns. It's merged i
 
 - **Worktree:** `E:\NO Time\notime-site-events`, branch `build/events`, cut from `build/foundation` at `e96ca96`. Nothing is pushed. Don't merge without the owner's go-ahead (see `docs/prompts/phase5-events.md`, "Integration").
 - **Prompt:** [docs/prompts/phase5-events.md](prompts/phase5-events.md).
-- **Step:** the Events page is built and checked. Next: the `simplify` pass, the fresh-subagent design and WCAG reviews, the build, the review shots and the report.
+- **Step:** Phase 5 is done: the Events page is built, simplified, reviewed (fresh design and WCAG 2.2 AA reviews, High and Medium fixed) and checked; the report is [docs/review/phase5-events-report.md](review/phase5-events-report.md), with the shots in `docs/review/phase5/`. Next: the owner and the lead read the report; the merge waits for their go-ahead. The other five pages are not started.
 - **Ports:** dev server on `localhost:3220`, prototype on `127.0.0.1:8820` (served from the main checkout's `assets-inbox/canvas-2026-12-16/prototype`, which the worktree doesn't have).
-- **Decisions:** D260–D270. **Open questions:** 50–52.
+- **Decisions:** D260–D272. **Open questions:** 50–53.
 
 ## Where things are
 
