@@ -2,10 +2,10 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 4 (Contact) is **done** and waiting for the lead's review. Done 2026-12-21, from `docs/prompts/phase4.md`: the logic tests first, the page, the owner's test WhatsApp number (D253), the AA and design reviews with every High/Medium fixed, the `simplify` pass, all checks, the shots, the report, D245–D253 and the README row. The specialty pages are not started.
-- **Last commit:** the commit that updates this file. The last code commit is `f1ccccb` (simplify pass). `tsc`, lint, `format:check`, tests (55) and build all ran after it; `/en/contact` and `/ar/contact` are static.
-- **Report:** [docs/review/phase4-report.md](review/phase4-report.md). Shots: `docs/review/phase4/`.
-- **Next action:** wait for the lead's review of the Phase 4 report. Phase 5 (specialty template on Events) has its prompt in `docs/prompts/phase5-events.md`; start it only on the lead's go.
+- **Step:** Phase 4 (Contact) is **approved and closed**. The follow-up from `docs/prompts/phase4-fixes.md` is done (2026-12-21): OQ 44 (D254), the test-number note (D255, see "Before the first push"), the `--text-min` / `--error-color` tokens (D256), and the footer email that breaks only before the @ (D257), then `simplify`, all checks and the refreshed shots. The specialty pages are not started here: Events (Phase 5) is being built in parallel in `E:\NO Time\notime-site-events` on `build/events`. Don't touch that folder or branch, and don't merge it.
+- **Last commit:** the commit that updates this file. The last code commit is `7e7878b` (simplify pass on the follow-up). `tsc`, lint, `format:check`, tests (55) and build all ran after it; every locale route is static.
+- **Report:** [docs/review/phase4-report.md](review/phase4-report.md), with a "Follow-up" section. Shots: `docs/review/phase4/`.
+- **Next action:** wait for the lead. Phase 5 runs in the other worktree.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).

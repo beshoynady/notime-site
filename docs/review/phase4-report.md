@@ -78,3 +78,31 @@ Branch `build/foundation`, commits `535c6bd` to the commit that adds this report
 ## Proposed next phase
 
 Phase 5, the specialty template on Events (`docs/prompts/phase5-events.md`, already written), after the lead reviews this report.
+
+## Follow-up (2026-12-21, after the lead's review)
+
+From `docs/prompts/phase4-fixes.md`, commits `8663ef9` to the commit that updates this report.
+
+- **D254, tiles (OQ 44 closed):** 1440 keeps the board's two-line clamp. Below a 1387px board, a tile may grow by one line instead of cutting it.
+  - Why 1387 and not 1248: the 13px floor makes the line relatively bigger up to 1387.
+  - Measured at 1440, 1400, 1388, 1386, 1300, 1248 and 1024, AR and EN. From 1388 up the tiles wrap exactly as at 1440, and below 1387 no line is cut.
+- **D255, the test number:** it stays for now. `HANDOFF.md` has a "Before the first push" note: ask the owner whether to clean it out of the history. Nothing was rewritten.
+- **D256, tokens:** `--text-min` and `--error-color` in `globals.css` replace every repeated 13px text size, 13px floor and error colour.
+  - Checked on Home, About and Contact at 1440 and 390, AR and EN, before and after: the computed font size, colour and border colour of every element are unchanged.
+  - Contact is also pixel-identical.
+  - The shared page CSS file was not added.
+- **D257, footer email:** it breaks only before the @ (`ui/email-address`, also used in "Or reach us directly").
+  - No sideways scroll at 320, 360, 390 or 768.
+  - At 320 the second line reaches 11px into the page gutter, because the domain alone is wider than the 126px column.
+  - At 1440 the split moves the footer email's anti-aliasing slightly (88 pixels): Chrome shapes the two halves separately.
+- **Simplify, applied:**
+  - The email split is one shared component.
+  - The tile rule is a container query on the board, so a scrollbar can't shift it.
+  - Shorter comments.
+- **Simplify, skipped:**
+  - Merging `--text-min` with `--text-tag`: same value, different meaning.
+  - Deriving the `--t` floor from `--text-min`: it could move text by a fraction of a pixel.
+  - The 12px labels inside Home's Example dashboard drawing: raising them would change how they look.
+- **Checks:** `tsc`, lint, `format:check`, tests (55) and `build` are clean, and every locale route is static.
+- **Shots refreshed:** `{en,ar}-1024-step1` and every 390 view, which all show the footer.
+
