@@ -70,6 +70,32 @@
   background: linear-gradient(100deg, transparent, rgb(255 246 228 / 0.55), transparent);
   opacity: 0;
 }
+/* Motion graphics on the screen: a circle runs in along a curve, turns into a square, then into the
+   play sign, which opens as the objects burst out. Each shape is its own element, so only opacity
+   and transform move; the play sign is never mirrored. */
+.pv-morph {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 4.2%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.pv-morph i {
+  position: absolute;
+  inset: 0;
+  background: var(--color-cocoa);
+  opacity: 0;
+}
+.pv-morph-circle {
+  border-radius: 50%;
+}
+.pv-morph-square {
+  border-radius: 14%;
+}
+.pv-morph-play {
+  clip-path: polygon(22% 8%, 92% 50%, 22% 92%);
+}
 /* Three soft warm beams from the truss, over the audience. */
 .pv-beam {
   position: absolute;
@@ -140,7 +166,7 @@
   position: absolute;
   top: 48%;
   left: 50%;
-  width: 26cqw;
+  width: 22cqw;
   translate: -50% -50%;
   opacity: 0;
 }
@@ -171,7 +197,7 @@
   animation: pv-snap 0.9s cubic-bezier(0.7, 0, 0.9, 0.4) both;
 }
 .sp-film[data-play] .pv-dark {
-  animation: pv-in 1.6s ease 1.3s reverse both;
+  animation: pv-out 1.6s ease 1.3s both;
 }
 .sp-film[data-play] .pv-hall {
   animation: pv-push 14s cubic-bezier(0.25, 0.1, 0.25, 1) 1.3s both;
@@ -181,6 +207,15 @@
 }
 .sp-film[data-play] .pv-glint {
   animation: pv-glint 5.5s ease-in-out 2.6s infinite both;
+}
+.sp-film[data-play] .pv-morph-circle {
+  animation: pv-circle 2s ease-in-out 2.6s both;
+}
+.sp-film[data-play] .pv-morph-square {
+  animation: pv-square 2s ease-in-out 2.6s both;
+}
+.sp-film[data-play] .pv-morph-play {
+  animation: pv-play 2s ease-in-out 2.6s both;
 }
 .sp-film[data-play] .pv-beam {
   animation:
@@ -243,6 +278,15 @@
     opacity: 0;
   }
 }
+/* The dark veil lifts (its own opacity is 0, so pv-in reversed can't do it). */
+@keyframes pv-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
 @keyframes pv-push {
   to {
     transform: scale(1.06);
@@ -254,6 +298,63 @@
   }
   to {
     transform: translateX(1.4%);
+  }
+}
+@keyframes pv-circle {
+  0% {
+    opacity: 0;
+    transform: translate(calc(var(--dir) * -260%), 70%) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate(calc(var(--dir) * -130%), -40%) scale(0.85);
+  }
+  48% {
+    opacity: 1;
+    transform: none;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes pv-square {
+  0%,
+  44% {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.8);
+  }
+  54% {
+    opacity: 1;
+    transform: rotate(-45deg);
+  }
+  66% {
+    opacity: 1;
+    transform: none;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes pv-play {
+  0%,
+  68% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  76%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
   }
 }
 @keyframes pv-glint {
@@ -323,7 +424,8 @@
     width: 36cqw;
   }
   .pv-crane-rise {
-    width: 104cqw;
+    bottom: 12cqh;
+    width: 96cqw;
     inset-inline-start: -6cqw;
   }
   .pv-o-ribbon {
@@ -356,27 +458,28 @@
   height: var(--c);
   border: 0 solid rgb(245 233 211 / 0.9);
 }
+/* The corners keep clear of the pause button and the "Example" pill. */
 .pv-tl {
-  top: 9cqh;
-  left: 8cqw;
+  top: 13cqh;
+  left: 12cqw;
   border-top-width: 2px;
   border-left-width: 2px;
 }
 .pv-tr {
-  top: 9cqh;
-  right: 8cqw;
+  top: 13cqh;
+  right: 12cqw;
   border-top-width: 2px;
   border-right-width: 2px;
 }
 .pv-bl {
-  bottom: 9cqh;
-  left: 8cqw;
+  bottom: 13cqh;
+  left: 12cqw;
   border-bottom-width: 2px;
   border-left-width: 2px;
 }
 .pv-br {
-  bottom: 9cqh;
-  right: 8cqw;
+  bottom: 13cqh;
+  right: 12cqw;
   border-bottom-width: 2px;
   border-right-width: 2px;
 }
@@ -390,21 +493,24 @@
   border: 1.5px solid rgb(245 233 211 / 0.85);
   border-radius: 2px;
 }
-/* REC sits in the middle of the top edge, clear of the pause button and the "Example" pill. */
+/* REC sits in the middle of the top edge, clear of the pause button and the "Example" pill, on a
+   dark pill so it reads over the chandeliers. */
 .pv-rec {
   position: absolute;
-  top: 10.5cqh;
+  top: 3.5cqh;
   left: 50%;
   translate: -50% 0;
   direction: ltr;
   display: flex;
   align-items: center;
   gap: 0.6em;
+  padding: 0.3em 0.8em;
+  border-radius: 99px;
+  background: rgb(13 8 5 / 0.5);
   color: var(--color-ivory);
-  font-size: max(10px, 2.6cqw);
+  font-size: max(12px, 2.6cqw);
   font-weight: 600;
   letter-spacing: 0.08em;
-  text-shadow: 0 1px 4px rgb(13 8 5 / 0.6);
 }
 .pv-rec::before {
   content: "";
@@ -549,9 +655,9 @@
   object-fit: cover;
 }
 .pv-film-0 {
-  top: 15cqh;
+  top: 21cqh;
   left: 50%;
-  width: 66cqw;
+  width: 72cqw;
   aspect-ratio: 16 / 9;
   translate: -50% 0;
   border: 0.6cqw solid #1c130d;
@@ -559,8 +665,8 @@
 }
 .pv-film-1,
 .pv-film-2 {
-  bottom: 7cqh;
-  width: 23cqw;
+  bottom: 6cqh;
+  width: 26cqw;
   aspect-ratio: 9 / 16;
   border-radius: 2.4cqw;
   border: 0.5cqw solid #1c130d;
@@ -610,15 +716,16 @@
   border-color: rgb(187 154 121 / 0.8) transparent transparent;
 }
 .pv-wave-a {
-  top: 30cqh;
+  top: 50cqh;
 }
 .pv-wave-b {
-  top: 44cqh;
+  top: 60cqh;
   border-top-color: rgb(99 71 49 / 0.45);
 }
 .pv-led-t {
   position: absolute;
   top: 12cqh;
+  z-index: 1;
   inset-inline: 10cqw;
   display: grid;
   gap: 2cqh;
@@ -687,7 +794,7 @@
     animation-direction: alternate-reverse;
   }
   .pv-led-t {
-    animation: pv-title 6s ease infinite;
+    animation: pv-title 3s ease-in-out infinite alternate;
   }
   .pv-bars i {
     animation: pv-bar 6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--n) * 0.12s) infinite;
@@ -705,30 +812,22 @@
   }
 }
 @keyframes pv-title {
-  0% {
-    opacity: 0;
-    transform: translateY(6cqh);
-  }
-  12%,
-  85% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
+  from {
+    opacity: 0.7;
+    transform: translateY(2cqh);
   }
 }
 @keyframes pv-bar {
   0%,
   15% {
-    transform: scaleY(0);
+    transform: scaleY(0.25);
   }
   35%,
   85% {
     transform: none;
   }
   100% {
-    transform: scaleY(0);
+    transform: scaleY(0.25);
   }
 }
 @keyframes pv-emerge {
@@ -775,7 +874,7 @@
   border-radius: 99px;
   background: var(--color-ivory);
   color: var(--color-espresso);
-  font-size: 11px;
+  font-size: 12px;
   font-style: normal;
 }
 .pv-crop-0 {
@@ -790,10 +889,12 @@
   height: 86%;
   aspect-ratio: 9 / 16;
 }
+/* The art direction card: on the left in both languages, as the photo and its crops are not mirrored.
+   Its text is 1em of a base that is about 12.5px on desktop and stays compact on phones, clear of the bottle. */
 .pv-dir {
   position: absolute;
   bottom: 6cqh;
-  inset-inline-start: 5cqw;
+  left: 5cqw;
   display: grid;
   gap: 0.5em;
   padding: 1em 1.1em;
@@ -807,7 +908,6 @@
   font-size: 1.15em;
 }
 .pv-dir small {
-  font-size: 0.9em;
   color: var(--color-cocoa);
 }
 .pv-sw {
@@ -841,7 +941,6 @@
   padding: 0.15em 0.5em;
   border: 1px solid rgb(99 71 49 / 0.4);
   border-radius: 99px;
-  font-size: 0.85em;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pv-drift {

@@ -8,7 +8,8 @@
  * bottom, 1 as it leaves at the top), for grounds that drift as the page moves. The layers read them in CSS, as `translate`, each by
  * its own depth (the `depth-layer` utility in globals.css: `--z` is its most movement, in px).
  * GSAP eases the variables with `quickTo`, so a layer never has a second tool moving it. Under
- * reduced motion nothing is set, so every layer rests in place.
+ * reduced motion nothing is set, so every layer rests in place, and a pause button (`data-paused`
+ * on a box around it) holds the pointer movement too.
  */
 import { useRef, type ComponentProps } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
@@ -43,9 +44,9 @@ export function DepthField({ drift = false, className, children, ...rest }: Comp
     });
     if (!finePointer) return;
 
-    /** The pointer's place around the box's centre, only while the box is on screen. */
+    /** The pointer's place around the box's centre, only while the box is on screen and not paused. */
     const follow = (e: PointerEvent) => {
-      if (!inView.isActive) return;
+      if (!inView.isActive || el.closest("[data-paused]")) return;
       const r = el.getBoundingClientRect();
       toX(clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
       toY(clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2)));

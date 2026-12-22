@@ -23,7 +23,7 @@ export const creativeProduction: SpecialtyPage = {
   ],
   // Far behind the hero and "the way", blurred and faint.
   ground: [
-    { src: ai("pv-11-play"), start: "44%", top: "12%", width: "9%", depth: 4, wideOnly: true },
-    { src: ai("pv-11-sphere"), start: "4%", top: "64%", width: "7%", depth: 6 },
+    { src: ai("pv-11-play"), start: "44%", top: "89%", width: "6%", depth: 4, wideOnly: true },
+    { src: ai("pv-11-sphere"), start: "3%", top: "86%", width: "6%", depth: 6 },
   ],
 };

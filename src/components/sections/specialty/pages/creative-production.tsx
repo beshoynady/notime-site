@@ -18,6 +18,8 @@ import { ReelTrio } from "./creative-production-reels";
 
 /** The film's sizes: the 760px film on desktop (pushed in to about 810px), the phone column below. */
 const FILM_SIZES = "(min-width: 1024px) 830px, 100vw";
+/** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
+const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
 
 /**
  * A layer at depth: it covers the picture and moves by up to `z` px with the pointer (or the scroll
@@ -31,9 +33,9 @@ function Layer({ z, className, style, children }: { z: number; className?: strin
   );
 }
 
-/** A picture filling its box. */
-function Fill({ src, sizes = FRAME_SIZES, className }: { src: string; sizes?: string; className?: string }) {
-  return <Image src={src} alt="" fill sizes={sizes} className={cn("object-cover", className)} />;
+/** A picture filling its box; `eager` for the hero's, which is on screen at once (its title stays the LCP). */
+function Fill({ src, sizes = FRAME_SIZES, eager }: { src: string; sizes?: string; eager?: boolean }) {
+  return <Image src={src} alt="" fill sizes={sizes} loading={eager ? "eager" : undefined} className="object-cover" />;
 }
 
 /** A cut-out object, at its own width. */
@@ -44,19 +46,25 @@ function Cutout({ src, className, sizes = "160px" }: { src: string; className?: 
 /**
  * The hero's scene, a live production in layers: a clapperboard snaps shut, the hall lights up,
  * its big screen comes alive under sweeping beams, the camera crane rises into place in front,
- * and four objects burst out of the screen towards us, then float at their depths until paused.
+ * a circle on the screen turns into a square, then a play sign, and four objects burst out of the
+ * screen towards us, then float at their depths until paused.
  */
 function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) {
   return (
     <DepthField className="pv-show">
       <Layer z={3}>
         <div className="pv-push pv-hall">
-          <Fill src={film.hall} sizes={FILM_SIZES} />
+          <Fill src={film.hall} sizes={FILM_SIZES} eager />
           <div className="pv-screen">
             <div className="pv-screen-in">
-              <Fill src={film.hall} sizes={FILM_SIZES} />
+              <Fill src={film.hall} sizes={FILM_SIZES} eager />
             </div>
             <i className="pv-glint" />
+            <span className="pv-morph">
+              <i className="pv-morph-circle" />
+              <i className="pv-morph-square" />
+              <i className="pv-morph-play" />
+            </span>
           </div>
           {[0, 1, 2].map((n) => (
             <i key={n} className="pv-beam" style={nth(n)} />
@@ -76,14 +84,16 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
       <Layer z={14}>
         <div className="pv-crane-rise">
           <div className="pv-crane-tilt" data-floats>
-            <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" className="pv-cut" />
+            <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" loading="eager" className="pv-cut" />
           </div>
         </div>
       </Layer>
-      <div className="pv-clap">
-        <Cutout src={film.clapper.body} />
-        <Cutout src={film.clapper.arm} className="pv-clap-arm" />
-      </div>
+      <Layer z={2}>
+        <div className="pv-clap">
+          <Cutout src={film.clapper.body} sizes={CLAPPER_SIZES} />
+          <Cutout src={film.clapper.arm} sizes={CLAPPER_SIZES} className="pv-clap-arm" />
+        </div>
+      </Layer>
       {/* Times the scene: it ends when this mark's animation does (8s). */}
       <i className="pv-end" data-scene-end />
     </DepthField>
