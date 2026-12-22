@@ -53,6 +53,17 @@ At 1366×641 the collage runs from 150 to 702, so 61px of it is hidden, and the 
 - Check all six specialties as the pictures change, not only the first, in EN and AR.
 - Send the owner this screen before you go on to the other sections.
 
+## Then the specialty pages' first screen (owner, 2026-12-22)
+
+The owner reported the same fault on Events & Hospitality: a gap above the film, its lower part below the screen, and a section that doesn't match the screen's height even after scrolling.
+
+At 1366×641 the section is 768px high under an 81px header. The film runs from 184 to 747, so 106px of it is hidden, with a 103px gap above it.
+
+- The header and this section together fill exactly one screen, on any screen height.
+- Use a smaller gap above the film, and size the film so all of it shows, with its caption and buttons. The title, the text and both buttons beside it show too.
+- It is the shared template, so fix it once and check Events and Marketing, EN and AR.
+- Send the owner this screen together with the Home hero.
+
 ## Marketing fixes
 
 If the owner's starting message approves them, do "Marketing fixes" from `docs/prompts/phase6.md` here, in their own commit.
