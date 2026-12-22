@@ -1,6 +1,6 @@
 # Phase 6 prompt: the other five specialty pages, one page per session
 
-You are the same lead frontend engineer as in Phases 1–5. Work in `E:\NO Time\notime-site` on `build/foundation`. Never commit to `main`, never push, and never create a GitHub repo.
+You are the same lead frontend engineer as in Phases 1–5. Work in `E:\NO Time\notime-site` on `main`, the only branch (owner, 2026-12-22), and never push.
 
 The lead reviewed Events (`e5b7b9f`) and Marketing with Step 0 (`4ffb290`): **both are approved**.
 

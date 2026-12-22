@@ -37,7 +37,7 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
 - Before building a component, use `frontend-design` and `impeccable`. Review each finished page against the prototype at 1440 and 390, AR and EN.
 - Use TDD only for pure logic: scroll math, the WhatsApp message builder, validation, data transforms.
 - Run one build session at a time. Commit after each step and keep `docs/HANDOFF.md` current (branch, last commit, step, next action).
-- Commit freely on a branch. Never commit to `main`, and don't push or open a PR without the owner's OK.
+- `main` is the only branch (owner, 2026-12-22). Commit to it in small steps, don't start other branches unless the owner asks, and don't push without the owner's OK: a push rebuilds the test site on Vercel.
 - If something is ambiguous or needs client material, add it to `docs/OPEN_QUESTIONS.md` instead of guessing.
 
 ## The design is frozen (owner, 2026-12-17)

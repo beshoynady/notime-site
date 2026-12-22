@@ -1,7 +1,7 @@
 # Handoff
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
-- **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. `origin` is `github.com/beshoynady/notime-site`: It is private. `build/foundation` was pushed on 2026-12-18 and, with the owner's OK, on 2026-12-22.
+- **Branch:** `main`, the only working branch (owner, 2026-12-22). It holds everything from `build/foundation`, which was merged into it with nothing left behind. `origin` is the private repo `github.com/beshoynady/notime-site`. The test site is `notime-site-amber.vercel.app`; a push rebuilds it, and pushing needs the owner's OK.
 - **Step:** Phase 6, the capsule header bar (owner, D289) is done: `docs/review/phase6-header-report.md`, shots in `docs/review/phase6-header/`. The screen-fit session (`docs/prompts/phase6-fit.md`) is next in this same session.
 - **Last commit:** the header commit (code, D289, report and shots). `tsc`, lint, `format:check`, tests (74) and build pass.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list) and [docs/review/phase6-header-report.md](review/phase6-header-report.md).

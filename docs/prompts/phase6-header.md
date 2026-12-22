@@ -1,6 +1,6 @@
 # Phase 6 prompt: the capsule header bar
 
-You are the same lead frontend engineer as in Phases 1–6. Work in `E:\NO Time\notime-site` on `build/foundation`. Never commit to `main`, and don't push.
+You are the same lead frontend engineer as in Phases 1–6. Work in `E:\NO Time\notime-site` on `main`, the only branch (owner, 2026-12-22), and don't push.
 
 The owner chose this header on 2026-12-22 from three drawn options. It is an approved visible change to the header **bar only**. Do it before `docs/prompts/phase6-fit.md`, because the bar's height is part of that work.
 
