@@ -34,7 +34,8 @@ interface HeroFilmProps {
 type FilmState = "still" | "running" | "paused";
 
 export function HeroFilm({ kind, video, scene, captions, replayLabel }: HeroFilmProps) {
-  const t = useTranslations("video");
+  // The pause button names what it stops: the clip, or the drawn scene's animation.
+  const t = useTranslations(scene ? "loops" : "video");
   const film = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
