@@ -354,9 +354,12 @@
   .hm-shp {
     display: none;
   }
+  /* The scene is placed in board units from its start, so its board is as wide as the scaled board
+     and in the middle: on a short screen it shrinks toward the centre, not the start. */
   .hm-shd {
     display: block;
     top: var(--room);
+    max-width: calc(1440 * var(--u));
   }
   .hm-sh-floor {
     position: absolute;
@@ -447,6 +450,15 @@
   }
   .hm-fl {
     animation: hm-float 7s ease-in-out infinite alternate;
+  }
+  /* The dashboard is drawn at its board size and scaled with the board as one picture, so its
+     fixed-size type and tiles never squeeze the chart on a short screen. */
+  .hm-fl > .hm-db {
+    inset: 0 auto auto 0;
+    width: 550px;
+    height: 344px;
+    scale: tan(atan2(var(--u), 1px));
+    transform-origin: 0 0;
   }
   @keyframes hm-float {
     from {

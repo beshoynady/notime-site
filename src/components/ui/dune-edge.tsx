@@ -29,8 +29,8 @@ export function DuneEdge({ shape = "rise", className }: { shape?: DuneShape; cla
 }
 
 /**
- * The dune on top of a long page section: 120px tall on the 1440 board (scaled with the board
- * below 1440), and on phones the prototype's 34px crest when `phone` is set. It is filled
+ * The dune on top of a long page section: 120px tall on the 1440 board (scaled with the board's
+ * --u, so it shrinks with a short screen too), and on phones the prototype's 34px crest when `phone` is set. It is filled
  * with the section's own `ground`. `over` lifts the desktop dune above a raised section before
  * it (the showcase), as the prototype's journey dune does.
  */
@@ -38,7 +38,7 @@ export function SectionDune({ shape, ground, phone = false, over = false }: { sh
   const fill = ground === "ivory" ? "text-ivory" : "text-champagne";
   return (
     <>
-      <DuneEdge shape={shape} className={cn(over ? "z-[3]" : "z-[1]", "hidden lg:-top-[min(119px,8.264vw)] lg:block lg:h-[min(120px,8.333vw)]", fill)} />
+      <DuneEdge shape={shape} className={cn(over ? "z-[3]" : "z-[1]", "hidden lg:-top-[calc(119*var(--u))] lg:block lg:h-[calc(120*var(--u))]", fill)} />
       {phone && <DuneEdge shape="crest" className={cn("-top-[33px] z-[1] h-[34px] lg:hidden", fill)} />}
     </>
   );

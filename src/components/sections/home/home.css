@@ -949,7 +949,8 @@
     position: absolute;
     z-index: 2;
     top: calc(214 * var(--u));
-    inset-inline-end: calc(56 * var(--u));
+    /* In the middle of the room beside the text (56px from the end on the board). */
+    inset-inline-end: max(calc(56 * var(--u)), (100% - 96 * var(--uw) - 540 * var(--u) * var(--tx) - 700 * var(--u)) / 2);
     width: calc(700 * var(--u));
   }
   .hm-deck {
@@ -1019,6 +1020,8 @@
   .hm-reels {
     --room: calc(260 * var(--g)); /* extra room for the larger type below 1248px */
     --h: calc(900 * var(--u) + var(--room));
+    /* A reel gives up the room its larger captions need on a short screen (none at 1440), keeping its shape. */
+    --reel-h: calc(466 * var(--u) - 220 * (var(--t) - var(--g) - var(--u)));
   }
   .hm-reels .hm-h2 {
     max-width: calc(560 * var(--tw));
@@ -1031,7 +1034,8 @@
     position: absolute;
     z-index: 2;
     top: calc(330 * var(--u) + var(--room));
-    inset-inline: calc(96 * var(--uw));
+    /* The board's 1248 row, scaled and in the middle, so its gaps shrink with the reels. */
+    inset-inline: max(calc(96 * var(--uw)), (100% - 1248 * var(--u)) / 2);
     gap: 28px;
     justify-content: space-between;
     margin: 0;
@@ -1040,13 +1044,13 @@
   }
   .hm-reel {
     flex: none;
-    width: calc(262 * var(--u));
+    width: calc(var(--reel-h) * 262 / 466);
   }
   .hm-reel:nth-child(even) {
     margin-top: calc(-28 * var(--u));
   }
   .hm-vid {
-    height: calc(466 * var(--u));
+    height: var(--reel-h);
   }
   .hm-vid[data-badge]::after {
     inset-block-end: 14px;
