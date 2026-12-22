@@ -900,6 +900,10 @@
   }
   /* Below 1240px the sheet would run under the text beside it: the text goes above the map. */
   @media (max-width: 1239.98px) {
+    /* Text and map stacked keep to one screen with less room above and below. */
+    .ab-mk {
+      padding-block: calc(80 * var(--u));
+    }
     .ab-mk-in {
       grid-template-columns: 1fr;
     }

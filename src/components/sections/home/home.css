@@ -539,7 +539,7 @@
   .hm-about {
     display: flex;
     align-items: center;
-    padding: calc(80 * var(--u) + var(--spare)) calc(96 * var(--uw)) var(--spare);
+    padding: calc(80 * var(--u)) calc(96 * var(--uw)) 0;
   }
   .hm-about-in {
     position: relative;
@@ -579,25 +579,49 @@
   }
 
   /* Sections laid out in flow grow when the larger type needs it (below 1248px); the room at the
-     bottom keeps their content clear of the next section's dune. */
+     bottom keeps their content clear of the next section's dune. They fill the screen, and the two
+     spacers share the spare height above and below the board's box (none when the content needs it);
+     anything left stays at the bottom, as on the board. */
   .hm-about,
   .hm-one,
   .hm-pj,
   .hm-fed {
     height: auto;
-    min-height: calc(var(--h) + 2 * var(--spare));
+    min-height: max(calc(900 * var(--u)), 100svh);
+    padding-block: 0;
+  }
+  .hm-one,
+  .hm-pj,
+  .hm-fed {
+    display: flex;
+    flex-direction: column;
+  }
+  .hm-one > div,
+  .hm-pj > div,
+  .hm-fed > .hm-board {
+    width: 100%;
+  }
+  .hm-one::before,
+  .hm-pj::before,
+  .hm-fed::before,
+  .hm-one::after,
+  .hm-pj::after,
+  .hm-fed::after {
+    content: "";
+    flex: 1 1 0;
+    max-height: var(--spare);
   }
   .hm-one,
   .hm-pj {
-    padding-bottom: calc(150 * var(--g) + var(--spare));
+    padding-bottom: calc(150 * var(--g));
   }
   .hm-fed {
-    padding-bottom: calc(450 * var(--g) + var(--spare));
+    padding-bottom: calc(450 * var(--g));
   }
 
   /* specialties */
   .hm-one {
-    padding-top: calc(112 * var(--u) + var(--spare));
+    padding-top: calc(112 * var(--u));
     padding-inline: calc(96 * var(--uw));
   }
   .hm-one > div,
@@ -717,9 +741,10 @@
     align-items: flex-end;
     gap: 48px;
   }
-  /* The type's extra room (--g) on a narrow screen only, so a short screen keeps it one screen high. */
+  /* The type's extra room (--g) on a narrow screen, but never past the screen: the steps end well
+     above the board's foot. */
   .hm-jr {
-    --h: calc(900 * (var(--u) + var(--g)));
+    --h: min(calc(900 * (var(--u) + var(--g))), max(calc(900 * var(--u)), 100svh));
   }
   .hm-jr .hm-h2 {
     font-size: calc(46 * var(--t));
@@ -802,7 +827,7 @@
 
   /* projects */
   .hm-pj {
-    padding-top: calc(128 * var(--u) + var(--spare));
+    padding-top: calc(128 * var(--u));
     padding-inline: calc(96 * var(--uw));
   }
   .hm-pj-head {

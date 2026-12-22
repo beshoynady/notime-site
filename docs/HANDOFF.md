@@ -36,6 +36,7 @@ Both items below are in the history of the private GitHub repo.
 3. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add the kind to the page's own `pages/<slug>.tsx` and `pages/<slug>.css`, draw it in that module's `kinds.Visual` (or `kinds.Scene` for a hero scene), and add the page's route folder, copied from Marketing's. Only a kind two pages share goes in `frame-visuals.tsx` and `specialty.css`. After the build, check that the page's CSS file is linked only from its own page.
 4. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
 5. The tests check the anchors, the copy (a story per anchor and a caption per key in both languages; the messages test checks the same keys and list lengths in both, and no empty text), the files and the image folders.
+6. Build it to the screen-fit rule (D290, in `CLAUDE.md`): every picture seen whole on any screen, every section one screen high. Size a new frame kind's drawing in `--k` so it scales with its frame, and check it at 1280×600 as well as 1440×900. Run `node scripts/check-fit.mjs --pages=/services/<slug>` against the running server: it must list no picture, and any section taller than the screen goes in the page's report with its reason.
 
 ## Phase 6 notes (header, D289)
 
