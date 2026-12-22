@@ -95,3 +95,7 @@ Items that need an answer from Rand or the user before the related work can be b
 51. ~~**"Creative Production" in the Events FAQ.**~~ Closed 2026-12-22: the fifth answer uses the current name, "Visual Production" / «الإنتاج المرئي» (D274).
 52. ~~**The phone header over a held frame.**~~ Closed 2026-12-22: kept; it shows only while scrolling up and hides again on the way down (D275).
 53. ~~**The photo stack at tablet widths (768).**~~ Closed 2026-12-22: the cards are sized to the frame, about 85% (D276).
+
+## Added in the new build, Phase 6 (2026-12-22)
+
+54. **The raw profile photos in `public/images/work/raw/`.** 98 images (90 JPG, 8 PNG, 13 MB) extracted from the client's company profile are tracked in git since the first commit (`0696d3e`), and nothing in `src` uses them. Anything in `public/` is served to visitors at its file path once the site is deployed. The old project's rule was the opposite: that folder was gitignored and never deployed, because it holds stock, AI and unapproved photos of people (D48, `docs/content/profile-inventory.md`). Nothing is moved or deleted. **Owner to decide before launch:** keep them in `public/`, move them out of `public/` (for example to the gitignored `assets-inbox/`), or delete them; and whether to also take them out of the git history before the first push.
