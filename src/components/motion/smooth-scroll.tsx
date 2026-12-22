@@ -15,7 +15,7 @@ interface SmoothScrollApi {
   stop(): void;
   /** Lets the page scroll again. */
   start(): void;
-  /** Jumps or glides to a position; falls back to native scrolling without Lenis. */
+  /** Jumps or glides to a position, measuring the page first; falls back to native scrolling without Lenis. */
   scrollTo(top: number, opts?: { immediate?: boolean }): void;
 }
 
@@ -55,8 +55,13 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       document.documentElement.style.overflow = "";
     },
     scrollTo: (top, opts) => {
-      if (lenisRef.current) lenisRef.current.scrollTo(top, { immediate: opts?.immediate, force: true });
-      else window.scrollTo({ top, behavior: opts?.immediate || prefersReducedMotion() ? "auto" : "smooth" });
+      const lenis = lenisRef.current;
+      if (lenis) {
+        // Measure first: Lenis clamps to the page height it last saw, which after a page change
+        // is still the old page's, so a #section deep in a taller page would land short.
+        lenis.resize();
+        lenis.scrollTo(top, { immediate: opts?.immediate, force: true });
+      } else window.scrollTo({ top, behavior: opts?.immediate || prefersReducedMotion() ? "auto" : "smooth" });
     },
   }));
 
