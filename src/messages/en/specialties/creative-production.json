@@ -1,0 +1,133 @@
+{
+  "specialtyPages": {
+    "creative-production": {
+      "meta": {
+        "title": "Visual Production · NO TIME Creative House",
+        "description": "Photography, video, motion graphics and AI content, with the sets and the equipment behind them: event coverage, product and food shoots, editing, sound and post-production."
+      },
+      "hero": {
+        "lead": "Photography, video, motion graphics and AI content, with the sets and the equipment behind them. We cover events on the ground, shoot products and food, and take every piece through editing, sound and post-production. We also use AI tools to develop richer visual ideas.",
+        "quote": "Get a quote for your production",
+        "browse": "See the six services",
+        "captions": ["Take one.", "We film the moment as it happens.", "We animate what a camera can’t catch.", "Then, the final frame."]
+      },
+      "way": {
+        "title": "From the idea to the final frame, in four steps.",
+        "steps": [
+          {
+            "title": "Idea & script",
+            "text": "The treatment and the script, approved by you before we shoot."
+          },
+          {
+            "title": "Shoot",
+            "text": "Light, set and camera planned for each shot."
+          },
+          {
+            "title": "Edit",
+            "text": "Editing, colour, sound design and post-production."
+          },
+          {
+            "title": "Deliver",
+            "text": "Cut and sized for the channels you show it on."
+          }
+        ]
+      },
+      "services": {
+        "title": "Everything your production needs, in six services.",
+        "lead": "Start with one shoot, or hand us the whole production. Either way, one team takes it from the idea to the final frame.",
+        "stories": {
+          "photography": {
+            "promise": "Event, product and portrait photography, lit with intent.",
+            "points": ["Event coverage", "Product photography", "Food styling and photography", "Portraits", "Light planned for each shot"],
+            "screen": {
+              "alt": "An example: an event in a hall, seen through a camera’s viewfinder; each shot lands as a print: the event, a product and a dish."
+            }
+          },
+          "video": {
+            "promise": "From script and shoot to the final edit and colour.",
+            "points": ["Script and shoot", "Cinematic product and brand videos", "Short event videos and coverage", "Editing and colour", "Sound design and post-production"],
+            "screen": {
+              "ours": "Our work",
+              "alt": "Our work: NO TIME’s showreel on a large screen, between two vertical reels, one we shot at an exhibition and one with motion graphics we made."
+            }
+          },
+          "motion": {
+            "promise": "Titles, explainers and screen content that move with purpose.",
+            "points": ["Motion graphics and logo animation", "Titles and explainers", "Short videos and motion for social media", "Screen content for events and stages"],
+            "screen": {
+              "title": "Launch night",
+              "brand": "Your brand",
+              "alt": "An example: a stage screen alive with moving shapes, a title and a chart, with three gold objects coming out of it."
+            }
+          },
+          "ai-content": {
+            "promise": "AI-assisted imagery and video, art-directed to the brand.",
+            "points": [
+              "AI video ads and short videos",
+              "Cinematic AI video",
+              "AI imagery and campaign key visuals",
+              "Art direction true to your brand",
+              "Editing, sound and finishing"
+            ],
+            "screen": {
+              "direction": "Art direction",
+              "palette": "Brand palette",
+              "sizes": "Sizes",
+              "alt": "An example: a campaign picture of a perfume bottle in front of desert dunes, reframed to 16:9, 1:1 and 9:16."
+            }
+          },
+          "set-design": {
+            "promise": "Sets and stages drawn, modelled and built for the camera and the room.",
+            "points": ["Set and stage concepts", "Drawings and 3D models", "Sets built for the camera", "Stages built for the room"],
+            "screen": {
+              "drawing": "Drawing",
+              "model": "3D model",
+              "build": "Build",
+              "alt": "An example: a stage building up from a line drawing, to a white 3D model, to the finished, lit stage."
+            }
+          },
+          "rental": {
+            "promise": "Cameras, lenses and lighting, ready for your production.",
+            "points": ["Cameras", "Lenses", "Lighting", "Audio"],
+            "screen": {
+              "cameras": "Cameras",
+              "lenses": "Lenses",
+              "lighting": "Lighting",
+              "audio": "Audio",
+              "alt": "An example: a camera crane in front of a kit of cameras, lenses, lighting and audio, each one labelled."
+            }
+          }
+        }
+      },
+      "faq": {
+        "title": "Questions we’re asked about visual production",
+        "items": [
+          {
+            "question": "Do you cover events with photo and video?",
+            "answer": "Yes. We photograph and film on the ground, then edit the material for your channels."
+          },
+          {
+            "question": "Do you make images and video with AI?",
+            "answer": "Yes: AI video ads and short videos, cinematic AI video, and AI imagery and key visuals for campaigns, art-directed to your brand."
+          },
+          {
+            "question": "Do you style and shoot food and products?",
+            "answer": "Yes: food styling, product photography and cinematic product videos."
+          },
+          {
+            "question": "Do you handle editing and sound?",
+            "answer": "Yes. We take each video from the script and the shoot to the final edit, colour and sound."
+          },
+          {
+            "question": "What do you need from me to start?",
+            "answer": "Tell us what you want to make, where it will be shown and when you need it. We’ll come back with a treatment and a proposal."
+          }
+        ]
+      },
+      "close": {
+        "title": "Your first take starts here.",
+        "lead": "Tell us what you want to make, where it will be shown and when you need it. We’ll come back with a treatment and a proposal."
+      }
+    }
+  }
+}

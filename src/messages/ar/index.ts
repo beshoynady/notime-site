@@ -7,6 +7,7 @@ import contact from "./contact.json";
 import home from "./home.json";
 import layout from "./layout.json";
 import legacy from "./legacy.json";
+import creative from "./specialties/creative-production.json";
 import events from "./specialties/events-hospitality.json";
 import marketing from "./specialties/marketing-brand.json";
 import software from "./specialties/software-digital.json";
@@ -26,6 +27,7 @@ export const files = {
   "specialties/events-hospitality.json": events satisfies SpecialtyFile,
   "specialties/marketing-brand.json": marketing satisfies SpecialtyFile,
   "specialties/software-digital.json": software satisfies SpecialtyFile,
+  "specialties/creative-production.json": creative satisfies SpecialtyFile,
   "legacy.json": legacy,
 };
 

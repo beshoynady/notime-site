@@ -13,6 +13,8 @@ export interface PageKinds {
   Visual?: ComponentType<{ visual: FrameVisual; screen: Record<string, string> }>;
   /** Draws the hero's scene for a drawn film, with its words. */
   Scene?: ComponentType<{ film: FilmData; words: Record<string, string> }>;
+  /** A living ground behind the hero and "the way" (D295), in place of the still contour lines. */
+  Ground?: ComponentType;
 }
 
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */

@@ -30,10 +30,10 @@ const wordsFor = (lists: Partial<Record<string, readonly string[]>>, kind: strin
 describe("specialty pages", () => {
   const pages = listSpecialtyPages();
 
-  it("has the built pages only: Events, Marketing, and Websites & Apps", () => {
-    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand", "software-digital"]);
-    expect(getSpecialtyPage("software-digital")?.slug).toBe("software-digital");
-    expect(getSpecialtyPage("creative-production")).toBeUndefined();
+  it("has the built pages only: Events, Marketing, Websites & Apps, and Visual Production", () => {
+    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand", "software-digital", "creative-production"]);
+    expect(getSpecialtyPage("creative-production")?.slug).toBe("creative-production");
+    expect(getSpecialtyPage("pr-influencers")).toBeUndefined();
     expect(getSpecialtyPage("nope")).toBeUndefined();
   });
 
@@ -88,7 +88,7 @@ describe("specialty pages", () => {
     // Real work: photos in work/ and the reels (Home shows the same). Stock: the small photos inside
     // the drawn screens that say "Example" (the calendar's posts, the example sites, apps and store),
     // from the page's own stock folder. Websites & Apps' scene shows the same example site (OQ 60).
-    const allowed = /^\/(images\/(work|ai)\/|video\/(ai\/|reel-))/;
+    const allowed = /^\/(images\/(work|ai)\/|video\/(ai\/|reel-|showreel\.|up-stand\.))/;
     const drawnExamples = ["calendar", "site", "app", "shop", "ux", "code-screen"];
     for (const page of pages) {
       const stock = (value: { kind: string }) => (drawnExamples.includes(value.kind) ? mediaPaths(value).filter((p) => p.startsWith(`/images/stock/${page.slug}/`)) : []);
@@ -96,5 +96,11 @@ describe("specialty pages", () => {
         expect(mediaPaths(value).filter((p) => !allowed.test(p) && !stock(value).includes(p))).toEqual([]);
       }
     }
+  });
+
+  it("shows only NO TIME's real films under Visual Production's \"Our work\" (no AI picture, D106)", () => {
+    const reels = listSpecialtyPages().flatMap((p) => p.stories.map((s) => s.visual).filter((v) => v.kind === "showreel"));
+    expect(reels).toHaveLength(1);
+    for (const path of mediaPaths(reels)) expect(path).toMatch(/^\/(video\/[a-z-]+\.webm|images\/work\/[a-z-]+\.webp)$/);
   });
 });

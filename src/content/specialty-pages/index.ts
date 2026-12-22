@@ -11,6 +11,7 @@
 import type { SpecialtySlug } from "../specialties";
 import { eventsHospitality } from "./events-hospitality";
 import { marketingBrand } from "./marketing-brand";
+import { creativeProduction } from "./creative-production";
 import { softwareDigital } from "./software-digital";
 
 /**
@@ -48,6 +49,16 @@ export interface CaptionedPhoto {
  * - `shop`: an example store, where a product is picked, added to the cart and ordered;
  * - `ux`: the sketched screens on a desk light up in turn, then the finished app screen arrives;
  * - `workshop`: three sticky notes on a whiteboard, joined by marker arrows.
+ *
+ * Visual Production's layered pictures (D295), each in two or three layers that move at different
+ * depths; every one but `showreel` is marked "Example":
+ * - `viewfinder`: an event seen through a moving camera's viewfinder; each shot lands as a print in front;
+ * - `showreel`: NO TIME's real films, one large screen with two vertical reels closer at its sides,
+ *   playing one at a time, under "Our work";
+ * - `stage-screen`: a stage screen alive with drawn motion, and three objects coming out of it;
+ * - `reframe`: a campaign picture with the bottle in front of drifting dunes, reframed to three sizes;
+ * - `build-up`: a stage building up from a line drawing, to a white model, to the lit stage;
+ * - `kit`: the camera crane in front of the kit, each label pointing at its item.
  */
 export type FrameVisual =
   | { kind: "video-inset"; video: string; poster: string; inset: CaptionedPhoto }
@@ -66,7 +77,19 @@ export type FrameVisual =
   | { kind: "dashboard"; src: string; today: number; progress: number; rows: { orders: number; done: boolean }[] }
   | { kind: "shop"; src: string; products: [string, string, string, string] }
   | { kind: "ux"; src: string; feed: string[] }
-  | { kind: "workshop"; src: string };
+  | { kind: "workshop"; src: string }
+  | { kind: "viewfinder"; src: string; prints: [string, string, string] }
+  | { kind: "showreel"; main: Clip; reels: [Clip, Clip] }
+  | { kind: "stage-screen"; src: string; objects: [string, string, string] }
+  | { kind: "reframe"; back: string; front: string }
+  | { kind: "build-up"; drawing: string; model: string; src: string }
+  | { kind: "kit"; src: string; crane: string };
+
+/** A real film: its video and its poster. */
+export interface Clip {
+  video: string;
+  poster: string;
+}
 
 /** The example app's words, shared by its feed in the apps and UX frames: five events and four tabs. */
 export const APP_KEYS = ["title", "event1", "time1", "event2", "time2", "event3", "time3", "event4", "time4", "event5", "time5", "home", "bookings", "tickets", "account"] as const;
@@ -111,6 +134,12 @@ export const SCREEN_KEYS = {
   // The finished screen is the app's feed, in the apps story's words.
   ux: ["alt"],
   workshop: ["review", "reviewText", "pilot", "pilotText", "team", "teamText", "alt"],
+  viewfinder: ["alt"],
+  showreel: ["ours", "alt"],
+  "stage-screen": ["title", "brand", "alt"],
+  reframe: ["direction", "palette", "sizes", "alt"],
+  "build-up": ["drawing", "model", "build", "alt"],
+  kit: ["cameras", "lenses", "lighting", "audio", "alt"],
 } as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
 
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
@@ -131,11 +160,20 @@ interface ServiceStory {
  *   their place, and the NO mark arrives (its words are the hero copy's `scene`).
  * - `code-screen` (Websites & Apps): a cursor blinks on a laptop's blank screen, lines of code type
  *   in, a wireframe draws, and the example site goes live (`photo` and `cards` are stock).
+ * - `live-show` (Visual Production, D295): a live event in layers: the hall, its big screen coming
+ *   alive, a camera crane in front, and objects bursting out of the screen, then floating.
  */
 export type FilmData =
   | { kind: "video"; video: string; poster: string }
   | { kind: "brand-sheet"; still: string; posts: [string, string] }
-  | { kind: "code-screen"; still: string; photo: string; cards: [string, string, string] };
+  | { kind: "code-screen"; still: string; photo: string; cards: [string, string, string] }
+  | { kind: "live-show"; hall: string; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] };
+
+/** An object that bursts out of the hall's screen, then floats at its own depth. */
+export interface ShowObject {
+  name: "ribbon" | "sphere" | "ring" | "film";
+  src: string;
+}
 
 /** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
 export const SCENE_KEYS = {
@@ -188,7 +226,7 @@ export interface SpecialtyCopy {
 }
 
 /** The specialty pages built so far; the others are added as data when they are built. */
-const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital];
+const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital, creativeProduction];
 
 /** Every built specialty page. */
 export function listSpecialtyPages(): SpecialtyPage[] {

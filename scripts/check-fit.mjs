@@ -22,7 +22,7 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = ["/", "/about", "/contact", "/services/events-hospitality", "/services/marketing-brand", "/services/software-digital"];
+const PAGES = ["/", "/about", "/contact", "/services/events-hospitality", "/services/marketing-brand", "/services/software-digital", "/services/creative-production"];
 const SIZES = ["1280x600", "1366x641", "1440x900", "1536x730", "1920x950", "2560x1300", "1024x768", "768x1024", "390x664", "360x560"];
 
 /** Reads `--name=value` arguments, with defaults. */
@@ -116,8 +116,9 @@ async function connect(url) {
 
 /**
  * Runs in the page: scrolls through it and measures. Kept self-contained, since it is sent as text.
- * A picture's box is its drawn frame (`[role=img]`) or its <figure> (so the caption counts), else
- * the image or video itself. Pictures under 48px and anything outside <main> are left out.
+ * A picture's box is its drawn frame (`[role=img]`), a hero film (`.sp-film`, whose layers may be
+ * larger than the film they move in) or its <figure> (so the caption counts), else the image or
+ * video itself. Pictures under 48px and anything outside <main> are left out.
  */
 async function measureInPage() {
   const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
@@ -143,7 +144,7 @@ async function measureInPage() {
   const boxes = new Set();
   // SVG images are drawings used as texture (contour lines, dunes), not pictures.
   for (const el of document.querySelectorAll("main img:not([src$='.svg']), main video, main [role='img']")) {
-    const box = el.closest("[role='img']") ?? el.closest("figure") ?? el;
+    const box = el.closest("[role='img'], .sp-film") ?? el.closest("figure") ?? el;
     if (box.offsetWidth >= 48 && box.offsetHeight >= 48) boxes.add(box);
   }
   const pictures = [...boxes].map((el) => ({ el, seen: false, height: Infinity, underHeader: false }));

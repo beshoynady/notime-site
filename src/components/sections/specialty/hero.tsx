@@ -23,16 +23,18 @@ interface HeroProps {
   film: SpecialtyPage["film"];
   /** A drawn film's scene, from the page's own module; a clip has none. */
   scene?: ReactNode;
+  /** The page's living ground, if it has one; otherwise the still contour lines. */
+  ground?: ReactNode;
   /** The hero's copy, in the page's language. */
   copy: SpecialtyCopy["hero"];
   locale: Locale;
 }
 
-export function SpecialtyHero({ specialty, film, scene, copy, locale }: HeroProps) {
+export function SpecialtyHero({ specialty, film, scene, ground, copy, locale }: HeroProps) {
   const t = useTranslations("specialtyPage");
   return (
     <section className="sp-hero" aria-labelledby="sp-title">
-      <ContourLayer className="sp-contours" />
+      {ground ?? <ContourLayer className="sp-contours" />}
       <div className="sp-box sp-hero-in">
         <div>
           <nav className="sp-crumbs sp-in" aria-label={t("crumbsLabel")}>

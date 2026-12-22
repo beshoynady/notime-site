@@ -41,12 +41,19 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
   if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
   const lang = locale as Locale;
   const copy = await copyFor(slug, lang);
-  const { Scene } = kinds;
+  const { Scene, Ground } = kinds;
 
   return (
     <SpecialtyMotion>
-      <SpecialtyHero specialty={specialty} film={page.film} scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />} copy={copy.hero} locale={lang} />
-      <SpecialtyWay way={copy.way} />
+      <SpecialtyHero
+        specialty={specialty}
+        film={page.film}
+        scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />}
+        ground={Ground && <Ground />}
+        copy={copy.hero}
+        locale={lang}
+      />
+      <SpecialtyWay way={copy.way} ground={Ground && <Ground />} />
       <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
       <SpecialtyFaq faq={copy.faq} />
       <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />

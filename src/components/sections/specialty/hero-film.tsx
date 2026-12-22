@@ -6,7 +6,8 @@
  * over. A pause button stops the film and its captions while they run (WCAG 2.2.2, D228's look),
  * beside the replay button. The film is a clip (kind `video`), loaded only once it is near the
  * screen, or a scene drawn in code (any other kind, drawn by the page's own module as `scene`),
- * which ends when its part marked `data-scene-end` finishes. Under reduced motion nothing plays by
+ * which ends when its part marked `data-scene-end` finishes. A scene with a part marked
+ * `data-floats` keeps floating gently after its end, so its pause button stays. Under reduced motion nothing plays by
  * itself: the clip shows its poster, a scene its final state (and offers no replay, specialty.css),
  * with the last line. The film is decorative, so it is hidden from screen readers; its buttons are
  * not, and its last line is read once.
@@ -28,8 +29,11 @@ interface HeroFilmProps {
   replayLabel: string;
 }
 
-/** "still" before the first play and on the last frame, "running" while the scene plays, "paused" by the visitor. */
-type FilmState = "still" | "running" | "paused";
+/**
+ * "still" before the first play and on the last frame, "running" while the scene plays, "floating"
+ * after the end of a scene that keeps floating, "paused" by the visitor.
+ */
+type FilmState = "still" | "running" | "floating" | "paused";
 
 export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) {
   const clipData = film.kind === "video" ? film : undefined;
@@ -41,6 +45,8 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
   const [state, setState] = useState<FilmState>("still");
   // Each request to play the scene from the top (the first view, every replay) bumps this.
   const [takes, setTakes] = useState(0);
+  // What a paused film goes back to: the scene, or its floating after the end.
+  const resumeTo = useRef<FilmState>("running");
   // The clip loads once it is near (never by itself under reduced motion), or as soon as the scene
   // is asked for. `near` is false until after hydration, so the media query is read on the client only.
   const near = useNear(clip);
@@ -78,17 +84,23 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
     return () => view.disconnect();
   }, []);
 
-  const running = state === "running";
+  const running = state === "running" || state === "floating";
 
   /** Pauses the running scene, or lets a paused one carry on (CSS pauses everything drawn). */
   const togglePause = () => {
-    if (running) clip.current?.pause();
-    else clip.current?.play().catch(() => {});
-    setState(running ? "paused" : "running");
+    if (running) {
+      clip.current?.pause();
+      resumeTo.current = state;
+      setState("paused");
+    } else {
+      clip.current?.play().catch(() => {});
+      setState(resumeTo.current);
+    }
   };
 
-  /** The film has reached its last frame. The pause button goes, so its focus moves to replay. */
+  /** The film has reached its last frame. Unless the scene floats on, the pause button goes, so its focus moves to replay. */
   const ended = () => {
+    if (box.current?.querySelector("[data-floats]")) return setState("floating");
     if (replay.current?.parentElement?.contains(document.activeElement)) replay.current.focus();
     setState("still");
   };
@@ -109,7 +121,7 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
         data-paused={state === "paused" || undefined}
         // A drawn scene on its last frame after a play: whatever still moves holds (its camera). A clip's
         // captions finish on their own timing.
-        data-ended={(!clipData && takes > 0 && state === "still") || undefined}
+        data-ended={(!clipData && takes > 0 && (state === "still" || state === "floating")) || undefined}
         onAnimationEnd={clipData ? undefined : sceneMoved}
         aria-hidden="true"
       >
