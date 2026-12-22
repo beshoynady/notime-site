@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getSpecialty } from "./specialties";
-import { getSpecialtyPage, listSpecialtyPages, quoteHref, type SpecialtyPage } from "./specialty-pages";
+import { getSpecialtyPage, listSpecialtyPages, type SpecialtyPage } from "./specialty-pages";
 
 /** Every string a page holds, walked through its nested fields, with its path. */
 function strings(value: unknown, at = ""): [string, string][] {
@@ -62,9 +62,5 @@ describe("specialty pages", () => {
         .filter((v) => /^\/(images|video)\//.test(v));
       expect(frames.filter((p) => !/^\/(images|video)\/(work|ai)\//.test(p))).toEqual([]);
     }
-  });
-
-  it("links the quote buttons with the specialty preselected (D222)", () => {
-    expect(quoteHref("events-hospitality")).toBe("/contact?need=events-hospitality");
   });
 });

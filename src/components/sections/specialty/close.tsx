@@ -8,9 +8,10 @@ import { WhatsAppButton } from "@/components/layout/whatsapp-sheet";
 import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { ChatIcon } from "@/components/ui/icons";
 import type { SpecialtySlug } from "@/content/specialties";
-import { quoteHref, type SpecialtyPage } from "@/content/specialty-pages";
+import type { SpecialtyPage } from "@/content/specialty-pages";
 import type { Localized } from "@/content/types";
 import type { Locale } from "@/lib/locale";
+import { quoteHref } from "@/lib/quote-brief";
 
 interface CloseProps {
   slug: SpecialtySlug;

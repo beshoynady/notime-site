@@ -7,10 +7,7 @@
  * case study and the reels use only NO TIME's own photos and videos (D106).
  */
 import type { SpecialtySlug } from "./specialties";
-import type { Localized } from "./types";
-
-/** Shorthand for a localized string. */
-const l = (en: string, ar: string): Localized<string> => ({ en, ar });
+import { l, type Localized } from "./types";
 
 export interface HeroFrame {
   src: string;

@@ -51,6 +51,11 @@ export function parseNeed(search: string): Need | null {
   return SERVICE_NEED.get(RENAMED_ANCHORS.get(service) ?? service) ?? null;
 }
 
+/** The quote page with a tile already chosen (D222): the link `parseNeed` reads back. */
+export function quoteHref(need: Need): string {
+  return `/contact?need=${need}`;
+}
+
 /** The fields a step can block on, and the message key of each error (`contactPage.errors`). */
 export type BriefField = "needs" | "start" | "name" | "whatsapp" | "email";
 export type BriefError = "needsRequired" | "startRequired" | "nameRequired" | "whatsappRequired" | "whatsappInvalid" | "emailInvalid";

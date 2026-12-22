@@ -43,6 +43,16 @@ export function ArrowUpIcon(props: IconProps) {
   );
 }
 
+/** A circling arrow, for "Play the scene again" on the specialty hero's film. */
+export function ReplayIcon(props: IconProps) {
+  return (
+    <Svg size={16} strokeWidth={1.8} {...props}>
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </Svg>
+  );
+}
+
 /** The close cross of the sheet and the mobile menu. */
 export function CloseIcon(props: IconProps) {
   return (

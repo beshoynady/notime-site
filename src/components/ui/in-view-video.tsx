@@ -13,16 +13,21 @@
  * the button with `toggleClassName` (it must be a positioned box).
  */
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PauseButton } from "@/components/ui/pause-button";
+import { useNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { src: string; poster: string; play?: "auto" | "hover"; toggleClassName?: string }) {
   const t = useTranslations("video");
   const ref = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(false);
   // A hover-only video fetches just its metadata until it is first hovered (or played).
   const [warm, setWarm] = useState(play === "auto");
+  // Touch screens play in view, so once the video is near they need the whole file.
+  const warmOnTouch = useCallback(() => {
+    if (window.matchMedia("(hover: none)").matches) setWarm(true);
+  }, []);
+  const near = useNear(ref, { onNear: warmOnTouch });
   const [playing, setPlaying] = useState(false);
   // The visitor's choice from the button: true plays, false pauses, null leaves it to the rules.
   const choice = useRef<boolean | null>(null);
@@ -42,15 +47,6 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
       else video.pause();
     };
 
-    const approach = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        setNear(true);
-        if (touch) setWarm(true); // touch screens play in view, so they need the whole file
-        approach.disconnect();
-      },
-      { rootMargin: "300px 0px" },
-    );
     const view = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
@@ -58,7 +54,6 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
       },
       { threshold: play === "auto" ? 0.25 : 0.6 },
     );
-    approach.observe(video);
     view.observe(video);
 
     const host = play === "hover" && !touch ? video.closest<HTMLElement>("[data-video-hover]") : null;
@@ -77,7 +72,6 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
     video.addEventListener("canplay", sync);
 
     return () => {
-      approach.disconnect();
       view.disconnect();
       host?.removeEventListener("mouseenter", enter);
       host?.removeEventListener("mouseleave", leave);

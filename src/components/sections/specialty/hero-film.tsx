@@ -10,7 +10,9 @@
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { ReplayIcon } from "@/components/ui/icons";
 import { PauseButton } from "@/components/ui/pause-button";
+import { useNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { revealDelay } from "@/lib/reveal";
 
@@ -29,16 +31,14 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
   const film = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
-  const [near, setNear] = useState(false);
   const [state, setState] = useState<FilmState>("still");
   // Each request to play the scene from the top (the first view, every replay) bumps this.
   const [takes, setTakes] = useState(0);
+  // The clip loads once it is near, or as soon as the scene is asked for (a replay under reduced motion).
+  const loaded = useNear(clip, { skipReducedMotion: true }) || takes > 0;
 
   /** Asks for the scene from the top; the clip's source is set first if it wasn't yet. */
-  const playScene = () => {
-    setNear(true);
-    setTakes((n) => n + 1);
-  };
+  const playScene = () => setTakes((n) => n + 1);
 
   // Plays the scene from the top: the captions restart and the clip runs from 0.
   useEffect(() => {
@@ -54,18 +54,10 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
     setState("running");
   }, [takes]);
 
-  // Loads the clip when it comes near, and plays the scene once, the first time it is well in view.
+  // Plays the scene once, the first time it is well in view.
   useEffect(() => {
     const v = clip.current;
     if (!v || prefersReducedMotion()) return;
-    const approach = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        setNear(true);
-        approach.disconnect();
-      },
-      { rootMargin: "300px 0px" },
-    );
     const view = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -74,12 +66,8 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
       },
       { threshold: 0.35 },
     );
-    approach.observe(v);
     view.observe(v);
-    return () => {
-      approach.disconnect();
-      view.disconnect();
-    };
+    return () => view.disconnect();
   }, []);
 
   const running = state === "running";
@@ -100,7 +88,7 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
   return (
     <div className="sp-film-w sp-in" style={revealDelay(0.18)}>
       <div ref={film} className="sp-film" data-paused={state === "paused" || undefined} aria-hidden="true">
-        <video ref={clip} src={near ? video : undefined} poster={poster} muted playsInline preload={near ? "auto" : "none"} onEnded={ended} className="sp-film-video" />
+        <video ref={clip} src={loaded ? video : undefined} poster={poster} muted playsInline preload={loaded ? "auto" : "none"} onEnded={ended} className="sp-film-video" />
         <div className="sp-cap">
           {captions.map((caption, i) => (
             <p key={i}>{caption}</p>
@@ -112,10 +100,7 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
       <div className="sp-film-btns">
         {state !== "still" && <PauseButton playing={running} label={running ? t("pause") : t("play")} onClick={togglePause} className="static" />}
         <button ref={replay} type="button" className="sp-replay" onClick={playScene}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-            <path d="M3 3v5h5" />
-          </svg>
+          <ReplayIcon />
           {replayLabel}
         </button>
       </div>

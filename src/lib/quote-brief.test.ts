@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildQuoteMessage, emptyBrief, NEEDS, parseNeed, quoteRows, validateBrief, type Brief, type QuoteLabels } from "./quote-brief";
+import { buildQuoteMessage, emptyBrief, NEEDS, parseNeed, quoteHref, quoteRows, validateBrief, type Brief, type QuoteLabels } from "./quote-brief";
 
 const labels: QuoteLabels = {
   hi: "Hello NO TIME, I’d like to request a quote.",
@@ -66,6 +66,16 @@ describe("parseNeed (D222.1)", () => {
     ]) {
       expect(parseNeed(bad)).toBeNull();
     }
+  });
+});
+
+describe("quoteHref (D222, D269)", () => {
+  it("links the quote page with the tile preselected", () => {
+    expect(quoteHref("events-hospitality")).toBe("/contact?need=events-hospitality");
+  });
+
+  it("round-trips through parseNeed for every tile", () => {
+    for (const need of NEEDS) expect(parseNeed(new URL(quoteHref(need), "https://notimehub.com").search)).toBe(need);
   });
 });
 

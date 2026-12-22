@@ -240,7 +240,7 @@
   background: rgb(46 32 23 / 0.82);
   color: var(--color-ivory);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-min);
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
@@ -440,7 +440,7 @@
   border-radius: 999px;
   background: rgb(245 233 211 / 0.92);
   color: var(--color-espresso);
-  font-size: 13px;
+  font-size: var(--text-min);
 }
 /* The pause buttons: on the video, and in the picture's top end corner for the loops. */
 .sp-v .sp-v-btn {

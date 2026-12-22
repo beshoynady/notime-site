@@ -6,7 +6,7 @@
  * localized fields, read through the getters below.
  */
 import type { SpecialtySlug } from "./specialties";
-import type { Localized } from "./types";
+import { l, type Localized } from "./types";
 
 /** A photo with the short caption the frame shows on it (also its alt text). */
 export interface CaptionedPhoto {
@@ -70,9 +70,6 @@ export interface SpecialtyPage {
   faq: { title: Localized<string>; items: { question: Localized<string>; answer: Localized<string> }[] };
   close: { title: Localized<string>; lead: Localized<string> };
 }
-
-/** Shorthand for a field in both languages. */
-const l = (en: string, ar: string): Localized<string> => ({ en, ar });
 
 /** A real photo from NO TIME's own work, in its project folder. */
 const work = (project: string, n: number) => `/images/work/${project}/${project}-${n}.webp`;
@@ -304,9 +301,4 @@ export function listSpecialtyPages(): SpecialtyPage[] {
 /** One built page by slug, or undefined for a slug with no page yet. */
 export function getSpecialtyPage(slug: string): SpecialtyPage | undefined {
   return pages.find((p) => p.slug === slug);
-}
-
-/** The quote page with the specialty already chosen (D222). */
-export function quoteHref(slug: SpecialtySlug): string {
-  return `/contact?need=${slug}`;
 }
