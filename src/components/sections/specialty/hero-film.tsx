@@ -34,8 +34,10 @@ export function HeroFilm({ video, poster, captions, replayLabel }: HeroFilmProps
   const [state, setState] = useState<FilmState>("still");
   // Each request to play the scene from the top (the first view, every replay) bumps this.
   const [takes, setTakes] = useState(0);
-  // The clip loads once it is near, or as soon as the scene is asked for (a replay under reduced motion).
-  const loaded = useNear(clip, { skipReducedMotion: true }) || takes > 0;
+  // The clip loads once it is near (never by itself under reduced motion), or as soon as the scene
+  // is asked for. `near` is false until after hydration, so the media query is read on the client only.
+  const near = useNear(clip);
+  const loaded = takes > 0 || (near && !prefersReducedMotion());
 
   /** Asks for the scene from the top; the clip's source is set first if it wasn't yet. */
   const playScene = () => setTakes((n) => n + 1);

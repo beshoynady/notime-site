@@ -12,11 +12,11 @@ import { createContext, useCallback, useContext, useRef, useState, type ReactNod
 import { ArrowIcon, CloseIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { Tag } from "@/components/ui/tag";
 import { contact } from "@/config/contact";
-import { listSpecialties } from "@/content/specialties";
+import { listSpecialties, specialtyFromPath } from "@/content/specialties";
 import { useLeadChannelName } from "@/components/layout/lead-channel-capture";
 import { useDialog } from "@/hooks/use-dialog";
 import { usePathname } from "@/i18n/navigation";
-import { specialtyFromPath, type Locale } from "@/lib/locale";
+import type { Locale } from "@/lib/locale";
 import { orderTopics, topicMessage, waHref } from "@/lib/whatsapp";
 
 const WhatsAppContext = createContext<() => void>(() => {});

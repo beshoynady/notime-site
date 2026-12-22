@@ -13,21 +13,20 @@
  * the button with `toggleClassName` (it must be a positioned box).
  */
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PauseButton } from "@/components/ui/pause-button";
 import { useNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+
+/** A screen with no hover (touch), where hover videos play in view instead. Client only. */
+const isTouch = () => window.matchMedia("(hover: none)").matches;
 
 export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { src: string; poster: string; play?: "auto" | "hover"; toggleClassName?: string }) {
   const t = useTranslations("video");
   const ref = useRef<HTMLVideoElement>(null);
   // A hover-only video fetches just its metadata until it is first hovered (or played).
   const [warm, setWarm] = useState(play === "auto");
-  // Touch screens play in view, so once the video is near they need the whole file.
-  const warmOnTouch = useCallback(() => {
-    if (window.matchMedia("(hover: none)").matches) setWarm(true);
-  }, []);
-  const near = useNear(ref, { onNear: warmOnTouch });
+  const near = useNear(ref);
   const [playing, setPlaying] = useState(false);
   // The visitor's choice from the button: true plays, false pauses, null leaves it to the rules.
   const choice = useRef<boolean | null>(null);
@@ -35,7 +34,7 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    const touch = window.matchMedia("(hover: none)").matches;
+    const touch = isTouch();
     const playsInView = !prefersReducedMotion() && (play === "auto" || touch);
     let visible = false;
     let hovered = false;
@@ -96,7 +95,8 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
         muted
         loop
         playsInline
-        preload={!near ? "none" : warm ? "auto" : "metadata"}
+        // Touch screens play in view, so once the video is near they need the whole file.
+        preload={!near ? "none" : warm || isTouch() ? "auto" : "metadata"}
         aria-hidden="true"
         // Marks a playing video (and its button), so a play badge can step aside.
         data-playing={playing || undefined}

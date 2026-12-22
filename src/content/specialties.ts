@@ -158,3 +158,9 @@ export function serviceCount(): number {
 export function specialtyHref(slug: SpecialtySlug, anchor?: string): string {
   return `/services/${slug}${anchor ? `#${anchor}` : ""}`;
 }
+
+/** The specialty of a path like `/services/<slug>` (without the locale), or null on any other page or an unknown slug. */
+export function specialtyFromPath(pathname: string): SpecialtySlug | null {
+  const match = /^\/services\/([^/]+)\/?$/.exec(pathname);
+  return (match && getSpecialty(match[1])?.slug) ?? null;
+}

@@ -8,8 +8,8 @@
 import { useTranslations } from "next-intl";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { specialtyFromPath } from "@/content/specialties";
 import { usePathname } from "@/i18n/navigation";
-import { specialtyFromPath } from "@/lib/locale";
 import { quoteHref } from "@/lib/quote-brief";
 import { WhatsAppButton } from "./whatsapp-sheet";
 

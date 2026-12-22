@@ -493,7 +493,7 @@
   position: absolute;
   top: 30px;
   inset-inline-start: 10px;
-  /* 270px at 390 (83.85% of the picture), growing with the frame on tablets (D276). */
+  /* 270px at 390 (83.85% of the 322px picture), growing with the frame on tablets (D276). */
   width: max(270px, 83.85%);
   height: 220px;
   border-radius: 18px;
