@@ -19,6 +19,7 @@ The lead reviewed Events (`e5b7b9f`) and Marketing with Step 0 (`4ffb290`): **bo
 - `CLAUDE.md`, and `docs/HANDOFF.md` with its "Adding the next specialty page" list
 - D209, D225, D244, D260–D288 in `docs/DECISIONS.md` (the template and its rules)
 - `src/content/specialty-pages/`, `src/components/sections/specialty/` and `docs/review/phase6-marketing-brand-report.md`
+- `docs/content/copy-style.md`, how NO TIME writes (owner, 2026-12-22). Build the page with the prototype's words, and list any line that breaks the guide in your report with a better one in both languages
 - Your page's four prototype files and four boards, in `assets-inbox/canvas-2026-12-16/{prototype,boards}`. Open the prototype in the browser, scroll through it and play its hero scene, so you build the real motion.
 
 First, start the dev server and the prototype server, and give the owner the links to your page in both.

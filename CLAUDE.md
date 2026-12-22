@@ -58,7 +58,7 @@ There is no backend: no server actions, no route handlers that receive data, no 
 
 ## Content rules
 
-- Use the real client copy from the brand PDF and `docs/content/`. Site Arabic is Gulf Arabic in the plural, written natively. English is its own professional text.
+- Use the real client copy from the brand PDF and `docs/content/`. Site Arabic is Gulf Arabic in the plural, written natively. English is its own professional text. Follow [docs/content/copy-style.md](docs/content/copy-style.md): NO TIME's own voice, never a literal translation (owner, 2026-12-22).
 - **Never invent claims:** no made-up years, project counts, ratings, awards, client logos or testimonials. No pricing. No comparison with other agencies.
 - **PR & influencer campaigns are a service, not a roster (D178).** No influencer names, photos, handles, follower counts or talent lists.
 - Mark every placeholder with `// TODO: replace placeholder` (or `{/* TODO: replace placeholder */}` in JSX). It must be obvious and never look like a real claim.
@@ -105,6 +105,13 @@ There is no backend: no server actions, no route handlers that receive data, no 
 - Fonts: Montserrat (EN), Alexandria (AR).
 - **Light grounds only (D201):** sections sit on Ivory or Champagne. Espresso and Cocoa are for text, lines and buttons, never a section background.
 - The logo, flat or in 3D, uses only the brand file's own colours, as in the company profile (D243). No copper.
+
+## Every picture and section fits the screen (owner, 2026-12-22, D290)
+
+- **Every picture is seen whole** at one scroll position on any screen: a photo, video or drawn frame with its caption, pills and buttons, in the height left under the header when it shows. Below 1024px it is capped to the visible height minus the header and the bottom bar.
+- **A section is one screen high** and fills a taller screen with its content balanced (the board's box in the middle). A section with more content than one screen is made of screens (a services story: one service per screen). The contact form, a FAQ or a long phone list may be taller; their pictures still fit.
+- **How:** the board units in `globals.css` (`--u` limited by the height too, `--uw` for frames and gutters, `--t` and `--tx` for text), `min-height` rather than `height`, and `svh`. Keep each picture's shape (smaller, not cropped more). 1440×900 is the board's own size and looks as drawn.
+- **Prove it:** run `node scripts/check-fit.mjs` on every new or changed page; it must list no picture.
 
 ## Performance
 
