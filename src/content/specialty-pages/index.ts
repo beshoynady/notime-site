@@ -11,6 +11,7 @@
 import type { SpecialtySlug } from "../specialties";
 import { eventsHospitality } from "./events-hospitality";
 import { marketingBrand } from "./marketing-brand";
+import { softwareDigital } from "./software-digital";
 
 /**
  * A photo with a short caption on it (also its alt text). In the data `caption` is its key in the
@@ -38,6 +39,15 @@ export interface CaptionedPhoto {
  * - `search`: an example search, with your result rising to the top, and three speed scores;
  * - `calendar`: an example month, its posting days filling in, marked Arabic or English;
  * - `ad`: an example sponsored post on the phone in the photo, beside a budget card.
+ *
+ * Websites & Apps' drawn screens, each drawn on a blank screen in a Flow still (`src`), marked
+ * "Example"; the small photos inside them (`photo`, `cards`, `feed`, `products`) are stock:
+ * - `site`: one example site on a monitor, turning between its Arabic and English pages;
+ * - `app`: an example events app on two phones, its feed scrolling and a booking tapped;
+ * - `dashboard`: an example orders dashboard on a wall screen, filling in, with three team roles;
+ * - `shop`: an example store, where a product is picked, added to the cart and ordered;
+ * - `ux`: the sketched screens on a desk light up in turn, then the finished app screen arrives;
+ * - `workshop`: three sticky notes on a whiteboard, joined by marker arrows.
  */
 export type FrameVisual =
   | { kind: "video-inset"; video: string; poster: string; inset: CaptionedPhoto }
@@ -50,7 +60,16 @@ export type FrameVisual =
   | { kind: "social-fan"; posts: [string, string]; video: string; poster: string }
   | { kind: "search"; src: string; sites: [string, string, string]; yours: string }
   | { kind: "calendar"; src: string; days: number; posts: { day: number; lang: "ar" | "en"; src: string }[] }
-  | { kind: "ad"; src: string; shot: string; shares: { channel: string; percent: number }[] };
+  | { kind: "ad"; src: string; shot: string; shares: { channel: string; percent: number }[] }
+  | { kind: "site"; src: string; photo: string; cards: [string, string, string] }
+  | { kind: "app"; src: string; feed: string[]; detail: string }
+  | { kind: "dashboard"; src: string; today: number; progress: number; rows: { orders: number; done: boolean }[] }
+  | { kind: "shop"; src: string; products: [string, string, string, string] }
+  | { kind: "ux"; src: string; feed: string[] }
+  | { kind: "workshop"; src: string };
+
+/** The example app's words, shared by its feed in the apps and UX frames: five events and four tabs. */
+export const APP_KEYS = ["title", "event1", "time1", "event2", "time2", "event3", "time3", "event4", "time4", "event5", "time5", "home", "bookings", "tickets", "account"] as const;
 
 /**
  * The words each drawn kind needs in its story's `screen` copy. They type the drawing's words
@@ -62,6 +81,36 @@ export const SCREEN_KEYS = {
   search: ["query", "result1", "result2", "result3", "yours", "load", "response", "stability", "alt"],
   calendar: ["month", "arabic", "english", "alt"],
   ad: ["brand", "sponsored", "line", "cta", "budget", "seen", "visit", "order", "alt"],
+  // The site's words are the hero scene's, in both languages (it shows both pages).
+  site: ["alt"],
+  app: [...APP_KEYS, "seats", "book", "alt"],
+  dashboard: [
+    "overview",
+    "orders",
+    "branches",
+    "reports",
+    "today",
+    "progress",
+    "prep",
+    "prepTime",
+    "week",
+    "days",
+    "branch",
+    "status",
+    "branch1",
+    "branch2",
+    "branch3",
+    "done",
+    "busy",
+    "admin",
+    "editor",
+    "viewer",
+    "alt",
+  ],
+  shop: ["product1", "product2", "product3", "product4", "name", "detail", "qty", "add", "placed", "alt"],
+  // The finished screen is the app's feed, in the apps story's words.
+  ux: ["alt"],
+  workshop: ["review", "reviewText", "pilot", "pilotText", "team", "teamText", "alt"],
 } as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
 
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
@@ -80,12 +129,19 @@ interface ServiceStory {
  * the other kinds are scenes drawn in code over a still, by the page's own module:
  * - `brand-sheet` (Marketing): a grid draws on a blank sheet, the words and two real posts take
  *   their place, and the NO mark arrives (its words are the hero copy's `scene`).
+ * - `code-screen` (Websites & Apps): a cursor blinks on a laptop's blank screen, lines of code type
+ *   in, a wireframe draws, and the example site goes live (`photo` and `cards` are stock).
  */
-export type FilmData = { kind: "video"; video: string; poster: string } | { kind: "brand-sheet"; still: string; posts: [string, string] };
+export type FilmData =
+  | { kind: "video"; video: string; poster: string }
+  | { kind: "brand-sheet"; still: string; posts: [string, string] }
+  | { kind: "code-screen"; still: string; photo: string; cards: [string, string, string] };
 
 /** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
 export const SCENE_KEYS = {
   "brand-sheet": ["title", "label", "line", "time"],
+  // The example site, as the scene and the websites frame draw it.
+  "code-screen": ["brand", "home", "services", "work", "contact", "title", "line", "cta", "events", "marketing", "gifts", "live"],
 } as const satisfies Partial<Record<FilmData["kind"], readonly string[]>>;
 
 /** A drawn scene's words, by the keys `SCENE_KEYS` lists for its kind. */
@@ -131,8 +187,8 @@ export interface SpecialtyCopy {
   close: { title: string; lead: string };
 }
 
-/** The specialty pages built so far; the other five are added as data when they are built. */
-const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand];
+/** The specialty pages built so far; the others are added as data when they are built. */
+const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital];
 
 /** Every built specialty page. */
 export function listSpecialtyPages(): SpecialtyPage[] {

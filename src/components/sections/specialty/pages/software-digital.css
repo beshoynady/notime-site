@@ -1,0 +1,1158 @@
+/*
+ * What only Websites & Apps shows (software.html / software-en.html at 1440, m-software.html /
+ * m-software-en.html at 390): the hero's scene and the six drawn frames. Each interface is drawn on
+ * the blank screen of a Flow still: the photo and its screen push in as one (`.sw-cam`), the
+ * screen's place is a share of the photo, and everything drawn on a screen is sized in that screen's
+ * own units (`.sw-scr` is a size container), so it keeps its shape on every screen. Each part rests
+ * in its final state, which is what reduced motion shows (the template stops every animation).
+ */
+
+/* ---------- the photo, the screens and the example site ---------- */
+.sp-film[data-kind="code-screen"],
+.sp-v.sw-v {
+  background: var(--color-champagne);
+}
+/*
+ * The photo's 16:9 frame, covering the film or the frame it is in (a tablet's frame is wider than
+ * the photo at its height), pushing in slowly (held once the scene ends). The view around it is a
+ * size container, so the photo needs no board unit.
+ */
+.sw-view {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+}
+.sw-cam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+  animation: sw-cam 20s ease-in-out infinite alternate;
+}
+@keyframes sw-cam {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+.sw-scr {
+  container-type: size;
+  position: absolute;
+  overflow: hidden;
+  background: var(--color-ivory);
+}
+.sw-scr :is(i, b, span) {
+  display: block;
+}
+.sw-scr :is(strong, small, em, code) {
+  font-style: normal;
+}
+.sw-scr :is(figure, p) {
+  margin: 0;
+}
+.sw-shot {
+  position: relative;
+  overflow: hidden;
+}
+/* The captions drawn on a screen are part of it, not the template's caption pills. */
+.sp-v .sw-scr figcaption {
+  position: static;
+  z-index: auto;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+/* The "Example" pill, in the picture's top end corner; the pause button takes the start corner. */
+.sw-ex {
+  position: absolute;
+  z-index: 3;
+  top: calc(12 * var(--k));
+  inset-inline-end: calc(14 * var(--k));
+  padding: calc(3 * var(--k)) calc(10 * var(--k));
+  border-radius: 999px;
+  background: var(--color-ivory);
+  color: var(--color-cocoa);
+  font-size: calc(12 * var(--k));
+  font-style: normal;
+}
+.sp-frame:has(.sw-v) > .sp-v-btn {
+  inset-inline: calc(var(--fp) + 12px) auto;
+}
+
+/* The example site's page, in the screen's units. */
+.sw-pg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4cqh;
+  padding: 4cqw 5cqw;
+  color: var(--color-espresso);
+}
+.sw-pg:lang(en) {
+  font-family: var(--font-latin);
+}
+.sw-pg:lang(ar) {
+  font-family: var(--font-arabic);
+}
+.sw-nv {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-size: 2.6cqw;
+}
+.sw-nv strong {
+  font-size: 3.4cqw;
+  font-weight: 700;
+}
+.sw-nv small {
+  color: var(--color-cocoa);
+}
+.sw-nv em {
+  margin-inline-start: auto;
+  padding: 1cqw 2.6cqw;
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-size: 2.4cqw;
+}
+.sw-hr {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5cqw;
+}
+.sw-hr > div {
+  display: grid;
+  gap: 2.4cqh;
+}
+.sw-hr strong {
+  font-size: 4.6cqw;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.sw-pg:lang(ar) .sw-hr strong {
+  letter-spacing: -0.01em;
+}
+.sw-hr p {
+  font-size: 2.4cqw;
+  line-height: 1.5;
+  color: var(--color-cocoa);
+}
+.sw-hr em {
+  justify-self: start;
+  padding: 1.2cqw 3cqw;
+  border-radius: 99px;
+  background: var(--color-cocoa);
+  color: var(--color-ivory);
+  font-size: 2.4cqw;
+}
+.sw-im {
+  height: 34cqh;
+  border-radius: 1.5cqw;
+}
+.sw-cd {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3cqw;
+}
+.sw-cd figure {
+  position: relative;
+  height: 16cqh;
+  border-radius: 1.2cqw;
+  overflow: hidden;
+}
+.sw-cd .sw-shot {
+  height: 100%;
+}
+.sw-scr .sw-cd figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.8cqw 1.4cqw;
+  background: linear-gradient(transparent, rgb(46 32 23 / 0.75));
+  color: var(--color-ivory);
+  font-size: 2.2cqw;
+  font-weight: 600;
+}
+
+/* ---------- the hero's scene: a cursor, the code, a wireframe, then the live page ---------- */
+.sw-film-cam {
+  transform-origin: 50% 50%;
+}
+.sw-fs {
+  left: 32.8%;
+  top: 30.7%;
+  width: 34.5%;
+  height: 38.9%;
+  border-radius: 0.4%;
+  background: rgb(240 232 219);
+}
+.sw-cur {
+  position: absolute;
+  top: 12cqh;
+  inset-inline-start: 8cqw;
+  width: 0.8cqw;
+  height: 9cqh;
+  background: var(--color-espresso);
+}
+.sw-code {
+  position: absolute;
+  top: 12cqh;
+  inset-inline: 8cqw;
+  display: grid;
+  gap: 3cqh;
+}
+.sw-code code {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 3.6cqh;
+  line-height: 1.3;
+  color: var(--color-cocoa);
+}
+.sw-wf {
+  position: absolute;
+  inset: 0;
+}
+.sw-wf i {
+  position: absolute;
+  border: 1.5px dashed var(--color-taupe);
+  border-radius: 3px;
+}
+.sw-wf-a {
+  top: 5%;
+  inset-inline: 5%;
+  height: 9%;
+}
+.sw-wf-b {
+  top: 22%;
+  inset-inline-start: 5%;
+  width: 42%;
+  height: 42%;
+}
+.sw-wf-c {
+  top: 22%;
+  inset-inline-end: 5%;
+  width: 42%;
+  height: 42%;
+}
+.sw-wf-d {
+  bottom: 6%;
+  inset-inline-start: 5%;
+  width: 28%;
+  height: 22%;
+}
+.sw-wf-e {
+  bottom: 6%;
+  inset-inline-end: 5%;
+  width: 60%;
+  height: 22%;
+}
+/* The cursor, the code and the wireframe only show while the scene plays. */
+.sw-cur,
+.sw-code,
+.sw-wf {
+  opacity: 0;
+}
+.sw-live {
+  position: absolute;
+  bottom: 5cqh;
+  inset-inline-start: 5cqw;
+  padding: 1.5cqh 3cqw;
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-size: 4.5cqh;
+  font-weight: 400;
+}
+.sw-scr .sw-live {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+.sw-live::before {
+  content: "";
+  width: 2.4cqh;
+  height: 2.4cqh;
+  border-radius: 50%;
+  background: var(--color-champagne);
+}
+
+/* Before the first play the screen is blank and no line shows (the film starts on its own). */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-film[data-kind="code-screen"]:not([data-play]) :is(.sw-pg, .sw-live, .sp-cap p) {
+    opacity: 0;
+  }
+}
+/* Playing: the cursor blinks three times, the code types in, the wireframe draws, the page appears and goes live. */
+.sp-film[data-play] .sw-cur {
+  animation: sw-cur 2.6s steps(1) both;
+}
+.sp-film[data-play] .sw-code {
+  animation: sw-show 5.4s linear both;
+}
+.sp-film[data-play] .sw-code code {
+  animation: sw-type 0.6s steps(18) calc(2.5s + var(--n) * 0.28s) both;
+}
+.sp-film[data-play] .sw-wf {
+  animation: sw-wf 7.2s ease both;
+}
+.sp-film[data-play] .sw-pg {
+  animation: sw-in 0.8s ease 6.6s both;
+}
+.sp-film[data-play] .sw-live {
+  animation: sw-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 7.6s both;
+}
+/* The scene's four lines, on its own timing; the last one stays. */
+.sp-film[data-kind="code-screen"][data-play] .sp-cap p:nth-child(1) {
+  animation: sp-cap 2.3s ease 0.2s both;
+}
+.sp-film[data-kind="code-screen"][data-play] .sp-cap p:nth-child(2) {
+  animation: sp-cap 2.3s ease 2.5s both;
+}
+.sp-film[data-kind="code-screen"][data-play] .sp-cap p:nth-child(3) {
+  animation: sp-cap 2.4s ease 4.8s both;
+}
+.sp-film[data-kind="code-screen"][data-play] .sp-cap p:last-child {
+  animation: sp-cap-in 1s ease 7.3s both;
+}
+@keyframes sw-cur {
+  0% {
+    opacity: 1;
+  }
+  19% {
+    opacity: 0;
+  }
+  38% {
+    opacity: 1;
+  }
+  57% {
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sw-show {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* A line types in from its start (the code reads left to right in both languages). */
+@keyframes sw-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes sw-wf {
+  0%,
+  64% {
+    opacity: 0;
+  }
+  71%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sw-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sw-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* ---------- I. websites: the same page turns between Arabic and English ---------- */
+.sw-ss {
+  left: 27%;
+  top: 17.2%;
+  width: 46.8%;
+  height: 49.2%;
+  border-radius: 0.3%;
+  background: rgb(228 222 200);
+}
+.sw-side {
+  position: absolute;
+  inset: 0;
+  animation: sw-flip 8s ease-in-out infinite;
+}
+.sw-side-en {
+  opacity: 0;
+  animation-delay: -4s;
+}
+.sw-tg {
+  position: absolute;
+  bottom: 4cqh;
+  inset-inline-end: 3cqw;
+  display: flex !important;
+  padding: 0.6cqh;
+  border-radius: 99px;
+  background: var(--color-champagne);
+  font-size: 4cqh;
+}
+.sw-tg b {
+  padding: 0.6cqh 2.4cqw;
+  border-radius: 99px;
+  color: var(--color-espresso);
+  animation: sw-tg 8s steps(1) infinite;
+}
+.sw-tg .sw-tg-en {
+  animation-delay: -4s;
+}
+@keyframes sw-flip {
+  0%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  92% {
+    opacity: 0;
+    transform: translateY(3%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sw-tg {
+  0%,
+  49% {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+  50%,
+  100% {
+    background: none;
+    color: var(--color-espresso);
+  }
+}
+
+/* ---------- II. apps: the feed scrolls and a tap lands, on both phones ---------- */
+.sw-pa,
+.sw-pb {
+  top: 14.3%;
+  width: 17.5%;
+  height: 68.7%;
+  border-radius: 16% / 7.5%;
+  background: rgb(236 230 206);
+}
+.sw-pa {
+  left: 30.4%;
+}
+.sw-pb {
+  left: 52.1%;
+}
+.sw-ap {
+  position: absolute;
+  inset: 0;
+  padding: 6cqh 7cqw;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+}
+.sw-tp {
+  display: block;
+  margin-bottom: 3cqh;
+  font-size: 6.5cqw;
+  font-weight: 700;
+}
+.sw-fd {
+  display: grid;
+  gap: 2cqh;
+  animation: sw-feed 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.sw-fd figure {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: center;
+  gap: 4cqw;
+}
+.sw-fd .sw-shot {
+  height: 12cqh;
+  border-radius: 3cqw;
+}
+.sw-fd figcaption {
+  display: grid;
+  gap: 0.6cqh;
+}
+.sw-fd strong {
+  font-size: 5.4cqw;
+  font-weight: 600;
+}
+.sw-fd small {
+  font-size: 4.4cqw;
+  color: var(--color-cocoa);
+}
+.sw-tb {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 9cqh;
+  border-top: 1px solid rgb(46 32 23 / 0.1);
+  background: var(--color-ivory);
+}
+.sw-tb small {
+  display: grid;
+  justify-items: center;
+  gap: 0.6cqh;
+  font-size: 3.6cqw;
+  color: rgb(46 32 23 / 0.55);
+}
+.sw-tb b {
+  width: 4.5cqw;
+  height: 4.5cqw;
+  border-radius: 30%;
+  background: rgb(46 32 23 / 0.25);
+}
+.sw-tb .sw-on {
+  color: var(--color-espresso);
+}
+.sw-tb .sw-on b {
+  background: var(--color-espresso);
+}
+.sw-tap {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 14cqw;
+  aspect-ratio: 1;
+  margin: -7cqw;
+  border-radius: 50%;
+  background: rgb(99 71 49 / 0.35);
+  opacity: 0;
+  animation: sw-tap 7s ease infinite;
+}
+.sw-pb :is(.sw-fd, .sw-tap) {
+  animation-delay: -1.2s;
+}
+.sw-dt {
+  padding: 0;
+}
+.sw-dt .sw-hero {
+  height: 42cqh;
+}
+.sw-bd {
+  display: grid;
+  gap: 1.6cqh;
+  padding: 4cqh 7cqw;
+}
+.sw-bd strong {
+  font-size: 7cqw;
+  font-weight: 700;
+}
+.sw-bd small {
+  font-size: 4.6cqw;
+  color: var(--color-cocoa);
+}
+.sw-bd .sw-seats {
+  color: var(--color-taupe);
+}
+.sw-bd em {
+  margin-top: 2cqh;
+  padding: 2.4cqh 0;
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  text-align: center;
+  font-size: 5cqw;
+  font-weight: 600;
+}
+.sw-dt .sw-tap {
+  top: 63%;
+}
+@keyframes sw-feed {
+  0%,
+  20% {
+    transform: none;
+  }
+  45%,
+  70% {
+    transform: translateY(-36cqh);
+  }
+  95%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes sw-tap {
+  0%,
+  72% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  76% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* ---------- III. systems: the dashboard fills in, the roles below ---------- */
+/* The camera keeps the wall screen in the frame: the photo moves to the start as far as it can. */
+.sw-dash .sw-cam {
+  left: 0;
+  translate: clamp(calc(100cqw - 100%), calc(50cqw - 63%), 0px) -50%;
+}
+.sw-ds {
+  left: 43.6%;
+  top: 16.4%;
+  width: 39.2%;
+  height: 50%;
+  display: grid;
+  grid-template-columns: 18% 1fr;
+  border-radius: 0.3%;
+  color: var(--color-espresso);
+  font-size: 3.1cqh;
+}
+.sw-sb {
+  display: grid;
+  align-content: start;
+  gap: 3cqh;
+  padding: 5cqh 2cqw;
+  background: var(--color-espresso);
+}
+.sw-sb svg {
+  width: 70%;
+  margin-bottom: 2cqh;
+  color: var(--color-champagne);
+}
+.sw-sb small {
+  font-size: 3cqh;
+  color: rgb(245 233 211 / 0.6);
+}
+.sw-sb .sw-on {
+  color: var(--color-ivory);
+  font-weight: 600;
+}
+.sw-mn {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 3cqh;
+  min-height: 0;
+  padding: 5cqh 4cqw;
+}
+.sw-kp {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3cqw;
+}
+.sw-kp div {
+  display: grid;
+  gap: 0.6cqh;
+  padding: 2cqh 2cqw;
+  border-radius: 1.2cqw;
+  background: var(--color-champagne);
+}
+.sw-kp small {
+  font-size: 2.8cqh;
+  color: var(--color-cocoa);
+}
+.sw-kp strong {
+  font-size: 6.4cqh;
+  font-weight: 700;
+}
+.sw-cw {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1cqh;
+  min-height: 0;
+}
+.sw-cw > small {
+  font-size: 2.8cqh;
+  color: var(--color-cocoa);
+}
+.sw-cw svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.sw-cw path {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+  animation: sw-draw 7s ease infinite;
+}
+.sw-dy {
+  display: flex;
+  justify-content: space-between;
+  font-size: 2.4cqh;
+  color: var(--color-taupe);
+}
+.sw-tbl {
+  display: grid;
+  gap: 0.4cqh;
+  font-size: 2.8cqh;
+}
+.sw-th,
+.sw-tr {
+  display: grid;
+  grid-template-columns: 1.6fr 0.8fr 1fr;
+  gap: 2cqw;
+  padding: 0.8cqh 1cqw;
+}
+.sw-th {
+  color: var(--color-taupe);
+}
+.sw-tr {
+  border-top: 1px solid rgb(46 32 23 / 0.1);
+  animation: sw-row 7s ease infinite;
+  animation-delay: calc(var(--n) * 0.3s);
+}
+.sw-tr .sw-done {
+  color: var(--color-cocoa);
+  font-weight: 600;
+}
+.sw-tr .sw-busy {
+  color: var(--color-taupe);
+  font-weight: 600;
+}
+.sw-roles {
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  inset-inline-start: 12px;
+  display: flex;
+  gap: 6px;
+}
+.sw-roles span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-size: 11px;
+  box-shadow: 0 12px 24px -14px rgb(46 32 23 / 0.6);
+  animation: sw-role 7s ease infinite;
+  animation-delay: calc(var(--n) * 0.25s);
+}
+@keyframes sw-draw {
+  0%,
+  8% {
+    stroke-dashoffset: 1;
+  }
+  45%,
+  90% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes sw-row {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(1cqh);
+  }
+  24%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sw-role {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- IV. e-commerce: pick, add, pay, done ---------- */
+.sw-sh {
+  left: 35.9%;
+  top: 29.8%;
+  width: 28.2%;
+  height: 35.1%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 5%;
+  padding: 5%;
+  border-radius: 3%;
+  background: rgb(231 223 202);
+  color: var(--color-espresso);
+}
+.sw-gd {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 3cqw;
+}
+.sw-gd figure {
+  position: relative;
+  border-radius: 2.4cqw;
+  overflow: hidden;
+  background: var(--color-champagne);
+}
+.sw-gd .sw-shot {
+  position: absolute;
+  inset: 0;
+}
+.sw-scr .sw-gd figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 1cqh 2cqw;
+  background: linear-gradient(transparent, rgb(46 32 23 / 0.7));
+  color: var(--color-ivory);
+  font-size: 3.6cqh;
+}
+.sw-pick {
+  animation: sw-pick 8s ease infinite;
+}
+.sw-pn {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqh;
+  padding-top: 4cqh;
+}
+.sw-pn strong {
+  font-size: 6cqh;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.sw-pn > small {
+  font-size: 3.8cqh;
+  color: var(--color-cocoa);
+}
+.sw-qty {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font-size: 4cqh;
+}
+.sw-qty b {
+  display: grid;
+  place-items: center;
+  width: 7cqh;
+  height: 7cqh;
+  border: 1px solid rgb(46 32 23 / 0.25);
+  border-radius: 50%;
+  font-weight: 600;
+}
+.sw-qty b:nth-of-type(2) {
+  border: 0;
+}
+.sw-cta {
+  margin-top: auto;
+  padding: 3.5cqh 0;
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  text-align: center;
+  font-size: 4.6cqh;
+  line-height: 1.2;
+  animation: sw-press 8s ease infinite;
+}
+.sw-bdg {
+  position: absolute;
+  top: 4cqh;
+  inset-inline-end: 3cqw;
+  display: grid !important;
+  place-items: center;
+  width: 9cqh;
+  height: 9cqh;
+  border-radius: 50%;
+  background: var(--color-cocoa);
+  color: var(--color-ivory);
+  font-size: 5.4cqh;
+  animation: sw-bdg 8s ease infinite;
+}
+.sw-sh .sw-ok {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4cqh;
+  background: inherit;
+  opacity: 0;
+  animation: sw-ok 8s ease infinite;
+}
+.sw-sh .sw-ok svg {
+  box-sizing: border-box;
+  width: 30cqh;
+  height: 30cqh;
+  padding: 6cqh;
+  border-radius: 50%;
+  background: var(--color-espresso);
+}
+.sw-sh .sw-ok path {
+  fill: none;
+  stroke: var(--color-ivory);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sw-sh .sw-ok b {
+  font-size: 7cqh;
+}
+@keyframes sw-pick {
+  0%,
+  12% {
+    box-shadow: none;
+    transform: none;
+  }
+  20%,
+  60% {
+    box-shadow: 0 0 0 1.4cqw var(--color-espresso);
+    transform: scale(0.96);
+  }
+  70%,
+  100% {
+    box-shadow: none;
+    transform: none;
+  }
+}
+@keyframes sw-press {
+  0%,
+  28% {
+    transform: none;
+  }
+  32% {
+    transform: scale(0.94);
+  }
+  36%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes sw-bdg {
+  0%,
+  32% {
+    transform: scale(0);
+  }
+  38%,
+  96% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes sw-ok {
+  0%,
+  56% {
+    opacity: 0;
+  }
+  62%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- V. UI/UX: the sketched screens light up one by one, then the finished one arrives ---------- */
+.sw-flow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+.sw-flow i {
+  position: absolute;
+  top: 31.9%;
+  left: calc(32.8% + var(--n) * 12.6%);
+  width: 10.2%;
+  height: 36.4%;
+  border: 2px solid var(--color-cocoa);
+  border-radius: 2.3cqh;
+  opacity: 0;
+  animation: sw-hl 9s ease infinite;
+  animation-delay: calc(var(--n) * 3s);
+}
+.sw-hifi {
+  left: 69%;
+  top: 18%;
+  width: 12.5%;
+  height: 58%;
+  /* The board's sizes, as shares of the frame's 440px height. */
+  border-radius: 4.5cqh / 7.8cqh;
+  outline: 1.5cqh solid var(--color-espresso);
+  box-shadow: 0 6.5cqh 9.8cqh -4.5cqh rgb(46 32 23 / 0.55);
+  animation: sw-hifi 9s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+@keyframes sw-hl {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  30% {
+    opacity: 1;
+  }
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sw-hifi {
+  0%,
+  62% {
+    opacity: 0;
+    transform: translateY(8%) rotate(4deg);
+  }
+  72%,
+  94% {
+    opacity: 1;
+    transform: rotate(2deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- VI. AI consulting: sticky notes on the whiteboard, joined by marker arrows ---------- */
+.sw-wb {
+  left: 19.5%;
+  top: 14.6%;
+  width: 61%;
+  height: 47%;
+  border-radius: 0.3%;
+  background: none;
+  mix-blend-mode: multiply;
+}
+.sw-sk {
+  position: absolute;
+  inset: 16% 6% 20%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 9%;
+}
+.sw-st {
+  display: grid;
+  align-content: start;
+  gap: 8%;
+  aspect-ratio: 1;
+  padding: 8%;
+  background: var(--color-champagne);
+  box-shadow: 0 1.2cqw 1.6cqw -1cqw rgb(46 32 23 / 0.6);
+  rotate: calc((var(--n) - 1) * 3deg);
+  animation: sw-note 9s ease infinite;
+  animation-delay: calc(var(--n) * 0.5s);
+}
+.sw-st:nth-child(2) {
+  background: var(--color-ivory);
+}
+.sw-st:nth-child(3) {
+  background: #e2c9a4;
+}
+.sw-st strong {
+  font-size: 6.6cqh;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.sw-st small {
+  font-size: 4.6cqh;
+  line-height: 1.35;
+  color: var(--color-cocoa);
+}
+.sw-mk {
+  position: absolute;
+  top: 16%;
+  left: 0;
+  width: 100%;
+  height: 64%;
+}
+[dir="rtl"] .sw-mk {
+  transform: scaleX(-1);
+}
+.sw-mk path {
+  fill: none;
+  stroke: var(--color-espresso);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  vector-effect: non-scaling-stroke;
+  animation: sw-mk 9s ease 1.8s infinite;
+}
+@keyframes sw-note {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translateY(6%) scale(0.96);
+  }
+  14%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sw-mk {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  30%,
+  88% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Phones and tablets: the sketches and the finished screen all show, so the photo moves to the
+   start as the dashboard's does (on the board the finished screen is cut by the frame's edge). */
+@media (max-width: 1023.98px) {
+  .sw-ux .sw-cam {
+    left: 0;
+    translate: clamp(calc(100cqw - 100%), calc(50cqw - 57%), 0px) -50%;
+  }
+}
+
+/* ==================== desktop: the 1440 board ==================== */
+@media (min-width: 1024px) {
+  .sw-roles {
+    bottom: calc(22 * var(--k));
+    inset-inline-start: calc(22 * var(--k));
+    gap: calc(8 * var(--k));
+  }
+  .sw-roles span {
+    padding: calc(7 * var(--k)) calc(14 * var(--k));
+    font-size: calc(13 * var(--k));
+  }
+}

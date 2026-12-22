@@ -1,0 +1,166 @@
+{
+  "specialtyPages": {
+    "software-digital": {
+      "meta": {
+        "title": "Websites & Apps · NO TIME Creative House",
+        "description": "Websites, mobile apps, custom systems and online stores, designed and built in Arabic and English, from UX and design systems to development, content management and analytics."
+      },
+      "hero": {
+        "lead": "Websites, mobile apps, custom systems and online stores, designed and built in Arabic and English. We take each one end to end, from UX and design systems to development, content management and analytics, and build it to load fast.",
+        "quote": "Book a free 30-min intro call",
+        "browse": "See the six services",
+        "captions": ["Every platform starts with a cursor.", "Lines become a layout.", "The layout becomes a working product.", "From idea to a live product."],
+        "scene": {
+          "brand": "Your brand",
+          "home": "Home",
+          "services": "Services",
+          "work": "Work",
+          "contact": "Contact",
+          "title": "An evening your guests remember",
+          "line": "Fast on mobile, in Arabic and English.",
+          "cta": "Request a quote",
+          "events": "Events",
+          "marketing": "Marketing",
+          "gifts": "Gifts",
+          "live": "Live"
+        }
+      },
+      "way": {
+        "title": "Five stages, and you see the progress at each one.",
+        "steps": [
+          { "title": "Discover", "text": "What you want to build and for whom, in a plan with stages and dates." },
+          { "title": "Design", "text": "User flows, clickable prototypes and a design system." },
+          { "title": "Build", "text": "Bilingual from the start, with performance and SEO built in." },
+          { "title": "Launch", "text": "The platform goes live, and your team runs it." },
+          { "title": "Support", "text": "Support and maintenance after launch." }
+        ]
+      },
+      "services": {
+        "title": "Everything your platform needs, in six services.",
+        "lead": "Pick one, or hand us the whole platform. Either way, design and development follow one plan.",
+        "stories": {
+          "websites": {
+            "promise": "Fast, bilingual websites that are easy to keep up to date.",
+            "points": ["Arabic and English, with full right-to-left layouts", "A content system your team runs", "SEO and speed from day one"],
+            "screen": {
+              "alt": "An example website on a monitor, turning between its Arabic page and its English page."
+            }
+          },
+          "apps": {
+            "promise": "iOS and Android apps designed around how people use them.",
+            "points": ["iOS and Android", "Connected to your website", "Arabic and English"],
+            "screen": {
+              "title": "Your events",
+              "event1": "Launch night",
+              "time1": "Thu, 8 pm",
+              "event2": "Exhibition stand",
+              "time2": "Sun, 10 am",
+              "event3": "Partners dinner",
+              "time3": "Sat, 9 pm",
+              "event4": "Team offsite",
+              "time4": "Mon, 4 pm",
+              "event5": "Awards night",
+              "time5": "Fri, 7 pm",
+              "home": "Home",
+              "bookings": "Bookings",
+              "tickets": "Tickets",
+              "account": "Account",
+              "seats": "24 seats left",
+              "book": "Book your seat",
+              "alt": "An example events app on two phones: a list of events scrolls on one, and a seat is booked on the other."
+            }
+          },
+          "systems": {
+            "promise": "Internal tools and systems built for the way your team works.",
+            "points": ["Admin dashboards and analytics", "Roles and permissions", "Integrations with your tools"],
+            "screen": {
+              "overview": "Overview",
+              "orders": "Orders",
+              "branches": "Branches",
+              "reports": "Reports",
+              "today": "Orders today",
+              "progress": "In progress",
+              "prep": "Avg. prep time",
+              "prepTime": "14 min",
+              "week": "Orders this week",
+              "days": "S M T W T F S",
+              "branch": "Branch",
+              "status": "Status",
+              "branch1": "Jumeirah",
+              "branch2": "Business Bay",
+              "branch3": "Dubai Marina",
+              "done": "Done",
+              "busy": "In progress",
+              "admin": "Admin",
+              "editor": "Editor",
+              "viewer": "Viewer",
+              "alt": "An example orders dashboard on a wall screen: the day's figures, the week's orders and each branch's status, with three team roles."
+            }
+          },
+          "e-commerce": {
+            "promise": "Online stores with clear checkout and simple management.",
+            "points": ["Catalogue management", "Checkout and payment integration", "An orders dashboard"],
+            "screen": {
+              "product1": "Desk set",
+              "product2": "Gift box",
+              "product3": "Metal pen",
+              "product4": "Leather notebook",
+              "name": "Leather desk set",
+              "detail": "Full-grain leather, dark brown",
+              "qty": "Qty",
+              "add": "Add to cart",
+              "placed": "Order placed",
+              "alt": "An example online store on a tablet: a product is picked, added to the cart and ordered."
+            }
+          },
+          "ux": {
+            "promise": "Interfaces researched, prototyped and tested before they are built.",
+            "points": ["User research and flows", "Clickable prototypes", "A design system"],
+            "screen": {
+              "alt": "App screens sketched on paper light up one after another, then the finished screen of an example app appears beside them."
+            }
+          },
+          "ai-consulting": {
+            "promise": "Where AI helps your work, where it does not, and how to start.",
+            "points": ["A review of where AI fits your work", "A pilot plan", "Getting your team started"],
+            "screen": {
+              "review": "Review",
+              "reviewText": "Where it helps, and where it does not",
+              "pilot": "Pilot",
+              "pilotText": "A pilot plan",
+              "team": "Team",
+              "teamText": "Getting your team started",
+              "alt": "An example whiteboard: three sticky notes joined by marker arrows, for review, pilot and team."
+            }
+          }
+        }
+      },
+      "faq": {
+        "title": "Questions we’re asked about websites and apps",
+        "items": [
+          {
+            "question": "How long does a project take?",
+            "answer": "It depends on the scope. After the intro call we send a plan with the steps and the dates for your project, and you see progress at every stage."
+          },
+          {
+            "question": "Is the Arabic as good as the English?",
+            "answer": "Yes. We design and build in both languages from the start, with full right-to-left layouts, not a translation added at the end."
+          },
+          { "question": "Can you connect to the systems we already use?", "answer": "Yes. We integrate with your tools through APIs and data feeds." },
+          {
+            "question": "Do you build technology for events?",
+            "answer": "Yes: event apps and websites, and live results and screens. Our QR check-in product is coming soon."
+          },
+          {
+            "question": "What do you need from me to start?",
+            "answer": "A few lines on what you want to build and who it’s for. Book a free 30-min intro call, and we’ll take it from there."
+          }
+        ]
+      },
+      "close": {
+        "title": "Your idea is the next line.",
+        "lead": "A few lines on what you want to build and who it’s for are enough to start. No obligation. We’ll reply within one working day."
+      }
+    }
+  }
+}

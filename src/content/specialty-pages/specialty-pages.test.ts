@@ -30,10 +30,10 @@ const wordsFor = (lists: Partial<Record<string, readonly string[]>>, kind: strin
 describe("specialty pages", () => {
   const pages = listSpecialtyPages();
 
-  it("has the built pages only: Events and Marketing", () => {
-    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand"]);
-    expect(getSpecialtyPage("marketing-brand")?.slug).toBe("marketing-brand");
-    expect(getSpecialtyPage("software-digital")).toBeUndefined();
+  it("has the built pages only: Events, Marketing, and Websites & Apps", () => {
+    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand", "software-digital"]);
+    expect(getSpecialtyPage("software-digital")?.slug).toBe("software-digital");
+    expect(getSpecialtyPage("creative-production")).toBeUndefined();
     expect(getSpecialtyPage("nope")).toBeUndefined();
   });
 
@@ -84,16 +84,17 @@ describe("specialty pages", () => {
     }
   });
 
-  it("shows only real work or mood imagery (ai/), and stock only inside a drawn calendar marked Example", () => {
-    // Real work: photos in work/ and the reels (Home shows the same). Stock: the calendar's thumbnails.
+  it("shows only real work or mood imagery (ai/), and stock only inside a drawn screen marked Example", () => {
+    // Real work: photos in work/ and the reels (Home shows the same). Stock: the small photos inside
+    // the drawn screens that say "Example" (the calendar's posts, the example sites, apps and store),
+    // from the page's own stock folder. Websites & Apps' scene shows the same example site (OQ 60).
     const allowed = /^\/(images\/(work|ai)\/|video\/(ai\/|reel-))/;
+    const drawnExamples = ["calendar", "site", "app", "shop", "ux", "code-screen"];
     for (const page of pages) {
-      for (const { visual } of page.stories) {
-        const stock = visual.kind === "calendar" ? visual.posts.map((post) => post.src) : [];
-        expect(stock.every((src) => src.startsWith("/images/stock/"))).toBe(true);
-        expect(mediaPaths(visual).filter((p) => !allowed.test(p) && !stock.includes(p))).toEqual([]);
+      const stock = (value: { kind: string }) => (drawnExamples.includes(value.kind) ? mediaPaths(value).filter((p) => p.startsWith(`/images/stock/${page.slug}/`)) : []);
+      for (const value of [page.film, ...page.stories.map((s) => s.visual)]) {
+        expect(mediaPaths(value).filter((p) => !allowed.test(p) && !stock(value).includes(p))).toEqual([]);
       }
-      expect(mediaPaths(page.film).filter((p) => !allowed.test(p))).toEqual([]);
     }
   });
 });

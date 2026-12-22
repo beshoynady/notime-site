@@ -9,6 +9,7 @@ import layout from "./layout.json";
 import legacy from "./legacy.json";
 import events from "./specialties/events-hospitality.json";
 import marketing from "./specialties/marketing-brand.json";
+import software from "./specialties/software-digital.json";
 import specialties from "./specialties/shared.json";
 
 /** A specialty page's file: its copy under `specialtyPages.<slug>`, checked against the template's shape. */
@@ -24,6 +25,7 @@ export const files = {
   "specialties/shared.json": specialties,
   "specialties/events-hospitality.json": events satisfies SpecialtyFile,
   "specialties/marketing-brand.json": marketing satisfies SpecialtyFile,
+  "specialties/software-digital.json": software satisfies SpecialtyFile,
   "legacy.json": legacy,
 };
 
