@@ -57,13 +57,7 @@ export function SpecialtyHero({ specialty, film, scene, copy, locale }: HeroProp
             </a>
           </div>
         </div>
-        <HeroFilm
-          kind={film.kind}
-          video={film.kind === "video" ? { src: film.video, poster: film.poster } : undefined}
-          scene={scene}
-          captions={copy.captions}
-          replayLabel={t("replay")}
-        />
+        <HeroFilm film={film} scene={scene} captions={copy.captions} replayLabel={t("replay")} />
       </div>
     </section>
   );

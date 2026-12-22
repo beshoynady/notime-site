@@ -282,19 +282,19 @@
   top: calc(22 * var(--k));
   width: calc(260 * var(--k));
 }
+/* The lines fade as one (the circles never overlap), so the fade runs on the compositor. */
 .mk-cons {
   display: block;
   width: 100%;
   height: calc(84 * var(--k));
+  animation: mk-fade 10s linear infinite;
 }
 .mk-cons circle {
   fill: none;
   stroke: var(--color-taupe);
   stroke-width: 1;
   stroke-dasharray: 1;
-  animation:
-    mk-line 1.6s ease both,
-    mk-fade 10s linear infinite;
+  animation: mk-line 1.6s ease both;
 }
 .mk-mark {
   position: absolute;

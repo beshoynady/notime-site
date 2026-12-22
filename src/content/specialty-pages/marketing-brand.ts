@@ -1,8 +1,8 @@
 /** Marketing & Social Media's structure: its scene and one story per service (the copy is in the messages). */
 import type { SpecialtyPage } from ".";
 
-/** The five brand colours, as the brand board shows them (Espresso to Ivory). */
-const BRAND_COLOURS = ["#2E2017", "#634731", "#BB9A79", "#EAD4AB", "#F5E9D3"];
+/** The five brand colours, as the brand board shows them (Espresso to Ivory), from the theme's tokens. */
+const BRAND_COLOURS = ["espresso", "cocoa", "taupe", "champagne", "ivory"].map((name) => `var(--color-${name})`);
 
 /** A calendar thumbnail: stock, shown only inside the drawn calendar marked "Example". */
 const thumb = (name: string) => `/images/stock/marketing-brand/cal-${name}.webp`;

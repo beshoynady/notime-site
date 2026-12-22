@@ -52,14 +52,20 @@ export type FrameVisual =
   | { kind: "calendar"; src: string; days: number; posts: { day: number; lang: "ar" | "en"; src: string }[] }
   | { kind: "ad"; src: string; shot: string; shares: { channel: string; percent: number }[] };
 
-/** The words each drawn kind needs in its story's `screen` copy (the tests check every page has them). */
-export const SCREEN_KEYS: Partial<Record<FrameVisual["kind"], readonly string[]>> = {
+/**
+ * The words each drawn kind needs in its story's `screen` copy. They type the drawing's words
+ * (`ScreenWords`), and the tests check every page's copy has them.
+ */
+export const SCREEN_KEYS = {
   "brand-board": ["label", "alt"],
   "social-fan": ["published", "note", "alt"],
   search: ["query", "result1", "result2", "result3", "yours", "load", "response", "stability", "alt"],
   calendar: ["month", "arabic", "english", "alt"],
   ad: ["brand", "sponsored", "line", "cta", "budget", "seen", "visit", "order", "alt"],
-};
+} as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
+
+/** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
+export type ScreenWords<K extends keyof typeof SCREEN_KEYS> = Record<(typeof SCREEN_KEYS)[K][number], string>;
 
 /** One service in the pinned story. */
 interface ServiceStory {
@@ -77,10 +83,13 @@ interface ServiceStory {
  */
 export type FilmData = { kind: "video"; video: string; poster: string } | { kind: "brand-sheet"; still: string; posts: [string, string] };
 
-/** The words a drawn scene needs from the hero copy's `scene`, per kind. */
-export const SCENE_KEYS: Partial<Record<FilmData["kind"], readonly string[]>> = {
+/** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
+export const SCENE_KEYS = {
   "brand-sheet": ["title", "label", "line", "time"],
-};
+} as const satisfies Partial<Record<FilmData["kind"], readonly string[]>>;
+
+/** A drawn scene's words, by the keys `SCENE_KEYS` lists for its kind. */
+export type SceneWords<K extends keyof typeof SCENE_KEYS> = Record<(typeof SCENE_KEYS)[K][number], string>;
 
 export interface SpecialtyPage {
   slug: SpecialtySlug;

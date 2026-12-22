@@ -4,11 +4,12 @@
  * The hero's film (D202, D264): it plays once when it comes into view and holds its last frame,
  * while the captions take turns over it (the last one stays). "Play the scene again" starts it
  * over. A pause button stops the film and its captions while they run (WCAG 2.2.2, D228's look),
- * beside the replay button. The film is a clip (`video`), loaded only once it is near the screen,
- * or a scene drawn in code (`scene`, from the page's own module), which ends when its part marked
- * `data-scene-end` finishes. Under reduced motion nothing plays by itself: the clip shows its
- * poster, a scene its final state, with the last line. The film is decorative, so it is hidden from
- * screen readers; its buttons are not, and its last line is read once.
+ * beside the replay button. The film is a clip (kind `video`), loaded only once it is near the
+ * screen, or a scene drawn in code (any other kind, drawn by the page's own module as `scene`),
+ * which ends when its part marked `data-scene-end` finishes. Under reduced motion nothing plays by
+ * itself: the clip shows its poster, a scene its final state (and offers no replay, specialty.css),
+ * with the last line. The film is decorative, so it is hidden from screen readers; its buttons are
+ * not, and its last line is read once.
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type AnimationEvent, type ReactNode } from "react";
@@ -20,11 +21,8 @@ import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { revealDelay } from "@/lib/reveal";
 
 interface HeroFilmProps {
-  /** The film's kind, on the film as `data-kind`, so its CSS can time the captions. */
-  kind: FilmData["kind"];
-  /** The clip, for a `video` film. */
-  video?: { src: string; poster: string };
-  /** The scene, for a film drawn in code. */
+  film: FilmData;
+  /** A drawn film's scene, from the page's own module. */
   scene?: ReactNode;
   captions: string[];
   replayLabel: string;
@@ -33,10 +31,11 @@ interface HeroFilmProps {
 /** "still" before the first play and on the last frame, "running" while the scene plays, "paused" by the visitor. */
 type FilmState = "still" | "running" | "paused";
 
-export function HeroFilm({ kind, video, scene, captions, replayLabel }: HeroFilmProps) {
+export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) {
+  const clipData = film.kind === "video" ? film : undefined;
   // The pause button names what it stops: the clip, or the drawn scene's animation.
-  const t = useTranslations(scene ? "loops" : "video");
-  const film = useRef<HTMLDivElement>(null);
+  const t = useTranslations(clipData ? "video" : "loops");
+  const box = useRef<HTMLDivElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
   const replay = useRef<HTMLButtonElement>(null);
   const [state, setState] = useState<FilmState>("still");
@@ -44,18 +43,12 @@ export function HeroFilm({ kind, video, scene, captions, replayLabel }: HeroFilm
   const [takes, setTakes] = useState(0);
   // The clip loads once it is near (never by itself under reduced motion), or as soon as the scene
   // is asked for. `near` is false until after hydration, so the media query is read on the client only.
-  const near = useNear(film);
+  const near = useNear(clip);
   const loaded = takes > 0 || (near && !prefersReducedMotion());
-
-  /** Asks for the scene from the top. A drawn scene stays in its final state under reduced motion. */
-  const playScene = () => {
-    if (!video && prefersReducedMotion()) return;
-    setTakes((n) => n + 1);
-  };
 
   // Plays the scene from the top: the captions (and a drawn scene) restart, and the clip runs from 0.
   useEffect(() => {
-    const el = film.current;
+    const el = box.current;
     if (!takes || !el) return;
     // Drop the playing mark, let the browser see that, then set it again: the animations restart.
     el.removeAttribute("data-play");
@@ -71,7 +64,7 @@ export function HeroFilm({ kind, video, scene, captions, replayLabel }: HeroFilm
 
   // Plays the scene once, the first time it is well in view.
   useEffect(() => {
-    const el = film.current;
+    const el = box.current;
     if (!el || prefersReducedMotion()) return;
     const view = new IntersectionObserver(
       ([e]) => {
@@ -106,31 +99,34 @@ export function HeroFilm({ kind, video, scene, captions, replayLabel }: HeroFilm
   };
 
   return (
-    <div className="sp-film-w sp-in" data-scene={scene ? "" : undefined} style={revealDelay(0.18)}>
+    <div className="sp-film-w sp-in" style={revealDelay(0.18)}>
+      {/* A loop section like the frames' (globals.css): the visitor's pause stops everything in it. */}
       <div
-        ref={film}
+        ref={box}
         className="sp-film"
-        data-kind={kind}
+        data-kind={film.kind}
+        data-loop
         data-paused={state === "paused" || undefined}
         // A drawn scene on its last frame after a play: whatever still moves holds (its camera). A clip's
         // captions finish on their own timing.
-        data-ended={(scene && takes > 0 && state === "still") || undefined}
-        onAnimationEnd={scene ? sceneMoved : undefined}
+        data-ended={(!clipData && takes > 0 && state === "still") || undefined}
+        onAnimationEnd={clipData ? undefined : sceneMoved}
         aria-hidden="true"
       >
-        {video && (
+        {clipData ? (
           <video
             ref={clip}
-            src={loaded ? video.src : undefined}
-            poster={video.poster}
+            src={loaded ? clipData.video : undefined}
+            poster={clipData.poster}
             muted
             playsInline
             preload={loaded ? "auto" : "none"}
             onEnded={ended}
             className="sp-film-video"
           />
+        ) : (
+          scene
         )}
-        {scene}
         <div className="sp-cap">
           {captions.map((caption, i) => (
             <p key={i}>{caption}</p>
@@ -141,7 +137,7 @@ export function HeroFilm({ kind, video, scene, captions, replayLabel }: HeroFilm
       <p className="sr-only">{captions[captions.length - 1]}</p>
       <div className="sp-film-btns">
         {state !== "still" && <PauseButton playing={running} label={running ? t("pause") : t("play")} onClick={togglePause} className="static" />}
-        <button ref={replay} type="button" className="sp-replay" onClick={playScene}>
+        <button ref={replay} type="button" className="sp-replay" onClick={() => setTakes((n) => n + 1)}>
           <ReplayIcon />
           {replayLabel}
         </button>

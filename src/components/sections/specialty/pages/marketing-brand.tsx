@@ -1,7 +1,8 @@
 /**
  * What only Marketing & Social Media shows: the hero's scene and its five frame pictures, drawn in
- * code over Flow stills (D202), handed to the template by its route, so no other page downloads them. The drawn screens (search, calendar, ad) are examples and say so; the social
- * frame is real work. Each frame is one picture to screen readers, described by its `alt`.
+ * code over Flow stills (D202), handed to the template by its route, so no other page downloads
+ * them. The drawn screens (search, calendar, ad) are examples and say so; the social frame is real
+ * work. Each frame is one picture to screen readers, described by its `alt`.
  */
 import "./marketing-brand.css";
 import { useTranslations } from "next-intl";
@@ -9,14 +10,14 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { NoGlyph } from "@/components/ui/no-mark";
-import type { FilmData, FrameVisual } from "@/content/specialty-pages";
+import type { FilmData, FrameVisual, SceneWords, ScreenWords, SCREEN_KEYS } from "@/content/specialty-pages";
 import { FRAME_SIZES, type PageKinds } from "../frame-parts";
 
 /** A kind's data from `FrameVisual`. */
 type Visual<K extends FrameVisual["kind"]> = Extract<FrameVisual, { kind: K }>;
 
-/** A drawn picture's words, by the keys `SCREEN_KEYS` lists for its kind. */
-type Words = Record<string, string>;
+/** A drawn frame's props: its data and its words (`SCREEN_KEYS` lists them for its kind). */
+type Drawn<K extends keyof typeof SCREEN_KEYS> = { visual: Visual<K>; words: ScreenWords<K> };
 
 /** The scene's grid: five columns and seven rows on a 300×400 sheet, drawn one line after another. */
 const GRID = [...[50, 100, 150, 200, 250].map((x) => `M${x},0 V400`), ...[50, 100, 150, 200, 250, 300, 350].map((y) => `M0,${y} H300`)];
@@ -28,7 +29,7 @@ const nth = (n: number) => ({ "--n": n }) as CSSProperties;
  * The hero's scene: a blank sheet on a desk, where the grid draws itself, the words and two real
  * posts drop into place, and the NO mark signs it. The mark's arrival is the scene's end.
  */
-function BrandSheet({ film, words }: { film: Extract<FilmData, { kind: "brand-sheet" }>; words: Words }) {
+function BrandSheet({ film, words }: { film: Extract<FilmData, { kind: "brand-sheet" }>; words: SceneWords<"brand-sheet"> }) {
   return (
     <div className="mk-cam">
       <Image src={film.still} alt="" fill sizes="(min-width: 1024px) 1070px, 790px" loading="eager" className="object-cover" />
@@ -71,7 +72,7 @@ function ExampleTag() {
 }
 
 /** A brand board: the NO mark rising out of its construction lines, the swatches and the two typefaces. */
-function BrandBoard({ visual, words }: { visual: Visual<"brand-board">; words: Words }) {
+function BrandBoard({ visual, words }: Drawn<"brand-board">) {
   return (
     <div className="sp-v mk-v mk-brand" role="img" aria-label={words.alt}>
       <Still src={visual.src} />
@@ -102,7 +103,7 @@ function BrandBoard({ visual, words }: { visual: Visual<"brand-board">; words: W
 }
 
 /** Two real posts fanned behind a phone playing a real reel, which pauses with the frame. */
-function SocialFan({ visual, words }: { visual: Visual<"social-fan">; words: Words }) {
+function SocialFan({ visual, words }: Drawn<"social-fan">) {
   return (
     <div className="sp-v mk-v mk-social" role="img" aria-label={words.alt}>
       <div className="mk-fan" aria-hidden="true">
@@ -124,7 +125,8 @@ function SocialFan({ visual, words }: { visual: Visual<"social-fan">; words: Wor
 }
 
 /** An example search: three results, yours rising to the top, and three site speed scores. */
-function Search({ visual, words }: { visual: Visual<"search">; words: Words }) {
+function Search({ visual, words }: Drawn<"search">) {
+  const results = [words.result1, words.result2, words.result3];
   const scores = [
     { label: words.load, share: 0.82 },
     { label: words.response, share: 0.9 },
@@ -140,7 +142,7 @@ function Search({ visual, words }: { visual: Visual<"search">; words: Words }) {
           {visual.sites.map((site, i) => (
             <li key={site}>
               <small className="mk-u lat">{site}</small>
-              <strong>{words[`result${i + 1}`]}</strong>
+              <strong>{results[i]}</strong>
             </li>
           ))}
         </ol>
@@ -162,7 +164,7 @@ function Search({ visual, words }: { visual: Visual<"search">; words: Words }) {
 }
 
 /** An example month: its posting days fill in with their posts, marked Arabic or English. */
-function Calendar({ visual, words }: { visual: Visual<"calendar">; words: Words }) {
+function Calendar({ visual, words }: Drawn<"calendar">) {
   const days = Array.from({ length: visual.days }, (_, i) => i + 1);
   return (
     <div className="sp-v mk-v mk-content" role="img" aria-label={words.alt}>
@@ -172,16 +174,12 @@ function Calendar({ visual, words }: { visual: Visual<"calendar">; words: Words 
         <b className="mk-title">{words.month}</b>
         <div className="mk-g">
           {days.map((day) => {
-            const post = visual.posts.findIndex((p) => p.day === day);
-            if (post < 0)
-              return (
-                <i key={day}>
-                  <small className="lat">{day}</small>
-                </i>
-              );
+            // A posting day shows its post, the n-th to fill in.
+            const n = visual.posts.findIndex((p) => p.day === day);
+            const post = visual.posts[n];
             return (
-              <i key={day} className={`mk-on mk-${visual.posts[post].lang}`} style={nth(post)}>
-                <Image src={visual.posts[post].src} alt="" fill sizes="40px" className="object-cover" />
+              <i key={day} className={post && `mk-on mk-${post.lang}`} style={post && nth(n)}>
+                {post && <Image src={post.src} alt="" fill sizes="40px" className="object-cover" />}
                 <small className="lat">{day}</small>
               </i>
             );
@@ -197,7 +195,7 @@ function Calendar({ visual, words }: { visual: Visual<"calendar">; words: Words 
 }
 
 /** An example sponsored post playing on the phone in the photo, beside the budget by channel. */
-function Ad({ visual, words }: { visual: Visual<"ad">; words: Words }) {
+function Ad({ visual, words }: Drawn<"ad">) {
   return (
     <div className="sp-v mk-v mk-paid" role="img" aria-label={words.alt}>
       <div className="mk-cam mk-paid-cam" aria-hidden="true">
@@ -240,22 +238,23 @@ function Ad({ visual, words }: { visual: Visual<"ad">; words: Words }) {
 }
 
 /** Marketing & Social Media's own kinds, for its route: the five drawn frames and the scene. */
+// The copy is checked against SCREEN_KEYS and SCENE_KEYS by the tests, so its words can be typed by them.
 export const kinds: PageKinds = {
   Visual({ visual, screen }) {
     switch (visual.kind) {
       case "brand-board":
-        return <BrandBoard visual={visual} words={screen} />;
+        return <BrandBoard visual={visual} words={screen as ScreenWords<"brand-board">} />;
       case "social-fan":
-        return <SocialFan visual={visual} words={screen} />;
+        return <SocialFan visual={visual} words={screen as ScreenWords<"social-fan">} />;
       case "search":
-        return <Search visual={visual} words={screen} />;
+        return <Search visual={visual} words={screen as ScreenWords<"search">} />;
       case "calendar":
-        return <Calendar visual={visual} words={screen} />;
+        return <Calendar visual={visual} words={screen as ScreenWords<"calendar">} />;
       case "ad":
-        return <Ad visual={visual} words={screen} />;
+        return <Ad visual={visual} words={screen as ScreenWords<"ad">} />;
       default:
         return null;
     }
   },
-  Scene: ({ film, words }) => (film.kind === "brand-sheet" ? <BrandSheet film={film} words={words} /> : null),
+  Scene: ({ film, words }) => (film.kind === "brand-sheet" ? <BrandSheet film={film} words={words as SceneWords<"brand-sheet">} /> : null),
 };

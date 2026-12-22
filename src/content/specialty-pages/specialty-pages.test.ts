@@ -24,6 +24,9 @@ function mediaPaths(value: unknown): string[] {
 /** The keys of an object, sorted, so the checks below don't depend on the order files list them in. */
 const keysOf = (value: object = {}) => Object.keys(value).sort();
 
+/** The words a kind needs, from SCREEN_KEYS or SCENE_KEYS (none for a kind not drawn). */
+const wordsFor = (lists: Partial<Record<string, readonly string[]>>, kind: string) => [...(lists[kind] ?? [])].sort();
+
 describe("specialty pages", () => {
   const pages = listSpecialtyPages();
 
@@ -35,8 +38,8 @@ describe("specialty pages", () => {
   });
 
   it("has a route for every built page, and none for another slug (so it is a 404)", () => {
-    const routes = readdirSync(path.join(process.cwd(), "src/app/[locale]/services"));
-    expect(routes.sort()).toEqual(pages.map((p) => p.slug).sort());
+    const routes = readdirSync(path.join(process.cwd(), "src/app/[locale]/services"), { withFileTypes: true }).filter((entry) => entry.isDirectory());
+    expect(routes.map((entry) => entry.name).sort()).toEqual(pages.map((p) => p.slug).sort());
   });
 
   it("tells the story of every service, in the menu's order and anchors", () => {
@@ -66,9 +69,9 @@ describe("specialty pages", () => {
   it("has the words of every drawn scene and screen, in both languages", () => {
     for (const page of pages) {
       for (const copy of [en, ar].map((messages) => getSpecialtyCopy(messages, page.slug))) {
-        expect(keysOf(copy.hero.scene)).toEqual([...(SCENE_KEYS[page.film.kind] ?? [])].sort());
+        expect(keysOf(copy.hero.scene)).toEqual(wordsFor(SCENE_KEYS, page.film.kind));
         for (const story of page.stories) {
-          expect(keysOf(copy.services.stories[story.anchor].screen)).toEqual([...(SCREEN_KEYS[story.visual.kind] ?? [])].sort());
+          expect(keysOf(copy.services.stories[story.anchor].screen)).toEqual(wordsFor(SCREEN_KEYS, story.visual.kind));
         }
       }
     }

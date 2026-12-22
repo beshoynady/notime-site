@@ -82,12 +82,12 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName, follo
     // The source arrives after the first intersection: start once it can play.
     video.addEventListener("canplay", sync);
     // The frame's pause button marks its section; follow it.
-    const paused = new MutationObserver(sync);
-    if (loop) paused.observe(loop, { attributeFilter: ["data-paused"] });
+    const paused = loop ? new MutationObserver(sync) : null;
+    if (loop) paused?.observe(loop, { attributeFilter: ["data-paused"] });
 
     return () => {
       view.disconnect();
-      paused.disconnect();
+      paused?.disconnect();
       host?.removeEventListener("mouseenter", enter);
       host?.removeEventListener("mouseleave", leave);
       video.removeEventListener("canplay", sync);
