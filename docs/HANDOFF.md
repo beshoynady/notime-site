@@ -1,19 +1,21 @@
 # Handoff
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
-- **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
+- **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. `origin` is `github.com/beshoynady/notime-site`: `build/foundation` was pushed there once, on 2026-12-18, up to `38b1a7c`. Everything after that is local only.
 - **Step:** Phase 6 (Marketing session) is done and waits for the owner's review (2026-12-22). Step 0: the messages split (D277), the Events worktree and branch removed without force, a route per built page so each page loads only its own frames (D279, which corrects D278), and OQ 54 (raw profile photos). Then the Marketing & Social Media page (`/services/marketing-brand`): a hero scene drawn in code, five drawn frames, a design review and a WCAG 2.2 AA review with their High and Medium findings fixed (D280–D288, OQ 55–57).
 - **Last commit:** the commit that updates this file (docs, decisions, shots and the report). `tsc`, lint, `format:check`, tests (71) and build all ran on the code before it; every locale route is static, an unbuilt slug is a 404, and each specialty page links only its own page CSS.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`) and [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list).
-- **Next action:** wait for the owner's review of Marketing and answers to OQ 55–57. Don't start the next specialty page or push without the owner's OK.
+- **Next action:** Marketing is approved by the lead (2026-12-22). Next page: `software-digital`, from `docs/prompts/phase6.md`, when the owner starts it. OQ 55 and 57 wait for the owner. Don't push without the owner's OK.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
 
-## Before the first push
+## Before the next push
+
+The local remote-tracking ref shows one push (2026-12-18, up to `38b1a7c`). That part of the history includes the 98 raw photos below, but not the test number.
 
 - **Raw profile photos (OQ 54).** 98 files in `public/images/work/raw/` are tracked and would be served once deployed. The owner decides where they go before launch.
-- **The owner's personal test number is in the history (D255).** `201122455010` / +20 112 245 5010 is in `src/config/contact.ts`, `docs/DECISIONS.md` (D253, D255), the Phase 4 report and this file, from commit `61bbe03` on. Before the GitHub repo is created, ask the owner whether to clean it out of the history. Nothing has been rewritten yet.
+- **The owner's personal test number is in the history (D255).** `201122455010` / +20 112 245 5010 is in `src/config/contact.ts`, `docs/DECISIONS.md` (D253, D255), the Phase 4 report and this file, from commit `61bbe03` on. Before the next push, ask the owner whether to clean it out of the history. Nothing has been rewritten yet.
 
 ## Phase 5 notes (Events, the specialty template)
 
