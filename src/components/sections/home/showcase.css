@@ -346,10 +346,10 @@
     font-size: calc(44 * var(--t));
     /* The heading keeps its width and the lead gives way, so "in-house" never breaks at 1024. */
     flex: none;
-    max-width: calc(620 * var(--t) * var(--tx));
+    max-width: calc(620 * var(--tw));
   }
   .hm-sh .hm-lead {
-    max-width: calc(430 * var(--t) * var(--tx));
+    max-width: calc(430 * var(--tw));
   }
   .hm-shp {
     display: none;

@@ -751,7 +751,7 @@ button.q-row {
   /* In type units: the heading keeps its 1440 line breaks when the type floor (--t) holds it
      larger than the board around it, between 1024 and 1248px. */
   .q-head {
-    max-width: calc(760 * var(--t) * var(--tx));
+    max-width: calc(760 * var(--tw));
   }
   .q-grid {
     grid-template-columns: minmax(0, 1fr) calc(420 * var(--u));

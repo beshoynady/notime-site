@@ -678,13 +678,12 @@
     background-size: calc(1440 * var(--u)) auto;
   }
 
-  /* hero: 900px on the board, less the 81px header above it, and never less than the screen
-     leaves under the header. The board's hero meets the story on a straight edge (its dune is
+  /* hero: the screen under the header (819px on the board, which --u never lets be more). The board's hero meets the story on a straight edge (its dune is
      drawn at the foot of the board instead). */
   .ab-hero {
     display: flex;
     align-items: center;
-    min-height: max(calc(819 * var(--u)), 100svh - 81px);
+    min-height: var(--screen);
     padding: 0;
   }
   .ab-hero-in {
@@ -908,7 +907,7 @@
       grid-template-columns: 1fr;
     }
     .ab-mk-in > div:first-child {
-      max-width: calc(440 * var(--t) * var(--tx));
+      max-width: calc(440 * var(--tw));
     }
     .ab-mk .km-map {
       height: calc(440 * var(--u));

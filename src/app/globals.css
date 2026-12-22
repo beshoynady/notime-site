@@ -147,14 +147,18 @@
  */
 .board {
   container-type: inline-size;
-  --fit: min(100cqw / 1440, (100svh - 81px) / 819);
+  /* The height the 81px header leaves (site-header.css), on any screen. */
+  --screen: calc(100svh - 81px);
+  --fit: min(100cqw / 1440, var(--screen) / 819);
   --u: min(1px, var(--fit));
   --uw: min(1px, 100cqw / 1440);
   --t: clamp(0.867px, var(--fit), 1px);
-  --g: calc(clamp(0.867px, 100cqw / 1440, 1px) - var(--uw));
+  --g: max(0px, 0.867px - var(--uw));
   /* How much bigger the type is than the board on a short screen (a number, 1 at 1440×900 and on a
      narrow screen): text boxes widen by it into the free width, so they keep the board's lines. */
   --tx: tan(atan2(var(--t) - var(--g), var(--u)));
+  /* A text box's unit: the type's size, widened by --tx. */
+  --tw: calc(var(--t) * var(--tx));
 }
 /* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off) and
    while the visitor has paused them (LoopToggle sets data-paused, D244). It must win over every

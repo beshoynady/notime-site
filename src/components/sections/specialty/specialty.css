@@ -708,14 +708,13 @@
     background-size: calc(1440 * var(--u)) auto;
   }
 
-  /* hero: 900px on the board, less the 81px header above it, and at least the screen under the
-     header. The film keeps the board's 760×600 shape and is as tall as the screen allows, up to
+  /* hero: the screen under the header (819px on the board, which --u never lets be more). The film keeps the board's 760×600 shape and is as tall as the screen allows, up to
      600px, with 48px above and below it: a short screen shows all of it (owner, 2026-12-22). */
   .sp-hero {
-    --film-h: min(calc(600 * var(--uw)), 100svh - 81px - 96 * var(--u));
+    --film-h: min(calc(600 * var(--uw)), var(--screen) - 96 * var(--u));
     display: flex;
     align-items: center;
-    min-height: max(calc(819 * var(--u)), 100svh - 81px);
+    min-height: var(--screen);
     padding: 0;
   }
   .sp-hero-in {

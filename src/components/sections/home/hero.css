@@ -181,9 +181,9 @@
 
 @media (min-width: 1024px) {
   .hm-hero {
-    /* 900px on the board, less the 80px header above it. On a taller screen the board's box sits in
+    /* 900px on the board, less the 81px header above it. On a taller screen the board's box sits in
        the middle of what the header leaves, the spare height shared above and below. */
-    --spare: max(0px, (100svh - 81px - 820 * var(--u)) / 2);
+    --spare: max(0px, (var(--screen) - 820 * var(--u)) / 2);
     height: calc(820 * var(--u) + 2 * var(--spare));
     padding: 0;
     overflow: hidden;
@@ -201,7 +201,7 @@
     top: calc(238 * var(--u) + var(--spare));
     inset-inline-start: var(--edge);
     /* In type units, so the title keeps its two lines when a short screen shrinks the board. */
-    width: calc(548 * var(--t) * var(--tx));
+    width: calc(548 * var(--tw));
   }
   .hm-hero h1 {
     font-size: calc(58 * var(--t));

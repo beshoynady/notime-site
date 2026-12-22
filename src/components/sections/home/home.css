@@ -588,7 +588,6 @@
   .hm-fed {
     height: auto;
     min-height: max(calc(900 * var(--u)), 100svh);
-    padding-block: 0;
   }
   .hm-one,
   .hm-pj,
@@ -616,6 +615,7 @@
     padding-bottom: calc(150 * var(--g));
   }
   .hm-fed {
+    padding-top: 0;
     padding-bottom: calc(450 * var(--g));
   }
 
@@ -748,10 +748,10 @@
   }
   .hm-jr .hm-h2 {
     font-size: calc(46 * var(--t));
-    max-width: calc(640 * var(--t) * var(--tx));
+    max-width: calc(640 * var(--tw));
   }
   .hm-jr-side {
-    max-width: calc(430 * var(--t) * var(--tx));
+    max-width: calc(430 * var(--tw));
   }
   .hm-jr-side .hm-acts {
     margin-top: 20px;
@@ -1021,10 +1021,10 @@
     --h: calc(900 * var(--u) + var(--room));
   }
   .hm-reels .hm-h2 {
-    max-width: calc(560 * var(--t) * var(--tx));
+    max-width: calc(560 * var(--tw));
   }
   .hm-reels .hm-lead {
-    max-width: calc(520 * var(--t) * var(--tx));
+    max-width: calc(520 * var(--tw));
     font-size: calc(17 * var(--t));
   }
   .hm-reels-row {
@@ -1109,7 +1109,7 @@
     padding: 0;
     bottom: calc(120 * var(--u));
     inset-inline-start: var(--edge);
-    max-width: calc(640 * var(--t) * var(--tx));
+    max-width: calc(640 * var(--tw));
   }
   /* A soft espresso glow behind the text only, so it reads over bright footage (AA, D227). */
   .hm-film-text::before {

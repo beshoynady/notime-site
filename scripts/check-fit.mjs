@@ -55,7 +55,15 @@ function findChrome() {
 
 /** Starts headless Chrome and resolves with its DevTools WebSocket URL. */
 function launchChrome(profile) {
-  const chrome = spawn(findChrome(), ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", "about:blank"]);
+  const chrome = spawn(findChrome(), [
+    "--headless=new",
+    "--remote-debugging-port=0",
+    `--user-data-dir=${profile}`,
+    "--no-first-run",
+    "--hide-scrollbars",
+    "--mute-audio",
+    "about:blank",
+  ]);
   const url = new Promise((resolve, reject) => {
     let log = "";
     chrome.stderr.on("data", (chunk) => {
@@ -142,18 +150,22 @@ async function measureInPage() {
 
   const max = document.documentElement.scrollHeight - vh;
   const step = Math.max(40, Math.round(vh / 6));
-  /** Scrolls down to `y`, as a visitor reading on would, and marks the pictures seen whole there. */
-  const look = async (y) => {
-    window.scrollTo(0, Math.max(0, y - step));
-    await frame();
+  /** Scrolls to `y` and marks the pictures seen whole there. A jump comes from a step above first, as a
+   *  visitor reading on would, so the header has hidden; the sweep down already does. */
+  const look = async (y, jump = false) => {
+    if (jump) {
+      window.scrollTo(0, Math.max(0, y - step));
+      await frame();
+    }
     window.scrollTo(0, y);
     await frame();
     await wait(60);
     const topClear = headerBottom(y);
     for (const p of pictures) {
       const r = p.el.getBoundingClientRect();
+      if (r.height < 1 || r.bottom < 0 || r.top > vh) continue;
       const style = getComputedStyle(p.el);
-      if (style.visibility === "hidden" || style.display === "none" || r.height < 1 || r.bottom < 0 || r.top > vh) continue;
+      if (style.visibility === "hidden" || style.display === "none") continue;
       // Its smallest on-screen height: scroll effects may grow a picture as it leaves.
       p.height = Math.min(p.height, Math.round(r.height));
       if (r.top >= topClear - 1 && r.bottom <= vh - bottomH + 1) {
@@ -169,8 +181,8 @@ async function measureInPage() {
   // The steps can miss a picture that only just fits: try its top at the screen's top, then under the header.
   for (const p of pictures.filter((p) => !p.seen)) {
     const top = p.el.getBoundingClientRect().top + window.scrollY;
-    await look(Math.max(0, Math.min(max, Math.round(top))));
-    if (!p.seen) await look(Math.max(0, Math.min(max, Math.round(top - headerH))));
+    await look(Math.max(0, Math.min(max, Math.round(top))), true);
+    if (!p.seen) await look(Math.max(0, Math.min(max, Math.round(top - headerH))), true);
   }
   window.scrollTo(0, 0);
 
