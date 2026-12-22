@@ -109,6 +109,6 @@ Items that need an answer from Rand or the user before the related work can be b
 58. ~~**About's ring is taller than the screen (D290).**~~ Closed 2026-12-22: the owner kept it as the board draws it; every card in it is seen whole (D291).
 59. ~~**The phone layout's sections are longer than one screen (D290).**~~ Closed 2026-12-22: the owner kept the phone board's stacked sections; every picture in them is seen whole (D291).
 
-60. **Stock photos in the Websites & Apps hero scene, with no "Example" pill.** The scene draws the same example site as the websites frame ("Your brand", the three stock card photos and the stock hero photo), and the board gives the scene no "Example" pill. Built as the board shows. Should the scene carry "Example" too, or are its stock photos fine as part of a drawn mock-up? (The frames below are all marked.)
+60. ~~**Stock photos in the Websites & Apps hero scene, with no "Example" pill.**~~ Closed 2026-12-22: the owner asked for the pill; the scene carries "Example" / «مثال» in its free top start corner (D296).
 
 61. ~~**The pause buttons are under the 44px touch-target rule (site-wide).**~~ Closed 2026-12-22: the lead keeps the drawn size and gives each button an unseen 44px touch area (D294).

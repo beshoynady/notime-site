@@ -94,31 +94,35 @@ function DemoPage({ words, photo, cards, lang }: { words: SiteWords; photo: stri
 /**
  * The hero's scene: a cursor blinks on the laptop's blank screen, the site's code types in, a
  * wireframe draws, then the page itself appears and a "Live" pill pops up, which ends the scene.
+ * The drawn site is an example, so the scene says so (owner, OQ 60).
  */
 function CodeScreen({ film, words }: { film: Extract<FilmData, { kind: "code-screen" }>; words: SiteWords }) {
   const code = ['<section class="hero">', `  <h1>${words.title}</h1>`, `  <a class="cta">${words.cta}</a>`, "</section>", '<nav class="services">', '  <a href="/events">…</a>'];
   return (
-    <Cam src={film.still} className="sw-film-cam" sizes="(min-width: 1024px) 1070px, 790px">
-      <div className="sw-scr sw-fs">
-        <i className="sw-cur" />
-        <div className="sw-code" dir="ltr">
-          {code.map((line, i) => (
-            <code key={i} className="lat" style={nth(i)}>
-              {line}
-            </code>
-          ))}
+    <>
+      <Cam src={film.still} className="sw-film-cam" sizes="(min-width: 1024px) 1070px, 790px">
+        <div className="sw-scr sw-fs">
+          <i className="sw-cur" />
+          <div className="sw-code" dir="ltr">
+            {code.map((line, i) => (
+              <code key={i} className="lat" style={nth(i)}>
+                {line}
+              </code>
+            ))}
+          </div>
+          <div className="sw-wf">
+            {["a", "b", "c", "d", "e"].map((part) => (
+              <i key={part} className={`sw-wf-${part}`} />
+            ))}
+          </div>
+          <DemoPage words={words} photo={film.photo} cards={film.cards} />
+          <b className="sw-live" data-scene-end>
+            {words.live}
+          </b>
         </div>
-        <div className="sw-wf">
-          {["a", "b", "c", "d", "e"].map((part) => (
-            <i key={part} className={`sw-wf-${part}`} />
-          ))}
-        </div>
-        <DemoPage words={words} photo={film.photo} cards={film.cards} />
-        <b className="sw-live" data-scene-end>
-          {words.live}
-        </b>
-      </div>
-    </Cam>
+      </Cam>
+      <ExampleTag className="sw-ex sw-film-ex" />
+    </>
   );
 }
 

@@ -262,10 +262,11 @@
 .sw-wf {
   opacity: 0;
 }
+/* The "Live" pill sits on the bottom end corner of the page's photo, clear of every label. */
 .sw-live {
   position: absolute;
-  bottom: 5cqh;
-  inset-inline-start: 5cqw;
+  top: 52cqh;
+  inset-inline-end: 7cqw;
   padding: 1.5cqh 3cqw;
   border-radius: 99px;
   background: var(--color-espresso);
@@ -284,6 +285,19 @@
   height: 2.4cqh;
   border-radius: 50%;
   background: var(--color-champagne);
+}
+
+/* The scene's "Example" pill (owner, OQ 60): the free top start corner, level with the film's buttons. */
+.sw-ex.sw-film-ex {
+  top: 21px;
+  inset-inline-start: 12px;
+  inset-inline-end: auto;
+}
+@media (min-width: 1024px) {
+  .sw-ex.sw-film-ex {
+    top: 29px;
+    inset-inline-start: 18px;
+  }
 }
 
 /* Before the first play the screen is blank and no line shows (the film starts on its own). */
