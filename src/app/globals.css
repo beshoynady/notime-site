@@ -159,6 +159,9 @@
   --tx: tan(atan2(var(--t) - var(--g), var(--u)));
   /* A text box's unit: the type's size, widened by --tx. */
   --tw: calc(var(--t) * var(--tx));
+  /* A section's top padding where its heading must stay below the floating header's capsule (16px
+     down, 64px tall, site-header.css): the board's 120px, but never less than 96px. */
+  --sec-top: max(calc(120 * var(--u)), 96px);
 }
 /* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off) and
    while the visitor has paused them (LoopToggle sets data-paused, D244). It must win over every

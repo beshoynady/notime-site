@@ -681,6 +681,14 @@
   .sp-sec {
     padding: calc(120 * var(--u)) 0 calc(140 * var(--u));
   }
+  /* The steps are drawn shorter than the screen: they fill it, their content in the middle and their
+     heading below the floating header's capsule. */
+  .sp-way {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding-top: var(--sec-top);
+  }
   .sp-h1 {
     font-size: calc(64 * var(--t));
     line-height: 1.15;

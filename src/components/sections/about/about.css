@@ -642,10 +642,17 @@
   /* The sections drawn one screen high fill a taller screen, their content in the middle. */
   .ab-story,
   .ab-ring,
-  .ab-mk {
+  .ab-mk,
+  .ab-proc,
+  .ab-prin {
     display: grid;
     align-content: center;
     min-height: 100svh;
+  }
+  /* The text sections drawn shorter than the screen keep their heading below the capsule. */
+  .ab-proc,
+  .ab-prin {
+    padding-top: var(--sec-top);
   }
   .ab-lab {
     margin-bottom: calc(18 * var(--u));

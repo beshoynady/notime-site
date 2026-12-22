@@ -29,8 +29,13 @@
     transform: scale(1.12);
   }
 }
-/* The blank sheet in the photo; what is drawn on it is printed onto the paper. */
+/*
+ * The blank sheet in the photo; what is drawn on it is printed onto the paper. It is the words'
+ * container, so they scale with the paper (as drawn at 1440, where the sheet is 337px wide) and
+ * stay on it on a short or narrow screen.
+ */
 .mk-sheet {
+  container-type: inline-size;
   position: absolute;
   left: 34.6%;
   top: 14.6%;
@@ -72,14 +77,14 @@
 .mk-b1 {
   top: 7%;
   width: 64%;
-  font-size: clamp(7px, 1.15cqw, 16px);
+  font-size: 4.75cqi;
   font-weight: 700;
   white-space: nowrap;
 }
 .mk-b2 {
   top: 13.6%;
   width: 46%;
-  font-size: clamp(7px, 1.05cqw, 14px);
+  font-size: 4.15cqi;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -89,7 +94,8 @@
 }
 .mk-body i {
   display: block;
-  font-size: clamp(6px, 0.8cqw, 11px);
+  font-size: 3.26cqi;
+  line-height: 1.15;
   opacity: 0.9;
 }
 .mk-sheet .mk-b2,
