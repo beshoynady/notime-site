@@ -2,12 +2,12 @@
 
 The owner rejected the page's opening picture on 2026-12-22 (a coffee cup and a blank sheet): marketing at NO TIME is social media, so the pictures show a reel, a page with high views, orders and sales (D295). No blank screens.
 
-Made with Google Flow, saved in `assets-inbox/flow/marketing/` (not in git). **Status: waiting for the owner's choice.**
+Made with Google Flow, saved in `assets-inbox/flow/marketing/` (not in git). **The owner chose `mk-09` for the hero (2026-12-22).** `mk-09-social-page-clean.png` is the same picture without the painted hearts, which code draws instead. The build prompt is `docs/prompts/phase7-marketing-hero.md` (local).
 
 | File | What it shows | Suggested place |
 |---|---|---|
-| `mk-08-reel-orders.jpg` | A reel playing on a phone, with hearts, comments, "New order" and "Sales" around it | Hero |
-| `mk-09-social-page.jpg` | A brand's page full of videos on a phone, and a sales chart on a laptop | Paid media or content strategy |
+| `mk-08-reel-orders.jpg` | A reel playing on a phone, with hearts, comments, "New order" and "Sales" around it | Social media or paid media |
+| `mk-09-social-page.jpg` | A brand's page full of videos on a phone, and a sales chart on a laptop | Hero |
 
 ## On the page
 
