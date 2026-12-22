@@ -88,6 +88,16 @@ These slots exist for later use. Nothing on the site shows them today.
 
 The product pages show concept screens drawn in code with the "Preview" label. Demo data in the service modules carries the "Example" label.
 
+## Websites & Apps page, new build (Phase 7)
+
+Every interface on this page is drawn in code on the blank screen of a Flow still, and every frame is marked "Example".
+
+| Where | File | Source | Temporary? |
+|---|---|---|---|
+| Hero scene: the laptop | `public/images/ai/sw-01-laptop.webp` | Google Flow still (D202), mood imagery, no tag | **Yes** |
+| Frames: the monitor, two phones, the wall screen, the store tablet, the sketches, the whiteboard | `public/images/ai/sw-0{2..7}-*.webp` | Flow stills (mood) | **Yes** |
+| The small photos inside the drawn screens (the example site, the app's events, the store's products) | `public/images/stock/software-digital/{e1,e2,e3,e4,m1,v1,g1,g2,g3,g4}.webp` (prototype `img/px`, 480px) | Stock, only inside drawn screens marked "Example" (the hero scene shows the same example site, OQ 60) | **Yes** |
+
 ## Where the generation log lives
 
 - Prompts, the grade and the inspection notes: [image-prompts.md](image-prompts.md).

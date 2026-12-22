@@ -2,7 +2,7 @@
 
 ## Pages built so far
 
-Home, About, Contact and two specialty pages, Events & Hospitality (`/services/events-hospitality`) and Marketing & Social Media (`/services/marketing-brand`), are built from the approved design, in English (`/en`) and Arabic (`/ar`, right to left). Full-page screenshots, with motion at rest:
+Home, About, Contact and three specialty pages, Events & Hospitality (`/services/events-hospitality`), Marketing & Social Media (`/services/marketing-brand`) and Websites & Apps (`/services/software-digital`), are built from the approved design, in English (`/en`) and Arabic (`/ar`, right to left). Full-page screenshots, with motion at rest:
 
 | Page  | English                                                                                    | Arabic                                                                                     |
 | ----- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
@@ -16,7 +16,7 @@ Home, About, Contact and two specialty pages, Events & Hospitality (`/services/e
 
 ### الصفحات الجاهزة حتى الآن
 
-صفحات الرئيسية و«من نحن» و«تواصلوا معنا» وصفحتان من صفحات التخصصات، «الفعاليات والضيافة» (`/services/events-hospitality`) و«التسويق ووسائل التواصل» (`/services/marketing-brand`)، مبنية من التصميم المعتمد، بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار). لقطات الصفحات كاملة موجودة في الجدول أعلاه، على عرض 1440 للشاشات الكبيرة و390 للجوال، و768 للأجهزة اللوحية في صفحة الفعاليات، و1024 و768 في صفحة التسويق.
+صفحات الرئيسية و«من نحن» و«تواصلوا معنا» وثلاث من صفحات التخصصات، «الفعاليات والضيافة» (`/services/events-hospitality`) و«التسويق ووسائل التواصل» (`/services/marketing-brand`) و«المواقع والتطبيقات» (`/services/software-digital`)، مبنية من التصميم المعتمد، بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار). لقطات الصفحات كاملة موجودة في الجدول أعلاه، على عرض 1440 للشاشات الكبيرة و390 للجوال، و768 للأجهزة اللوحية في صفحة الفعاليات، و1024 و768 في صفحة التسويق.
 
 </div>
 

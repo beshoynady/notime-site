@@ -108,3 +108,7 @@ Items that need an answer from Rand or the user before the related work can be b
 
 58. ~~**About's ring is taller than the screen (D290).**~~ Closed 2026-12-22: the owner kept it as the board draws it; every card in it is seen whole (D291).
 59. ~~**The phone layout's sections are longer than one screen (D290).**~~ Closed 2026-12-22: the owner kept the phone board's stacked sections; every picture in them is seen whole (D291).
+
+60. **Stock photos in the Websites & Apps hero scene, with no "Example" pill.** The scene draws the same example site as the websites frame ("Your brand", the three stock card photos and the stock hero photo), and the board gives the scene no "Example" pill. Built as the board shows. Should the scene carry "Example" too, or are its stock photos fine as part of a drawn mock-up? (The frames below are all marked.)
+
+61. **The pause buttons are under the 44px touch-target rule (site-wide).** The round pause button (D228, `ui/pause-button.tsx`, 36×36) on every looping video, frame and hero film, and "Play the scene again" on phones (40px tall), pass WCAG 2.5.8 (24px) but not the site's own 44px rule (owner's UI/UX standards, 2026-12-22). Making them 44px changes an approved look on every page, so it waits for the owner: grow them to 44px, or keep the drawn size?
