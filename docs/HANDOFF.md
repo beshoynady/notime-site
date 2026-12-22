@@ -9,8 +9,8 @@
   - [x] 1. Two fixes: the Marketing EN first screen and the short text sections
   - [x] 2. Websites & Apps, `software-digital` (plural Arabic address, owner's OK)
   - [ ] 2b. The lead's review fixes, in `docs/prompts/phase7-finish.md`
-  - [ ] 3. Visual Production, `creative-production`, in layers with depth (D295, `docs/prompts/phase7-visual.md`); stop after it for the owner
-  - [ ] 3b. Marketing's new hero scene, the social media page the owner chose (D295, `docs/prompts/phase7-marketing-hero.md`); after step 3
+  - [ ] 3. Visual Production, `creative-production`, in layers with depth (D295, `docs/prompts/phase7-visual.md`)
+  - [ ] 3b. Marketing's new hero scene, the social media page the owner chose (D295, `docs/prompts/phase7-marketing-hero.md`); after step 3. No stops between steps: the owner reviews everything once, at the end (2026-12-22)
   - [ ] 4. PR & Influencers, `pr-influencers`
   - [ ] 5. Print & Gifts, `production-print-gifts`
   - [ ] 6. Privacy, Terms and Cookies
