@@ -135,17 +135,26 @@
 }
 
 /*
- * The 1440 board's units, shared by the pages built from it (Home, About). --u is one board pixel
- * (it shrinks the board below 1440, as the prototype's zoom does) and --t is the same for type,
- * which never drops below 86.7%, so the board's 15px body text stays at 13px or more (D225).
- * --g is how much bigger the type is than the board around it: 0 from 1248px up, so it only adds
- * room for the larger type between 1024 and 1248px and never changes the 1440 look.
+ * The 1440 board's units, shared by the pages built from it. --u is one board pixel: it shrinks the
+ * board below 1440 wide, as the prototype's zoom does, and on a short screen, so the board's 900px
+ * (its 819px hero under the 81px header) is one screen high (the screen-fit rule, owner 2026-12-22).
+ * --uw follows the width alone, for page frames and gutters, so a short screen still uses its width.
+ * --t is the same for type, which never drops below 86.7%, so the board's 15px body text stays at
+ * 13px or more (D225). --g is how much bigger the type is than the board on a narrow screen: 0 from
+ * 1248px wide, so it only adds room for the larger type between 1024 and 1248px and never changes
+ * the 1440 look; a short screen gets none, so its sections stay one screen high, and its text boxes
+ * widen by --tx instead.
  */
 .board {
   container-type: inline-size;
-  --u: min(1px, 100cqw / 1440);
-  --t: clamp(0.867px, 100cqw / 1440, 1px);
-  --g: calc(var(--t) - var(--u));
+  --fit: min(100cqw / 1440, (100svh - 81px) / 819);
+  --u: min(1px, var(--fit));
+  --uw: min(1px, 100cqw / 1440);
+  --t: clamp(0.867px, var(--fit), 1px);
+  --g: calc(clamp(0.867px, 100cqw / 1440, 1px) - var(--uw));
+  /* How much bigger the type is than the board on a short screen (a number, 1 at 1440×900 and on a
+     narrow screen): text boxes widen by it into the free width, so they keep the board's lines. */
+  --tx: tan(atan2(var(--t) - var(--g), var(--u)));
 }
 /* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off) and
    while the visitor has paused them (LoopToggle sets data-paused, D244). It must win over every

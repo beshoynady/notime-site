@@ -181,8 +181,10 @@
 
 @media (min-width: 1024px) {
   .hm-hero {
-    /* 900px on the board, less the 80px header above it. */
-    height: calc(820 * var(--u));
+    /* 900px on the board, less the 80px header above it. On a taller screen the board's box sits in
+       the middle of what the header leaves, the spare height shared above and below. */
+    --spare: max(0px, (100svh - 81px - 820 * var(--u)) / 2);
+    height: calc(820 * var(--u) + 2 * var(--spare));
     padding: 0;
     overflow: hidden;
   }
@@ -196,9 +198,10 @@
   .hm-hero-text {
     position: absolute;
     z-index: 4;
-    top: calc(238 * var(--u));
+    top: calc(238 * var(--u) + var(--spare));
     inset-inline-start: var(--edge);
-    width: calc(548 * var(--u));
+    /* In type units, so the title keeps its two lines when a short screen shrinks the board. */
+    width: calc(548 * var(--t) * var(--tx));
   }
   .hm-hero h1 {
     font-size: calc(58 * var(--t));
@@ -224,11 +227,12 @@
     display: none;
   }
 
-  /* The collage: 700×640 at 92%, anchored to the inline end. */
+  /* The collage: 700×640 at 92%, anchored to the inline end. It starts 24px down, not the board's
+     48px, so it sits closer under the header (owner, 2026-12-22). */
   .hm-collage {
     display: block;
     position: absolute;
-    top: calc(48 * var(--u));
+    top: calc(24 * var(--u) + var(--spare));
     inset-inline-end: var(--edge);
     width: calc(700 * var(--u));
     height: calc(640 * var(--u));
@@ -356,7 +360,7 @@
     position: absolute;
     z-index: 4;
     inset-inline: 0;
-    bottom: calc(28 * var(--u));
+    bottom: calc(28 * var(--u) + var(--spare));
   }
   .hm-index nav {
     display: grid;

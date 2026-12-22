@@ -632,12 +632,20 @@
     --nk: var(--u);
   }
   .ab-box {
-    max-width: calc(1344 * var(--u));
+    max-width: calc(1344 * var(--uw));
     margin-inline: auto;
-    padding-inline: calc(48 * var(--u));
+    padding-inline: calc(48 * var(--uw));
   }
   .ab-sec {
     padding: calc(120 * var(--u)) 0 calc(140 * var(--u));
+  }
+  /* The sections drawn one screen high fill a taller screen, their content in the middle. */
+  .ab-story,
+  .ab-ring,
+  .ab-mk {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
   }
   .ab-lab {
     margin-bottom: calc(18 * var(--u));
@@ -670,12 +678,13 @@
     background-size: calc(1440 * var(--u)) auto;
   }
 
-  /* hero: 900px on the board, less the 81px header above it. The board's hero meets the story
-     on a straight edge (its dune is drawn at the foot of the board instead). */
+  /* hero: 900px on the board, less the 81px header above it, and never less than the screen
+     leaves under the header. The board's hero meets the story on a straight edge (its dune is
+     drawn at the foot of the board instead). */
   .ab-hero {
     display: flex;
     align-items: center;
-    min-height: calc(819 * var(--u));
+    min-height: max(calc(819 * var(--u)), 100svh - 81px);
     padding: 0;
   }
   .ab-hero-in {
@@ -715,7 +724,7 @@
   }
   /* The hero's pause button lines up with the content column's end; the ring's with its box. */
   .ab-hero > .ab-loop-btn {
-    inset-inline-end: calc((100% - min(100%, 1344 * var(--u))) / 2 + 48 * var(--u));
+    inset-inline-end: calc((100% - min(100%, 1344 * var(--uw))) / 2 + 48 * var(--uw));
     bottom: calc(40 * var(--u));
   }
   .ab-ring .ab-loop-btn {
@@ -895,7 +904,7 @@
       grid-template-columns: 1fr;
     }
     .ab-mk-in > div:first-child {
-      max-width: calc(440 * var(--t));
+      max-width: calc(440 * var(--t) * var(--tx));
     }
     .ab-mk .km-map {
       height: calc(440 * var(--u));

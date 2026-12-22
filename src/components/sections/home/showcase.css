@@ -328,15 +328,15 @@
   .hm-sh {
     z-index: 2;
     --room: calc(160 * var(--g));
-    height: calc(900 * var(--u) + var(--room));
-    padding: 0;
+    --h: calc(900 * var(--u) + var(--room));
     overflow: hidden;
   }
   .hm-sh-head {
     position: absolute;
     z-index: 4;
-    top: calc(128 * var(--u));
-    inset-inline: calc(96 * var(--u));
+    top: calc(128 * var(--u) + var(--spare));
+    /* In line with the 1248 content of the other sections on a wide screen. */
+    inset-inline: max(calc(96 * var(--uw)), (100% - 1248px) / 2);
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -346,10 +346,10 @@
     font-size: calc(44 * var(--t));
     /* The heading keeps its width and the lead gives way, so "in-house" never breaks at 1024. */
     flex: none;
-    max-width: calc(620 * var(--t));
+    max-width: calc(620 * var(--t) * var(--tx));
   }
   .hm-sh .hm-lead {
-    max-width: calc(430 * var(--t));
+    max-width: calc(430 * var(--t) * var(--tx));
   }
   .hm-shp {
     display: none;

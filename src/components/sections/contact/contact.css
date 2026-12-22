@@ -711,9 +711,9 @@ button.q-row {
 /* ---------- desktop: the 1440 board (D225) ---------- */
 @media (min-width: 1024px) {
   .ct-box {
-    max-width: calc(1344 * var(--u));
+    max-width: calc(1344 * var(--uw));
     margin-inline: auto;
-    padding-inline: calc(48 * var(--u));
+    padding-inline: calc(48 * var(--uw));
   }
   .ct-sec {
     padding: calc(120 * var(--u)) 0 calc(140 * var(--u));
@@ -751,7 +751,7 @@ button.q-row {
   /* In type units: the heading keeps its 1440 line breaks when the type floor (--t) holds it
      larger than the board around it, between 1024 and 1248px. */
   .q-head {
-    max-width: calc(760 * var(--t));
+    max-width: calc(760 * var(--t) * var(--tx));
   }
   .q-grid {
     grid-template-columns: minmax(0, 1fr) calc(420 * var(--u));
