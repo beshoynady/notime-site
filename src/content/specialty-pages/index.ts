@@ -93,6 +93,8 @@ export type SceneWords<K extends keyof typeof SCENE_KEYS> = Record<(typeof SCENE
 
 export interface SpecialtyPage {
   slug: SpecialtySlug;
+  /** Number the services 01, 02… in Arabic, as only the Events board does; the others keep I, II… */
+  arabicDigits?: true;
   film: FilmData;
   stories: ServiceStory[];
 }

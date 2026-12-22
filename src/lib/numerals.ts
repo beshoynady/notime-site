@@ -31,10 +31,10 @@ function toRoman(n: number): string {
 }
 
 /**
- * The number over a specialty page's service (its 0-based place in the list): Roman in English,
- * two Latin digits in Arabic, as the prototype writes them (D74).
+ * The number over a specialty page's service (its 0-based place in the list), as its board writes
+ * it: Roman, or two Latin digits in Arabic where the page asks for them (only Events does, D286).
  */
-export function serviceNumeral(index: number, locale: Locale): string {
+export function serviceNumeral(index: number, locale: Locale, arabicDigits = false): string {
   const n = index + 1;
-  return locale === "ar" ? String(n).padStart(2, "0") : toRoman(n);
+  return locale === "ar" && arabicDigits ? String(n).padStart(2, "0") : toRoman(n);
 }

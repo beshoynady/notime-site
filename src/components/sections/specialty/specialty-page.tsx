@@ -47,7 +47,7 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
     <SpecialtyMotion>
       <SpecialtyHero specialty={specialty} film={page.film} scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />} copy={copy.hero} locale={lang} />
       <SpecialtyWay way={copy.way} />
-      <ServicesStory specialty={specialty} stories={page.stories} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
+      <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
       <SpecialtyFaq faq={copy.faq} />
       <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />
     </SpecialtyMotion>

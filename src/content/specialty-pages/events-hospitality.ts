@@ -6,6 +6,7 @@ const work = (project: string, n: number) => `/images/work/${project}/${project}
 
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
+  arabicDigits: true,
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.
   film: { kind: "video", video: "/video/ai/ev-01-hall.webm", poster: "/images/ai/ev-01-hall.webp" },
   stories: [

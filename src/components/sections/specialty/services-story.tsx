@@ -22,6 +22,7 @@ export const SERVICES_ID = "services";
 interface ServicesStoryProps {
   specialty: Specialty;
   stories: SpecialtyPage["stories"];
+  arabicDigits?: boolean;
   /** The section's copy, in the page's language: the title, the lead and each story's text by anchor. */
   copy: SpecialtyCopy["services"];
   locale: Locale;
@@ -29,7 +30,7 @@ interface ServicesStoryProps {
   PageVisual: PageKinds["Visual"];
 }
 
-export function ServicesStory({ specialty, stories, copy, locale, PageVisual }: ServicesStoryProps) {
+export function ServicesStory({ specialty, stories, arabicDigits, copy, locale, PageVisual }: ServicesStoryProps) {
   return (
     <section id={SERVICES_ID} className="sp-sec sp-sv" aria-labelledby="sp-sv-title">
       <div className="sp-box">
@@ -53,7 +54,9 @@ export function ServicesStory({ specialty, stories, copy, locale, PageVisual }: 
               // own grid, so every frame can hold until the story ends.
               <div key={story.anchor} className="sp-row">
                 <article id={story.anchor} className="sp-tx" data-story-text data-reveal aria-labelledby={`${story.anchor}-title`} style={{ "--o": i * 2 + 1 } as CSSProperties}>
-                  <span className="sp-num lat rv">{serviceNumeral(i, locale)}</span>
+                  <span className="sp-num lat rv" aria-hidden="true">
+                    {serviceNumeral(i, locale, arabicDigits)}
+                  </span>
                   <h3 id={`${story.anchor}-title`} className="rv" style={revealStep(1)}>
                     {title}
                   </h3>

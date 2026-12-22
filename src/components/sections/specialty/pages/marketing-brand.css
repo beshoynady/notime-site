@@ -221,7 +221,9 @@
   inset-inline: auto;
   left: calc(var(--fp) + 12px);
 }
-.mk-v {
+/* Light ground under the drawings (D201); two classes, so it wins over the template frame's
+   dark ground whichever stylesheet loads first. */
+.sp-v.mk-v {
   background: var(--color-champagne);
 }
 .mk-kb {
@@ -655,7 +657,8 @@
   }
 }
 
-/* V. paid media: an example ad on the phone in the photo, beside the budget by channel */
+/* V. paid media: an example ad on the phone in the photo, beside the budget by channel. The ad's
+   words keep the board's sizes, capped at its scale (--k) so they still fit the screen at 1024. */
 .mk-paid-cam {
   transform-origin: 68% 50%;
   animation-duration: 20s;
@@ -696,7 +699,7 @@
 .mk-hd b {
   display: grid;
   flex: 1;
-  font-size: clamp(6px, 1cqw, 12px);
+  font-size: min(clamp(6px, 1cqw, 12px), calc(12 * var(--k)));
   font-weight: 700;
   color: var(--color-espresso);
 }
@@ -716,7 +719,7 @@
 .mk-ln {
   display: block;
   margin-top: 8%;
-  font-size: clamp(6px, 0.95cqw, 12px);
+  font-size: min(clamp(6px, 0.95cqw, 12px), calc(12 * var(--k)));
   font-weight: 500;
   color: var(--color-espresso);
 }
@@ -727,7 +730,7 @@
   border-radius: 999px;
   background: var(--color-espresso);
   color: var(--color-ivory);
-  font-size: clamp(6px, 0.9cqw, 11px);
+  font-size: min(clamp(6px, 0.9cqw, 11px), calc(11 * var(--k)));
   font-weight: 600;
   text-align: center;
   animation: mk-cta 8s ease infinite;
@@ -858,6 +861,14 @@
   }
   .mk-serp li {
     padding-block: 11px;
+  }
+  /* A tablet's frame is wider than the photo at its 300px height, so the photo covers the width
+     and is centred down the frame (on a phone this is the same 533px as the board). */
+  .mk-paid-cam {
+    top: 50%;
+    width: max(100%, calc(300px * 16 / 9));
+    height: auto;
+    translate: -50% -50%;
   }
   /* The note spans the top of the social frame here, so its pause button takes the bottom start corner. */
   .sp-frame:has(.mk-social) > .sp-v-btn {
