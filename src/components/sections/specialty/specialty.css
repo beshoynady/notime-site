@@ -244,8 +244,13 @@
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
+/* The film's buttons sit on any part of the photo, so their focus is two-tone, as the frames' pause
+   buttons are: an Ivory band inside an Espresso outline. */
 .sp-film-btns :focus-visible {
-  outline-color: var(--color-ivory);
+  outline-color: var(--color-espresso);
+}
+.sp-replay:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-ivory);
 }
 
 /* ---------- the way ---------- */
