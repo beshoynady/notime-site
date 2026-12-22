@@ -4,10 +4,12 @@
  * every page from this structure and the page's copy, so a new page is data and copy only.
  * The copy (meta, hero, "the way", each service's promise, points, captions and note, the
  * questions and the close) is in `src/messages/<locale>/specialties/<slug>.json`, under
- * `specialtyPages.<slug>`, in the `SpecialtyCopy` shape below. CMS-ready: plain fields, read
- * through the getters below.
+ * `specialtyPages.<slug>`, in the `SpecialtyCopy` shape below. Each page's structure is its own
+ * file in this folder (`<slug>.ts`); this file holds the shapes and the getters. CMS-ready: plain
+ * fields, read through the getters below.
  */
-import type { SpecialtySlug } from "./specialties";
+import type { SpecialtySlug } from "../specialties";
+import { eventsHospitality } from "./events-hospitality";
 
 /**
  * A photo with a short caption on it (also its alt text). In the data `caption` is its key in the
@@ -86,58 +88,8 @@ export interface SpecialtyCopy {
   close: { title: string; lead: string };
 }
 
-/** A real photo from NO TIME's own work, in its project folder. */
-const work = (project: string, n: number) => `/images/work/${project}/${project}-${n}.webp`;
-
-const events: SpecialtyPage = {
-  slug: "events-hospitality",
-  // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.
-  film: { video: "/video/ai/ev-01-hall.webm", poster: "/images/ai/ev-01-hall.webp" },
-  stories: [
-    {
-      anchor: "conferences",
-      visual: {
-        kind: "video-inset",
-        // Flow footage of a hall filling (D202); the inset is a real award night.
-        video: "/video/ai/ev-02-conference.webm",
-        poster: "/images/ai/ev-02-conference.webp",
-        inset: { src: work("uae-pro-league", 2), caption: "awardNight" },
-      },
-    },
-    {
-      anchor: "exhibitions",
-      visual: {
-        kind: "stack",
-        photos: [
-          { src: work("egyptair-pavilion", 1), caption: "airshow" },
-          { src: work("smith-gulf", 1), caption: "screens" },
-          { src: work("sandoz", 1), caption: "display" },
-        ],
-      },
-    },
-    // A Flow still of the reveal (D202).
-    { anchor: "launches", visual: { kind: "push-in", src: "/images/ai/ev-03-launch.webp" } },
-    {
-      anchor: "celebrations",
-      visual: {
-        kind: "crossfade",
-        main: [work("private-celebrations", 3), work("private-celebrations", 5), work("private-celebrations", 2)],
-        side: [work("private-celebrations", 9), work("catering", 6)],
-      },
-    },
-    {
-      anchor: "hospitality",
-      visual: {
-        kind: "reel",
-        photos: [work("heritage", 3), work("catering", 13), work("heritage", 4), work("catering", 4), work("heritage", 5), work("catering", 12), work("heritage", 2)],
-      },
-    },
-    { anchor: "stage", visual: { kind: "beams", photo: { src: work("private-celebrations", 8), caption: "rigging" } } },
-  ],
-};
-
 /** The specialty pages built so far; the other five are added as data when they are built. */
-const pages: SpecialtyPage[] = [events];
+const pages: SpecialtyPage[] = [eventsHospitality];
 
 /** Every built specialty page. */
 export function listSpecialtyPages(): SpecialtyPage[] {

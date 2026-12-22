@@ -23,7 +23,7 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
   - D243: the About hero's 3D NO TIME logo in the brand file's colours (no copper; replaces D220).
   - D225: Home uses the desktop board from 1024px and the phone layout below it.
   - D248: the quote brief: inline errors with focus on the first one, and one row list (`quoteRows`) for the preview and the sent message.
-  - D263: one specialty page template; each page is data in `src/content/specialty-pages.ts`, plus any frame or film kind its board needs.
+  - D263: one specialty page template; each page is data in `src/content/specialty-pages/<slug>.ts` and copy in `src/messages/<locale>/specialties/<slug>.json`, plus any frame or film kind its board needs, in its own `pages/<slug>` module (D277, D278).
 - **Other docs:**
   - Spec: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
   - Open items: [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md)

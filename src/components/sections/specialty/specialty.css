@@ -430,8 +430,7 @@
 .sp-v figure {
   margin: 0;
 }
-.sp-v figcaption,
-.sp-v-tag {
+.sp-v figcaption {
   position: absolute;
   bottom: 14px;
   inset-inline-start: 14px;
@@ -633,97 +632,6 @@
   to {
     transform: translateX(-50%);
   }
-}
-
-/* a dimmed photo under sweeping stage lights, with a level meter */
-.sp-v-beams img {
-  filter: brightness(0.62) saturate(0.8);
-}
-.sp-v-beams::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(90% 60% at 50% 10%, rgb(234 212 171 / 0.18), transparent 70%);
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-.sp-beam {
-  position: absolute;
-  top: calc(-30 * var(--k));
-  width: 130px;
-  height: calc(620 * var(--k));
-  margin-left: calc(-230 * var(--k));
-  background: conic-gradient(from 162deg at 50% 0, transparent 0deg, rgb(245 233 211 / 0.4) 10deg, rgb(255 246 228 / 0.9) 18deg, rgb(245 233 211 / 0.4) 26deg, transparent 36deg);
-  mask: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.25) 100%);
-  mix-blend-mode: screen;
-  transform-origin: 50% 0;
-  filter: blur(3px);
-}
-.sp-beam::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: calc(22 * var(--k));
-  width: calc(34 * var(--k));
-  height: calc(34 * var(--k));
-  margin-left: calc(-17 * var(--k));
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff8ea, rgb(245 233 211 / 0.7) 35%, transparent 70%);
-}
-/* The lights sit where the board puts them, in both languages (they are not a direction). */
-.sp-beam:nth-of-type(1) {
-  left: 16%;
-  animation: sp-beam 6s ease-in-out infinite alternate;
-}
-.sp-beam:nth-of-type(2) {
-  left: 110px;
-  animation: sp-beam 5s ease-in-out -2s infinite alternate-reverse;
-}
-.sp-beam:nth-of-type(3) {
-  left: 210px;
-  animation: sp-beam 7s ease-in-out -4s infinite alternate;
-}
-@keyframes sp-beam {
-  from {
-    transform: rotate(-22deg);
-  }
-  to {
-    transform: rotate(22deg);
-  }
-}
-.sp-meter {
-  position: absolute;
-  bottom: calc(20 * var(--k));
-  inset-inline-end: calc(20 * var(--k));
-  display: flex;
-  align-items: end;
-  gap: calc(4 * var(--k));
-  height: calc(44 * var(--k));
-  padding: calc(8 * var(--k)) calc(10 * var(--k));
-  border-radius: calc(12 * var(--k));
-  background: rgb(46 32 23 / 0.6);
-}
-.sp-meter span {
-  width: calc(5 * var(--k));
-  height: 100%;
-  border-radius: 2px;
-  background: var(--color-champagne);
-  transform-origin: bottom;
-  animation: sp-meter 1s ease-in-out infinite alternate;
-}
-@keyframes sp-meter {
-  from {
-    transform: scaleY(0.15);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-.sp-v-tag {
-  top: 18px;
-  bottom: auto;
-  inset-inline-start: 18px;
-  padding: 7px 14px;
 }
 
 /* ---------- FAQ ---------- */
@@ -1043,15 +951,6 @@
   .sp-reel-photo {
     width: calc(260 * var(--u));
     height: calc(440 * var(--u));
-  }
-  .sp-beam {
-    width: calc(460 * var(--u));
-  }
-  .sp-beam:nth-of-type(2) {
-    left: 50%;
-  }
-  .sp-beam:nth-of-type(3) {
-    left: 84%;
   }
 
   /* FAQ beside its heading */

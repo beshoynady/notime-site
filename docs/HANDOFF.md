@@ -17,9 +17,9 @@
 ## Phase 5 notes (Events, the specialty template)
 
 - **Route:** `src/app/[locale]/services/[slug]/page.tsx`. Only built pages prerender (`generateStaticParams`); any other slug is a 404 (D270).
-- **Data:** `src/content/specialty-pages.ts` (+ test) holds only the structure: the film's media and one story per service (its anchor and its `FrameVisual`, whose captioned photos name their caption by key). Names and service anchors stay in `specialties.ts`.
+- **Data:** `src/content/specialty-pages/` (D278): `index.ts` holds the shapes and the getters, and each page's structure is its own file (`events-hospitality.ts`), with the test beside them. The data is only the structure: the film's media and one story per service (its anchor and its `FrameVisual`, whose captioned photos name their caption by key). Names and service anchors stay in `specialties.ts`.
 - **Copy:** `src/messages/{en,ar}/specialties/<slug>.json`, under `specialtyPages.<slug>`, in the `SpecialtyCopy` shape (D277). Each file is typed against `SpecialtyCopy` (`satisfies`) in both `index.ts` files. The route reads it with `getSpecialtyCopy` and hands each section its part as plain strings; `captionVisual` turns a frame's caption keys into text.
-- **Sections:** `src/components/sections/specialty/` (hero, hero-film, way, services-story, frame-visuals, faq, close, specialty-motion, `specialty.css`).
+- **Sections:** `src/components/sections/specialty/` (hero, hero-film, way, services-story, frame-visuals, frame-parts, faq, close, specialty-motion, `specialty.css`). The frame kinds several pages can use are in `frame-visuals.tsx`; a kind only one page shows is in `pages/<slug>.tsx` with its own `pages/<slug>.css`, loaded with `next/dynamic`, so no other page downloads it (D278).
 - **Numerals:** `src/lib/numerals.ts` (+ test). **Messages:** the `specialtyPage` key (breadcrumb label, "Services", the replay button).
 - **Media:** `public/video/ai/ev-0{1,2}-*.webm`, `public/images/ai/ev-0{1,2,3}-*.webp`.
 - **Shared since the merge:** `quoteHref` in `src/lib/quote-brief.ts`, `specialtyFromPath` in `src/content/specialties.ts`, `l()` in `src/content/types.ts`, `useNear` in `src/hooks/use-near.ts`, `ReplayIcon` in `ui/icons.tsx`. The smooth scroll measures the page before every programmatic jump (`motion/smooth-scroll.tsx`).
@@ -28,9 +28,9 @@
 
 ### Adding the next specialty page
 
-1. Add its entry to `pages` in `specialty-pages.ts`, from its prototype file (`marketing.html` and so on), one story per service in the menu's order: structure only (anchors, frame kinds, media paths, caption keys).
+1. Add its structure as `src/content/specialty-pages/<slug>.ts` and list it in `pages` in that folder's `index.ts`, from its prototype file (`marketing.html` and so on), one story per service in the menu's order: structure only (anchors, frame kinds, media paths, caption keys).
 2. Add its copy, taken from the prototype in both languages, to `src/messages/en/specialties/<slug>.json` and `src/messages/ar/specialties/<slug>.json` (under `specialtyPages.<slug>`, in the `SpecialtyCopy` shape, one story per anchor with a caption per key), and import the file in both `index.ts` files (with `satisfies SpecialtyFile`). A new frame kind with captioned photos adds its case to `captionVisual`.
-3. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add a kind to `frame-visuals.tsx` (and a film kind to `hero-film.tsx`) with its CSS in `specialty.css`.
+3. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add the kind to the page's own `pages/<slug>.tsx` and `pages/<slug>.css`, and load it in `VisualByKind` with `next/dynamic`. Only a kind two pages share goes in `frame-visuals.tsx` and `specialty.css`. After the build, check that the page's CSS file is linked only from its own page.
 4. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
 5. The tests check the anchors, the copy (a story per anchor and a caption per key in both languages; the messages test checks the same keys and list lengths in both, and no empty text), the files and the image folders.
 

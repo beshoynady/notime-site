@@ -1,28 +1,22 @@
 /**
  * The pictures inside the services' frames, one small component per kind of `FrameVisual` (see
- * `specialty-pages.ts`), so a page picks a kind in its data and never brings its own markup. Every
- * endless loop here (stack, push-in, crossfade, reel, beams) pauses off screen and has a pause
- * button (D244); the looping video has its own (D228). Captions double as the photos' alt text,
+ * `src/content/specialty-pages/`), so a page picks a kind in its data and never brings its own
+ * markup. The kinds several pages can use are here; a kind only one page shows is in that page's
+ * module in `pages/`, loaded with `next/dynamic` so its code and CSS reach only that page. Every
+ * endless loop (stack, push-in, crossfade, reel, and the page kinds) pauses off screen and has a
+ * pause button (D244); the looping video has its own (D228). Captions double as the photos' alt text,
  * so the visible caption is hidden from screen readers to be read once.
  */
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { LoopToggle } from "@/components/ui/loop-toggle";
 import type { CaptionedPhoto, FrameVisual } from "@/content/specialty-pages";
+import { Captioned, FRAME_SIZES } from "./frame-parts";
 
-/** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
-const FRAME_SIZES = "(min-width: 1024px) 520px, (min-width: 768px) 616px, 92vw";
-
-/** A captioned photo filling its box, with the caption as a pill in the corner. */
-function Captioned({ photo, sizes = FRAME_SIZES, className, style }: { photo: CaptionedPhoto; sizes?: string; className?: string; style?: CSSProperties }) {
-  return (
-    <figure className={className} style={style}>
-      <Image src={photo.src} alt={photo.caption} fill sizes={sizes} className="object-cover" />
-      <figcaption aria-hidden="true">{photo.caption}</figcaption>
-    </figure>
-  );
-}
+/** Events & Hospitality's own kinds. */
+const Beams = dynamic(() => import("./pages/events-hospitality").then((page) => page.Beams));
 
 /** A looping video, with a real photo pinned to its lower corner. */
 function VideoInset({ visual }: { visual: Extract<FrameVisual, { kind: "video-inset" }> }) {
@@ -91,29 +85,6 @@ function Reel({ photos }: { photos: string[] }) {
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-/** The level meter's bars: each its own speed and offset, so they never move together. */
-const METER = Array.from({ length: 14 }, (_, i) => ({ animationDelay: `${(-0.17 * i).toFixed(2)}s`, animationDuration: `${0.8 + 0.22 * (i % 4)}s` }));
-
-/** A dimmed photo under three sweeping stage lights, with a level meter and its caption. */
-function Beams({ photo }: { photo: CaptionedPhoto }) {
-  return (
-    <div className="sp-v sp-v-beams">
-      <Image src={photo.src} alt={photo.caption} fill sizes={FRAME_SIZES} className="object-cover" />
-      <i className="sp-beam" aria-hidden="true" />
-      <i className="sp-beam" aria-hidden="true" />
-      <i className="sp-beam" aria-hidden="true" />
-      <div className="sp-meter" aria-hidden="true">
-        {METER.map((style, i) => (
-          <span key={i} style={style} />
-        ))}
-      </div>
-      <span className="sp-v-tag" aria-hidden="true">
-        {photo.caption}
-      </span>
     </div>
   );
 }

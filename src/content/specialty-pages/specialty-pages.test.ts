@@ -3,8 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import ar from "@/messages/ar";
 import en from "@/messages/en";
-import { getSpecialty } from "./specialties";
-import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages } from "./specialty-pages";
+import { getSpecialty } from "../specialties";
+import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages } from ".";
 
 /** Every string a value holds, walked through its nested fields, with its path. */
 function strings(value: unknown, at = ""): [string, string][] {
