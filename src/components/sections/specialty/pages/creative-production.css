@@ -1,18 +1,12 @@
 /*
  * Visual Production's own pictures (D295): the live-show scene and six layered frames. Every layer
- * (`.pv-l`) covers its picture and is a size container, so what sits in it is placed in cqw/cqh of
+ * (`DepthLayer`, `.depth-box`) covers its picture and is a size container, so what sits in it is placed in cqw/cqh of
  * the film or the frame; its depth movement is `translate` (globals.css, `.depth-layer`), and its
  * own animation is on an element inside it. Only transform and opacity move. The route imports
  * this file before the template's CSS, so a rule here that overrides the template needs two classes.
  */
 
 /* ---------- shared ---------- */
-.pv-l {
-  container-type: size;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
 .pv-cut {
   display: block;
   width: 100%;

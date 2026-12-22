@@ -171,6 +171,13 @@
   --dy: 0;
   --sy: 0;
 }
+/* A DepthLayer's box: it covers its picture, and is a size container for what sits in it. */
+.depth-box {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .depth-layer {
   translate: calc(var(--dx) * var(--z, 0) * 1px) calc(var(--dy) * var(--z, 0) * 1px + var(--sy) * var(--zs, 0) * 1px);
 }

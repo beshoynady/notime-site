@@ -53,7 +53,7 @@ export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
     <div ref={box} className="pv-trio">
       {clips.map((clip, i) => (
         // Each film is a layer at its depth: the screen behind, the two reels closer.
-        <div key={clip.video} className="depth-layer pv-l" style={{ "--z": i ? 12 : 3 } as CSSProperties}>
+        <div key={clip.video} className="depth-layer depth-box" style={{ "--z": i ? 12 : 3 } as CSSProperties}>
           <div className={`pv-film pv-film-${i}`} data-on={i === turn || undefined}>
             <video
               ref={(el) => {

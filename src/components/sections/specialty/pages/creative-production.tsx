@@ -8,8 +8,8 @@
  */
 import "./creative-production.css";
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
 import { DepthField } from "@/components/ui/depth-field";
+import { DepthLayer } from "@/components/ui/depth-layer";
 import { ExampleTag } from "@/components/ui/example-tag";
 import type { FilmData, ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
@@ -20,18 +20,6 @@ import { ReelTrio } from "./creative-production-reels";
 const FILM_SIZES = "(min-width: 1024px) 830px, 100vw";
 /** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
 const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
-
-/**
- * A layer at depth: it covers the picture and moves by up to `z` px with the pointer (or the scroll
- * on touch). It is a size container, so what sits in it is placed in the picture's own units.
- */
-function Layer({ z, className, style, children }: { z: number; className?: string; style?: CSSProperties; children: ReactNode }) {
-  return (
-    <div className={cn("depth-layer pv-l", className)} style={{ "--z": z, ...style } as CSSProperties}>
-      {children}
-    </div>
-  );
-}
 
 /** A picture filling its box; `eager` for the hero's, which is on screen at once (its title stays the LCP). */
 function Fill({ src, sizes = FRAME_SIZES, eager }: { src: string; sizes?: string; eager?: boolean }) {
@@ -52,7 +40,7 @@ function Cutout({ src, className, sizes = "160px" }: { src: string; className?: 
 function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) {
   return (
     <DepthField className="pv-show">
-      <Layer z={3}>
+      <DepthLayer z={3}>
         <div className="pv-push pv-hall">
           <Fill src={film.hall} sizes={FILM_SIZES} eager />
           <div className="pv-screen">
@@ -70,30 +58,30 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
             <i key={n} className="pv-beam" style={nth(n)} />
           ))}
         </div>
-      </Layer>
+      </DepthLayer>
       <i className="pv-dark" />
       {film.objects.map((o, i) => (
-        <Layer key={o.name} z={6 + i * 2} className={`pv-o-${o.name}`}>
+        <DepthLayer key={o.name} z={6 + i * 2} className={`pv-o-${o.name}`}>
           <div className="pv-burst" style={nth(i)}>
             <div className="pv-float">
               <Cutout src={o.src} />
             </div>
           </div>
-        </Layer>
+        </DepthLayer>
       ))}
-      <Layer z={14}>
+      <DepthLayer z={14}>
         <div className="pv-crane-rise">
           <div className="pv-crane-tilt" data-floats>
             <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" loading="eager" className="pv-cut" />
           </div>
         </div>
-      </Layer>
-      <Layer z={2}>
+      </DepthLayer>
+      <DepthLayer z={2}>
         <div className="pv-clap">
           <Cutout src={film.clapper.body} sizes={CLAPPER_SIZES} />
           <Cutout src={film.clapper.arm} sizes={CLAPPER_SIZES} className="pv-clap-arm" />
         </div>
-      </Layer>
+      </DepthLayer>
       {/* Times the scene: it ends when this mark's animation does (8s). */}
       <i className="pv-end" data-scene-end />
     </DepthField>
@@ -104,20 +92,20 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
 function Viewfinder({ visual, words }: Drawn<"viewfinder">) {
   return (
     <DepthField className="sp-v pv-v" role="img" aria-label={words.alt}>
-      <Layer z={3}>
+      <DepthLayer z={3}>
         <div className="pv-pan">
           <Fill src={visual.src} />
         </div>
-      </Layer>
-      <Layer z={7} className="pv-vf-ui">
+      </DepthLayer>
+      <DepthLayer z={7} className="pv-vf-ui">
         {["tl", "tr", "bl", "br"].map((c) => (
           <i key={c} className={`pv-corner pv-${c}`} />
         ))}
         <i className="pv-focus" />
         <b className="pv-rec lat">REC</b>
         <i className="pv-flash" />
-      </Layer>
-      <Layer z={13} className="pv-prints">
+      </DepthLayer>
+      <DepthLayer z={13} className="pv-prints">
         {visual.prints.map((src, i) => (
           <figure key={src} className="pv-print" style={nth(i)}>
             <span>
@@ -125,7 +113,7 @@ function Viewfinder({ visual, words }: Drawn<"viewfinder">) {
             </span>
           </figure>
         ))}
-      </Layer>
+      </DepthLayer>
       <ExampleTag className="sp-ex" />
     </DepthField>
   );
@@ -145,7 +133,7 @@ function Showreel({ visual, words }: Drawn<"showreel">) {
 function StageScreen({ visual, words }: Drawn<"stage-screen">) {
   return (
     <DepthField className="sp-v pv-v pv-ss" role="img" aria-label={words.alt}>
-      <Layer z={3}>
+      <DepthLayer z={3}>
         <div className="pv-push">
           <Fill src={visual.src} />
           <div className="pv-led">
@@ -162,13 +150,13 @@ function StageScreen({ visual, words }: Drawn<"stage-screen">) {
             </div>
           </div>
         </div>
-      </Layer>
+      </DepthLayer>
       {visual.objects.map((src, i) => (
-        <Layer key={src} z={8 + i * 3} className={`pv-so-${i}`}>
+        <DepthLayer key={src} z={8 + i * 3} className={`pv-so-${i}`}>
           <div className="pv-emerge" style={nth(i)}>
             <Cutout src={src} sizes="120px" />
           </div>
-        </Layer>
+        </DepthLayer>
       ))}
       <ExampleTag className="sp-ex" />
     </DepthField>
@@ -180,18 +168,18 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
   const sizes = ["16:9", "1:1", "9:16"];
   return (
     <DepthField className="sp-v pv-v pv-rf" role="img" aria-label={words.alt}>
-      <Layer z={3}>
+      <DepthLayer z={3}>
         <div className="pv-push">
           <div className="pv-drift">
             <Fill src={visual.back} />
           </div>
         </div>
-      </Layer>
-      <Layer z={10}>
+      </DepthLayer>
+      <DepthLayer z={10}>
         <div className="pv-push">
           <Fill src={visual.front} />
         </div>
-      </Layer>
+      </DepthLayer>
       <div className="pv-crops">
         {sizes.map((size, i) => (
           <i key={size} className={`pv-crop pv-crop-${i}`} style={nth(i)}>
@@ -199,7 +187,7 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
           </i>
         ))}
       </div>
-      <Layer z={14}>
+      <DepthLayer z={14}>
         <div className="pv-dir">
           <b>{words.direction}</b>
           <small>{words.palette}</small>
@@ -215,7 +203,7 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
             ))}
           </span>
         </div>
-      </Layer>
+      </DepthLayer>
       <ExampleTag className="sp-ex" />
     </DepthField>
   );
@@ -227,9 +215,9 @@ function BuildUp({ visual, words }: Drawn<"build-up">) {
   return (
     <DepthField className="sp-v pv-v" role="img" aria-label={words.alt}>
       {[visual.drawing, visual.model, visual.src].map((src, i) => (
-        <Layer key={src} z={3 + i * 4} className="pv-bu-l">
+        <DepthLayer key={src} z={3 + i * 4} className="pv-bu-l">
           <Fill src={src} />
-        </Layer>
+        </DepthLayer>
       ))}
       <div className="pv-steps">
         {steps.map((step, i) => (
@@ -253,16 +241,16 @@ function Kit({ visual, words }: Drawn<"kit">) {
   );
   return (
     <DepthField className="sp-v pv-v pv-kit" role="img" aria-label={words.alt}>
-      <Layer z={3}>
+      <DepthLayer z={3}>
         <div className="pv-push">
           <Fill src={visual.src} />
           {[words.lenses, words.lighting, words.audio].map((label, i) => pin(label, i + 1))}
         </div>
-      </Layer>
-      <Layer z={12}>
+      </DepthLayer>
+      <DepthLayer z={12}>
         <Image src={visual.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 320px, 220px" className="pv-cut pv-kit-crane" />
         {pin(words.cameras, 0)}
-      </Layer>
+      </DepthLayer>
       <ExampleTag className="sp-ex" />
     </DepthField>
   );
