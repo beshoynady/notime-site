@@ -59,7 +59,8 @@ const specialties: Specialty[] = [
       s("social", "Social media management", "إدارة وسائل التواصل الاجتماعي"),
       s("digital-marketing", "Digital marketing & SEO", "التسويق الرقمي وتحسين الظهور في محركات البحث (SEO)"),
       s("content-strategy", "Content strategy", "استراتيجية المحتوى"),
-      s("paid-media", "Paid media & media planning (Google & Meta ads)", "الإعلانات المدفوعة وتخطيط الإعلام (Google وMeta)"),
+      // The و stays apart from Meta (glued to a Latin word it scrambles the line), and keeps to Google, as the board writes it.
+      s("paid-media", "Paid media & media planning (Google & Meta ads)", "الإعلانات المدفوعة وتخطيط الإعلام (Google\u00a0و Meta)"),
     ],
   },
   {
