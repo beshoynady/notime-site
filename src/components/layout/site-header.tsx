@@ -1,27 +1,37 @@
 "use client";
 
 /**
- * The site header. From 1024px: logo, nav with the Services mega menu, the EN | ع switch and the
- * quote button. Below 1024px: logo, the switch and the menu button for the phone menu. It sticks
- * to the top, hides while scrolling down and comes back on the way up, but never while a menu is open.
+ * The site header (owner, 2026-12-22). From 1024px: logo, nav with the Services mega menu, the
+ * language link and the quote button. Below 1024px: logo, the EN | ع switch and the menu button for
+ * the phone menu. At the top of the page the bar has no ground; after 60px of scroll it floats as an
+ * Ivory capsule with the NO mark. It hides on the way down and comes back on the way up, but never
+ * while a menu is open. The bar's looks live in `site-header.css`.
  */
+import "./site-header.css";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buttonClass } from "@/components/ui/button-link";
 import { ChevronIcon, MenuIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
-import { companyLinks } from "@/config/nav";
-import { Link } from "@/i18n/navigation";
+import { NoGlyph } from "@/components/ui/no-mark";
+import { companyLinks, currentNavItem } from "@/config/nav";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { HEADER_HIDE_DELTA, nextHeaderHidden } from "@/lib/header-hide";
-import { LangSwitch } from "./lang-switch";
+import { HEADER_FLOAT_AT, HEADER_HIDE_DELTA, nextHeaderHidden } from "@/lib/header-hide";
+import { LangLink, LangSwitch } from "./lang-switch";
 import { MegaMenu } from "./mega-menu";
 import { MobileMenu } from "./mobile-menu";
-import { NavLink } from "./nav-link";
 
-/** Hides the header on the way down and shows it on the way up, unless `locked`. */
-function useAutoHide(locked: boolean) {
+/**
+ * Follows the scroll: `floating` past 60px, `hidden` on the way down (unless `locked`), and `ready`
+ * once the first position is known, so a page opened halfway down doesn't animate into the capsule.
+ * It also keeps `--sy` on the header (the scroll, up to 60px): how far the header comes down from
+ * the place it sticks at to show the capsule or the open mega menu.
+ */
+function useHeaderScroll(header: React.RefObject<HTMLElement | null>, locked: boolean) {
   const [hidden, setHidden] = useState(false);
+  const [floating, setFloating] = useState(false);
+  const [ready, setReady] = useState(false);
   const state = useRef({ y: 0, hidden: false });
   const lockedRef = useRef(locked);
 
@@ -33,6 +43,8 @@ function useAutoHide(locked: boolean) {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
+      header.current?.style.setProperty("--sy", `${Math.min(Math.max(y, 0), HEADER_FLOAT_AT)}px`);
+      setFloating(y > HEADER_FLOAT_AT);
       const next = lockedRef.current ? false : nextHeaderHidden(state.current, y, { headerH: 80, delta: HEADER_HIDE_DELTA });
       // Remember the position only when it moved enough to count, so slow scrolls still add up.
       if (Math.abs(y - state.current.y) > HEADER_HIDE_DELTA || next !== state.current.hidden) {
@@ -41,26 +53,69 @@ function useAutoHide(locked: boolean) {
       }
     };
     onScroll();
+    const frame = requestAnimationFrame(() => setReady(true));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [header]);
 
   // An open menu always shows the header.
-  return hidden && !locked;
+  return { hidden: hidden && !locked, floating, ready };
+}
+
+/** The logo link: the full logo at the top of the page, the NO mark alone in the capsule. */
+function HomeLink({ logoWidth, onClick }: { logoWidth: number; onClick?: () => void }) {
+  const t = useTranslations("header");
+  return (
+    <Link href="/" onClick={onClick} aria-label={t("home")} className="hdr-logo hdr-start leading-none">
+      <Logo width={logoWidth} alt="" />
+      <span className="hdr-mark">
+        <NoGlyph />
+      </span>
+    </Link>
+  );
 }
 
 export function SiteHeader() {
   const t = useTranslations();
+  const pathname = usePathname();
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOriginX, setMenuOriginX] = useState(0);
   const [primed, setPrimed] = useState(false);
-  const hidden = useAutoHide(megaOpen || mobileOpen);
+  // The nav item under the pointer or keyboard focus, and how many times the pill has appeared.
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [pillShows, setPillShows] = useState(0);
+  const header = useRef<HTMLElement>(null);
+  const { hidden, floating, ready } = useHeaderScroll(header, megaOpen || mobileOpen);
   const trigger = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const closeMega = useCallback(() => setMegaOpen(false), []);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  // The Espresso pill: on Services while the mega menu is open, else under the pointer or focus,
+  // else on the current page's item.
+  const current = currentNavItem(pathname);
+  const pillAt = megaOpen ? 0 : (hovered ?? current);
+
+  /** Puts the pill on item `i`; a pill that wasn't showing starts afresh there rather than sliding in. */
+  const hover = (i: number) => {
+    if (pillAt === null) setPillShows((n) => n + 1);
+    setHovered(i);
+  };
+  const unhover = () => setHovered(null);
+  /** Nav item `i`'s column, pill state and pointer and focus handlers. */
+  const itemProps = (i: number) => ({
+    style: { gridColumn: i + 1 },
+    "data-on": pillAt === i || undefined,
+    onMouseEnter: () => hover(i),
+    onMouseLeave: unhover,
+    onFocus: () => hover(i),
+    onBlur: unhover,
+  });
 
   /** Opens or closes the mega menu after a short pause, the way the prototype's hover does. */
   const later = (open: boolean, ms: number) => {
@@ -100,7 +155,13 @@ export function SiteHeader() {
   return (
     <>
       <header
+        ref={header}
+        className="site-header"
         data-open={megaOpen || undefined}
+        // The open mega menu keeps the wide bar, so it looks as it always has.
+        data-float={(floating && !megaOpen) || undefined}
+        data-hidden={hidden || undefined}
+        data-ready={ready || undefined}
         onMouseEnter={() => {
           clearTimeout(timer.current);
           setPrimed(true);
@@ -111,18 +172,13 @@ export function SiteHeader() {
         onBlur={(e) => {
           if (megaOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) setMegaOpen(false);
         }}
-        className={cn(
-          "sticky top-0 z-50 border-b border-espresso/10 bg-ivory transition-transform duration-500 ease-out motion-reduce:transition-none",
-          hidden && "-translate-y-full",
-        )}
       >
+        <span className="hdr-ground" aria-hidden="true" />
         {/* Phones and tablets */}
-        <div className="flex h-[68px] items-center justify-between gap-3 px-5 lg:hidden">
-          <Link href="/" aria-label={t("header.home")} className="leading-none">
-            <Logo width={116} alt="NO TIME Creative House" />
-          </Link>
-          <div className="flex items-center gap-2">
-            <LangSwitch size="mobile" />
+        <div className="hdr-bar hdr-phone">
+          <HomeLink logoWidth={116} />
+          <div className="hdr-end flex items-center gap-2">
+            <LangSwitch />
             <button
               type="button"
               onClick={(e) => openMobile(e.currentTarget)}
@@ -137,11 +193,10 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop */}
-        <div className="container-site hidden h-20 items-center justify-between gap-6 py-[18px] lg:flex">
-          <Link href="/" aria-label={t("header.home")} className="block leading-none">
-            <Logo width={150} alt="NO TIME Creative House" />
-          </Link>
-          <nav aria-label={t("nav.label")} className="flex items-center gap-8 text-[15px]">
+        <div className="hdr-bar hdr-desk">
+          <HomeLink logoWidth={156} onClick={closeMega} />
+          <nav aria-label={t("nav.label")} className="hdr-nav">
+            <span key={pillShows} className="hdr-pill" data-on={pillAt !== null || undefined} style={{ "--at": pillAt ?? 0 } as React.CSSProperties} aria-hidden="true" />
             <button
               ref={trigger}
               type="button"
@@ -151,9 +206,12 @@ export function SiteHeader() {
                 clearTimeout(timer.current);
                 setMegaOpen((open) => !open);
               }}
-              onMouseEnter={() => later(true, 120)}
-              // px-1.5: the board's button keeps the browser's default 6px side padding.
-              className={cn("flex min-h-11 cursor-pointer items-center gap-1.5 px-1.5", megaOpen && "font-semibold")}
+              {...itemProps(0)}
+              onMouseEnter={() => {
+                hover(0);
+                later(true, 120);
+              }}
+              className="hdr-item"
             >
               {t("nav.services")}
               <ChevronIcon className={cn("transition-transform duration-500 ease-out", megaOpen && "rotate-180")} />
@@ -162,19 +220,14 @@ export function SiteHeader() {
                 placed against the header (absolute), so leaving the header closes it. */}
             <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} />
             <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} />
-            {companyLinks.map((item) => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                onClick={closeMega}
-                className="aria-[current=page]:pb-1 aria-[current=page]:font-semibold aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-espresso)]"
-              >
+            {companyLinks.map((item, i) => (
+              <Link key={item.href} href={item.href} aria-current={current === i + 1 ? "page" : undefined} onClick={closeMega} {...itemProps(i + 1)} className="hdr-item">
                 {t(`nav.${item.key}`)}
-              </NavLink>
+              </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
-            <LangSwitch size="desktop" />
+          <div className="hdr-end flex items-center gap-3">
+            <LangLink />
             <Link href="/contact" onClick={closeMega} className={buttonClass("solid", "header")}>
               {t("header.quote")}
             </Link>

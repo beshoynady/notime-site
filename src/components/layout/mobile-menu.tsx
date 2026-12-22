@@ -51,7 +51,7 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
           <Logo width={116} alt="NO TIME Creative House" />
         </Link>
         <div className="flex items-center gap-2">
-          <LangSwitch size="mobile" className="border-cocoa/35" />
+          <LangSwitch className="border-cocoa/35" />
           <button type="button" onClick={onClose} aria-label={t("mobileMenu.close")} className="flex size-11 items-center justify-center rounded-lg text-espresso">
             <CloseIcon size={22} />
           </button>

@@ -1,6 +1,9 @@
 /** Scroll moves smaller than this keep the header's state (finger jitter, Lenis's easing tail). */
 export const HEADER_HIDE_DELTA = 8;
 
+/** Past this scroll position the header bar becomes the floating capsule (owner, 2026-12-22); `site-header.css` repeats it. */
+export const HEADER_FLOAT_AT = 60;
+
 /**
  * Decides whether the header should hide at scroll position `y`, given its last settled state.
  * It always shows near the top; further down it hides on a move down bigger than `delta`, shows

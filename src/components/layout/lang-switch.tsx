@@ -1,32 +1,26 @@
 "use client";
 
 /**
- * The EN | ع switch. The current language is a highlighted label; the other is a link to the
- * same page in that language.
+ * The language controls. `LangSwitch` is the EN | ع pair of the phone header and the phone menu:
+ * the current language is a highlighted label, the other a link. `LangLink` is the desktop
+ * header's single link to the other language («العربية» on English pages, "EN" on Arabic ones).
  */
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { locales, type Locale } from "@/lib/locale";
 
-const sizes = {
-  /** Desktop header: 4px corners, 10px × 14px cells. */
-  desktop: { box: "rounded-btn", cell: "px-3.5 py-2.5" },
-  /** Phone header and mobile menu: 6px corners, 40px-high cells. */
-  mobile: { box: "rounded-md", cell: "min-h-10 px-3" },
-};
-
-export function LangSwitch({ size, className }: { size: keyof typeof sizes; className?: string }) {
+/** The EN | ع pair: 6px corners, 40px-high cells. */
+export function LangSwitch({ className }: { className?: string }) {
   const current = useLocale() as Locale;
   const t = useTranslations("langToggle");
   const pathname = usePathname();
-  const s = sizes[size];
 
   return (
-    <div role="group" aria-label={t("label")} className={cn("flex overflow-hidden border border-espresso/25 text-sm", s.box, className)}>
+    <div role="group" aria-label={t("label")} className={cn("flex overflow-hidden rounded-md border border-espresso/25 text-sm", className)}>
       {locales.map((locale) => {
         // "EN" is set in Montserrat on Arabic pages too.
-        const cell = cn("flex items-center", s.cell, locale === "en" && "lat");
+        const cell = cn("flex min-h-10 items-center px-3", locale === "en" && "lat");
         return locale === current ? (
           <span key={locale} className={cn(cell, "bg-espresso text-ivory")} aria-current="true">
             {t(locale)}
@@ -46,5 +40,28 @@ export function LangSwitch({ size, className }: { size: keyof typeof sizes; clas
         );
       })}
     </div>
+  );
+}
+
+/** One text link to the same page in the other language, named in that language. */
+export function LangLink({ className }: { className?: string }) {
+  const current = useLocale() as Locale;
+  const t = useTranslations("langToggle");
+  const pathname = usePathname();
+  const other = locales.find((locale) => locale !== current) as Locale;
+  // English pages show the Arabic name; Arabic pages show "EN", named in full for screen readers.
+  const label = other === "ar" ? t("arName") : t("en");
+
+  return (
+    <Link
+      href={pathname}
+      locale={other}
+      lang={other}
+      hrefLang={other}
+      aria-label={other === "en" ? `${label} (${t("enName")})` : undefined}
+      className={cn("flex min-h-11 items-center px-2 text-[15px] underline-offset-[6px] transition-colors hover:text-cocoa hover:underline", other === "en" && "lat", className)}
+    >
+      {label}
+    </Link>
   );
 }

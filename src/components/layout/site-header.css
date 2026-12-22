@@ -1,0 +1,273 @@
+/*
+ * The header bar (owner, 2026-12-22). At the top of the page it is a wide bar with no ground; after
+ * 60px of scroll (`[data-float]`) it becomes a floating Ivory capsule.
+ *
+ * The <header> stays full width and keeps the place it always had in the page (the 80px bar and the
+ * 1px line under it; 68px + 1px on phones), so nothing below moves and the mega menu, placed against
+ * the header, keeps its full width. The bar's own box never changes either: the capsule is a ground
+ * layer (`.hdr-ground`) that fades in behind it, and the logo, the nav items and the end buttons
+ * glide into it with transforms. So the change is no layout shift, and the bar and the nav are never
+ * transformed or positioned (that would capture the mega menu). Clicks beside the capsule reach the page.
+ *
+ * For its first 60px the bar scrolls away with the page (it sticks at -60px), so nothing ever passes
+ * under the bar while it has no ground. Then the header slides down by `--sy` (the scroll, up to 60px,
+ * set by the header's script) and shows the capsule; an open mega menu brings the wide bar down the same way.
+ */
+.site-header {
+  /* The bar at the top of the page. */
+  --bar-h: 68px;
+  --bar-w: 100cqw;
+  --bar-pad: 20px;
+  /* The capsule, and the room its start and end leave inside it. */
+  --cap-top: 8px;
+  --cap-h: 56px;
+  --cap-w: calc(100cqw - 24px);
+  --cap-pad-s: 16px;
+  --cap-pad-e: 6px;
+  /* How far the bar's parts travel into the capsule. */
+  --dir: 1;
+  --half-gap: calc((var(--bar-w) - var(--cap-w)) / 2);
+  --dy: calc(var(--cap-top) + (var(--cap-h) - var(--bar-h)) / 2);
+
+  container-type: inline-size;
+  position: sticky;
+  /* HEADER_FLOAT_AT in src/lib/header-hide.ts. */
+  top: -60px;
+  z-index: 50;
+  height: 69px;
+  pointer-events: none;
+  transition: translate 0.5s var(--ease-out);
+  &:dir(rtl) {
+    --dir: -1;
+  }
+  @media (width >= 64rem) {
+    --bar-h: 80px;
+    /* The page's 48px gutters, up to the drawing's 1328px bar and 1000px capsule. */
+    --bar-w: min(1328px, 100cqw - 96px);
+    --bar-pad: 0px;
+    --cap-top: 16px;
+    --cap-h: 64px;
+    --cap-w: min(1000px, 100cqw - 96px);
+    --cap-pad-s: 24px;
+    --cap-pad-e: 7px;
+    height: 81px;
+  }
+}
+.site-header:is([data-float], [data-open]) {
+  translate: 0 var(--sy, 0px);
+}
+/* On the way down it slides out of view, the capsule's shadow included. */
+.site-header[data-hidden] {
+  translate: 0 calc(var(--sy, 0px) - 100% - 48px);
+}
+
+/* While the mega menu is open the bar sits on a full-width Ivory ground, as the header did before. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ivory);
+  border-bottom: 1px solid rgb(46 32 23 / 0.1);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.site-header[data-open]::before {
+  opacity: 1;
+}
+
+/* The capsule's ground: Ivory, a 1px Espresso line at 10% and a soft shadow, fully round. It grows
+   out of the wide bar as it fades in. In the capsule it takes the clicks, so they don't fall through. */
+.hdr-ground {
+  position: absolute;
+  z-index: -1;
+  top: var(--cap-top);
+  left: 50%;
+  width: var(--cap-w);
+  height: var(--cap-h);
+  translate: -50% 0;
+  border: 1px solid rgb(46 32 23 / 0.1);
+  border-radius: 999px;
+  background: var(--color-ivory);
+  box-shadow: 0 18px 40px -18px rgb(46 32 23 / 0.45);
+  opacity: 0;
+  scale: 1.1 1.2;
+  transition:
+    opacity 0.6s var(--ease-out),
+    scale 0.6s var(--ease-out);
+}
+[data-float] .hdr-ground {
+  opacity: 1;
+  scale: none;
+  pointer-events: auto;
+}
+
+/* The bar: the logo at the start, the buttons at the end, and from 1024px the nav in the middle. */
+.hdr-bar {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: var(--bar-w);
+  height: var(--bar-h);
+  margin-inline: auto;
+  padding-inline: var(--bar-pad);
+  > * {
+    pointer-events: auto;
+  }
+}
+.hdr-desk {
+  display: none;
+}
+@media (width >= 64rem) {
+  .hdr-phone {
+    display: none;
+  }
+  .hdr-desk {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 24px;
+  }
+}
+/* The parts that glide into the capsule. */
+.hdr-start,
+.hdr-end {
+  transition: translate 0.6s var(--ease-out);
+}
+.hdr-start {
+  justify-self: start;
+}
+.hdr-end {
+  justify-self: end;
+}
+[data-float] {
+  .hdr-start {
+    translate: calc(var(--dir) * (var(--half-gap) + var(--cap-pad-s) - var(--bar-pad))) var(--dy);
+  }
+  .hdr-end {
+    translate: calc(-1 * var(--dir) * (var(--half-gap) + var(--cap-pad-e) - var(--bar-pad))) var(--dy);
+  }
+  .hdr-item {
+    translate: 0 var(--dy);
+  }
+}
+
+/* The logo: the full logo at the top, the NO alone in the capsule. They cross-fade with a 10px rise. */
+.hdr-logo {
+  display: grid;
+  align-items: center;
+  width: 116px;
+  transition:
+    width 0.6s var(--ease-out),
+    translate 0.6s var(--ease-out);
+  > * {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.6s var(--ease-out),
+      translate 0.6s var(--ease-out);
+  }
+  @media (width >= 64rem) {
+    width: 156px;
+  }
+}
+/* The NO in the logo file's own colour (D243). */
+.hdr-mark {
+  width: 54px;
+  color: #311f16;
+  opacity: 0;
+  translate: 0 10px;
+  @media (width >= 64rem) {
+    width: 68px;
+  }
+}
+[data-float] .hdr-logo {
+  width: 54px;
+  @media (width >= 64rem) {
+    width: 68px;
+  }
+  > :first-child {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+  > .hdr-mark {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/*
+ * The nav: four items of one width (the widest label, at least the drawing's 124px), on a Champagne
+ * pill at the top. One Espresso pill slides behind the item under the pointer or focus, or rests on
+ * the current page's. The nav is a grid, not a positioned box, so the mega menu inside it still
+ * places itself against the header.
+ */
+.hdr-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(112px, 1fr));
+  padding: 5px;
+  border-radius: 999px;
+  background-color: var(--color-champagne);
+  font-size: 15px;
+  transition: background-color 0.3s var(--ease-out);
+  @media (width >= 80rem) {
+    grid-template-columns: repeat(4, minmax(124px, 1fr));
+  }
+}
+[data-float] .hdr-nav {
+  background-color: rgb(234 212 171 / 0);
+}
+.hdr-item {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease-out),
+    translate 0.6s var(--ease-out);
+  &[data-on] {
+    color: var(--color-ivory);
+  }
+}
+.hdr-pill {
+  grid-area: 1 / 1;
+  border-radius: 999px;
+  background: var(--color-espresso);
+  translate: calc(var(--dir) * var(--at, 0) * 100%) 0;
+  opacity: 0;
+  transition:
+    translate 0.5s var(--ease-out),
+    opacity 0.3s ease;
+  &[data-on] {
+    opacity: 1;
+  }
+  /* On a page with no current item the pill fades in where the pointer is, without sliding there. */
+  @starting-style {
+    opacity: 0;
+  }
+}
+[data-float] .hdr-pill {
+  translate: calc(var(--dir) * var(--at, 0) * 100%) var(--dy);
+}
+
+/* Reduced motion: every change is instant. Before the first scroll check nothing animates either,
+   so a page opened halfway down doesn't play the change. */
+.site-header:not([data-ready]),
+.site-header:not([data-ready]) :is(.hdr-ground, .hdr-start, .hdr-end, .hdr-logo, .hdr-logo > *, .hdr-nav, .hdr-item, .hdr-pill) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header::before,
+  .site-header :is(.hdr-ground, .hdr-start, .hdr-end, .hdr-logo, .hdr-logo > *, .hdr-nav, .hdr-item, .hdr-pill) {
+    transition: none;
+  }
+}
