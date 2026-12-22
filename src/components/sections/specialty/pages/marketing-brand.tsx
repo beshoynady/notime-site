@@ -5,9 +5,9 @@
  * work. Each frame is one picture to screen readers, described by its `alt`.
  */
 import "./marketing-brand.css";
-import { useTranslations } from "next-intl";
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { ExampleTag } from "@/components/ui/example-tag";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { NoGlyph } from "@/components/ui/no-mark";
 import type { FilmData, FrameVisual, SceneWords, ScreenWords, SCREEN_KEYS } from "@/content/specialty-pages";
@@ -63,12 +63,6 @@ function BrandSheet({ film, words }: { film: Extract<FilmData, { kind: "brand-sh
 /** The photo under a drawn card, pushing in slowly. */
 function Still({ src }: { src: string }) {
   return <Image src={src} alt="" fill sizes={FRAME_SIZES} className="mk-kb object-cover" />;
-}
-
-/** The "Example" pill on a drawn screen that is not real work. */
-function ExampleTag() {
-  const t = useTranslations("common");
-  return <em className="mk-ex">{t("example")}</em>;
 }
 
 /** A brand board: the NO mark rising out of its construction lines, the swatches and the two typefaces. */
@@ -136,7 +130,7 @@ function Search({ visual, words }: Drawn<"search">) {
     <div className="sp-v mk-v mk-seo" role="img" aria-label={words.alt}>
       <Still src={visual.src} />
       <div className="mk-card mk-serp" aria-hidden="true">
-        <ExampleTag />
+        <ExampleTag className="mk-ex" />
         <div className="mk-q">{words.query}</div>
         <div className="mk-me">
           <small className="mk-u lat">{visual.yours}</small>
@@ -170,7 +164,7 @@ function Calendar({ visual, words }: Drawn<"calendar">) {
     <div className="sp-v mk-v mk-content" role="img" aria-label={words.alt}>
       <Still src={visual.src} />
       <div className="mk-card mk-cal" aria-hidden="true">
-        <ExampleTag />
+        <ExampleTag className="mk-ex" />
         <b className="mk-title">{words.month}</b>
         <div className="mk-g">
           {days.map((day) => {
@@ -218,7 +212,7 @@ function Ad({ visual, words }: Drawn<"ad">) {
         </div>
       </div>
       <div className="mk-card mk-bud" aria-hidden="true">
-        <ExampleTag />
+        <ExampleTag className="mk-ex" />
         <b className="mk-title">{words.budget}</b>
         {visual.shares.map((share) => (
           <div key={share.channel} className="mk-bar">
