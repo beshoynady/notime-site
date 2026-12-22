@@ -2,10 +2,10 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 5 integration (2026-12-22): Events (`build/events` at `6139f5e`, approved) is merged into `build/foundation` with `--no-ff`, from `docs/prompts/phase5-merge.md`. Contact (Phase 4) was approved at `cd098e8`. The worktree `E:\NO Time\notime-site-events` and the branch `build/events` stay in place until the owner says they can go.
-- **Last commit:** the merge commit. Integration steps follow as small commits.
-- **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`) and [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`).
-- **Next action:** finish the integration steps, then wait for the lead. The other five specialty pages wait for their own prompt.
+- **Step:** Phase 5 integration is done (2026-12-22): Events (`build/events` at `6139f5e`, approved) is merged into `build/foundation` (merge commit `2e38ca3`), with the lead's answers to OQ 50–53 (D273–D276), the shared clean-ups, a `simplify` pass and a scroll fix for #section links from shorter pages (`41a7410`). Contact (Phase 4) was approved at `cd098e8`. The worktree `E:\NO Time\notime-site-events` and the branch `build/events` stay in place until the owner says they can go.
+- **Last commit:** the commit that updates this file. The last code commit is `41a7410`. `tsc`, lint, `format:check`, tests (67) and build all ran after it; every locale route is static.
+- **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`) and [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`, with an "Integration" section).
+- **Next action:** wait for the lead's review. The other five specialty pages wait for their own prompt. Removing the Events worktree and branch waits for the owner's OK.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
@@ -21,6 +21,7 @@
 - **Sections:** `src/components/sections/specialty/` (hero, hero-film, way, services-story, frame-visuals, faq, close, specialty-motion, `specialty.css`).
 - **Numerals:** `src/lib/numerals.ts` (+ test). **Messages:** the `specialtyPage` key (breadcrumb label, "Services", the replay button).
 - **Media:** `public/video/ai/ev-0{1,2}-*.webm`, `public/images/ai/ev-0{1,2,3}-*.webp`.
+- **Shared since the merge:** `quoteHref` in `src/lib/quote-brief.ts`, `specialtyFromPath` in `src/content/specialties.ts`, `l()` in `src/content/types.ts`, `useNear` in `src/hooks/use-near.ts`, `ReplayIcon` in `ui/icons.tsx`. The smooth scroll measures the page before every programmatic jump (`motion/smooth-scroll.tsx`).
 - **Shared files it changed:** `layout/page-transition.tsx` lands on the link's #section after a page change (D268), with the lookup in `src/lib/hash-target.ts`; `layout/bottom-bar.tsx` sends `?need=<slug>` on a specialty page (D269).
 - **Ports used by that session:** dev on `localhost:3220`, prototype on `127.0.0.1:8820`.
 

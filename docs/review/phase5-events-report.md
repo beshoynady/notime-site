@@ -57,4 +57,55 @@ Branch `build/events`, worktree `E:\NO Time\notime-site-events`. Not pushed or m
 - Data only, where they can: one `pages` entry each (meta, hero, film, way, one story per service in the menu's order, FAQ, close), copied from their prototype files. The tests check anchors, counts and files.
 - Their own frame pictures and hero films: reuse a `FrameVisual` kind, or add one in `frame-visuals.tsx` and `specialty.css`. A film keeps three captions (the CSS times three).
 - Media in `public/images/ai/` (mood only) or real photos from `public/images/work/`, each listed in `temporary-images.md`.
-- At the merge: the small shared clean-ups listed in `HANDOFF-events.md` (`quoteHref` next to `parseNeed`, a shared close section, one `.rv` rule).
+- At the merge: the small shared clean-ups (see "Integration" below for the ones done and the ones left out).
+
+## Integration (2026-12-22)
+
+Merged into `build/foundation` from `docs/prompts/phase5-merge.md`, locally only (nothing is pushed). Contact was approved at `cd098e8` and Events at `6139f5e`. The worktree `E:\NO Time\notime-site-events` and the branch `build/events` stay in place until the owner's OK.
+
+### Merge
+
+- `git merge --no-ff build/events`: merge commit `2e38ca3`. Both checkouts were clean before it.
+- Conflicts only in `docs/DECISIONS.md` and `docs/OPEN_QUESTIONS.md`, additions on both sides. Both kept, in number order: D245–D258, then D260–D272; OQ 44, then 50–53.
+- `HANDOFF-events.md` is folded into `HANDOFF.md` (now "Phase 5 notes") and deleted. `CLAUDE.md` lists the decisions range and has one line each for D248 and D263.
+- Checks right after the merge, before any code change: lint, Prettier, the 66 tests and `next build` passed. `tsc` passed once the build had generated the types for the new `services/[slug]` route. Compared with the approved shots, the only differences were loop and video frames, the phone bar (a fixed element, placed by the viewport height of each shot), and the footer email on Events (D257 came after the branch was cut).
+
+### The lead's answers (D273–D276)
+
+- OQ 50: the frames' loop buttons stay on the picture's corner (D273).
+- OQ 51: FAQ 5 says "Visual Production" / «الإنتاج المرئي». Only the name changed, in `specialty-pages.ts` and the copy deck. The site description is untouched (D274).
+- OQ 52: the phone header over a held frame stays (D275).
+- OQ 53: the stack's cards are `max(270px, 83.85%)` of the picture, 270px at 390 and about 516px at 768. The height, 390 and 1440 don't change (D276). Checked at rest and while moving, in both directions.
+
+### Shared clean-ups
+
+- Done, with no visible change:
+  - `quoteHref` sits next to `parseNeed` in `lib/quote-brief.ts`, with a round-trip test over all seven tiles.
+  - `specialtyFromPath` returns a checked `SpecialtySlug` and lives in `content/specialties.ts`, next to `specialtyHref`. That keeps `lib/locale.ts`, and the proxy through `i18n/routing`, free of content.
+  - One `l()` in `content/types.ts`.
+  - One `useNear(ref)` hook (`hooks/use-near.ts`) for the 300px lazy load. The hero film keeps its reduced-motion rule and `InViewVideo` its touch rule.
+  - `ReplayIcon` is in `icons.tsx`.
+  - `specialty.css` uses `--text-min` for its 13px text.
+- Left out, as the prompt says: the single `.rv` rule and the shared close section.
+- `simplify`, with four reviews (reuse, simplification, efficiency, altitude), led to the `specialtyFromPath` move, a plainer `useNear` and one `isTouch()`. Two suggestions were skipped:
+  - moving `quoteHref` out of `quote-brief.ts`, because the lead placed it there;
+  - using `l()` in `specialties.ts` and `markets.ts`, because they are outside this round.
+
+### A fix found by the joined-path test
+
+A link to a #section from a shorter page landed short. For example, Contact to Events `#stage` on a phone stopped at Contact's own maximum scroll. The page transition jumps through Lenis (D268), and Lenis still clamped to the old page's height. The site's `scrollTo` wrapper (`motion/smooth-scroll.tsx`) now calls `lenis.resize()` before every jump (`41a7410`). That commit also carries the README's "Pages built so far" row for Events.
+
+### Checks after the round
+
+- `tsc`, lint, Prettier, the 67 tests and `next build` pass. Every locale route is static, `/en/services/events-hospitality` and `/ar/services/events-hospitality` included.
+- Screenshots of the final build, compared pixel by pixel with the build at the merge commit:
+  - Home, About and Contact at 1440 and 390, AR and EN, are unchanged (0 px; 5 px of a loop frame on About EN 1440).
+  - Events is unchanged at 1440, 1024 and 390. At 768 only the photo stack's band changed (D276).
+  - The FAQ rename doesn't show in the shots, because closed answers aren't in them.
+- The joined path passes 34 of 34 checks, AR and EN, at 1440 and 390:
+  - the hero, close and phone-bar quote buttons open Contact with Events ticked;
+  - mega menu links from About and from Events, and phone menu links from Contact and from Events, land on `#exhibitions` and `#stage`;
+  - the footer email is the right `mailto:` and can be clicked;
+  - all five frame loop buttons pause and restart their loops;
+  - the frame video plays in view, pauses from its button and plays again.
+- Refreshed shots: `phase5/events-{en,ar}-768.png`.
