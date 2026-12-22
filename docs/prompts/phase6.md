@@ -32,17 +32,30 @@ One commit each:
    - The page data: one file per page in `src/content/specialty-pages/`, with the types and getters in its `index.ts`.
    - The frame pictures: the shared kinds stay together. Kinds that belong to one page get their own component and CSS file.
    - A page must not download another page's frame code. Check that in the build output.
-3. **Log an open question (54):** 98 raw photos extracted from the client profile are tracked in `public/images/work/raw/`, and nothing in `src` uses them. Anything in `public/` is served to visitors. Don't move or delete them; the owner decides before launch.
+3. **Split the translation files: one folder per language, one file per page (owner, 2026-12-22).** Today all the copy is in `src/messages/en.json` and `ar.json`, so two pages built at once edit the same files. No text on the site may change.
+   - **The new layout:** `src/messages/en/` and `src/messages/ar/`, with the same file names in both:
+     - one file per page: `home.json`, `about.json`, `contact.json`, and later `work.json`, `legal.json`, `not-found.json`
+     - `layout.json` for the header, menus, footer, bottom bar, WhatsApp sheet and language switch
+     - `common.json` for what several pages share (`meta`, `common`, `video`, `loops`, `leadChannels` and the like)
+     - `specialties/<slug>.json` for each specialty page, plus `specialties/shared.json` for the template's own strings
+     - If a page's file gets too long to read easily, split it by section inside a folder named after the page.
+   - **Keep the existing key names** (`aboutPage.hero`, `contactPage.brief` and so on), so the components don't change. One small typed index per language joins the files, and `src/i18n/request.ts` loads that index. A key that appears in two files must fail the test, not silently overwrite.
+   - **The specialty pages' copy moves too.** The Events text is now inside `specialty-pages.ts` as English and Arabic pairs. Move it to `specialties/events-hospitality.json` in each language. The page's data file keeps only the structure: service anchors, frame kinds, media paths and the keys. Short shared lists (specialty and service names, markets) stay in `src/content/`, because the menus, the footer and the forms all read them.
+   - **The browser still gets only the strings it needs.** Keep the picked `clientMessages` and `briefMessages`, and check that the page weight doesn't grow.
+   - **Old keys nothing uses** (such as `styleguide`, `digital`, `scenes`, `productPage`): check each one, put them in `legacy.json`, and list them in the report. Don't delete them; the owner decides.
+   - **Tests:** both languages have the same files, the same keys and the same list lengths, no value is empty, and no key is in two files. Before you delete the two old files, prove that the joined messages equal them exactly, apart from the added Events copy.
+   - Update `CLAUDE.md` (the i18n rule), `docs/HANDOFF.md` and "Adding the next specialty page", and log the decision.
+4. **Log an open question (54):** 98 raw photos extracted from the client profile are tracked in `public/images/work/raw/`, and nothing in `src` uses them. Anything in `public/` is served to visitors. Don't move or delete them; the owner decides before launch.
 
 ## Build the page, exactly as the prototype shows
 
-The template already gives you the hero, "the way", the services story, the FAQ and the close. Your work is the page's data, its hero scene and its frame pictures.
+The template already gives you the hero, "the way", the services story, the FAQ and the close. Your work is the page's two copy files, its data, its hero scene and its frame pictures.
 
 - **Hero scene:** Events plays a video, but these five heroes are scenes drawn in code over stills, with **four** captions. Give the film a kind in the data, as the frames have. The scene plays once and holds its last frame, with the same pause and replay buttons, the same screen-reader line and the same reduced-motion state as Events (D264, D272).
 - **"The way":** the number of steps differs by page (Software and PR have five, Print has three). Follow the board's layout for that count.
 - **Frame pictures:** reuse a kind where the board shows the same picture. Otherwise add a small component for it. Everything the prototype draws in code stays drawn in code: no screenshots of the prototype.
 - **Drawn screens:** keep «مثال» / "Example" on every one the board marks. Text inside a drawn screen may be smaller than 13px, because it's part of a picture. Hide the drawing from screen readers and give it one short description.
-- **Copy:** take it from the prototype, in both languages, into the page's data file. Don't rewrite it.
+- **Copy:** take it from the prototype, in both languages, into `src/messages/{en,ar}/specialties/<slug>.json`. Don't rewrite it. The page's data file holds only the structure.
 - **Loops:** each has a pause button (D244, D266, D273) and rests when out of sight. A pause button must stop everything that moves in its frame.
 - **Links:** quote links go through `quoteHref`. The WhatsApp sheet and the footer already pick up the page's specialty: check that they do.
 - **Media:**
