@@ -2,10 +2,20 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `main`, the only working branch (owner, 2026-12-22). It holds everything from `build/foundation`, which was merged into it with nothing left behind. `origin` is the private repo `github.com/beshoynady/notime-site`. The test site is `notime-site-amber.vercel.app`; a push rebuilds it, and pushing needs the owner's OK.
-- **Step:** Phase 6. The capsule header (D289) and the screen-fit rule (D290) are done: every picture is seen whole and every section is one screen high on ten screens, EN and AR (`node scripts/check-fit.mjs`). The owner-approved Marketing fixes are done too (OQ 55, 57 closed). Report: `docs/review/phase6-fit-report.md`; shots: `docs/review/phase6-fit/` and `docs/review/phase6-marketing-fixes/` (local: `docs/review/` is kept out of git since 2026-12-22).
-- **Last commit:** `56dbcae` (design review fixes of the fit work) on `main`, not pushed. `tsc`, lint, `format:check`, tests (74) and build pass; the fit check lists no picture.
-- **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list) and [docs/review/phase6-header-report.md](review/phase6-header-report.md).
-- **Next action:** the owner wants every remaining page finished (2026-12-22). `docs/prompts/phase7-finish.md` (local) lists the steps, done one after another: (1) two fixes: the Marketing EN first screen and the short text sections; (2) `software-digital`; (3) `creative-production`; (4) `pr-influencers`; (5) `production-print-gifts`; (6) the legal pages; (7) 404; (8) a simple Work index; (9) whole-site check and the bilingual README. The copy review (`docs/prompts/phase6-copy.md`) runs once over all the pages after step 8. The Home hero stays as it is until the owner approves a new one. OQ 58 and 59 are closed (D291). A push waits for the owner's OK.
+- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Step 1 is done: Marketing's scene words scale with the drawn sheet, and About's steps and principles and the template's steps fill one screen from 1024px (`--sec-top` keeps their heading under the capsule). Report: `docs/review/phase7-1.md` (local).
+- **Last commit:** see `git log`; nothing is pushed. `tsc`, lint, `format:check`, tests and build pass; the fit check lists no picture.
+- **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list), [docs/review/phase6-header-report.md](review/phase6-header-report.md) and `docs/review/phase7-<step>.md`.
+- **Phase 7 steps** (done in order, one commit or more each, ticked here):
+  - [x] 1. Two fixes: the Marketing EN first screen and the short text sections
+  - [ ] 2. Websites & Apps, `software-digital` (the owner approved the plural Arabic address in the starting message)
+  - [ ] 3. Visual Production, `creative-production`
+  - [ ] 4. PR & Influencers, `pr-influencers`
+  - [ ] 5. Print & Gifts, `production-print-gifts`
+  - [ ] 6. Privacy, Terms and Cookies
+  - [ ] 7. 404
+  - [ ] 8. A simple Work index
+  - [ ] 9. Whole-site check and the bilingual README
+- **Next action:** the first unticked step above. The copy review (`docs/prompts/phase6-copy.md`) runs once over all the pages after step 8. The Home hero stays as it is until the owner approves a new one; the mega menu and phone menu wait for the owner. OQ 58 and 59 are closed (D291). A push waits for the owner's OK.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
