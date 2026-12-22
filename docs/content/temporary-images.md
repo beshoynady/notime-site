@@ -98,6 +98,21 @@ Every interface on this page is drawn in code on the blank screen of a Flow stil
 | Frames: the monitor, two phones, the wall screen, the store tablet, the sketches, the whiteboard | `public/images/ai/sw-0{2..7}-*.webp` | Flow stills (mood) | **Yes** |
 | The small photos inside the drawn screens (the example site, the app's events, the store's products) | `public/images/stock/software-digital/{e1,e2,e3,e4,m1,v1,g1,g2,g3,g4}.webp` (prototype `img/px`, 480px) | Stock, only inside drawn screens marked "Example" (the hero scene shows the same example site, OQ 60) | **Yes** |
 
+## Visual Production page, new build (Phase 7, D295)
+
+The pictures are Flow stills (D202), mood imagery with no tag, cut into layers that move at different depths. Every frame but the video frame is marked "Example". The video frame shows only NO TIME's real films (`public/video/{showreel,up-stand,reel-salma}.webm` with their posters in `public/images/work/`), under "Our work".
+
+| Where | File | Source | Temporary? |
+|---|---|---|---|
+| Hero: the hall (back layer, and its screen's drifting copy) | `public/images/ai/pv-09-hall.webp` | Flow still | **Yes** |
+| Hero and the equipment frame: the camera crane and its operator | `public/images/ai/pv-10-crane.webp` | Flow still on green, keyed and despilled in this build | **Yes** |
+| Hero, the motion frame and the living ground: the ribbon, sphere, ring, film strip, play sign, and the clapperboard in two parts | `public/images/ai/pv-11-{ribbon,sphere,ring,film,play,clapper-arm,clapper-body}.webp` | Flow still on green, keyed, split into objects | **Yes** |
+| Photography frame: the prints | `pv-09-hall`, `pv-02-product`, `pv-03-food` | Flow stills | **Yes** |
+| Motion frame: the stage | `pv-05-screen.webp` (its screen drawn in code) | Flow still | **Yes** |
+| AI content frame: the dunes and the bottle with the near sand | `pv-07-dunes.webp`, `pv-07-bottle.webp` | Made from the Flow still `pv-07-key`: the bottle painted out of the dunes, and cut with the near sand | **Yes** |
+| Set & stage frame: the drawing, the white model, the lit stage | `pv-06-stage-drawing.webp`, `pv-06-stage-model.webp`, `pv-06-stage.webp` | The Flow still `pv-06-stage`, and two versions made from it in code (edges; grey) | **Yes** |
+| Equipment frame: the kit | `pv-08-kit.webp` | Flow still | **Yes** |
+
 ## Where the generation log lives
 
 - Prompts, the grade and the inspection notes: [image-prompts.md](image-prompts.md).
