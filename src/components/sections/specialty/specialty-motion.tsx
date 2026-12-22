@@ -34,6 +34,30 @@ function restFrame(frame: HTMLElement, off: boolean, held: WeakSet<HTMLVideoElem
 }
 
 /**
+ * Brings a held frame back into sight when keyboard focus lands on a control it hides: going back
+ * with Shift+Tab reaches frames that sit under the current one, or under the header, and the
+ * browser does not scroll to a sticky box (WCAG 2.4.11). The page scrolls to the frame's own place
+ * in the story, just under the header, which also makes its service the current one.
+ */
+function revealFocused(event: FocusEvent) {
+  const target = event.target as HTMLElement;
+  const frame = target.closest<HTMLElement>("[data-story-frame]");
+  if (!frame) return;
+  // After the browser's own focus scroll, so only a control that is still covered moves the page.
+  // Above the header's clearance counts as covered: going back up brings the header back over it.
+  requestAnimationFrame(() => {
+    const clear = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const box = target.getBoundingClientRect();
+    const seen = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    if (box.top >= clear && seen && target.contains(seen)) return;
+    frame.style.position = "relative"; // its place in the story while not held
+    const top = frame.getBoundingClientRect().top + window.scrollY;
+    frame.style.position = "";
+    window.scrollTo({ top: top - clear, behavior: "instant" });
+  });
+}
+
+/**
  * Holds the story and keeps its state in step with the scroll. `line` is the reading line, as a
  * share of the screen height from the top. On phones the frames count too: a frame reaching the
  * line makes its service current even before its text arrives. Returns a cleanup.
@@ -63,6 +87,7 @@ function trackStory(story: HTMLElement, line: number, framesCount: boolean): () 
   }
 
   story.dataset.pin = "";
+  story.addEventListener("focusin", revealFocused);
   // A video its own observer starts behind the current frame goes straight back to rest.
   const unguard = frames.map((frame) => {
     const video = frame.querySelector("video");
@@ -93,6 +118,7 @@ function trackStory(story: HTMLElement, line: number, framesCount: boolean): () 
 
   return () => {
     delete story.dataset.pin;
+    story.removeEventListener("focusin", revealFocused);
     texts.forEach((text) => text.classList.remove("is-on"));
     unguard.forEach((stop) => stop());
     frames.forEach((frame) => {

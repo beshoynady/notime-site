@@ -128,7 +128,7 @@ export function ServiceFrame({
   return (
     <div className="sp-frame" role="group" aria-labelledby={titleId} data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
       <VisualByKind visual={visual} screen={screen} PageVisual={PageVisual} />
-      {loops && <LoopToggle className="sp-v-btn" />}
+      {loops && <LoopToggle className="sp-v-btn" describedBy={titleId} />}
     </div>
   );
 }
