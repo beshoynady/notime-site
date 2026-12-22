@@ -68,22 +68,6 @@
   color: inherit;
   font-size: inherit;
 }
-/* The "Example" pill, in the picture's top end corner; the pause button takes the start corner. */
-.sw-ex {
-  position: absolute;
-  z-index: 3;
-  top: calc(12 * var(--k));
-  inset-inline-end: calc(14 * var(--k));
-  padding: calc(3 * var(--k)) calc(10 * var(--k));
-  border-radius: 999px;
-  background: var(--color-ivory);
-  color: var(--color-cocoa);
-  font-size: calc(12 * var(--k));
-  font-style: normal;
-}
-.sp-frame:has(.sw-v) > .sp-v-btn {
-  inset-inline: calc(var(--fp) + 12px) auto;
-}
 
 /* The example site's page, in the screen's units. */
 .sw-pg {
@@ -288,13 +272,13 @@
 }
 
 /* The scene's "Example" pill (owner, OQ 60): the free top start corner, level with the film's buttons. */
-.sw-ex.sw-film-ex {
+.sp-ex.sw-film-ex {
   top: 21px;
   inset-inline-start: 12px;
   inset-inline-end: auto;
 }
 @media (min-width: 1024px) {
-  .sw-ex.sw-film-ex {
+  .sp-ex.sw-film-ex {
     top: 29px;
     inset-inline-start: 18px;
   }

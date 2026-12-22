@@ -10,6 +10,7 @@ import "./specialty.css";
 import type { Metadata } from "next";
 import { getMessages } from "next-intl/server";
 import { getSpecialty, type SpecialtySlug } from "@/content/specialties";
+import { LivingGround } from "@/components/ui/living-ground";
 import { getSpecialtyCopy, getSpecialtyPage } from "@/content/specialty-pages";
 import type { Locale } from "@/lib/locale";
 import { SpecialtyClose } from "./close";
@@ -41,7 +42,8 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
   if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
   const lang = locale as Locale;
   const copy = await copyFor(slug, lang);
-  const { Scene, Ground } = kinds;
+  const { Scene } = kinds;
+  const ground = page.ground && <LivingGround objects={page.ground} />;
 
   return (
     <SpecialtyMotion>
@@ -49,11 +51,11 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
         specialty={specialty}
         film={page.film}
         scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />}
-        ground={Ground && <Ground />}
+        ground={ground}
         copy={copy.hero}
         locale={lang}
       />
-      <SpecialtyWay way={copy.way} ground={Ground && <Ground />} />
+      <SpecialtyWay way={copy.way} ground={ground} />
       <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
       <SpecialtyFaq faq={copy.faq} />
       <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />

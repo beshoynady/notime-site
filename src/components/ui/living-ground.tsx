@@ -9,23 +9,12 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ContourLayer } from "@/components/ui/contour-layer";
 import { DepthField } from "@/components/ui/depth-field";
+import type { GroundObject } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
-
-/** One faint object: its picture, its place (from the start edge and the top), its width and its depth. */
-export interface GroundObject {
-  src: string;
-  start: string;
-  top: string;
-  width: string;
-  /** Its pointer movement in px; the scroll drift follows from it. Further objects move less. */
-  depth: number;
-  /** Hidden on phones, where the text fills the screen. */
-  wideOnly?: boolean;
-}
 
 export function LivingGround({ objects, className }: { objects: GroundObject[]; className?: string }) {
   return (
-    <DepthField className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden="true">
+    <DepthField drift className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} aria-hidden="true">
       <ContourLayer className="depth-layer -inset-y-12 opacity-35 [--zs:-36]" />
       {objects.map((o) => (
         <span

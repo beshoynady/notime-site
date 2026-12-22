@@ -185,12 +185,28 @@ export const SCENE_KEYS = {
 /** A drawn scene's words, by the keys `SCENE_KEYS` lists for its kind. */
 export type SceneWords<K extends keyof typeof SCENE_KEYS> = Record<(typeof SCENE_KEYS)[K][number], string>;
 
+/**
+ * One faint object of a page's living ground (D295): its picture, its place (from the start edge and
+ * the top), its width and its depth (its pointer movement in px; further objects move less).
+ */
+export interface GroundObject {
+  src: string;
+  start: string;
+  top: string;
+  width: string;
+  depth: number;
+  /** Hidden on phones, where the text fills the screen. */
+  wideOnly?: boolean;
+}
+
 export interface SpecialtyPage {
   slug: SpecialtySlug;
   /** Number the services 01, 02… in Arabic, as only the Events board does; the others keep I, II… */
   arabicDigits?: true;
   film: FilmData;
   stories: ServiceStory[];
+  /** A living ground behind the hero and "the way" (D295), in place of the still contour lines. */
+  ground?: GroundObject[];
 }
 
 /** One service's copy, keyed by its anchor. */

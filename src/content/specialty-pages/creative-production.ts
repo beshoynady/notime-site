@@ -21,4 +21,9 @@ export const creativeProduction: SpecialtyPage = {
     { anchor: "set-design", visual: { kind: "build-up", drawing: ai("pv-06-stage-drawing"), model: ai("pv-06-stage-model"), src: ai("pv-06-stage") } },
     { anchor: "rental", visual: { kind: "kit", src: ai("pv-08-kit"), crane: ai("pv-10-crane") } },
   ],
+  // Far behind the hero and "the way", blurred and faint.
+  ground: [
+    { src: ai("pv-11-play"), start: "44%", top: "12%", width: "9%", depth: 4, wideOnly: true },
+    { src: ai("pv-11-sphere"), start: "4%", top: "64%", width: "7%", depth: 6 },
+  ],
 };

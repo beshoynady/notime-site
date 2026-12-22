@@ -194,9 +194,8 @@
   animation: sp-cap-in 1s ease 6.8s both;
 }
 /* The film is a loop section, so the visitor's pause stops everything in it (globals.css). A drawn
-   scene on its last frame holds the same way, as its pause button has gone, unless it floats on
-   (`data-floats`), which keeps its pause button. */
-.sp-film[data-ended]:not(:has([data-floats])) * {
+   scene on its last frame holds the same way, as its pause button has gone. */
+.sp-film[data-ended] * {
   animation-play-state: paused !important;
 }
 @keyframes sp-cap {
@@ -462,6 +461,23 @@
 .sp-frame > .sp-v-btn {
   top: calc(var(--fp) + 12px);
   inset-inline-end: calc(var(--fp) + 12px);
+}
+/* The "Example" pill (ui/example-tag.tsx) on a drawn picture, in its top end corner; the frame's
+   pause button then takes the start corner. */
+.sp-ex {
+  position: absolute;
+  z-index: 3;
+  top: calc(12 * var(--k));
+  inset-inline-end: calc(14 * var(--k));
+  padding: calc(3 * var(--k)) calc(10 * var(--k));
+  border-radius: 999px;
+  background: var(--color-ivory);
+  color: var(--color-cocoa);
+  font-size: calc(12 * var(--k));
+  font-style: normal;
+}
+.sp-frame:has(> .sp-v > .sp-ex) > .sp-v-btn {
+  inset-inline: calc(var(--fp) + 12px) auto;
 }
 
 /* a looping video with a photo pinned to its corner */

@@ -7,28 +7,19 @@
 import "./software-digital.css";
 import { getLocale, getMessages } from "next-intl/server";
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ExampleTag } from "@/components/ui/example-tag";
 import { NoGlyph } from "@/components/ui/no-mark";
-import { getSpecialtyCopy, type FilmData, type FrameVisual, type SceneWords, type ScreenWords, type SCREEN_KEYS } from "@/content/specialty-pages";
+import { getSpecialtyCopy, type FilmData, type SceneWords, type ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locale";
-import { FRAME_SIZES, type PageKinds } from "../frame-parts";
-
-/** A kind's data from `FrameVisual`. */
-type Visual<K extends FrameVisual["kind"]> = Extract<FrameVisual, { kind: K }>;
-
-/** A drawn frame's props: its data and its words (`SCREEN_KEYS` lists them for its kind). */
-type Drawn<K extends keyof typeof SCREEN_KEYS> = { visual: Visual<K>; words: ScreenWords<K> };
+import { type Drawn, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
 
 /** The example site's words, as the hero scene and the websites frame draw them. */
 type SiteWords = SceneWords<"code-screen">;
 
 /** The example app's words, shared by the apps and UX frames. */
 type AppWords = ScreenWords<"app">;
-
-/** An index for a staggered animation, as the `--n` its CSS reads. */
-const nth = (n: number) => ({ "--n": n }) as CSSProperties;
 
 /** The page's copy in one language, for the drawings that show words from another story or language. */
 async function copyIn(locale: string) {
@@ -121,7 +112,7 @@ function CodeScreen({ film, words }: { film: Extract<FilmData, { kind: "code-scr
           </b>
         </div>
       </Cam>
-      <ExampleTag className="sw-ex sw-film-ex" />
+      <ExampleTag className="sp-ex sw-film-ex" />
     </>
   );
 }
@@ -145,7 +136,7 @@ async function Site({ visual, words }: Drawn<"site">) {
           </span>
         </div>
       </Cam>
-      <ExampleTag className="sw-ex" />
+      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -209,7 +200,7 @@ function App({ visual, words }: Drawn<"app">) {
           </div>
         </div>
       </Cam>
-      <ExampleTag className="sw-ex" />
+      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -278,7 +269,7 @@ function Dashboard({ visual, words }: Drawn<"dashboard">) {
           </span>
         ))}
       </div>
-      <ExampleTag className="sw-ex" />
+      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -319,7 +310,7 @@ function Shop({ visual, words }: Drawn<"shop">) {
           </div>
         </div>
       </Cam>
-      <ExampleTag className="sw-ex" />
+      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -339,7 +330,7 @@ async function Ux({ visual, words }: Drawn<"ux">) {
           <AppFeed words={app} feed={visual.feed} />
         </div>
       </Cam>
-      <ExampleTag className="sw-ex" />
+      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -369,7 +360,7 @@ function Workshop({ visual, words }: Drawn<"workshop">) {
           </svg>
         </div>
       </Cam>
-      <ExampleTag className="sw-ex" />
+      <ExampleTag className="sp-ex" />
     </div>
   );
 }

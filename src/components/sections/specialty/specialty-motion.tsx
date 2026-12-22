@@ -7,13 +7,14 @@
  * - at every width, the services story (D209): it marks the story `data-pin`, which holds the
  *   frames (CSS sticky), then tracks the current service as the texts cross the reading line:
  *   that text is `is-on` (the others dim), the frames before it are `is-past` (they step back),
- *   and the rail fills to the line. Frames that are out of sight pause their loops.
+ *   and the rail fills to the line. Frames that are out of sight pause their loops;
+ * - the hero film's endless loops (a scene that floats on) rest while it is off screen.
  * The story grows the page with its own content, so the footer is never clipped.
  */
 import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
 import { syncSvgLoops } from "@/components/motion/loops";
-import { startBoardMotion } from "@/components/motion/section-motion";
+import { pauseLoopsOffscreen, startBoardMotion } from "@/components/motion/section-motion";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { hashTarget } from "@/lib/hash-target";
 
@@ -152,7 +153,14 @@ export function SpecialtyMotion({ children }: { children: ReactNode }) {
       // (Native, as the browser's own landing: Lenis is not ready this early on a fresh load.)
       hashTarget()?.scrollIntoView();
 
-      return () => mm.revert();
+      // Only the hero's loops: the story rests its own frames as they are held.
+      const hero = el.querySelector<HTMLElement>(".sp-hero");
+      const wakeHero = hero ? pauseLoopsOffscreen(hero) : undefined;
+
+      return () => {
+        wakeHero?.();
+        mm.revert();
+      };
     },
     { scope: root },
   );

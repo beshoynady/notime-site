@@ -1,7 +1,7 @@
 /** The pieces every frame picture shares, the general kinds and each page's own kinds alike. */
 import Image from "next/image";
 import type { ComponentType, CSSProperties } from "react";
-import type { CaptionedPhoto, FilmData, FrameVisual } from "@/content/specialty-pages";
+import type { CaptionedPhoto, FilmData, FrameVisual, SCREEN_KEYS, ScreenWords } from "@/content/specialty-pages";
 
 /**
  * What a page's own module draws, handed to the template by the page's route: the frame pictures
@@ -13,9 +13,16 @@ export interface PageKinds {
   Visual?: ComponentType<{ visual: FrameVisual; screen: Record<string, string> }>;
   /** Draws the hero's scene for a drawn film, with its words. */
   Scene?: ComponentType<{ film: FilmData; words: Record<string, string> }>;
-  /** A living ground behind the hero and "the way" (D295), in place of the still contour lines. */
-  Ground?: ComponentType;
 }
+
+/** A kind's data from `FrameVisual`. */
+export type Visual<K extends FrameVisual["kind"]> = Extract<FrameVisual, { kind: K }>;
+
+/** A drawn frame's props: its data and its words (`SCREEN_KEYS` lists them for its kind). */
+export type Drawn<K extends keyof typeof SCREEN_KEYS> = { visual: Visual<K>; words: ScreenWords<K> };
+
+/** An index for a staggered animation, as the `--n` its CSS reads. */
+export const nth = (n: number) => ({ "--n": n }) as CSSProperties;
 
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
 export const FRAME_SIZES = "(min-width: 1024px) 520px, (min-width: 768px) 616px, 92vw";

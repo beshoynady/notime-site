@@ -172,6 +172,7 @@
   --sy: 0;
 }
 .depth-layer {
+  will-change: translate;
   translate: calc(var(--dx) * var(--z, 0) * 1px) calc(var(--dy) * var(--z, 0) * 1px + var(--sy) * var(--zs, 0) * 1px);
 }
 

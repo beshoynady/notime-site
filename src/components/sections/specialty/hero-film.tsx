@@ -29,11 +29,8 @@ interface HeroFilmProps {
   replayLabel: string;
 }
 
-/**
- * "still" before the first play and on the last frame, "running" while the scene plays, "floating"
- * after the end of a scene that keeps floating, "paused" by the visitor.
- */
-type FilmState = "still" | "running" | "floating" | "paused";
+/** "still" before the first play and on the last frame, "running" while the scene plays (or floats on), "paused" by the visitor. */
+type FilmState = "still" | "running" | "paused";
 
 export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) {
   const clipData = film.kind === "video" ? film : undefined;
@@ -45,8 +42,6 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
   const [state, setState] = useState<FilmState>("still");
   // Each request to play the scene from the top (the first view, every replay) bumps this.
   const [takes, setTakes] = useState(0);
-  // What a paused film goes back to: the scene, or its floating after the end.
-  const resumeTo = useRef<FilmState>("running");
   // The clip loads once it is near (never by itself under reduced motion), or as soon as the scene
   // is asked for. `near` is false until after hydration, so the media query is read on the client only.
   const near = useNear(clip);
@@ -84,23 +79,18 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
     return () => view.disconnect();
   }, []);
 
-  const running = state === "running" || state === "floating";
+  const running = state === "running";
 
   /** Pauses the running scene, or lets a paused one carry on (CSS pauses everything drawn). */
   const togglePause = () => {
-    if (running) {
-      clip.current?.pause();
-      resumeTo.current = state;
-      setState("paused");
-    } else {
-      clip.current?.play().catch(() => {});
-      setState(resumeTo.current);
-    }
+    if (running) clip.current?.pause();
+    else clip.current?.play().catch(() => {});
+    setState(running ? "paused" : "running");
   };
 
-  /** The film has reached its last frame. Unless the scene floats on, the pause button goes, so its focus moves to replay. */
+  /** The film has reached its last frame. A scene that floats on keeps running; otherwise the pause button goes, so its focus moves to replay. */
   const ended = () => {
-    if (box.current?.querySelector("[data-floats]")) return setState("floating");
+    if (box.current?.querySelector("[data-floats]")) return;
     if (replay.current?.parentElement?.contains(document.activeElement)) replay.current.focus();
     setState("still");
   };
@@ -118,10 +108,11 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
         className="sp-film"
         data-kind={film.kind}
         data-loop
+        data-fit-box
         data-paused={state === "paused" || undefined}
         // A drawn scene on its last frame after a play: whatever still moves holds (its camera). A clip's
         // captions finish on their own timing.
-        data-ended={(!clipData && takes > 0 && (state === "still" || state === "floating")) || undefined}
+        data-ended={(!clipData && takes > 0 && state === "still") || undefined}
         onAnimationEnd={clipData ? undefined : sceneMoved}
         aria-hidden="true"
       >

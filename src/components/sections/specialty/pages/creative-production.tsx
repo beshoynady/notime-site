@@ -11,23 +11,13 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { DepthField } from "@/components/ui/depth-field";
 import { ExampleTag } from "@/components/ui/example-tag";
-import { LivingGround, type GroundObject } from "@/components/ui/living-ground";
-import type { FilmData, FrameVisual, SCREEN_KEYS, ScreenWords } from "@/content/specialty-pages";
+import type { FilmData, ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
-import { FRAME_SIZES, type PageKinds } from "../frame-parts";
+import { type Drawn, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
 import { ReelTrio } from "./creative-production-reels";
 
-/** A kind's data from `FrameVisual`. */
-type Visual<K extends FrameVisual["kind"]> = Extract<FrameVisual, { kind: K }>;
-
-/** A drawn frame's props: its data and its words (`SCREEN_KEYS` lists them for its kind). */
-type Drawn<K extends keyof typeof SCREEN_KEYS> = { visual: Visual<K>; words: ScreenWords<K> };
-
-/** An index for a staggered animation, as the `--n` its CSS reads. */
-const nth = (n: number) => ({ "--n": n }) as CSSProperties;
-
-/** The film's sizes: the 760px film on desktop, the phone column below. */
-const FILM_SIZES = "(min-width: 1024px) 1080px, 100vw";
+/** The film's sizes: the 760px film on desktop (pushed in to about 810px), the phone column below. */
+const FILM_SIZES = "(min-width: 1024px) 830px, 100vw";
 
 /**
  * A layer at depth: it covers the picture and moves by up to `z` px with the pointer (or the scroll
@@ -59,8 +49,8 @@ function Cutout({ src, className, sizes = "160px" }: { src: string; className?: 
 function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) {
   return (
     <DepthField className="pv-show">
-      <Layer z={3} className="pv-hall-l">
-        <div className="pv-hall">
+      <Layer z={3}>
+        <div className="pv-push pv-hall">
           <Fill src={film.hall} sizes={FILM_SIZES} />
           <div className="pv-screen">
             <div className="pv-screen-in">
@@ -75,7 +65,7 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
       </Layer>
       <i className="pv-dark" />
       {film.objects.map((o, i) => (
-        <Layer key={o.name} z={6 + i * 2} className={`pv-o pv-o-${o.name}`}>
+        <Layer key={o.name} z={6 + i * 2} className={`pv-o-${o.name}`}>
           <div className="pv-burst" style={nth(i)}>
             <div className="pv-float">
               <Cutout src={o.src} />
@@ -83,7 +73,7 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
           </div>
         </Layer>
       ))}
-      <Layer z={14} className="pv-crane">
+      <Layer z={14}>
         <div className="pv-crane-rise">
           <div className="pv-crane-tilt" data-floats>
             <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" className="pv-cut" />
@@ -103,8 +93,8 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
 /** I. An event through a camera's viewfinder, which moves and takes shots; each lands as a print in front. */
 function Viewfinder({ visual, words }: Drawn<"viewfinder">) {
   return (
-    <DepthField className="sp-v pv-v pv-vf" role="img" aria-label={words.alt}>
-      <Layer z={3} className="pv-vf-back">
+    <DepthField className="sp-v pv-v" role="img" aria-label={words.alt}>
+      <Layer z={3}>
         <div className="pv-pan">
           <Fill src={visual.src} />
         </div>
@@ -126,7 +116,7 @@ function Viewfinder({ visual, words }: Drawn<"viewfinder">) {
           </figure>
         ))}
       </Layer>
-      <ExampleTag className="pv-ex" />
+      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -136,7 +126,7 @@ function Showreel({ visual, words }: Drawn<"showreel">) {
   return (
     <DepthField className="sp-v pv-v pv-sr" role="img" aria-label={words.alt}>
       <ReelTrio main={visual.main} reels={visual.reels} />
-      <em className="pv-ex pv-ours">{words.ours}</em>
+      <em className="sp-ex pv-ours">{words.ours}</em>
     </DepthField>
   );
 }
@@ -145,7 +135,7 @@ function Showreel({ visual, words }: Drawn<"showreel">) {
 function StageScreen({ visual, words }: Drawn<"stage-screen">) {
   return (
     <DepthField className="sp-v pv-v pv-ss" role="img" aria-label={words.alt}>
-      <Layer z={3} className="pv-ss-back">
+      <Layer z={3}>
         <div className="pv-push">
           <Fill src={visual.src} />
           <div className="pv-led">
@@ -164,13 +154,13 @@ function StageScreen({ visual, words }: Drawn<"stage-screen">) {
         </div>
       </Layer>
       {visual.objects.map((src, i) => (
-        <Layer key={src} z={8 + i * 3} className={`pv-so pv-so-${i}`}>
+        <Layer key={src} z={8 + i * 3} className={`pv-so-${i}`}>
           <div className="pv-emerge" style={nth(i)}>
             <Cutout src={src} sizes="120px" />
           </div>
         </Layer>
       ))}
-      <ExampleTag className="pv-ex" />
+      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -194,7 +184,7 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
       </Layer>
       <div className="pv-crops">
         {sizes.map((size, i) => (
-          <i key={size} className={`pv-crop pv-crop-${i}`}>
+          <i key={size} className={`pv-crop pv-crop-${i}`} style={nth(i)}>
             <span className="lat">{size}</span>
           </i>
         ))}
@@ -216,7 +206,7 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
           </span>
         </div>
       </Layer>
-      <ExampleTag className="pv-ex" />
+      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -225,7 +215,7 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
 function BuildUp({ visual, words }: Drawn<"build-up">) {
   const steps = [words.drawing, words.model, words.build];
   return (
-    <DepthField className="sp-v pv-v pv-bu" role="img" aria-label={words.alt}>
+    <DepthField className="sp-v pv-v" role="img" aria-label={words.alt}>
       {[visual.drawing, visual.model, visual.src].map((src, i) => (
         <Layer key={src} z={3 + i * 4} className="pv-bu-l">
           <Fill src={src} />
@@ -238,7 +228,7 @@ function BuildUp({ visual, words }: Drawn<"build-up">) {
           </span>
         ))}
       </div>
-      <ExampleTag className="pv-ex" />
+      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -263,18 +253,12 @@ function Kit({ visual, words }: Drawn<"kit">) {
         <Image src={visual.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 320px, 220px" className="pv-cut pv-kit-crane" />
         {pin(words.cameras, 0)}
       </Layer>
-      <ExampleTag className="pv-ex" />
+      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
 
-/** The objects that float far behind the hero and "the way", blurred and faint. */
-const GROUND: GroundObject[] = [
-  { src: "/images/ai/pv-11-play.webp", start: "44%", top: "12%", width: "9%", depth: 4, wideOnly: true },
-  { src: "/images/ai/pv-11-sphere.webp", start: "4%", top: "64%", width: "7%", depth: 6 },
-];
-
-/** Visual Production's own kinds, for its route: the scene, the six layered frames and the living ground. */
+/** Visual Production's own kinds, for its route: the scene and the six layered frames. */
 // The copy is checked against SCREEN_KEYS by the tests, so its words can be typed by them.
 export const kinds: PageKinds = {
   Visual({ visual, screen }) {
@@ -296,5 +280,4 @@ export const kinds: PageKinds = {
     }
   },
   Scene: ({ film }) => (film.kind === "live-show" ? <LiveShow film={film} /> : null),
-  Ground: () => <LivingGround objects={GROUND} />,
 };

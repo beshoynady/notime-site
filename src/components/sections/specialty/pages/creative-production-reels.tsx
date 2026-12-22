@@ -5,9 +5,10 @@
  * in the middle and two vertical reels standing closer at its sides. They load only once the frame
  * comes near, and play one at a time, each for a few seconds, while the others rest on their frame.
  * The frame's pause button stops them (its `data-loop` box gets `data-paused`), and so does the
- * story while the frame is out of sight (`.is-off`). Under reduced motion the posters show.
+ * story while the frame is out of sight (`.is-off`). Under reduced motion only the posters load.
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { loopsRunning } from "@/components/motion/loops";
 import type { Clip } from "@/content/specialty-pages";
 import { useNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
@@ -18,7 +19,9 @@ const TURN_MS = 7000;
 export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
   const box = useRef<HTMLDivElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  // Under reduced motion nothing plays, so only the posters load (`near` is false until hydrated).
   const near = useNear(box);
+  const playable = near && !prefersReducedMotion();
   const [turn, setTurn] = useState(0);
   const [running, setRunning] = useState(false);
   const clips = [main, ...reels];
@@ -26,13 +29,13 @@ export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
   // Runs while the frame is in sight and not paused by the visitor.
   useEffect(() => {
     const frame = box.current?.closest<HTMLElement>("[data-loop]");
-    if (!frame || !near || prefersReducedMotion()) return;
-    const sync = () => setRunning(!frame.classList.contains("is-off") && !frame.hasAttribute("data-paused"));
+    if (!frame || !playable) return;
+    const sync = () => setRunning(loopsRunning(frame));
     sync();
     const watch = new MutationObserver(sync);
     watch.observe(frame, { attributes: true, attributeFilter: ["class", "data-paused"] });
     return () => watch.disconnect();
-  }, [near]);
+  }, [playable]);
 
   // The film whose turn it is plays; the others rest. The turns move on while running.
   useEffect(() => {
@@ -42,9 +45,9 @@ export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
       else video.pause();
     });
     if (!running) return;
-    const next = window.setTimeout(() => setTurn((t) => (t + 1) % 3), TURN_MS);
+    const next = window.setTimeout(() => setTurn((t) => (t + 1) % clips.length), TURN_MS);
     return () => window.clearTimeout(next);
-  }, [running, turn]);
+  }, [running, turn, clips.length]);
 
   return (
     <div ref={box} className="pv-trio">
@@ -56,12 +59,12 @@ export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
               ref={(el) => {
                 videos.current[i] = el;
               }}
-              src={near ? clip.video : undefined}
+              src={playable ? clip.video : undefined}
               poster={near ? clip.poster : undefined}
               muted
               loop
               playsInline
-              preload={near ? "metadata" : "none"}
+              preload="metadata"
             />
           </div>
         </div>

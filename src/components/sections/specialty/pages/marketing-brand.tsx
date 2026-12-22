@@ -10,20 +10,11 @@ import type { CSSProperties } from "react";
 import { ExampleTag } from "@/components/ui/example-tag";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { NoGlyph } from "@/components/ui/no-mark";
-import type { FilmData, FrameVisual, SceneWords, ScreenWords, SCREEN_KEYS } from "@/content/specialty-pages";
-import { FRAME_SIZES, type PageKinds } from "../frame-parts";
-
-/** A kind's data from `FrameVisual`. */
-type Visual<K extends FrameVisual["kind"]> = Extract<FrameVisual, { kind: K }>;
-
-/** A drawn frame's props: its data and its words (`SCREEN_KEYS` lists them for its kind). */
-type Drawn<K extends keyof typeof SCREEN_KEYS> = { visual: Visual<K>; words: ScreenWords<K> };
+import type { FilmData, SceneWords, ScreenWords } from "@/content/specialty-pages";
+import { type Drawn, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
 
 /** The scene's grid: five columns and seven rows on a 300×400 sheet, drawn one line after another. */
 const GRID = [...[50, 100, 150, 200, 250].map((x) => `M${x},0 V400`), ...[50, 100, 150, 200, 250, 300, 350].map((y) => `M0,${y} H300`)];
-
-/** An index for a staggered animation, as the `--n` its CSS reads. */
-const nth = (n: number) => ({ "--n": n }) as CSSProperties;
 
 /**
  * The hero's scene: a blank sheet on a desk, where the grid draws itself, the words and two real
