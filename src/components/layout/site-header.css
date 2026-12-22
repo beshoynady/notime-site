@@ -30,6 +30,8 @@
   --dy: calc(var(--cap-top) + (var(--cap-h) - var(--bar-h)) / 2);
 
   container-type: inline-size;
+  /* The capsule grows in from 110%: on a phone that is wider than the screen, and must not scroll it. */
+  overflow-x: clip;
   position: sticky;
   /* HEADER_FLOAT_AT in src/lib/header-hide.ts. */
   top: -60px;
