@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import ar from "@/messages/ar";
@@ -32,6 +32,11 @@ describe("specialty pages", () => {
     expect(getSpecialtyPage("marketing-brand")?.slug).toBe("marketing-brand");
     expect(getSpecialtyPage("software-digital")).toBeUndefined();
     expect(getSpecialtyPage("nope")).toBeUndefined();
+  });
+
+  it("has a route for every built page, and none for another slug (so it is a 404)", () => {
+    const routes = readdirSync(path.join(process.cwd(), "src/app/[locale]/services"));
+    expect(routes.sort()).toEqual(pages.map((p) => p.slug).sort());
   });
 
   it("tells the story of every service, in the menu's order and anchors", () => {

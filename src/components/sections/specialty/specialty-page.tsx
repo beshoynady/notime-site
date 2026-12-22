@@ -1,0 +1,55 @@
+/**
+ * A specialty page (the template D209 describes, built on Events first): the hero and its film,
+ * "the way", the services as one pinned story, the questions and the close. Every section reads
+ * the specialty's data (`specialties.ts` and `specialty-pages/`) and its copy (the messages'
+ * `specialtyPages.<slug>`). Each built page has its own small route, which hands in the kinds only
+ * it draws (`PageKinds`), so a page never downloads another page's frames; any other slug has no
+ * route and is a 404. The pages are static.
+ */
+import "./specialty.css";
+import type { Metadata } from "next";
+import { getMessages } from "next-intl/server";
+import { getSpecialty, type SpecialtySlug } from "@/content/specialties";
+import { getSpecialtyCopy, getSpecialtyPage } from "@/content/specialty-pages";
+import type { Locale } from "@/lib/locale";
+import { SpecialtyClose } from "./close";
+import { SpecialtyFaq } from "./faq";
+import type { PageKinds } from "./frame-parts";
+import { SpecialtyHero } from "./hero";
+import { ServicesStory } from "./services-story";
+import { SpecialtyMotion } from "./specialty-motion";
+import { SpecialtyWay } from "./way";
+
+/**
+ * A page's copy in one language, read whole and as written rather than through `t()`: it is
+ * plain text with no ICU arguments.
+ */
+async function copyFor(slug: SpecialtySlug, locale: string) {
+  return getSpecialtyCopy(await getMessages({ locale }), slug);
+}
+
+/** The page's own title and description, per locale. */
+export async function specialtyMetadata(slug: SpecialtySlug, locale: string): Promise<Metadata> {
+  const { meta } = await copyFor(slug, locale);
+  return { title: { absolute: meta.title }, description: meta.description };
+}
+
+/** The page itself, from its data and copy, with the kinds its own module draws. */
+export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: SpecialtySlug; locale: string; kinds?: PageKinds }) {
+  const specialty = getSpecialty(slug);
+  const page = getSpecialtyPage(slug);
+  if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
+  const lang = locale as Locale;
+  const copy = await copyFor(slug, lang);
+  const { Scene } = kinds;
+
+  return (
+    <SpecialtyMotion>
+      <SpecialtyHero specialty={specialty} film={page.film} scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />} copy={copy.hero} locale={lang} />
+      <SpecialtyWay way={copy.way} />
+      <ServicesStory specialty={specialty} stories={page.stories} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
+      <SpecialtyFaq faq={copy.faq} />
+      <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />
+    </SpecialtyMotion>
+  );
+}

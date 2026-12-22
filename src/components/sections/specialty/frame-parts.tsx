@@ -1,7 +1,19 @@
 /** The pieces every frame picture shares, the general kinds and each page's own kinds alike. */
 import Image from "next/image";
-import type { CSSProperties } from "react";
-import type { CaptionedPhoto } from "@/content/specialty-pages";
+import type { ComponentType, CSSProperties } from "react";
+import type { CaptionedPhoto, FilmData, FrameVisual } from "@/content/specialty-pages";
+
+/**
+ * What a page's own module draws, handed to the template by the page's route: the frame pictures
+ * of the kinds only it shows, and its hero scene. Only that route imports the module, so no other
+ * page downloads its code or its CSS (Next collects a route's CSS from what it imports).
+ */
+export interface PageKinds {
+  /** Draws a frame of one of the page's own kinds, with the words of a drawn screen. */
+  Visual?: ComponentType<{ visual: FrameVisual; screen: Record<string, string> }>;
+  /** Draws the hero's scene for a drawn film, with its words. */
+  Scene?: ComponentType<{ film: FilmData; words: Record<string, string> }>;
+}
 
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
 export const FRAME_SIZES = "(min-width: 1024px) 520px, (min-width: 768px) 616px, 92vw";

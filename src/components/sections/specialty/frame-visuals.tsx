@@ -2,29 +2,17 @@
  * The pictures inside the services' frames, one small component per kind of `FrameVisual` (see
  * `src/content/specialty-pages/`), so a page picks a kind in its data and never brings its own
  * markup. The kinds several pages can use are here; a kind only one page shows is in that page's
- * module in `pages/`, loaded with `next/dynamic` so its code and CSS reach only that page. Every
+ * module in `pages/`, which its route hands in as `Visual` (see `PageKinds`). Every
  * endless loop (stack, push-in, crossfade, reel, and the page kinds) pauses off screen and has a
  * pause button (D244); the looping video has its own (D228). Captions double as the photos' alt text,
  * so the visible caption is hidden from screen readers to be read once.
  */
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { LoopToggle } from "@/components/ui/loop-toggle";
 import type { CaptionedPhoto, FrameVisual } from "@/content/specialty-pages";
-import { Captioned, FRAME_SIZES } from "./frame-parts";
-
-/** Events & Hospitality's own kinds. */
-const Beams = dynamic(() => import("./pages/events-hospitality").then((page) => page.Beams));
-
-/** Marketing & Social Media's own kinds. */
-const marketing = () => import("./pages/marketing-brand");
-const BrandBoard = dynamic(() => marketing().then((page) => page.BrandBoard));
-const SocialFan = dynamic(() => marketing().then((page) => page.SocialFan));
-const Search = dynamic(() => marketing().then((page) => page.Search));
-const Calendar = dynamic(() => marketing().then((page) => page.Calendar));
-const Ad = dynamic(() => marketing().then((page) => page.Ad));
+import { Captioned, FRAME_SIZES, type PageKinds } from "./frame-parts";
 
 /** A looping video, with a real photo pinned to its lower corner. */
 function VideoInset({ visual }: { visual: Extract<FrameVisual, { kind: "video-inset" }> }) {
@@ -97,8 +85,8 @@ function Reel({ photos }: { photos: string[] }) {
   );
 }
 
-/** The frame's picture for its kind; a drawn one takes its words from `screen`. */
-function VisualByKind({ visual, screen = {} }: { visual: FrameVisual; screen?: Record<string, string> }) {
+/** The frame's picture for its kind: a shared kind here, the page's own kinds by its `Visual`. */
+function VisualByKind({ visual, screen = {}, PageVisual }: { visual: FrameVisual; screen?: Record<string, string>; PageVisual: PageKinds["Visual"] }) {
   switch (visual.kind) {
     case "video-inset":
       return <VideoInset visual={visual} />;
@@ -110,18 +98,8 @@ function VisualByKind({ visual, screen = {} }: { visual: FrameVisual; screen?: R
       return <Crossfade main={visual.main} side={visual.side} />;
     case "reel":
       return <Reel photos={visual.photos} />;
-    case "beams":
-      return <Beams photo={visual.photo} />;
-    case "brand-board":
-      return <BrandBoard visual={visual} words={screen} />;
-    case "social-fan":
-      return <SocialFan visual={visual} words={screen} />;
-    case "search":
-      return <Search visual={visual} words={screen} />;
-    case "calendar":
-      return <Calendar visual={visual} words={screen} />;
-    case "ad":
-      return <Ad visual={visual} words={screen} />;
+    default:
+      return PageVisual ? <PageVisual visual={visual} screen={screen} /> : null;
   }
 }
 
@@ -131,13 +109,25 @@ function VisualByKind({ visual, screen = {} }: { visual: FrameVisual; screen?: R
  * story pauses the frames that are out of sight. `index` is the service's place: the frame sits
  * just before its text in the phone order (texts take the odd places, frames the even ones).
  * `titleId` names the frame after its service, so its pause button says which frame it stops.
- * `screen` holds the words of a drawn picture.
+ * `screen` holds the words of a drawn picture, and `PageVisual` draws the page's own kinds.
  */
-export function ServiceFrame({ visual, screen, index, titleId }: { visual: FrameVisual; screen?: Record<string, string>; index: number; titleId: string }) {
+export function ServiceFrame({
+  visual,
+  screen,
+  index,
+  titleId,
+  PageVisual,
+}: {
+  visual: FrameVisual;
+  screen?: Record<string, string>;
+  index: number;
+  titleId: string;
+  PageVisual: PageKinds["Visual"];
+}) {
   const loops = visual.kind !== "video-inset";
   return (
     <div className="sp-frame" role="group" aria-labelledby={titleId} data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
-      <VisualByKind visual={visual} screen={screen} />
+      <VisualByKind visual={visual} screen={screen} PageVisual={PageVisual} />
       {loops && <LoopToggle className="sp-v-btn" />}
     </div>
   );

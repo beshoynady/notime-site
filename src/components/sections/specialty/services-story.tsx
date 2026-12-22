@@ -14,6 +14,7 @@ import type { Locale } from "@/lib/locale";
 import { serviceNumeral } from "@/lib/numerals";
 import { revealStep } from "@/lib/reveal";
 import { ServiceFrame } from "./frame-visuals";
+import type { PageKinds } from "./frame-parts";
 
 /** The id of the services section (the hero's "See the six services" button jumps to it). */
 export const SERVICES_ID = "services";
@@ -24,9 +25,11 @@ interface ServicesStoryProps {
   /** The section's copy, in the page's language: the title, the lead and each story's text by anchor. */
   copy: SpecialtyCopy["services"];
   locale: Locale;
+  /** Draws the frames of the page's own kinds. */
+  PageVisual: PageKinds["Visual"];
 }
 
-export function ServicesStory({ specialty, stories, copy, locale }: ServicesStoryProps) {
+export function ServicesStory({ specialty, stories, copy, locale, PageVisual }: ServicesStoryProps) {
   return (
     <section id={SERVICES_ID} className="sp-sec sp-sv" aria-labelledby="sp-sv-title">
       <div className="sp-box">
@@ -66,7 +69,7 @@ export function ServicesStory({ specialty, stories, copy, locale }: ServicesStor
                   </ul>
                   {text.note && <p className="sp-note">{text.note}</p>}
                 </article>
-                <ServiceFrame visual={captionVisual(story.visual, text.captions)} screen={text.screen} index={i} titleId={`${story.anchor}-title`} />
+                <ServiceFrame visual={captionVisual(story.visual, text.captions)} screen={text.screen} PageVisual={PageVisual} index={i} titleId={`${story.anchor}-title`} />
               </div>
             );
           })}

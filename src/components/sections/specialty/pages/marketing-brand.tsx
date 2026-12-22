@@ -1,7 +1,6 @@
 /**
  * What only Marketing & Social Media shows: the hero's scene and its five frame pictures, drawn in
- * code over Flow stills (D202). Loaded on demand by `hero.tsx` and `frame-visuals.tsx`, so no other
- * page downloads them. The drawn screens (search, calendar, ad) are examples and say so; the social
+ * code over Flow stills (D202), handed to the template by its route, so no other page downloads them. The drawn screens (search, calendar, ad) are examples and say so; the social
  * frame is real work. Each frame is one picture to screen readers, described by its `alt`.
  */
 import "./marketing-brand.css";
@@ -11,7 +10,7 @@ import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { NoGlyph } from "@/components/ui/no-mark";
 import type { FilmData, FrameVisual } from "@/content/specialty-pages";
-import { FRAME_SIZES } from "../frame-parts";
+import { FRAME_SIZES, type PageKinds } from "../frame-parts";
 
 /** A kind's data from `FrameVisual`. */
 type Visual<K extends FrameVisual["kind"]> = Extract<FrameVisual, { kind: K }>;
@@ -29,7 +28,7 @@ const nth = (n: number) => ({ "--n": n }) as CSSProperties;
  * The hero's scene: a blank sheet on a desk, where the grid draws itself, the words and two real
  * posts drop into place, and the NO mark signs it. The mark's arrival is the scene's end.
  */
-export function BrandSheet({ film, words }: { film: Extract<FilmData, { kind: "brand-sheet" }>; words: Words }) {
+function BrandSheet({ film, words }: { film: Extract<FilmData, { kind: "brand-sheet" }>; words: Words }) {
   return (
     <div className="mk-cam">
       <Image src={film.still} alt="" fill sizes="(min-width: 1024px) 1070px, 790px" loading="eager" className="object-cover" />
@@ -72,7 +71,7 @@ function ExampleTag() {
 }
 
 /** A brand board: the NO mark rising out of its construction lines, the swatches and the two typefaces. */
-export function BrandBoard({ visual, words }: { visual: Visual<"brand-board">; words: Words }) {
+function BrandBoard({ visual, words }: { visual: Visual<"brand-board">; words: Words }) {
   return (
     <div className="sp-v mk-v mk-brand" role="img" aria-label={words.alt}>
       <Still src={visual.src} />
@@ -103,7 +102,7 @@ export function BrandBoard({ visual, words }: { visual: Visual<"brand-board">; w
 }
 
 /** Two real posts fanned behind a phone playing a real reel, which pauses with the frame. */
-export function SocialFan({ visual, words }: { visual: Visual<"social-fan">; words: Words }) {
+function SocialFan({ visual, words }: { visual: Visual<"social-fan">; words: Words }) {
   return (
     <div className="sp-v mk-v mk-social" role="img" aria-label={words.alt}>
       <div className="mk-fan" aria-hidden="true">
@@ -125,7 +124,7 @@ export function SocialFan({ visual, words }: { visual: Visual<"social-fan">; wor
 }
 
 /** An example search: three results, yours rising to the top, and three site speed scores. */
-export function Search({ visual, words }: { visual: Visual<"search">; words: Words }) {
+function Search({ visual, words }: { visual: Visual<"search">; words: Words }) {
   const scores = [
     { label: words.load, share: 0.82 },
     { label: words.response, share: 0.9 },
@@ -163,7 +162,7 @@ export function Search({ visual, words }: { visual: Visual<"search">; words: Wor
 }
 
 /** An example month: its posting days fill in with their posts, marked Arabic or English. */
-export function Calendar({ visual, words }: { visual: Visual<"calendar">; words: Words }) {
+function Calendar({ visual, words }: { visual: Visual<"calendar">; words: Words }) {
   const days = Array.from({ length: visual.days }, (_, i) => i + 1);
   return (
     <div className="sp-v mk-v mk-content" role="img" aria-label={words.alt}>
@@ -198,7 +197,7 @@ export function Calendar({ visual, words }: { visual: Visual<"calendar">; words:
 }
 
 /** An example sponsored post playing on the phone in the photo, beside the budget by channel. */
-export function Ad({ visual, words }: { visual: Visual<"ad">; words: Words }) {
+function Ad({ visual, words }: { visual: Visual<"ad">; words: Words }) {
   return (
     <div className="sp-v mk-v mk-paid" role="img" aria-label={words.alt}>
       <div className="mk-cam mk-paid-cam" aria-hidden="true">
@@ -239,3 +238,24 @@ export function Ad({ visual, words }: { visual: Visual<"ad">; words: Words }) {
     </div>
   );
 }
+
+/** Marketing & Social Media's own kinds, for its route: the five drawn frames and the scene. */
+export const kinds: PageKinds = {
+  Visual({ visual, screen }) {
+    switch (visual.kind) {
+      case "brand-board":
+        return <BrandBoard visual={visual} words={screen} />;
+      case "social-fan":
+        return <SocialFan visual={visual} words={screen} />;
+      case "search":
+        return <Search visual={visual} words={screen} />;
+      case "calendar":
+        return <Calendar visual={visual} words={screen} />;
+      case "ad":
+        return <Ad visual={visual} words={screen} />;
+      default:
+        return null;
+    }
+  },
+  Scene: ({ film, words }) => (film.kind === "brand-sheet" ? <BrandSheet film={film} words={words} /> : null),
+};
