@@ -2,14 +2,14 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `main`, the only working branch (owner, 2026-12-22). It holds everything from `build/foundation`, which was merged into it with nothing left behind. `origin` is the private repo `github.com/beshoynady/notime-site`. The test site is `notime-site-amber.vercel.app`; a push rebuilds it, and pushing needs the owner's OK.
-- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Steps 1 and 2 are done: the two review fixes (D292), and Websites & Apps (`software-digital`, D293). Reports: `docs/review/phase7-1.md`, `docs/review/phase7-2.md` (local); shots of the new page in `docs/review/phase6/software-digital-*.png`.
+- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Steps 1, 2, 2b and 3 are done: the two review fixes (D292), Websites & Apps (`software-digital`, D293, D296) and Visual Production (`creative-production`, D297). Reports: `docs/review/phase7-<step>.md` (local); shots in `docs/review/phase6/` and `docs/review/phase7-visual/`. Questions for the owner's review at the end: `docs/review/phase7-for-the-owner.md` (local).
 - **Last commit:** see `git log`; nothing is pushed. `tsc`, lint, `format:check`, tests and build pass; the fit check lists no picture.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list), [docs/review/phase6-header-report.md](review/phase6-header-report.md) and `docs/review/phase7-<step>.md`.
 - **Phase 7 steps** (done in order, one commit or more each, ticked here):
   - [x] 1. Two fixes: the Marketing EN first screen and the short text sections
   - [x] 2. Websites & Apps, `software-digital` (plural Arabic address, owner's OK)
   - [x] 2b. The lead's review fixes: the «منشور» pill, the scene's "Example" pill (owner, D296), 44px touch areas (D294). Report `docs/review/phase7-2b.md`
-  - [ ] 3. Visual Production, `creative-production`, in layers with depth (D295, `docs/prompts/phase7-visual.md`)
+  - [x] 3. Visual Production, `creative-production`, in layers with depth (D295, D297, `docs/prompts/phase7-visual.md`). Report `docs/review/phase7-3.md`
   - [ ] 3b. Marketing's new hero scene, the social media page the owner chose (D295, `docs/prompts/phase7-marketing-hero.md`); after step 3. No stops between steps: the owner reviews everything once, at the end (2026-12-22)
   - [ ] 4. PR & Influencers, `pr-influencers`
   - [ ] 5. Print & Gifts, `production-print-gifts`
@@ -65,6 +65,15 @@ Both items below are in the history of the private GitHub repo.
 
 - **The bar:** `layout/site-header.tsx` + `site-header.css`. The `<header>` keeps its place (81px, 69px on phones) and sticks at `top: -60px`; past `HEADER_FLOAT_AT` (60, `lib/header-hide.ts`, repeated in the CSS) it slides down by `--sy` and floats. The capsule is the `.hdr-ground` layer; the logo, items and end buttons move into it with `translate`. Never position or transform `.hdr-bar` or `.hdr-nav`: the mega menu inside them is placed against the header. The pill's item comes from `currentNavItem` (`config/nav.ts`).
 - **Review scripts (scratch):** Playwright's `hover()` and `tap()` scroll the page before acting, which jumps Lenis to the top; move the mouse or use `touchscreen.tap` at the element's box instead.
+
+## Phase 7 notes (Visual Production, D297)
+
+- **Depth:** `ui/depth-field.tsx` sets `--dx`/`--dy` (pointer on desktop, scroll on touch) and, with `drift`, `--sy` on its box; any `.depth-layer` inside moves by its `--z` (and `--zs` for the scroll) as `translate` (globals.css). No `will-change` on the layers: promoting them all cost frames (40 fps against 55 at 4x throttle). The pointer holds while a box around it has `data-paused`.
+- **Living ground:** a page's data may set `ground` (`SpecialtyPage.ground`); the template then draws `ui/living-ground.tsx` behind the hero and "the way" in place of the plain contours.
+- **Hero scenes that float:** a scene with a `data-floats` part never ends, so it keeps its pause button; the hero's loops rest off screen (`pauseLoopsOffscreen` on `.sp-hero`). `check-fit` measures the film as one box (`data-fit-box`).
+- **Shared frame parts:** `Visual`, `Drawn` and `nth` in `frame-parts.tsx`; the "Example" pill is `.sp-ex` (specialty.css), which also moves the frame's pause button to the start corner.
+- **Page module:** `pages/creative-production.tsx`, `.css` and `-reels.tsx` (the showreel trio, one film playing at a time). Its layers (`.pv-l`) are size containers, so their contents are placed in cqw/cqh of the picture.
+- **Ports used by this session:** dev on `localhost:3260`, the production check on `3261`. In Git Bash, give node a `/path` argument with `MSYS_NO_PATHCONV=1`, or it becomes a Windows path.
 
 ## Phase 6 notes (Marketing)
 
