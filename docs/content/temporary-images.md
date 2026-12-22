@@ -59,6 +59,19 @@ The rows below are the files the new build uses. The older tables further down d
 | Launches frame | `public/images/ai/ev-03-launch.webp` | Flow still (mood) | **Yes** (a real NO TIME launch) |
 | Exhibitions, galas, hospitality, stage frames | `work/egyptair-pavilion`, `smith-gulf`, `sandoz`, `private-celebrations`, `catering`, `heritage` | Real profile photos, no client named | No |
 
+## Marketing & Social Media page, new build (Phase 6)
+
+| Where | File | Source | Temporary? |
+|---|---|---|---|
+| Hero scene: the desk under the drawn sheet | `public/images/ai/mk-01-desk.webp` | Google Flow still (D202), mood imagery, no tag | **Yes** (a real NO TIME desk or studio shot) |
+| Hero scene: the two posts on the sheet | `work/post-mariam.webp`, `work/post-fatima.webp` | Real NO TIME posts | No |
+| Branding frame, under the brand board | `public/images/ai/mk-07-identity.webp` | Flow still (mood) | **Yes** (a real identity the client approves) |
+| Social frame | `work/post-sulaiman.webp`, `work/post-fatima.webp`, `video/reel-mariam.webm` (poster `work/reel-mariam.webp`) | Real NO TIME work for a sports federation, labelled "from our work" | No |
+| Digital marketing frame, under the example search | `public/images/ai/mk-04-analytics.webp` | Flow still (mood) | **Yes** |
+| Content strategy frame, under the example calendar | `public/images/ai/mk-03-planning.webp` | Flow still (mood) | **Yes** |
+| Content strategy frame, the eight post thumbnails inside the calendar marked "Example" | `public/images/stock/marketing-brand/cal-{m1,v1,e2,m3,g1,v3,e4,m2}.webp` (prototype `img/px`, 240px) | Stock, only inside the drawn "Example" screen | **Yes** (real posts once approved) |
+| Paid media frame: the phone, and the photo in the example ad | `public/images/ai/mk-06-phone.webp`, `public/images/ai/mk-02-shoot.webp` | Flow stills (mood); the ad is marked "Example" | **Yes** |
+
 ## In the data, not rendered yet
 
 These slots exist for later use. Nothing on the site shows them today.

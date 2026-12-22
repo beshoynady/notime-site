@@ -2,7 +2,7 @@
 
 ## Pages built so far
 
-Home, About, Contact and the first specialty page, Events & Hospitality (`/services/events-hospitality`), are built from the approved design, in English (`/en`) and Arabic (`/ar`, right to left). Full-page screenshots, with motion at rest:
+Home, About, Contact and two specialty pages, Events & Hospitality (`/services/events-hospitality`) and Marketing & Social Media (`/services/marketing-brand`), are built from the approved design, in English (`/en`) and Arabic (`/ar`, right to left). Full-page screenshots, with motion at rest:
 
 | Page  | English                                                                                    | Arabic                                                                                     |
 | ----- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
@@ -10,12 +10,13 @@ Home, About, Contact and the first specialty page, Events & Hospitality (`/servi
 | About | [1440](docs/review/phase3/about-en-1440.png) · [390](docs/review/phase3/about-en-390.png) | [1440](docs/review/phase3/about-ar-1440.png) · [390](docs/review/phase3/about-ar-390.png) |
 | Contact | [1440](docs/review/phase4/en-1440-step1.png) · [390](docs/review/phase4/en-390-step1.png) · [sent](docs/review/phase4/en-1440-sent.png) | [1440](docs/review/phase4/ar-1440-step1.png) · [390](docs/review/phase4/ar-390-step1.png) · [sent](docs/review/phase4/ar-1440-sent.png) |
 | Events | [1440](docs/review/phase5/events-en-1440.png) · [768](docs/review/phase5/events-en-768.png) · [390](docs/review/phase5/events-en-390.png) | [1440](docs/review/phase5/events-ar-1440.png) · [768](docs/review/phase5/events-ar-768.png) · [390](docs/review/phase5/events-ar-390.png) |
+| Marketing | [1440](docs/review/phase6/marketing-brand-en-1440.png) · [1024](docs/review/phase6/marketing-brand-en-1024.png) · [768](docs/review/phase6/marketing-brand-en-768.png) · [390](docs/review/phase6/marketing-brand-en-390.png) | [1440](docs/review/phase6/marketing-brand-ar-1440.png) · [1024](docs/review/phase6/marketing-brand-ar-1024.png) · [768](docs/review/phase6/marketing-brand-ar-768.png) · [390](docs/review/phase6/marketing-brand-ar-390.png) |
 
 <div dir="rtl" lang="ar">
 
 ### الصفحات الجاهزة حتى الآن
 
-صفحات الرئيسية و«من نحن» و«تواصلوا معنا» وأول صفحات التخصصات، «الفعاليات والضيافة» (`/services/events-hospitality`)، مبنية من التصميم المعتمد، بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار). لقطات الصفحات كاملة موجودة في الجدول أعلاه، على عرض 1440 للشاشات الكبيرة و390 للجوال، و768 للأجهزة اللوحية في صفحة الفعاليات.
+صفحات الرئيسية و«من نحن» و«تواصلوا معنا» وصفحتان من صفحات التخصصات، «الفعاليات والضيافة» (`/services/events-hospitality`) و«التسويق ووسائل التواصل» (`/services/marketing-brand`)، مبنية من التصميم المعتمد، بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار). لقطات الصفحات كاملة موجودة في الجدول أعلاه، على عرض 1440 للشاشات الكبيرة و390 للجوال، و768 للأجهزة اللوحية في صفحة الفعاليات، و1024 و768 في صفحة التسويق.
 
 </div>
 

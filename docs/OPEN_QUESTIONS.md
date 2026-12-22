@@ -99,3 +99,9 @@ Items that need an answer from Rand or the user before the related work can be b
 ## Added in the new build, Phase 6 (2026-12-22)
 
 54. **The raw profile photos in `public/images/work/raw/`.** 98 images (90 JPG, 8 PNG, 13 MB) extracted from the client's company profile are tracked in git since the first commit (`0696d3e`), and nothing in `src` uses them. Anything in `public/` is served to visitors at its file path once the site is deployed. The old project's rule was the opposite: that folder was gitignored and never deployed, because it holds stock, AI and unapproved photos of people (D48, `docs/content/profile-inventory.md`). Nothing is moved or deleted. **Owner to decide before launch:** keep them in `public/`, move them out of `public/` (for example to the gitignored `assets-inbox/`), or delete them; and whether to also take them out of the git history before the first push.
+
+55. **The "Example" pill over the budget card's title (Marketing, EN).** In the paid-media frame the pill sits over the end of "Budget by channel", as in the prototype; the Arabic title is short enough to clear it. Built as the board shows. **Lead to decide:** keep, or move the pill or shorten the title.
+
+56. **The descriptions of Marketing's drawn frames are new copy.** Each drawing is one picture to screen readers, described in a sentence the prototype doesn't have (`screen.alt` in `specialties/marketing-brand.json`, EN and AR). **Lead to confirm the wording.**
+
+57. **The rising search result covers the list for part of its loop (Marketing).** Your result rises from the bottom of the example search and passes over the other results on its way up, as in the prototype. Built as the board shows. **Lead to decide** whether that is wanted.
