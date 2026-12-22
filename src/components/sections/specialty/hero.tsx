@@ -9,7 +9,7 @@ import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { ContourLayer } from "@/components/ui/contour-layer";
 import { ArrowIcon } from "@/components/ui/icons";
 import type { Specialty } from "@/content/specialties";
-import type { SpecialtyPage } from "@/content/specialty-pages";
+import type { SpecialtyCopy, SpecialtyPage } from "@/content/specialty-pages";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 import { quoteHref } from "@/lib/quote-brief";
@@ -17,9 +17,16 @@ import { revealStep } from "@/lib/reveal";
 import { HeroFilm } from "./hero-film";
 import { SERVICES_ID } from "./services-story";
 
-export function SpecialtyHero({ specialty, page, locale }: { specialty: Specialty; page: SpecialtyPage; locale: Locale }) {
+interface HeroProps {
+  specialty: Specialty;
+  film: SpecialtyPage["film"];
+  /** The hero's copy, in the page's language. */
+  copy: SpecialtyCopy["hero"];
+  locale: Locale;
+}
+
+export function SpecialtyHero({ specialty, film, copy, locale }: HeroProps) {
   const t = useTranslations("specialtyPage");
-  const { hero } = page;
   return (
     <section className="sp-hero" aria-labelledby="sp-title">
       <ContourLayer className="sp-contours" />
@@ -34,20 +41,20 @@ export function SpecialtyHero({ specialty, page, locale }: { specialty: Specialt
             {specialty.name[locale]}
           </h1>
           <p className="sp-lead sp-in" style={revealStep(2)}>
-            {hero.lead[locale]}
+            {copy.lead}
           </p>
           <div className="sp-acts sp-in" style={revealStep(3)}>
             <ButtonLink href={quoteHref(specialty.slug)} size="lg" className="sp-btn">
-              {hero.quote[locale]}
+              {copy.quote}
             </ButtonLink>
             <a href={`#${SERVICES_ID}`} className={buttonClass("outline", "lg", "sp-btn")}>
-              {hero.browse[locale]}
+              {copy.browse}
               {/* Points down in both languages, as on the board. */}
               <ArrowIcon size={16} className="rotate-90 rtl:scale-x-100" />
             </a>
           </div>
         </div>
-        <HeroFilm video={hero.film.video} poster={hero.film.poster} captions={hero.film.captions.map((c) => c[locale])} replayLabel={t("replay")} />
+        <HeroFilm video={film.video} poster={film.poster} captions={copy.captions} replayLabel={t("replay")} />
       </div>
     </section>
   );

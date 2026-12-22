@@ -1,0 +1,65 @@
+{
+  "nav": {
+    "label": "Main menu",
+    "services": "Services",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "header": {
+    "quote": "Get a quote",
+    "home": "NO TIME Creative House, home"
+  },
+  "megaMenu": {
+    "heading": "Six specialties under one roof.",
+    "intro": "Book a single service, or hand us the whole project.",
+    "allServices": "All {count} services",
+    "explore": "Explore the specialty"
+  },
+  "mobileMenu": {
+    "open": "Menu",
+    "close": "Close the menu",
+    "label": "Menu",
+    "services": "Services",
+    "whatsapp": "Message us on WhatsApp"
+  },
+  "bottomBar": {
+    "label": "Quick contact"
+  },
+  "waSheet": {
+    "title": "Message us on WhatsApp",
+    "intro": "Pick a topic and WhatsApp opens with your message ready.",
+    "close": "Close",
+    "general": "A general question",
+    "about": "Hello NO TIME, I’d like to ask about {topic}.",
+    "generalMessage": "Hello NO TIME, I have a question.",
+    "source": "I found you through {channel}.",
+    "yourMessage": "Your message",
+    "tag": "Temporary number",
+    "note": "Once the number is added, WhatsApp opens straight away with this message.",
+    "another": "Another topic",
+    "short": "WhatsApp"
+  },
+  "footer": {
+    "line": "A creative house in Dubai. Six specialties, one team.",
+    "specialties": "Specialties",
+    "company": "Company",
+    "contact": "Contact",
+    "whatsapp": "Message us on WhatsApp",
+    "address": "Dubai, United Arab Emirates",
+    "rights": "© {year} NO TIME Creative House",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "otherLanguage": "العربية",
+    "backToTop": "Back to top",
+    "instagram": "NO TIME on Instagram",
+    "facebook": "NO TIME on Facebook"
+  },
+  "langToggle": {
+    "label": "Language",
+    "en": "EN",
+    "ar": "ع",
+    "arName": "العربية",
+    "enName": "English"
+  }
+}

@@ -83,7 +83,8 @@ There is no backend: no server actions, no route handlers that receive data, no 
 - Locales: `en` (default, `/en`) and `ar` (`/ar`, `dir="rtl"`), with next-intl.
 - Use only logical Tailwind properties (`ms-/me-/ps-/pe-/start-/end-/text-start/text-end/border-s/border-e/rounded-s/rounded-e`).
 - Marquees and horizontal scroll reverse in Arabic. Directional icons flip.
-- All user-facing strings live in `src/messages/{en,ar}.json` or in the localized fields of `src/content/`.
+- All user-facing strings live in the messages, or in the localized fields of `src/content/` for the short shared lists (specialty and service names, markets, the Home data).
+- The messages are a folder per language, `src/messages/en/` and `src/messages/ar/`, with the same files in both (D277): one per page (`home.json`, `about.json`, `contact.json`, …), `layout.json` for the chrome, `common.json` for what several pages share, `specialties/<slug>.json` for each specialty page plus `specialties/shared.json`, and `legacy.json` for old keys nothing uses. A page's file that grows too long splits by section into a folder named after the page. Each folder's `index.ts` lists and joins its files; add a new file there in both languages. A key set by two files is an error.
 
 ## Centralized config
 

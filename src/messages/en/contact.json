@@ -1,0 +1,115 @@
+{
+  "contactPage": {
+    "metaTitle": "Request a quote",
+    "metaDescription": "Tell us about your event, campaign, production or platform. One team picks it up and replies within one working day.",
+    "hero": {
+      "label": "Request a quote",
+      "title": "Tell us what you're planning.",
+      "lead": "Three short steps, and your brief reaches us on WhatsApp. We reply within one working day."
+    },
+    "brief": {
+      "progressLabel": "Request a quote",
+      "steps": {
+        "services": "Services",
+        "project": "Project",
+        "details": "Your details",
+        "done": "(done)"
+      },
+      "optional": "(optional)",
+      "services": {
+        "title": "What do you need?",
+        "hint": "Choose one service or more.",
+        "whole": "The whole project",
+        "wholeLine": "All six specialties, run by one team."
+      },
+      "project": {
+        "title": "About the project",
+        "start": "When do you want to start?",
+        "starts": {
+          "month": "Within a month",
+          "quarter": "In 1 to 3 months",
+          "later": "In more than 3 months",
+          "undecided": "Not decided yet"
+        },
+        "place": "Where will it take place?",
+        "placePlaceholder": "Dubai, Abu Dhabi, Riyadh…",
+        "details": "Tell us about your project",
+        "detailsPlaceholder": "The occasion, the date, the place and the audience."
+      },
+      "details": {
+        "title": "How do we reach you?",
+        "name": "Your name",
+        "company": "Company",
+        "whatsapp": "WhatsApp number",
+        "email": "Email",
+        "privacy": "We use your details only to reply to you.",
+        "privacyLink": "Privacy policy"
+      },
+      "back": "Back",
+      "next": "Next",
+      "send": "Send on WhatsApp",
+      "errors": {
+        "needsRequired": "Choose at least one service.",
+        "startRequired": "Choose when you'd like to start.",
+        "nameRequired": "Please add your name.",
+        "whatsappRequired": "Please add a WhatsApp number we can reach.",
+        "whatsappInvalid": "Check the number: it should have 8 to 15 digits.",
+        "emailInvalid": "Check the email address, for example name@company.com."
+      },
+      "sent": {
+        "title": "Your message is ready on WhatsApp.",
+        "text": "Press send in WhatsApp and it reaches us. We reply within one working day.",
+        "open": "Open WhatsApp again",
+        "copy": "Copy the message",
+        "copied": "Copied",
+        "again": "Send another request"
+      },
+      "preview": {
+        "label": "Your message, as we’ll receive it",
+        "subtitle": "Your request reaches us here, on WhatsApp",
+        "now": "now"
+      },
+      "message": {
+        "hi": "Hello NO TIME, I’d like to request a quote.",
+        "separator": ", ",
+        "rows": {
+          "needs": "Services",
+          "start": "Start",
+          "place": "Place",
+          "details": "Details",
+          "name": "Name",
+          "company": "Company",
+          "email": "Email"
+        }
+      }
+    },
+    "direct": {
+      "title": "Or reach us directly",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "base": "Based in Dubai",
+      "baseValue": "Dubai, United Arab Emirates"
+    },
+    "after": {
+      "title": "What happens after you send it",
+      "steps": {
+        "reply": "We read your brief and reply within one working day.",
+        "call": "A short call to understand the details, the date and the budget.",
+        "plan": "A clear plan and a quote for your project."
+      }
+    },
+    "faqTitle": "Questions we're asked first",
+    "faq": {
+      "q1": "Do you work outside the UAE?",
+      "a1": "Yes. We're based in Dubai and work across the markets on our About page. Put the city in your brief and we'll plan around it.",
+      "q2": "How quickly do you reply, and can you work to a tight date?",
+      "a2": "We reply within one working day. Put your date in the brief, and we'll tell you honestly what can be done by then.",
+      "q3": "Can one team handle it from strategy to delivery?",
+      "a3": "Yes, that's how we work: one team carries the idea through strategy, creative, production and delivery, so nothing is lost between suppliers.",
+      "q4": "What do you need from us to prepare a proposal?",
+      "a4": "The occasion or goal, the date, the place, the audience, and a budget range if you have one. We ask the rest on a short call. We price each project once we understand it.",
+      "q5": "Do you work in Arabic and English?",
+      "a5": "Yes. We write, design and publish in both, and each language is written natively, not translated word for word."
+    }
+  }
+}

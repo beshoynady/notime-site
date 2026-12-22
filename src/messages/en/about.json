@@ -1,0 +1,82 @@
+{
+  "aboutPage": {
+    "metaTitle": "About NO TIME, a creative house in Dubai",
+    "metaDescription": "NO TIME is a Dubai house for events, marketing, PR and production. One team carries each idea through strategy, creative, production and delivery, across eight markets.",
+    "hero": {
+      "label": "About NO TIME",
+      "title": "Ideas built where a brand meets its audience.",
+      "lead": "NO TIME is an events, marketing and PR house based in Dubai, working for clients in local, regional and global markets.",
+      "marketsValue": "8",
+      "markets": "Markets",
+      "servicesValue": "360°",
+      "services": "Integrated services",
+      "seeWork": "See the work"
+    },
+    "story": {
+      "title": "One team, from the first idea to the big day.",
+      "big": "We start at the exact point where a brand meets its audience, then carry the idea all the way: strategy, creative, production and delivery, by one team.",
+      "small": "That's why the work spans so much: an airline's pavilion at the Dubai Airshow, a majlis dressed for a heritage welcome and award nights for a football league.",
+      "motto": "Our name comes with a line we keep: it's time to start.",
+      "pavilion": "A pavilion at the Dubai Airshow",
+      "majlis": "A majlis dressed for a heritage welcome",
+      "awards": "Award night for a football league"
+    },
+    "ring": {
+      "title": "Six specialties, led by one team.",
+      "lead": "Each specialty has its own people, all working from one plan, so your event, campaign, website and print arrive with one identity and one standard.",
+      "core": "One team",
+      "hint": "Hover or press pause"
+    },
+    "process": {
+      "title": "Strategy to delivery, with the same team.",
+      "steps": {
+        "strategy": {
+          "name": "Strategy",
+          "text": "We learn your goal, audience and date, and turn them into a clear plan and budget."
+        },
+        "creative": {
+          "name": "Creative",
+          "text": "The idea, the identity and the content, in Arabic and English, each written natively."
+        },
+        "production": {
+          "name": "Production",
+          "text": "Filming, design, print and code, overseen by the same team."
+        },
+        "delivery": {
+          "name": "Delivery",
+          "text": "The event or launch day, then a report on the results."
+        }
+      }
+    },
+    "principles": {
+      "title": "What stays the same on every project.",
+      "items": {
+        "oneRoof": {
+          "name": "Under one roof",
+          "text": "The team that writes the strategy sees it through to delivery, with no handover to another agency."
+        },
+        "conceptToGuest": {
+          "name": "From the concept to the guest",
+          "text": "Concept, décor, production and the guest experience, planned as one."
+        },
+        "bilingual": {
+          "name": "Arabic and English, natively",
+          "text": "Every word written in each language on its own terms, never translated word for word."
+        },
+        "eightMarkets": {
+          "name": "Eight markets, one standard",
+          "text": "Based in Dubai, working across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and Syria."
+        }
+      }
+    },
+    "markets": {
+      "title": "Based in Dubai, working across eight markets.",
+      "lead": "The UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and Syria, to one standard in each."
+    },
+    "close": {
+      "label": "Based in Dubai, working wherever you are.",
+      "title": "It’s time to start.",
+      "lead": "Tell us your date and your idea, and we’ll come back with a clear plan and a quote."
+    }
+  }
+}

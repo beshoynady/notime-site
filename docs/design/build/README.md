@@ -52,7 +52,7 @@ These add to `CLAUDE.md` and override older specs.
   - Pin on desktop and mobile when motion is allowed. Under reduced motion, show the services stacked with no pin.
   - The page height must grow with the pinned scroll, so nothing clips the footer. The canvas hit this bug.
 - **Copy** comes exactly from the prototype. The Arabic is Gulf Arabic, in the plural. The English is its own text, not a translation.
-  - Every string goes in `src/messages/{en,ar}.json` or in the localized fields of `src/content/`.
+  - Every string goes in the messages (`src/messages/{en,ar}/`, a file per page, D277) or in the localized fields of `src/content/`.
   - Update the category data in `src/content/categories.ts` to the canvas copy, rather than keeping the November copy.
 - **Images.**
   - Copy only the files a page uses from the prototype's `img/` into `public/images/`:

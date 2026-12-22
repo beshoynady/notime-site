@@ -10,40 +10,39 @@ import type { CSSProperties } from "react";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { LoopToggle } from "@/components/ui/loop-toggle";
 import type { CaptionedPhoto, FrameVisual } from "@/content/specialty-pages";
-import type { Locale } from "@/lib/locale";
 
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
 const FRAME_SIZES = "(min-width: 1024px) 520px, (min-width: 768px) 616px, 92vw";
 
 /** A captioned photo filling its box, with the caption as a pill in the corner. */
-function Captioned({ photo, locale, sizes = FRAME_SIZES, className, style }: { photo: CaptionedPhoto; locale: Locale; sizes?: string; className?: string; style?: CSSProperties }) {
+function Captioned({ photo, sizes = FRAME_SIZES, className, style }: { photo: CaptionedPhoto; sizes?: string; className?: string; style?: CSSProperties }) {
   return (
     <figure className={className} style={style}>
-      <Image src={photo.src} alt={photo.caption[locale]} fill sizes={sizes} className="object-cover" />
-      <figcaption aria-hidden="true">{photo.caption[locale]}</figcaption>
+      <Image src={photo.src} alt={photo.caption} fill sizes={sizes} className="object-cover" />
+      <figcaption aria-hidden="true">{photo.caption}</figcaption>
     </figure>
   );
 }
 
 /** A looping video, with a real photo pinned to its lower corner. */
-function VideoInset({ visual, locale }: { visual: Extract<FrameVisual, { kind: "video-inset" }>; locale: Locale }) {
+function VideoInset({ visual }: { visual: Extract<FrameVisual, { kind: "video-inset" }> }) {
   return (
     <div className="sp-v sp-v-inset">
       <InViewVideo src={visual.video} poster={visual.poster} toggleClassName="sp-v-btn" />
-      <Captioned photo={visual.inset} locale={locale} sizes="(min-width: 1024px) 260px, 150px" className="sp-inset" />
+      <Captioned photo={visual.inset} sizes="(min-width: 1024px) 260px, 150px" className="sp-inset" />
     </div>
   );
 }
 
 /** Photos that take turns at the front of a tilted stack (12s round, mirrored in Arabic). */
-function Stack({ photos, locale }: { photos: CaptionedPhoto[]; locale: Locale }) {
+function Stack({ photos }: { photos: CaptionedPhoto[] }) {
   const turn = 12 / photos.length;
   return (
     <div className="sp-v sp-v-stack">
       {/* The cards share one 3D space, so the one in front is drawn in front. */}
       <div className="sp-stack">
         {photos.map((photo, i) => (
-          <Captioned key={photo.src} photo={photo} locale={locale} sizes="(min-width: 1024px) 440px, 270px" className="sp-stack-card" style={{ animationDelay: `${-turn * i}s` }} />
+          <Captioned key={photo.src} photo={photo} sizes="(min-width: 1024px) 440px, 270px" className="sp-stack-card" style={{ animationDelay: `${-turn * i}s` }} />
         ))}
       </div>
     </div>
@@ -100,10 +99,10 @@ function Reel({ photos }: { photos: string[] }) {
 const METER = Array.from({ length: 14 }, (_, i) => ({ animationDelay: `${(-0.17 * i).toFixed(2)}s`, animationDuration: `${0.8 + 0.22 * (i % 4)}s` }));
 
 /** A dimmed photo under three sweeping stage lights, with a level meter and its caption. */
-function Beams({ photo, locale }: { photo: CaptionedPhoto; locale: Locale }) {
+function Beams({ photo }: { photo: CaptionedPhoto }) {
   return (
     <div className="sp-v sp-v-beams">
-      <Image src={photo.src} alt={photo.caption[locale]} fill sizes={FRAME_SIZES} className="object-cover" />
+      <Image src={photo.src} alt={photo.caption} fill sizes={FRAME_SIZES} className="object-cover" />
       <i className="sp-beam" aria-hidden="true" />
       <i className="sp-beam" aria-hidden="true" />
       <i className="sp-beam" aria-hidden="true" />
@@ -113,19 +112,19 @@ function Beams({ photo, locale }: { photo: CaptionedPhoto; locale: Locale }) {
         ))}
       </div>
       <span className="sp-v-tag" aria-hidden="true">
-        {photo.caption[locale]}
+        {photo.caption}
       </span>
     </div>
   );
 }
 
 /** The frame's picture for its kind. */
-function VisualByKind({ visual, locale }: { visual: FrameVisual; locale: Locale }) {
+function VisualByKind({ visual }: { visual: FrameVisual }) {
   switch (visual.kind) {
     case "video-inset":
-      return <VideoInset visual={visual} locale={locale} />;
+      return <VideoInset visual={visual} />;
     case "stack":
-      return <Stack photos={visual.photos} locale={locale} />;
+      return <Stack photos={visual.photos} />;
     case "push-in":
       return <PushIn src={visual.src} />;
     case "crossfade":
@@ -133,7 +132,7 @@ function VisualByKind({ visual, locale }: { visual: FrameVisual; locale: Locale 
     case "reel":
       return <Reel photos={visual.photos} />;
     case "beams":
-      return <Beams photo={visual.photo} locale={locale} />;
+      return <Beams photo={visual.photo} />;
   }
 }
 
@@ -144,11 +143,11 @@ function VisualByKind({ visual, locale }: { visual: FrameVisual; locale: Locale 
  * just before its text in the phone order (texts take the odd places, frames the even ones).
  * `titleId` names the frame after its service, so its pause button says which frame it stops.
  */
-export function ServiceFrame({ visual, locale, index, titleId }: { visual: FrameVisual; locale: Locale; index: number; titleId: string }) {
+export function ServiceFrame({ visual, index, titleId }: { visual: FrameVisual; index: number; titleId: string }) {
   const loops = visual.kind !== "video-inset";
   return (
     <div className="sp-frame" role="group" aria-labelledby={titleId} data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
-      <VisualByKind visual={visual} locale={locale} />
+      <VisualByKind visual={visual} />
       {loops && <LoopToggle className="sp-v-btn" />}
     </div>
   );

@@ -8,31 +8,28 @@ import { WhatsAppButton } from "@/components/layout/whatsapp-sheet";
 import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { ChatIcon } from "@/components/ui/icons";
 import type { SpecialtySlug } from "@/content/specialties";
-import type { SpecialtyPage } from "@/content/specialty-pages";
-import type { Localized } from "@/content/types";
-import type { Locale } from "@/lib/locale";
+import type { SpecialtyCopy } from "@/content/specialty-pages";
 import { quoteHref } from "@/lib/quote-brief";
 
 interface CloseProps {
   slug: SpecialtySlug;
-  close: SpecialtyPage["close"];
+  close: SpecialtyCopy["close"];
   /** The hero's quote label ("Get a quote for your event"), used again here. */
-  quote: Localized<string>;
-  locale: Locale;
+  quote: string;
 }
 
-export function SpecialtyClose({ slug, close, quote, locale }: CloseProps) {
+export function SpecialtyClose({ slug, close, quote }: CloseProps) {
   const menu = useTranslations("mobileMenu");
   return (
     <section className="sp-close" aria-labelledby="sp-close-title">
       <div className="sp-box sp-close-in">
         <h2 id="sp-close-title" className="sp-h2">
-          {close.title[locale]}
+          {close.title}
         </h2>
-        <p className="sp-lead">{close.lead[locale]}</p>
+        <p className="sp-lead">{close.lead}</p>
         <div className="sp-close-acts">
           <ButtonLink href={quoteHref(slug)} size="lg" className="sp-btn">
-            {quote[locale]}
+            {quote}
           </ButtonLink>
           <WhatsAppButton className={buttonClass("outline", "lg", "sp-btn")}>
             <ChatIcon />

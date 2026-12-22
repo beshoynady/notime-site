@@ -2,10 +2,10 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `build/foundation` (cut from `build/setup`). `main` holds only the create-next-app commit. Nothing is pushed.
-- **Step:** Phase 5 integration is done (2026-12-22): Events (`build/events` at `6139f5e`, approved) is merged into `build/foundation` (merge commit `2e38ca3`), with the lead's answers to OQ 50–53 (D273–D276), the shared clean-ups, a `simplify` pass and a scroll fix for #section links from shorter pages (`41a7410`). Contact (Phase 4) was approved at `cd098e8`. The worktree `E:\NO Time\notime-site-events` and the branch `build/events` stay in place until the owner says they can go.
-- **Last commit:** the commit that updates this file. The last code commit is `41a7410`. `tsc`, lint, `format:check`, tests (67) and build all ran after it; every locale route is static.
+- **Step:** Phase 6 (Marketing session), Step 0 item 3 is done (2026-12-22): the messages are a folder per language and a file per page, and the Events copy is in `specialties/events-hospitality.json` (D277). No text on the site changed. Step 0 items 1 (remove the Events worktree and branch), 2 (split the template's data and frames per page) and 4 (OQ 54, the raw photos) are still to do, then the Marketing page. Before that, Phase 5 integration was done (2026-12-22): Events (`build/events` at `6139f5e`, approved) is merged into `build/foundation` (merge commit `2e38ca3`), with the lead's answers to OQ 50–53 (D273–D276), the shared clean-ups, a `simplify` pass and a scroll fix for #section links from shorter pages (`41a7410`). Contact (Phase 4) was approved at `cd098e8`. The worktree `E:\NO Time\notime-site-events` and the branch `build/events` stay in place until the owner says they can go.
+- **Last commit:** the commit that updates this file, the messages split. `tsc`, lint, `format:check`, tests (68) and build all ran on it; every locale route is static. The legacy namespaces (D277) go in the Marketing report's list for the owner.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`) and [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`, with an "Integration" section).
-- **Next action:** wait for the lead's review. The other five specialty pages wait for their own prompt. Removing the Events worktree and branch waits for the owner's OK.
+- **Next action:** the rest of Phase 6 Step 0 (items 1, 2 and 4, one commit each), then the Marketing page (`docs/prompts/phase6.md`).
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
@@ -17,7 +17,8 @@
 ## Phase 5 notes (Events, the specialty template)
 
 - **Route:** `src/app/[locale]/services/[slug]/page.tsx`. Only built pages prerender (`generateStaticParams`); any other slug is a 404 (D270).
-- **Data:** `src/content/specialty-pages.ts` (+ test). Names and service anchors stay in `specialties.ts`.
+- **Data:** `src/content/specialty-pages.ts` (+ test) holds only the structure: the film's media and one story per service (its anchor and its `FrameVisual`, whose captioned photos name their caption by key). Names and service anchors stay in `specialties.ts`.
+- **Copy:** `src/messages/{en,ar}/specialties/<slug>.json`, under `specialtyPages.<slug>`, in the `SpecialtyCopy` shape (D277). Each file is typed against `SpecialtyCopy` (`satisfies`) in both `index.ts` files. The route reads it with `getSpecialtyCopy` and hands each section its part as plain strings; `captionVisual` turns a frame's caption keys into text.
 - **Sections:** `src/components/sections/specialty/` (hero, hero-film, way, services-story, frame-visuals, faq, close, specialty-motion, `specialty.css`).
 - **Numerals:** `src/lib/numerals.ts` (+ test). **Messages:** the `specialtyPage` key (breadcrumb label, "Services", the replay button).
 - **Media:** `public/video/ai/ev-0{1,2}-*.webm`, `public/images/ai/ev-0{1,2,3}-*.webp`.
@@ -27,10 +28,11 @@
 
 ### Adding the next specialty page
 
-1. Add its entry to `pages` in `specialty-pages.ts`, from its prototype file (`marketing.html` and so on), one story per service in the menu's order.
-2. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add a kind to `frame-visuals.tsx` (and a film kind to `hero-film.tsx`) with its CSS in `specialty.css`.
-3. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
-4. The tests check the anchors, the points, the files and the image folders.
+1. Add its entry to `pages` in `specialty-pages.ts`, from its prototype file (`marketing.html` and so on), one story per service in the menu's order: structure only (anchors, frame kinds, media paths, caption keys).
+2. Add its copy, taken from the prototype in both languages, to `src/messages/en/specialties/<slug>.json` and `src/messages/ar/specialties/<slug>.json` (under `specialtyPages.<slug>`, in the `SpecialtyCopy` shape, one story per anchor with a caption per key), and import the file in both `index.ts` files (with `satisfies SpecialtyFile`). A new frame kind with captioned photos adds its case to `captionVisual`.
+3. Each board has its own frame pictures and hero film: reuse a `FrameVisual` kind where one fits; otherwise add a kind to `frame-visuals.tsx` (and a film kind to `hero-film.tsx`) with its CSS in `specialty.css`.
+4. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
+5. The tests check the anchors, the copy (a story per anchor and a caption per key in both languages; the messages test checks the same keys and list lengths in both, and no empty text), the files and the image folders.
 
 ## Phase 4 notes
 
@@ -63,7 +65,7 @@
 - Plan: `docs/superpowers/plans/2026-12-17-notime-site-build.md`.
 - i18n: `src/i18n/` (routing, request, navigation) and `src/proxy.ts`. The locale comes from `next/root-params`, so pages stay static.
 - Tokens and base styles: `src/app/globals.css`. Fonts: `src/app/fonts.ts` with the files in `src/app/fonts/`.
-- Copy: `src/messages/{en,ar}.json` (the old copy, updated to eight markets, plus the canvas chrome strings).
+- Copy: `src/messages/en/` and `src/messages/ar/`, a file per page (D277): `common.json`, `layout.json`, `home.json`, `about.json`, `contact.json`, `specialties/shared.json`, `specialties/<slug>.json` and `legacy.json` (28 old namespaces nothing reads, kept until the owner decides). Each folder's `index.ts` joins its files (`joinMessages` in `src/messages/join.ts` refuses a key set twice); `src/i18n/request.ts` loads the locale's index.
 - Data: `src/content/specialties.ts`, `src/content/home.ts`, `src/content/markets.ts`. Contact: `src/config/contact.ts` (WhatsApp number and phone are placeholders).
 - Pure logic and tests: `src/lib/` (`npm test`).
 - UI kit: `src/components/ui/`. Chrome: `src/components/layout/`. Motion base: `src/components/motion/`.

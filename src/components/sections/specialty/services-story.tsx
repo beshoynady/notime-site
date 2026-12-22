@@ -9,7 +9,7 @@
  */
 import type { CSSProperties } from "react";
 import type { Specialty } from "@/content/specialties";
-import type { SpecialtyPage } from "@/content/specialty-pages";
+import { captionVisual, type SpecialtyCopy, type SpecialtyPage } from "@/content/specialty-pages";
 import type { Locale } from "@/lib/locale";
 import { serviceNumeral } from "@/lib/numerals";
 import { revealStep } from "@/lib/reveal";
@@ -18,24 +18,33 @@ import { ServiceFrame } from "./frame-visuals";
 /** The id of the services section (the hero's "See the six services" button jumps to it). */
 export const SERVICES_ID = "services";
 
-export function ServicesStory({ specialty, services, locale }: { specialty: Specialty; services: SpecialtyPage["services"]; locale: Locale }) {
+interface ServicesStoryProps {
+  specialty: Specialty;
+  stories: SpecialtyPage["stories"];
+  /** The section's copy, in the page's language: the title, the lead and each story's text by anchor. */
+  copy: SpecialtyCopy["services"];
+  locale: Locale;
+}
+
+export function ServicesStory({ specialty, stories, copy, locale }: ServicesStoryProps) {
   return (
     <section id={SERVICES_ID} className="sp-sec sp-sv" aria-labelledby="sp-sv-title">
       <div className="sp-box">
         <div data-reveal>
           <h2 id="sp-sv-title" className="sp-h2 rv">
-            {services.title[locale]}
+            {copy.title}
           </h2>
           <p className="sp-lead rv" style={revealStep(1)}>
-            {services.lead[locale]}
+            {copy.lead}
           </p>
         </div>
         <div className="sp-story" data-story>
           <div className="sp-rail" aria-hidden="true">
             <b />
           </div>
-          {services.stories.map((story, i) => {
+          {stories.map((story, i) => {
             const title = specialty.services.find((s) => s.anchor === story.anchor)?.title[locale];
+            const text = copy.stories[story.anchor];
             return (
               // A row is only a wrapper (display: contents): its text and frame sit in the story's
               // own grid, so every frame can hold until the story ends.
@@ -46,18 +55,18 @@ export function ServicesStory({ specialty, services, locale }: { specialty: Spec
                     {title}
                   </h3>
                   <p className="sp-pr rv" style={revealStep(2)}>
-                    {story.promise[locale]}
+                    {text.promise}
                   </p>
                   <ul>
-                    {story.points[locale].map((point, j) => (
+                    {text.points.map((point, j) => (
                       <li key={j} className="rv" style={revealStep(3 + j * 0.5)}>
                         {point}
                       </li>
                     ))}
                   </ul>
-                  {story.note && <p className="sp-note">{story.note[locale]}</p>}
+                  {text.note && <p className="sp-note">{text.note}</p>}
                 </article>
-                <ServiceFrame visual={story.visual} locale={locale} index={i} titleId={`${story.anchor}-title`} />
+                <ServiceFrame visual={captionVisual(story.visual, text.captions)} index={i} titleId={`${story.anchor}-title`} />
               </div>
             );
           })}

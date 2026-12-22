@@ -5,23 +5,22 @@
  */
 import type { CSSProperties } from "react";
 import { NextDune } from "@/components/ui/dune-edge";
-import type { SpecialtyPage } from "@/content/specialty-pages";
-import type { Locale } from "@/lib/locale";
+import type { SpecialtyCopy } from "@/content/specialty-pages";
 import { revealStep } from "@/lib/reveal";
 
-export function SpecialtyWay({ way, locale }: { way: SpecialtyPage["way"]; locale: Locale }) {
+export function SpecialtyWay({ way }: { way: SpecialtyCopy["way"] }) {
   return (
     <section className="sp-sec sp-way" data-reveal aria-labelledby="sp-way-title">
       <div className="sp-box">
         <h2 id="sp-way-title" className="sp-h2 rv">
-          {way.title[locale]}
+          {way.title}
         </h2>
         <ol className="sp-way-line">
           {way.steps.map((step, i) => (
             <li key={i} className="rv" style={{ ...revealStep(i + 1), "--i": i } as CSSProperties}>
               <i aria-hidden="true" />
-              <h3>{step.title[locale]}</h3>
-              <p>{step.text[locale]}</p>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </li>
           ))}
         </ol>

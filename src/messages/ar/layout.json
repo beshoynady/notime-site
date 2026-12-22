@@ -1,0 +1,65 @@
+{
+  "nav": {
+    "label": "القائمة الرئيسية",
+    "services": "الخدمات",
+    "work": "أعمالنا",
+    "about": "من نحن",
+    "contact": "تواصلوا معنا"
+  },
+  "header": {
+    "quote": "اطلبوا عرض سعر",
+    "home": "NO TIME Creative House، الصفحة الرئيسية"
+  },
+  "megaMenu": {
+    "heading": "ستة تخصصات، تحت سقف واحد.",
+    "intro": "اطلبوا خدمة واحدة، أو المشروع كاملًا.",
+    "allServices": "جميع الخدمات ({count})",
+    "explore": "استعراض التخصص"
+  },
+  "mobileMenu": {
+    "open": "القائمة",
+    "close": "إغلاق القائمة",
+    "label": "القائمة",
+    "services": "الخدمات",
+    "whatsapp": "راسلونا على واتساب"
+  },
+  "bottomBar": {
+    "label": "تواصل سريع"
+  },
+  "waSheet": {
+    "title": "راسلونا على واتساب",
+    "intro": "اختاروا الموضوع، ونفتح لكم واتساب برسالة جاهزة.",
+    "close": "إغلاق",
+    "general": "سؤال عام",
+    "about": "مرحبًا NO TIME، أودّ الاستفسار عن {topic}.",
+    "generalMessage": "مرحبًا NO TIME، لديّ استفسار.",
+    "source": "وصلتكم من {channel}.",
+    "yourMessage": "رسالتكم",
+    "tag": "رقم مؤقت",
+    "note": "بعد إضافة الرقم يفتح واتساب مباشرة بهذه الرسالة.",
+    "another": "موضوع آخر",
+    "short": "واتساب"
+  },
+  "footer": {
+    "line": "وكالة إبداعية في دبي. ستة تخصصات يجمعها فريق واحد.",
+    "specialties": "التخصصات",
+    "company": "الشركة",
+    "contact": "تواصلوا معنا",
+    "whatsapp": "راسلونا على واتساب",
+    "address": "دبي، الإمارات العربية المتحدة",
+    "rights": "© {year} NO TIME Creative House",
+    "privacy": "سياسة الخصوصية",
+    "terms": "شروط الاستخدام",
+    "otherLanguage": "English",
+    "backToTop": "إلى الأعلى",
+    "instagram": "إنستغرام NO TIME",
+    "facebook": "فيسبوك NO TIME"
+  },
+  "langToggle": {
+    "label": "اللغة",
+    "en": "EN",
+    "ar": "ع",
+    "arName": "العربية",
+    "enName": "English"
+  }
+}

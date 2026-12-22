@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "title": "NO TIME Creative House",
+    "homeTitle": "NO TIME Creative House · فعاليات وتسويق في دبي",
+    "description": "دار إبداعية في دبي للفعاليات والإنتاج الإبداعي والتسويق والحلول الرقمية. فريق واحد يرافق الفكرة من أول رسمة حتى يوم إطلاقها، في ثمانية أسواق."
+  },
+  "common": {
+    "skipToContent": "الانتقال إلى المحتوى",
+    "preview": "معاينة",
+    "comingSoon": "قيد التطوير",
+    "example": "مثال"
+  },
+  "video": {
+    "pause": "إيقاف الفيديو مؤقتًا",
+    "play": "تشغيل الفيديو"
+  },
+  "loops": {
+    "pause": "إيقاف الحركة مؤقتًا",
+    "play": "تشغيل الحركة"
+  },
+  "leadChannels": {
+    "instagram": "إنستغرام",
+    "linkedin": "لينكدإن",
+    "facebook": "فيسبوك",
+    "tiktok": "تيك توك",
+    "snapchat": "سناب شات",
+    "x": "منصّة إكس",
+    "youtube": "يوتيوب",
+    "google": "جوجل",
+    "print": "رمز QR مطبوع"
+  }
+}
