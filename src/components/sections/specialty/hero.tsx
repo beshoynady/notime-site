@@ -4,18 +4,32 @@
  * beside the film. On phones the film comes first. The text rises in with CSS alone, so it never
  * waits for script. It meets "the way" on a straight edge, as the board shows (D271).
  */
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { ContourLayer } from "@/components/ui/contour-layer";
 import { ArrowIcon } from "@/components/ui/icons";
 import type { Specialty } from "@/content/specialties";
-import type { SpecialtyCopy, SpecialtyPage } from "@/content/specialty-pages";
+import type { FilmData, SpecialtyCopy, SpecialtyPage } from "@/content/specialty-pages";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 import { quoteHref } from "@/lib/quote-brief";
 import { revealStep } from "@/lib/reveal";
 import { HeroFilm } from "./hero-film";
 import { SERVICES_ID } from "./services-story";
+
+/** Marketing & Social Media's scene, from its own module (so no other page downloads it). */
+const BrandSheet = dynamic(() => import("./pages/marketing-brand").then((page) => page.BrandSheet));
+
+/** The scene a drawn film shows, with its words; a clip has none. */
+function sceneFor(film: FilmData, words: Record<string, string> = {}) {
+  switch (film.kind) {
+    case "video":
+      return undefined;
+    case "brand-sheet":
+      return <BrandSheet film={film} words={words} />;
+  }
+}
 
 interface HeroProps {
   specialty: Specialty;
@@ -54,7 +68,13 @@ export function SpecialtyHero({ specialty, film, copy, locale }: HeroProps) {
             </a>
           </div>
         </div>
-        <HeroFilm video={film.video} poster={film.poster} captions={copy.captions} replayLabel={t("replay")} />
+        <HeroFilm
+          kind={film.kind}
+          video={film.kind === "video" ? { src: film.video, poster: film.poster } : undefined}
+          scene={sceneFor(film, copy.scene)}
+          captions={copy.captions}
+          replayLabel={t("replay")}
+        />
       </div>
     </section>
   );

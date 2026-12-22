@@ -18,6 +18,14 @@ import { Captioned, FRAME_SIZES } from "./frame-parts";
 /** Events & Hospitality's own kinds. */
 const Beams = dynamic(() => import("./pages/events-hospitality").then((page) => page.Beams));
 
+/** Marketing & Social Media's own kinds. */
+const marketing = () => import("./pages/marketing-brand");
+const BrandBoard = dynamic(() => marketing().then((page) => page.BrandBoard));
+const SocialFan = dynamic(() => marketing().then((page) => page.SocialFan));
+const Search = dynamic(() => marketing().then((page) => page.Search));
+const Calendar = dynamic(() => marketing().then((page) => page.Calendar));
+const Ad = dynamic(() => marketing().then((page) => page.Ad));
+
 /** A looping video, with a real photo pinned to its lower corner. */
 function VideoInset({ visual }: { visual: Extract<FrameVisual, { kind: "video-inset" }> }) {
   return (
@@ -89,8 +97,8 @@ function Reel({ photos }: { photos: string[] }) {
   );
 }
 
-/** The frame's picture for its kind. */
-function VisualByKind({ visual }: { visual: FrameVisual }) {
+/** The frame's picture for its kind; a drawn one takes its words from `screen`. */
+function VisualByKind({ visual, screen = {} }: { visual: FrameVisual; screen?: Record<string, string> }) {
   switch (visual.kind) {
     case "video-inset":
       return <VideoInset visual={visual} />;
@@ -104,6 +112,16 @@ function VisualByKind({ visual }: { visual: FrameVisual }) {
       return <Reel photos={visual.photos} />;
     case "beams":
       return <Beams photo={visual.photo} />;
+    case "brand-board":
+      return <BrandBoard visual={visual} words={screen} />;
+    case "social-fan":
+      return <SocialFan visual={visual} words={screen} />;
+    case "search":
+      return <Search visual={visual} words={screen} />;
+    case "calendar":
+      return <Calendar visual={visual} words={screen} />;
+    case "ad":
+      return <Ad visual={visual} words={screen} />;
   }
 }
 
@@ -113,12 +131,13 @@ function VisualByKind({ visual }: { visual: FrameVisual }) {
  * story pauses the frames that are out of sight. `index` is the service's place: the frame sits
  * just before its text in the phone order (texts take the odd places, frames the even ones).
  * `titleId` names the frame after its service, so its pause button says which frame it stops.
+ * `screen` holds the words of a drawn picture.
  */
-export function ServiceFrame({ visual, index, titleId }: { visual: FrameVisual; index: number; titleId: string }) {
+export function ServiceFrame({ visual, screen, index, titleId }: { visual: FrameVisual; screen?: Record<string, string>; index: number; titleId: string }) {
   const loops = visual.kind !== "video-inset";
   return (
     <div className="sp-frame" role="group" aria-labelledby={titleId} data-story-frame data-loop={loops || undefined} style={{ "--o": index * 2 } as CSSProperties}>
-      <VisualByKind visual={visual} />
+      <VisualByKind visual={visual} screen={screen} />
       {loops && <LoopToggle className="sp-v-btn" />}
     </div>
   );

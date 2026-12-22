@@ -66,7 +66,7 @@ export function ServicesStory({ specialty, stories, copy, locale }: ServicesStor
                   </ul>
                   {text.note && <p className="sp-note">{text.note}</p>}
                 </article>
-                <ServiceFrame visual={captionVisual(story.visual, text.captions)} index={i} titleId={`${story.anchor}-title`} />
+                <ServiceFrame visual={captionVisual(story.visual, text.captions)} screen={text.screen} index={i} titleId={`${story.anchor}-title`} />
               </div>
             );
           })}

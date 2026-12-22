@@ -193,10 +193,11 @@
 .sp-film[data-play] .sp-cap p:last-child {
   animation: sp-cap-in 1s ease 6.8s both;
 }
-/* Paused with the clip (WCAG 2.2.2). As specific as the rules above, and after them: their
-   `animation` shorthand would otherwise set the lines running again. */
-.sp-film[data-paused] .sp-cap p:nth-child(n) {
-  animation-play-state: paused;
+/* Paused by the visitor (WCAG 2.2.2), or held on the last frame after a play: everything in the
+   film stops where it is, the captions and a drawn scene alike. Important, because each film kind's
+   own `animation` shorthands would otherwise set their parts running again. */
+.sp-film:is([data-paused], [data-ended]) * {
+  animation-play-state: paused !important;
 }
 @keyframes sp-cap {
   0% {

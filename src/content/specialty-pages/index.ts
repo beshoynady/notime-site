@@ -10,6 +10,7 @@
  */
 import type { SpecialtySlug } from "../specialties";
 import { eventsHospitality } from "./events-hospitality";
+import { marketingBrand } from "./marketing-brand";
 
 /**
  * A photo with a short caption on it (also its alt text). In the data `caption` is its key in the
@@ -29,6 +30,14 @@ export interface CaptionedPhoto {
  * - `crossfade`: one large photo crossfading through `main`, beside two small ones;
  * - `reel`: a strip of photos that scrolls by on its own;
  * - `beams`: a dimmed photo under sweeping stage lights and a level meter, with its caption.
+ *
+ * Marketing & Social Media's drawn pictures, each a card drawn in code over a slow push-in on
+ * `src`, their words in the story's `screen` (keys in `SCREEN_KEYS`):
+ * - `brand-board`: construction lines, the NO mark, the brand's swatches and its two typefaces;
+ * - `social-fan`: two real posts fanned behind a phone playing a real reel;
+ * - `search`: an example search, with your result rising to the top, and three speed scores;
+ * - `calendar`: an example month, its posting days filling in, marked Arabic or English;
+ * - `ad`: an example sponsored post on the phone in the photo, beside a budget card.
  */
 export type FrameVisual =
   | { kind: "video-inset"; video: string; poster: string; inset: CaptionedPhoto }
@@ -36,7 +45,21 @@ export type FrameVisual =
   | { kind: "push-in"; src: string }
   | { kind: "crossfade"; main: string[]; side: [string, string] }
   | { kind: "reel"; photos: string[] }
-  | { kind: "beams"; photo: CaptionedPhoto };
+  | { kind: "beams"; photo: CaptionedPhoto }
+  | { kind: "brand-board"; src: string; swatches: string[]; fonts: [string, string] }
+  | { kind: "social-fan"; posts: [string, string]; video: string; poster: string }
+  | { kind: "search"; src: string; sites: [string, string, string]; yours: string }
+  | { kind: "calendar"; src: string; days: number; posts: { day: number; lang: "ar" | "en"; src: string }[] }
+  | { kind: "ad"; src: string; shot: string; shares: { channel: string; percent: number }[] };
+
+/** The words each drawn kind needs in its story's `screen` copy (the tests check every page has them). */
+export const SCREEN_KEYS: Partial<Record<FrameVisual["kind"], readonly string[]>> = {
+  "brand-board": ["label", "alt"],
+  "social-fan": ["published", "note", "alt"],
+  search: ["query", "result1", "result2", "result3", "yours", "load", "response", "stability", "alt"],
+  calendar: ["month", "arabic", "english", "alt"],
+  ad: ["brand", "sponsored", "line", "cta", "budget", "seen", "visit", "order", "alt"],
+};
 
 /** One service in the pinned story. */
 interface ServiceStory {
@@ -46,13 +69,18 @@ interface ServiceStory {
 }
 
 /**
- * The hero's film: a clip that plays once when it comes into view and holds its last frame, while
- * the captions (in the copy) take turns over it; the replay button starts it again.
+ * The hero's film: it plays once when it comes into view and holds its last frame, while the
+ * captions (in the copy) take turns over it; the replay button starts it again. `video` is a clip;
+ * the other kinds are scenes drawn in code over a still, by the page's own module:
+ * - `brand-sheet` (Marketing): a grid draws on a blank sheet, the words and two real posts take
+ *   their place, and the NO mark arrives (its words are the hero copy's `scene`).
  */
-interface FilmData {
-  video: string;
-  poster: string;
-}
+export type FilmData = { kind: "video"; video: string; poster: string } | { kind: "brand-sheet"; still: string; posts: [string, string] };
+
+/** The words a drawn scene needs from the hero copy's `scene`, per kind. */
+export const SCENE_KEYS: Partial<Record<FilmData["kind"], readonly string[]>> = {
+  "brand-sheet": ["title", "label", "line", "time"],
+};
 
 export interface SpecialtyPage {
   slug: SpecialtySlug;
@@ -68,6 +96,8 @@ export interface StoryCopy {
   captions?: Record<string, string>;
   /** A quiet line under the points (on Events: the hospitality photos are real occasions). */
   note?: string;
+  /** The words inside a drawn picture, by key (`SCREEN_KEYS` lists them per kind), with `alt` describing it. */
+  screen?: Record<string, string>;
 }
 
 /** A page's copy in one language: `specialtyPages.<slug>` in the messages. */
@@ -79,8 +109,10 @@ export interface SpecialtyCopy {
     quote: string;
     /** The button down to the services ("See the six services"). */
     browse: string;
-    /** The film's lines, shown one after another (specialty.css times them); the last one stays. */
+    /** The film's lines, shown one after another (the film kind's CSS times them); the last one stays. */
     captions: string[];
+    /** The words a drawn scene writes, by key. */
+    scene?: Record<string, string>;
   };
   way: { title: string; steps: { title: string; text: string }[] };
   services: { title: string; lead: string; stories: Record<string, StoryCopy> };
@@ -89,7 +121,7 @@ export interface SpecialtyCopy {
 }
 
 /** The specialty pages built so far; the other five are added as data when they are built. */
-const pages: SpecialtyPage[] = [eventsHospitality];
+const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand];
 
 /** Every built specialty page. */
 export function listSpecialtyPages(): SpecialtyPage[] {

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/messages/ar";
 import en from "@/messages/en";
 import { getSpecialty } from "../specialties";
-import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages } from ".";
+import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages, SCENE_KEYS, SCREEN_KEYS } from ".";
 
 /** Every string a value holds, walked through its nested fields, with its path. */
 function strings(value: unknown, at = ""): [string, string][] {
@@ -27,10 +27,10 @@ const keysOf = (value: object = {}) => Object.keys(value).sort();
 describe("specialty pages", () => {
   const pages = listSpecialtyPages();
 
-  it("has the Events page, and only built pages", () => {
-    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality"]);
-    expect(getSpecialtyPage("events-hospitality")?.slug).toBe("events-hospitality");
-    expect(getSpecialtyPage("marketing-brand")).toBeUndefined();
+  it("has the built pages only: Events and Marketing", () => {
+    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand"]);
+    expect(getSpecialtyPage("marketing-brand")?.slug).toBe("marketing-brand");
+    expect(getSpecialtyPage("software-digital")).toBeUndefined();
     expect(getSpecialtyPage("nope")).toBeUndefined();
   });
 
@@ -58,6 +58,17 @@ describe("specialty pages", () => {
     }
   });
 
+  it("has the words of every drawn scene and screen, in both languages", () => {
+    for (const page of pages) {
+      for (const copy of [en, ar].map((messages) => getSpecialtyCopy(messages, page.slug))) {
+        expect(keysOf(copy.hero.scene)).toEqual([...(SCENE_KEYS[page.film.kind] ?? [])].sort());
+        for (const story of page.stories) {
+          expect(keysOf(copy.services.stories[story.anchor].screen)).toEqual([...(SCREEN_KEYS[story.visual.kind] ?? [])].sort());
+        }
+      }
+    }
+  });
+
   it("points only at files that exist in public/", () => {
     for (const page of pages) {
       const missing = mediaPaths(page).filter((p) => !existsSync(path.join(process.cwd(), "public", p)));
@@ -65,7 +76,16 @@ describe("specialty pages", () => {
     }
   });
 
-  it("shows only real photos (work/) or mood imagery (ai/), never stock, in the services", () => {
-    for (const page of pages) expect(mediaPaths(page.stories).filter((p) => !/^\/(images|video)\/(work|ai)\//.test(p))).toEqual([]);
+  it("shows only real work or mood imagery (ai/), and stock only inside a drawn calendar marked Example", () => {
+    // Real work: photos in work/ and the reels (Home shows the same). Stock: the calendar's thumbnails.
+    const allowed = /^\/(images\/(work|ai)\/|video\/(ai\/|reel-))/;
+    for (const page of pages) {
+      for (const { visual } of page.stories) {
+        const stock = visual.kind === "calendar" ? visual.posts.map((post) => post.src) : [];
+        expect(stock.every((src) => src.startsWith("/images/stock/"))).toBe(true);
+        expect(mediaPaths(visual).filter((p) => !allowed.test(p) && !stock.includes(p))).toEqual([]);
+      }
+      expect(mediaPaths(page.film).filter((p) => !allowed.test(p))).toEqual([]);
+    }
   });
 });

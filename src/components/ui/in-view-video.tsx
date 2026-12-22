@@ -10,7 +10,9 @@
  *
  * Every video has a small pause/play button (WCAG 2.2.2, D228). A visitor's choice wins: a video
  * they paused stays paused, and one they started plays whenever it is in view. The parent places
- * the button with `toggleClassName` (it must be a positioned box).
+ * the button with `toggleClassName` (it must be a positioned box). With `followLoop`, the video has no
+ * button of its own: it pauses with its `data-loop` section's pause button (LoopToggle), so one
+ * button stops everything that moves in a frame.
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
@@ -21,7 +23,16 @@ import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 /** A screen with no hover (touch), where hover videos play in view instead. Client only. */
 const isTouch = () => window.matchMedia("(hover: none)").matches;
 
-export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { src: string; poster: string; play?: "auto" | "hover"; toggleClassName?: string }) {
+interface InViewVideoProps {
+  src: string;
+  poster: string;
+  play?: "auto" | "hover";
+  toggleClassName?: string;
+  /** Pause with the enclosing `data-loop` section's button instead of showing one. */
+  followLoop?: boolean;
+}
+
+export function InViewVideo({ src, poster, play = "auto", toggleClassName, followLoop = false }: InViewVideoProps) {
   const t = useTranslations("video");
   const ref = useRef<HTMLVideoElement>(null);
   // A hover-only video fetches just its metadata until it is first hovered (or played).
@@ -38,10 +49,11 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
     const playsInView = !prefersReducedMotion() && (play === "auto" || touch);
     let visible = false;
     let hovered = false;
+    const loop = followLoop ? video.closest<HTMLElement>("[data-loop]") : null;
 
-    /** Plays or pauses to match visibility, hover and the visitor's choice. */
+    /** Plays or pauses to match visibility, hover, the visitor's choice and a paused frame. */
     const sync = () => {
-      const wanted = choice.current ?? (playsInView || hovered);
+      const wanted = (choice.current ?? (playsInView || hovered)) && !loop?.hasAttribute("data-paused");
       if (visible && wanted) video.play().catch(() => {});
       else video.pause();
     };
@@ -69,14 +81,18 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
     host?.addEventListener("mouseleave", leave);
     // The source arrives after the first intersection: start once it can play.
     video.addEventListener("canplay", sync);
+    // The frame's pause button marks its section; follow it.
+    const paused = new MutationObserver(sync);
+    if (loop) paused.observe(loop, { attributeFilter: ["data-paused"] });
 
     return () => {
       view.disconnect();
+      paused.disconnect();
       host?.removeEventListener("mouseenter", enter);
       host?.removeEventListener("mouseleave", leave);
       video.removeEventListener("canplay", sync);
     };
-  }, [play]);
+  }, [play, followLoop]);
 
   /** The button: pauses a playing video, or plays a paused one, and remembers the choice. */
   const toggle = () => {
@@ -104,7 +120,7 @@ export function InViewVideo({ src, poster, play = "auto", toggleClassName }: { s
         onPause={() => setPlaying(false)}
         className="block size-full object-cover"
       />
-      <PauseButton playing={playing} label={playing ? t("pause") : t("play")} onClick={toggle} data-playing={playing || undefined} className={toggleClassName} />
+      {!followLoop && <PauseButton playing={playing} label={playing ? t("pause") : t("play")} onClick={toggle} data-playing={playing || undefined} className={toggleClassName} />}
     </>
   );
 }
