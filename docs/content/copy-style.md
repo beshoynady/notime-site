@@ -16,6 +16,18 @@ The owner's instruction (2026-12-22): the site speaks the way NO TIME's own post
 
 The two languages carry the same idea, but each has its own sentence. "Two languages. One standard." is «لغتان. مستوى واحد من الإبداع.»
 
+## What is written on the pictures
+
+All 16 posts on the Instagram page were viewed on 2026-12-22.
+
+- **A headline is two to six words,** often two short halves that answer each other: "One event. One team.", "We think… We deliver.", "It's not about followers. It's about fit.", "Your idea deserves an answer, not a voicemail."
+- **The headline carries the idea and a small line names the service:** "Built to stand out." over "From Stand Concept to Fabrication and Installation".
+- **"Time" is the brand's own play on words:** "It's time to start", "No time to wait". Use it rarely, where it means something.
+- **Services are a short list of plain nouns:** Stage · Lighting · Sound · Hospitality.
+- **The button is a direct order:** "Book now", «احجز الآن», "Let's design your next stand".
+- **The Arabic on the pictures is clear standard Arabic** («لغتان. مستوى واحد من الإبداع», «فعاليتك جاهزة قبل 2 ديسمبر»). The dialect appears only in a few captions. Most pictures are in English; Arabic is on four of the sixteen.
+- **The look:** ivory and champagne or deep espresso grounds, bronze and taupe accents, one strong object in warm light, and a heavy headline in two brand colours with one word stressed. The site shares the palette and keeps light grounds only (D201). This is background for the wording, not a reason to change the design.
+
 ## Arabic
 
 - Write clear, modern Arabic with a Gulf business ear: short verbal sentences and strong verbs (نصمّم، ننفّذ، نجهّز، نرتّب).
