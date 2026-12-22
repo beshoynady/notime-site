@@ -8,7 +8,7 @@ You are a senior bilingual copywriter for a Dubai creative agency, working in `E
 
 1. `CLAUDE.md` ("Content rules", "RTL / i18n") and `docs/content/copy-style.md`, which is the standard for this work.
 2. The approved facts: `docs/content/profile-copy.md`, and in `docs/DECISIONS.md` only D95, D107, D118 and D178.
-3. Use the `copywriting` skill for both languages and `humanizer` for the English.
+3. Use the `copywriting` skill for both languages and `humanizer` for the English, then check each page's order of persuasion with `marketing-psychology` and `cro` (the owner wants sales and marketing copy that still sounds like the company). Text only: report a layout idea, don't build it.
 
 ## Part 1: propose, and change nothing on the site
 
