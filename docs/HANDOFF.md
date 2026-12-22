@@ -2,12 +2,12 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `main`, the only working branch (owner, 2026-12-22). It holds everything from `build/foundation`, which was merged into it with nothing left behind. `origin` is the private repo `github.com/beshoynady/notime-site`. The test site is `notime-site-amber.vercel.app`; a push rebuilds it, and pushing needs the owner's OK.
-- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Step 1 is done: Marketing's scene words scale with the drawn sheet, and About's steps and principles and the template's steps fill one screen from 1024px (`--sec-top` keeps their heading under the capsule). Report: `docs/review/phase7-1.md` (local).
+- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Steps 1 and 2 are done: the two review fixes (D292), and Websites & Apps (`software-digital`, D293). Reports: `docs/review/phase7-1.md`, `docs/review/phase7-2.md` (local); shots of the new page in `docs/review/phase6/software-digital-*.png`.
 - **Last commit:** see `git log`; nothing is pushed. `tsc`, lint, `format:check`, tests and build pass; the fit check lists no picture.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list), [docs/review/phase6-header-report.md](review/phase6-header-report.md) and `docs/review/phase7-<step>.md`.
 - **Phase 7 steps** (done in order, one commit or more each, ticked here):
   - [x] 1. Two fixes: the Marketing EN first screen and the short text sections
-  - [ ] 2. Websites & Apps, `software-digital` (the owner approved the plural Arabic address in the starting message)
+  - [x] 2. Websites & Apps, `software-digital` (plural Arabic address, owner's OK)
   - [ ] 3. Visual Production, `creative-production`
   - [ ] 4. PR & Influencers, `pr-influencers`
   - [ ] 5. Print & Gifts, `production-print-gifts`
@@ -47,6 +47,17 @@ Both items below are in the history of the private GitHub repo.
 4. Add its slug's media under `public/images/ai/` (Flow) or use `public/images/work/` (real photos only), and list it in `docs/content/temporary-images.md`.
 5. The tests check the anchors, the copy (a story per anchor and a caption per key in both languages; the messages test checks the same keys and list lengths in both, and no empty text), the files and the image folders.
 6. Build it to the screen-fit rule (D290, in `CLAUDE.md`): every picture seen whole on any screen, every section one screen high. Size a new frame kind's drawing in `--k` so it scales with its frame, and check it at 1280×600 as well as 1440×900. Run `node scripts/check-fit.mjs --pages=/services/<slug>` against the running server: it must list no picture, and any section taller than the screen goes in the page's report with its reason.
+
+## Phase 7 notes (Websites & Apps, and what the next pages can reuse)
+
+- **Page module:** `pages/software-digital.tsx` + `.css`. A drawn interface sits on a Flow still: `Cam` wraps the photo in `.sw-view`, a size container, so the photo covers any frame or film (`width: max(100cqw, 100cqh * 16 / 9)`) with no board unit; each screen (`.sw-scr`) is a size container too, and what is drawn on it is in `cqw`/`cqh`.
+- **Container trap:** never put `container-type` on `.sp-v` or anything holding elements sized in `--k`/`--u`: those custom properties carry `cqw` tokens that resolve against the nearest container, so the drawing shrinks. Wrap only the part that needs the container (as `.sw-view` does).
+- **Captions inside drawn screens:** the template's `.sp-v figcaption` pill applies to every figcaption in a frame; reset it (`.sp-v .sw-scr figcaption`), and give the page's own caption rules two classes so they win (the template CSS loads after the page's).
+- **Words from another story or language:** a page kind can be an async server component and read the copy itself (`getMessages({ locale })` + `getSpecialtyCopy`), as the websites frame (both languages) and the UX frame (the apps story's words) do.
+- **Stock in drawn screens:** only from `/images/stock/<slug>/`, only in a kind the test lists as a drawn example (`drawnExamples` in `specialty-pages.test.ts`).
+- **The "Example" pill:** `ui/example-tag.tsx` with the page's own class. Frame pause buttons take the free corner (`.sp-frame:has(.sw-v) > .sp-v-btn`).
+- **Dev server:** after adding a page's data file and route, restart `next dev` if the route says "has a route but no data" (it kept an old module graph). Run `npx next typegen` after adding a route so `tsc` knows its `PageProps`.
+- **Ports used by this session:** dev on `localhost:3260`, prototype on `127.0.0.1:8860`. Review scripts (scratch): `frames.mjs` (film and each frame, `WAIT=3000` so lazy photos decode), `proto.mjs`, `play.mjs`, `full.mjs`.
 
 ## Phase 6 notes (header, D289)
 
