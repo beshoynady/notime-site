@@ -42,6 +42,17 @@ Read `CLAUDE.md`, `docs/HANDOFF.md`, D225, D228, D254 and D260–D288, then plan
 
 If a section can't meet the rule without changing its design (About's ring at 1101 may be one), build the closest version, and log an open question with a screenshot.
 
+## Start with the Home hero (owner, 2026-12-22)
+
+The owner saw this one first on the deployed site: on opening Home, the pictures at the side run below the screen. They asked to **move the pictures up and make the gap above them smaller**.
+
+At 1366×641 the collage runs from 150 to 702, so 61px of it is hidden, and the row of specialty names under it (780 to 824) isn't on the screen at all. The gap between the header and the collage is 69px.
+
+- Move the collage up with a clearly smaller gap under the header. Then size it so the large picture, the three small ones and all their labels are seen whole.
+- The row of specialty names belongs to this first screen too.
+- Check all six specialties as the pictures change, not only the first, in EN and AR.
+- Send the owner this screen before you go on to the other sections.
+
 ## Marketing fixes
 
 If the owner's starting message approves them, do "Marketing fixes" from `docs/prompts/phase6.md` here, in their own commit.
