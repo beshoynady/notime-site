@@ -27,11 +27,13 @@ First, start the dev server and the prototype server, and give the owner the lin
 
 They change the look, so without the owner's words in that message, leave everything as the board shows.
 
-- **Marketing fixes** (one commit; `pages/marketing-brand.css`, both languages, all four widths, new shots):
+- **Marketing fixes** (skip if the fit session did them; one commit; `pages/marketing-brand.css`, both languages, all four widths, new shots):
   1. The three speed scores in the search card are drawn as wide ovals. Make them true circles.
   2. "Your result" rests on top of the first search result, so only that result's address shows. Give it its own free place at the top of the list. It still passes over the others on its way up (closes OQ 57).
   3. The "Example" pill covers the end of "Budget by channel" in English. Keep both readable without changing the words (closes OQ 55).
 - **Arabic address, Websites & Apps:** the board mixes singular and plural («موقعك», «لفريقك», «بأدواتك وأنظمتك», «أضف إلى السلة»). Use the plural the rest of the site uses, change nothing else in those sentences, and list each before and after in the report.
+
+**Every picture and section fits the screen (owner, 2026-12-22).** `docs/prompts/phase6-fit.md` sets the rule and runs before the next page. If `scripts/check-fit.mjs` isn't in the repo yet, stop and tell the owner. Build your page to the rule, and run the script on it.
 
 On every new page, look for the same kinds of flaw in the board: stretched circles, a label over text, a resting state that hides text. Build them as the board shows and log them in one open question with a crop.
 
