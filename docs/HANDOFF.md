@@ -9,7 +9,7 @@
   - [x] 1. Two fixes: the Marketing EN first screen and the short text sections
   - [x] 2. Websites & Apps, `software-digital` (plural Arabic address, owner's OK)
   - [ ] 2b. The lead's review fixes, in `docs/prompts/phase7-finish.md`
-  - [ ] 3. Visual Production, `creative-production`
+  - [ ] 3. Visual Production, `creative-production`, in layers with depth (D295, `docs/prompts/phase7-visual.md`); stop after it for the owner
   - [ ] 4. PR & Influencers, `pr-influencers`
   - [ ] 5. Print & Gifts, `production-print-gifts`
   - [ ] 6. Privacy, Terms and Cookies
