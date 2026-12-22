@@ -16,7 +16,7 @@ You are a senior bilingual copywriter for a Dubai creative agency, working in `E
 2. Go through its messages, and the localized fields in `src/content/`. Include button labels, FAQs, form messages, the WhatsApp message, page titles, descriptions and alt text.
 3. Write the Arabic from the idea, not from the English. Leave a good line alone: don't change it for the sake of change.
 4. Save `docs/review/copy-pass/<page>.md`: a table with Key, Old AR, New AR, Old EN, New EN, and Why (a few words). Put the lines that matter most (hero, section titles, buttons) first. List any line whose claim has no source under "Needs the owner".
-5. Commit the tables. Send the owner the ten strongest changes on Home, before and after, in both languages, with links to the tables. **Stop and wait for the owner's OK.**
+5. The tables stay on this computer (`docs/review/` is gitignored). Send the owner the ten strongest changes on Home, before and after, in both languages, with links to the tables. **Stop and wait for the owner's OK.**
 
 ## Part 2: apply what the owner approves
 

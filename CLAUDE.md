@@ -49,7 +49,7 @@ The canvas and prototype are approved and final. Build them exactly as they are.
 - Keep the code simple and readable, as a careful human would write it. Run the `simplify` skill after each chunk of work.
 - Anything used more than once becomes its own small component in `src/components/ui/`, and pages use those components.
 - Give every function, component and hook a short plain-English comment saying what it does and why. Keep comments brief and explain the code itself, not git history.
-- Keep `README.md` and `docs/` professional and current, with screenshots of the design.
+- Keep `README.md` and `docs/` professional and current, with screenshots of the design. Screenshots the README shows go in `docs/screenshots/`. New files in `docs/review/`, `docs/prompts/` and `docs/superpowers/` stay on this computer (owner, 2026-12-22): they are gitignored, so don't force-add them.
 - GitHub: the project gets its own new repo. Creating it and pushing to it waits for the owner's OK (public or private) at that time.
 
 ## Frontend only (D213)

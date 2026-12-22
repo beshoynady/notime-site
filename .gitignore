@@ -45,3 +45,15 @@ next-env.d.ts
 
 # the env template is committed
 !/.env.example
+
+# local working files: assistant settings, session prompts and test screenshots
+# (files already committed stay tracked)
+.claude/
+CLAUDE.local.md
+.mcp.json
+.playwright-mcp/
+/playwright-report/
+/test-results/
+/docs/prompts/
+/docs/review/
+/docs/superpowers/
