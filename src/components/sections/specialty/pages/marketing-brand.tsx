@@ -124,7 +124,7 @@ function SocialFan({ visual, words }: Drawn<"social-fan">) {
   );
 }
 
-/** An example search: three results, yours rising to the top, and three site speed scores. */
+/** An example search: yours rising past three results to its own place at the top, and three site speed scores. */
 function Search({ visual, words }: Drawn<"search">) {
   const results = [words.result1, words.result2, words.result3];
   const scores = [
@@ -138,6 +138,10 @@ function Search({ visual, words }: Drawn<"search">) {
       <div className="mk-card mk-serp" aria-hidden="true">
         <ExampleTag />
         <div className="mk-q">{words.query}</div>
+        <div className="mk-me">
+          <small className="mk-u lat">{visual.yours}</small>
+          <b>{words.yours}</b>
+        </div>
         <ol>
           {visual.sites.map((site, i) => (
             <li key={site}>
@@ -146,10 +150,6 @@ function Search({ visual, words }: Drawn<"search">) {
             </li>
           ))}
         </ol>
-        <div className="mk-me">
-          <small className="mk-u lat">{visual.yours}</small>
-          <b>{words.yours}</b>
-        </div>
         <div className="mk-cwv">
           {scores.map((score) => (
             <span key={score.label}>
