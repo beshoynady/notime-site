@@ -271,8 +271,8 @@ const events: SpecialtyPage = {
       {
         question: l("Can you photograph and film the event?", "هل تصوّرون الفعالية؟"),
         answer: l(
-          "Yes. Event coverage is part of our Creative Production services: photography and video, from the shoot to the final edit.",
-          "نعم. تغطية الفعاليات جزء من خدمات الإنتاج الإبداعي لدينا: التصوير الفوتوغرافي والفيديو، من التصوير حتى المونتاج النهائي.",
+          "Yes. Event coverage is part of our Visual Production services: photography and video, from the shoot to the final edit.",
+          "نعم. تغطية الفعاليات جزء من خدمات الإنتاج المرئي لدينا: التصوير الفوتوغرافي والفيديو، من التصوير حتى المونتاج النهائي.",
         ),
       },
       {

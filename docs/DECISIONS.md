@@ -369,3 +369,14 @@ Built on `build/events` in its own worktree, next to Contact (D245–D259). The 
 | D270 | 2026-12-21 | **Route.** `/[locale]/services/[slug]` prerenders only the built pages (`generateStaticParams`: `events-hospitality`); any other slug renders `notFound()` (with Cache Components on, `dynamicParams` isn't available). The title and description come from the page's data. | The prompt; Next 16's docs for Cache Components. |
 | D271 | 2026-12-22 | **The specialty hero meets "the way" on a straight edge.** As on About (D234): the board's hero dune is placed against the whole board, so it never shows; the build drops it. | Build what the prototype shows (design review). |
 | D272 | 2026-12-22 | **The hero film's captions, AA.** The pause now stops the captions too (their animation rule had set them running again). The board's caption gradient stays at full strength behind the lines, only as far as AA needs: the bottom 25% on phones, 55% on the desktop board (where the scaled line wraps to two below 1440); every line is now at least 6:1 over the video. The last line is also given to screen readers (the film is hidden from them), and each frame is a group named after its service, so its pause button says which frame it stops. | Fresh WCAG 2.2 AA review (2.2.2, 1.4.3, 2.4.6, 1.3.1). |
+
+## Phase 5 integration (Events merged into build/foundation, 2026-12-22)
+
+The lead's answers to open questions 50–53.
+
+| # | Date | Decision | Reason |
+|---|---|---|---|
+| D273 | 2026-12-22 | **The frames' loop buttons stay (lead, OQ 50).** Each looping frame keeps its pause button on the picture's top end corner, like the video buttons (D228); D266 stands. | The lead's answer to OQ 50. |
+| D274 | 2026-12-22 | **The Events FAQ uses the current specialty name (lead, OQ 51).** The fifth answer says "part of our Visual Production services" / «جزء من خدمات الإنتاج المرئي لدينا» in place of "Creative Production" / «الإنتاج الإبداعي». Only the name changes. The site description in the messages files stays: there "creative production" is a description, not the specialty's name. | The specialty is called Visual Production everywhere else. |
+| D275 | 2026-12-22 | **The phone header over a held frame stays (lead, OQ 52).** It covers the top of the frame only while scrolling up, and hides again on the way down. | The lead's answer to OQ 52. |
+| D276 | 2026-12-22 | **The photo stack fills its frame on tablets (lead, OQ 53).** The cards are `max(270px, 83.85%)` of the picture's width: 270px at 390 (and on narrower phones, as before), about 516px at 768. Their height (220px) and the 1440 board's sizes don't change. | D225 asks tablets to use the 390 board in a wider column, so the cards grow with the frame instead of leaving an empty block of mat. |

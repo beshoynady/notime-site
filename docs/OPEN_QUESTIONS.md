@@ -91,7 +91,7 @@ Items that need an answer from Rand or the user before the related work can be b
 
 ## Added in the new build, Phase 5 (Events, parallel branch, 2026-12-21)
 
-50. **Loop buttons on the services' frames (D266).** D244 says a loop button never covers a photo. Inside a held frame there is no free corner on phones (the mat is 12px), so each frame's button sits on its picture's top end corner, as the video buttons do (D228). Options: (a) keep it; (b) one button for the whole story, placed beside the section heading (it scrolls away while the frames hold); (c) on desktop move it onto the 40px mat, on phones keep the corner.
-51. **"Creative Production" in the Events FAQ.** The fifth answer says "part of our Creative Production services" / «خدمات الإنتاج الإبداعي», but the specialty is now called Visual Production / «الإنتاج المرئي». Built as the prototype says. Change the answer to the current name?
-52. **The phone header over a held frame.** On phones the frame holds 10px from the top. The site header hides while scrolling down, but it comes back while scrolling up and then covers the top of the held frame (about 58px). The prototype's header doesn't follow the scroll, so the board doesn't show this. Options: (a) keep it; (b) move the held frame down under the header while the header shows.
-53. **The photo stack at tablet widths (768).** Below 1024 the page uses the 390 board in a 640px column, so the stack's cards keep their phone size (270×220px) inside a 616px frame and leave an empty block of mat on the end side. There is no 768 board. Options: (a) keep it; (b) size the cards to the frame (about 85%).
+50. ~~**Loop buttons on the services' frames (D266).**~~ Closed 2026-12-22: the lead kept them on the picture's corner, like the video buttons (D228, D273).
+51. ~~**"Creative Production" in the Events FAQ.**~~ Closed 2026-12-22: the fifth answer uses the current name, "Visual Production" / «الإنتاج المرئي» (D274).
+52. ~~**The phone header over a held frame.**~~ Closed 2026-12-22: kept; it shows only while scrolling up and hides again on the way down (D275).
+53. ~~**The photo stack at tablet widths (768).**~~ Closed 2026-12-22: the cards are sized to the frame, about 85% (D276).

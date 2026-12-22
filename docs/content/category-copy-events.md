@@ -133,7 +133,7 @@ Six entries, each answered from the sources or needing no client fact. The quest
 | 4 Q | Where do you work? | أين تعملون؟ | |
 | 4 A | We're based in Dubai and work across six markets: the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Egypt. | مقرّنا في دبي، ونعمل في ستة أسواق: الإمارات والسعودية وقطر وعُمان والكويت ومصر. | p.1, p.3, back cover (SA / UAE / EG / QA / OM / KU). The number is written as a word, so no digit choice arises. |
 | 5 Q | Can you photograph and film the event? | هل تصوّرون الفعالية؟ | |
-| 5 A | Yes. Event coverage is part of our Creative Production services: photography and video, from the shoot to the final edit. | نعم. تغطية الفعاليات جزء من خدمات الإنتاج الإبداعي لدينا: التصوير الفوتوغرافي والفيديو، من التصوير حتى المونتاج النهائي. | p.25 "EVENT COVERAGE"; D56 (video: "from script and shoot to the final edit"). «هل تصوّرون» covers photo and video in one verb. |
+| 5 A | Yes. Event coverage is part of our Visual Production services: photography and video, from the shoot to the final edit. | نعم. تغطية الفعاليات جزء من خدمات الإنتاج المرئي لدينا: التصوير الفوتوغرافي والفيديو، من التصوير حتى المونتاج النهائي. | p.25 "EVENT COVERAGE"; D56 (video: "from script and shoot to the final edit"). «هل تصوّرون» covers photo and video in one verb. |
 | 6 Q | What do you need from me to start? | ماذا تحتاجون مني للبدء؟ | Added at approval. |
 | 6 A | Tell us the date, the type of event, the city and roughly how many guests. We'll come back with a concept and a proposal. | أخبرنا بالموعد ونوع المناسبة والمدينة والعدد التقريبي للضيوف، ونعود إليك بتصوّر وعرض. | No response time is promised. |
 
