@@ -12,6 +12,7 @@ import type { SpecialtySlug } from "../specialties";
 import { eventsHospitality } from "./events-hospitality";
 import { marketingBrand } from "./marketing-brand";
 import { creativeProduction } from "./creative-production";
+import { prInfluencers } from "./pr-influencers";
 import { softwareDigital } from "./software-digital";
 
 /**
@@ -59,6 +60,15 @@ export interface CaptionedPhoto {
  * - `reframe`: a campaign picture with the bottle in front of drifting dunes, reframed to three sizes;
  * - `build-up`: a stage building up from a line drawing, to a white model, to the lit stage;
  * - `kit`: the kit seen from above, each label pointing at its item.
+ *
+ * PR & Influencers' layered pictures (D178, D295), all marked "Example", the words the board's:
+ * - `press`: a press conference behind, a press release landing in front, the microphone closest;
+ * - `plan-board`: a campaign board, its goal, audience and platforms, five phases filling in along a timeline;
+ * - `styles`: three styles of content (food, travel, gifts), checked against the brand; the one that fits comes forward;
+ * - `brief`: a perfume being filmed behind, the written brief on its clipboard in front;
+ * - `posting`: a posting calendar whose four posts go from awaiting approval to live, a phone showing the last;
+ * - `report`: a meeting room's screen filled with the report (`thumbs` are the posts' small squares,
+ *   drawn in its SVG), the next campaign's notes in front.
  */
 export type FrameVisual =
   | { kind: "video-inset"; video: string; poster: string; inset: CaptionedPhoto }
@@ -83,7 +93,13 @@ export type FrameVisual =
   | { kind: "stage-screen"; src: string; objects: [string, string, string] }
   | { kind: "reframe"; back: string; front: string }
   | { kind: "build-up"; drawing: string; model: string; src: string }
-  | { kind: "kit"; src: string };
+  | { kind: "kit"; src: string }
+  | { kind: "press"; src: string; mic: string }
+  | { kind: "plan-board"; src: string; shots: [string, string] }
+  | { kind: "styles"; styles: [string, string, string] }
+  | { kind: "brief"; src: string }
+  | { kind: "posting"; src: string; posts: [string, string, string, string] }
+  | { kind: "report"; src: string; thumbs: [string, string, string] };
 
 /** A real film: its video and its poster. */
 export interface Clip {
@@ -140,6 +156,12 @@ export const SCREEN_KEYS = {
   reframe: ["direction", "palette", "sizes", "alt"],
   "build-up": ["drawing", "model", "build", "alt"],
   kit: ["cameras", "lenses", "lighting", "audio", "alt"],
+  press: ["label", "release", "headline", "place", "body", "availability", "contact", "alt"],
+  "plan-board": ["goal", "goalText", "audience", "audienceText", "platforms", "instagram", "tiktok", "snapchat", "youtube", "plan", "match", "brief", "publish", "report", "alt"],
+  styles: ["food", "travel", "gifts", "audience", "audienceText", "style", "styleText", "values", "valuesText", "platform", "platformText", "shortlist", "alt"],
+  brief: ["title", "messages", "message1", "message2", "message3", "say", "say1", "say2", "say3", "avoid", "avoid1", "avoid2", "avoid3", "alt"],
+  posting: ["post", "awaiting", "approved", "live", "alt"],
+  report: ["title", "reach", "reachValue", "saves", "savesValue", "clicks", "clicksValue", "next", "next1", "next2", "alt"],
 } as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
 
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
@@ -164,6 +186,8 @@ interface ServiceStory {
  *   in, a wireframe draws, and the example site goes live (`photo` and `cards` are stock).
  * - `live-show` (Visual Production, D295): a live event in layers: the hall, its big screen coming
  *   alive, a camera crane in front, and objects bursting out of the screen, then floating.
+ * - `news-spread` (PR & Influencers, D295): a launch in Dubai; flashes go off in the crowd, a pair of
+ *   hands rises filming it on a phone, and the news leaves the phone: objects and three post cards.
  * Every drawn scene's `blur` is a tiny blurred copy of its main picture (`still` or `hall`, a 24px webp data
  * URL), shown until the picture loads, so the film is never a dark box on a slow connection.
  */
@@ -171,7 +195,8 @@ export type FilmData =
   | { kind: "video"; video: string; poster: string }
   | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string]; counts: SocialCounts }
   | { kind: "code-screen"; still: string; blur: Blur; photo: string; cards: [string, string, string] }
-  | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] };
+  | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] }
+  | { kind: "news-spread"; launch: string; blur: Blur; hands: string; objects: Record<NewsObject, string>; posts: [string, string, string] };
 
 /** A picture's tiny blurred copy, as a data URL (next/image takes it as the `placeholder`). */
 export type Blur = `data:image/${string}`;
@@ -194,6 +219,9 @@ export interface ShowObject {
   name: "ribbon" | "sphere" | "ring" | "film";
   src: string;
 }
+
+/** An object of the news: the heart, the comment and the star leave the phone; the others come in from the sides. */
+export type NewsObject = "heart" | "comment" | "star" | "megaphone" | "microphone" | "camera";
 
 /** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
 export const SCENE_KEYS = {
@@ -263,7 +291,7 @@ export interface SpecialtyCopy {
 }
 
 /** The specialty pages built so far; the others are added as data when they are built. */
-const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital, creativeProduction];
+const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital, creativeProduction, prInfluencers];
 
 /** Every built specialty page. */
 export function listSpecialtyPages(): SpecialtyPage[] {

@@ -30,10 +30,10 @@ const wordsFor = (lists: Partial<Record<string, readonly string[]>>, kind: strin
 describe("specialty pages", () => {
   const pages = listSpecialtyPages();
 
-  it("has the built pages only: Events, Marketing, Websites & Apps, and Visual Production", () => {
-    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand", "software-digital", "creative-production"]);
-    expect(getSpecialtyPage("creative-production")?.slug).toBe("creative-production");
-    expect(getSpecialtyPage("pr-influencers")).toBeUndefined();
+  it("has the built pages only: Events, Marketing, Websites & Apps, Visual Production, and PR & Influencers", () => {
+    expect(pages.map((p) => p.slug)).toEqual(["events-hospitality", "marketing-brand", "software-digital", "creative-production", "pr-influencers"]);
+    expect(getSpecialtyPage("pr-influencers")?.slug).toBe("pr-influencers");
+    expect(getSpecialtyPage("production-print-gifts")).toBeUndefined();
     expect(getSpecialtyPage("nope")).toBeUndefined();
   });
 

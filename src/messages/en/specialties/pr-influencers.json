@@ -1,0 +1,178 @@
+{
+  "specialtyPages": {
+    "pr-influencers": {
+      "meta": {
+        "title": "PR & Influencers · NO TIME Creative House",
+        "description": "Influencer campaigns and media relations, planned from the first brief to the final report: the goal and the audience, matching, briefs, coordination and reporting, with on-site PR at exhibitions and events."
+      },
+      "hero": {
+        "lead": "Influencer campaigns and media relations, planned for your brand from the first brief to the final report. We set the goal and the audience, match the right influencers, write the brief and direct the content, coordinate every post, and report back when the campaign ends. We also handle on-site PR at exhibitions and events, and the media coverage that follows.",
+        "quote": "Get a quote for your campaign",
+        "browse": "See the six services",
+        "captions": ["A moment worth talking about.", "The press is there to cover it.", "Creators share it with their audience.", "And your news travels."]
+      },
+      "way": {
+        "title": "From the brief to the report, in five steps you follow with us.",
+        "steps": [
+          {
+            "title": "Set the goal",
+            "text": "What you want from the campaign, for whom, and on which platforms."
+          },
+          {
+            "title": "Match",
+            "text": "Influencers whose audience and style suit your brand."
+          },
+          {
+            "title": "Brief",
+            "text": "Clear messages and content direction, reviewed by you before anything is filmed."
+          },
+          {
+            "title": "Coordinate",
+            "text": "Dates, deliveries and posting, with every post followed."
+          },
+          {
+            "title": "Report",
+            "text": "What went live and how the audience responded, once the campaign ends."
+          }
+        ]
+      },
+      "services": {
+        "title": "Everything a campaign needs, in six services.",
+        "lead": "Start with media relations, or hand us the whole campaign. Either way, one team follows it from the brief to the report.",
+        "stories": {
+          "pr": {
+            "promise": "Press, media relations and announcements, handled with care.",
+            "points": ["Press releases and announcements", "Media relations", "On-site PR at exhibitions and events", "Media coverage after the event"],
+            "screen": {
+              "label": "Press release",
+              "release": "For immediate release",
+              "headline": "Your brand launches its new collection in Dubai",
+              "place": "Dubai, United Arab Emirates",
+              "body": "Your brand today announced its new collection at a private evening in Dubai, with partners and regional media.",
+              "availability": "The collection is in stores and online from next week.",
+              "contact": "Media enquiries: the PR team",
+              "alt": "An example: a press conference with microphones and cameras, and in front of it a press release announcing a brand’s new collection in Dubai."
+            }
+          },
+          "campaign-planning": {
+            "promise": "A campaign with a clear goal, audience, platforms and schedule, set before anyone is contacted.",
+            "points": ["The campaign goal and audience", "The platforms", "The schedule and phases"],
+            "screen": {
+              "goal": "Goal",
+              "goalText": "Introduce the new collection",
+              "audience": "Audience",
+              "audienceText": "Women 25 to 34, UAE and KSA",
+              "platforms": "Platforms",
+              "instagram": "Instagram",
+              "tiktok": "TikTok",
+              "snapchat": "Snapchat",
+              "youtube": "YouTube",
+              "plan": "Plan",
+              "match": "Match",
+              "brief": "Brief",
+              "publish": "Publish",
+              "report": "Report",
+              "alt": "An example: a campaign board with its goal, its audience, four platforms and five phases filling in along a timeline."
+            }
+          },
+          "matching": {
+            "promise": "Influencers chosen by their audience, their style and their fit with your brand.",
+            "points": ["A review of audience and content", "Fit with your values and tone", "A shortlist for your approval"],
+            "screen": {
+              "food": "Food",
+              "travel": "Travel",
+              "gifts": "Gifts",
+              "audience": "Target audience",
+              "audienceText": "Women 25 to 34",
+              "style": "Content style",
+              "styleText": "Calm and refined",
+              "values": "Brand values",
+              "valuesText": "Quality, hospitality",
+              "platform": "Platform",
+              "platformText": "Instagram",
+              "shortlist": "Shortlist ready for your approval",
+              "alt": "An example: three styles of content, food, travel and gifts, checked against the brand’s criteria; the one that fits comes forward for a shortlist."
+            }
+          },
+          "briefs": {
+            "promise": "A brief that sets the messages, the tone, and what to say and what to avoid.",
+            "points": ["Key messages", "Content and tone direction", "Content review before posting"],
+            "screen": {
+              "title": "Campaign brief",
+              "messages": "Key messages",
+              "message1": "We present the new scent as a gift for occasions.",
+              "message2": "We shoot in daylight, with no loud effects.",
+              "message3": "We give the launch date and the store link.",
+              "say": "Say",
+              "say1": "A scent that stays after the evening",
+              "say2": "Made to be gifted",
+              "say3": "In stores from next week",
+              "avoid": "Avoid",
+              "avoid1": "Comparisons with other brands",
+              "avoid2": "Promises about price",
+              "avoid3": "Overstated claims",
+              "alt": "An example: a perfume being filmed in front of a ring light, and a campaign brief on a clipboard with its key messages and what to say and avoid."
+            }
+          },
+          "coordination": {
+            "promise": "Dates, deliveries and posting handled for you, with each post followed until it’s live.",
+            "points": ["The posting schedule", "Liaison with the influencers", "Tracking each post"],
+            "screen": {
+              "post": "Post",
+              "awaiting": "Awaiting approval",
+              "approved": "Approved",
+              "live": "Live",
+              "alt": "An example: a posting calendar of four posts, each moving from awaiting approval to approved to live, and a phone showing the post that just went live."
+            }
+          },
+          "reporting": {
+            "promise": "A report on what went live, how the audience responded, and what we suggest next.",
+            "points": ["What went live, and when", "Audience response", "Recommendations for the next campaign"],
+            "screen": {
+              "title": "Campaign report",
+              "reach": "Reach",
+              "reachValue": "1.2M",
+              "saves": "Saves",
+              "savesValue": "18K",
+              "clicks": "Clicks",
+              "clicksValue": "9.4K",
+              "next": "Next campaign",
+              "next1": "Start three weeks before launch.",
+              "next2": "Add TikTok to the platforms.",
+              "alt": "An example: a campaign report on a meeting room’s screen, with reach, saves and clicks, a rising line and the posts, and notes for the next campaign."
+            }
+          }
+        }
+      },
+      "faq": {
+        "title": "Questions we’re asked about PR and influencer campaigns",
+        "items": [
+          {
+            "question": "How do you choose the influencers?",
+            "answer": "By their audience, the style of their content and their fit with your brand. We send you a shortlist to approve before we start."
+          },
+          {
+            "question": "Do we see the content before it’s posted?",
+            "answer": "Yes. Content follows the brief you approved, and it comes to you for review before posting."
+          },
+          {
+            "question": "Do you handle PR at events?",
+            "answer": "Yes: on-site PR at exhibitions and events, and the media coverage that follows."
+          },
+          {
+            "question": "What does the report include?",
+            "answer": "What went live and when, how the audience responded, and our recommendations for the next campaign."
+          },
+          {
+            "question": "What do you need from me to start?",
+            "answer": "The campaign goal, the audience, the platforms that matter to you, and your launch date. We’ll come back with a plan and a proposal."
+          }
+        ]
+      },
+      "close": {
+        "title": "Your next campaign starts with a brief.",
+        "lead": "Tell us the goal, the audience and the platforms that matter to you. We’ll come back with a plan and a proposal."
+      }
+    }
+  }
+}
