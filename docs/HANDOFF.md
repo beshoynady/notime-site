@@ -3,7 +3,7 @@
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `main`, the only working branch (owner, 2026-12-22). It holds everything from `build/foundation`, which was merged into it with nothing left behind. `origin` is the private repo `github.com/beshoynady/notime-site`. The test site is `notime-site-amber.vercel.app`; a push rebuilds it, and pushing needs the owner's OK.
 - **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Steps 1, 2, 2b, 3, 3b, 3c and 4 are done: the two review fixes (D292), Websites & Apps (`software-digital`, D293, D296), Visual Production (`creative-production`, D297), Marketing's social page hero (D298), the review fixes (3c) and PR & Influencers (`pr-influencers`, D300). Reports: `docs/review/phase7-<step>.md` (local); shots in `docs/review/phase6/` and `docs/review/phase7-visual/`. Questions for the owner's review at the end: `docs/review/phase7-for-the-owner.md` (local).
-- **Last commit:** see `git log`; nothing is pushed. `tsc`, lint, `format:check`, tests and build pass; the fit check lists no picture.
+- **Last commit:** see `git log`. `origin/main` was at `3cb10b4` (pushed before 3d), not "nothing pushed" as this line said before. `tsc`, lint, `format:check`, tests and build pass; the fit check lists no picture.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list), [docs/review/phase6-header-report.md](review/phase6-header-report.md) and `docs/review/phase7-<step>.md`.
 - **Phase 7 steps** (done in order, one commit or more each, ticked here):
   - [x] 1. Two fixes: the Marketing EN first screen and the short text sections
@@ -13,7 +13,7 @@
   - [x] 3b. Marketing's new hero scene, the social media page the owner chose (D295, D298, `docs/prompts/phase7-marketing-hero.md`). Report `docs/review/phase7-marketing-hero.md`. No stops between steps: the owner reviews everything once, at the end (2026-12-22)
   - [x] 3c. The lead's review fixes for steps 3 and 3b: films open on their picture (blur placeholders, the scene waits for its pictures), Marketing's cards show their lines on desktop, the equipment frame without the crane. Report `docs/review/phase7-3c.md`
   - [x] 4. PR & Influencers, `pr-influencers`, in layers with depth (D295, D300, `docs/prompts/phase7-influence.md`). Done before 3d because it was under way when 3d was added. Report `docs/review/phase7-4.md`
-  - [ ] 3d. The new Home hero, the hourglass (owner, D299, `docs/prompts/hero-redesign.md`). **Built and committed** (`ed9dc44`, `4088225`, `e39abf3`); all checks and the fit check pass. Left: see "3d: what is left" below
+  - [x] 3d. The new Home hero, the hourglass (owner, D299, D301, `docs/prompts/hero-redesign.md`). Built (`ed9dc44`, `4088225`, `e39abf3`), WCAG review fixes (`a7245ea`: the name's shade, focus holds the turn, the phone photo fits short screens). Report `docs/review/hero-redesign.md` (local). Lighthouse mobile is still under 90 (EN 67, AR 57 locally)
   - [ ] 3e. The owner's fixes: bigger service pictures, the last card, the mega menu (`docs/prompts/owner-fixes-1.md`)
   - [ ] 5. Print & Gifts, `production-print-gifts`
   - [ ] 6. Privacy, Terms and Cookies
