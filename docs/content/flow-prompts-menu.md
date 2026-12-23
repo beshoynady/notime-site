@@ -1,6 +1,6 @@
 # Flow pictures for the mega menu
 
-Made on 2026-12-23 in Google Flow with Nano Banana 2.1 (free), at the owner's request, to replace the general stock pictures. One family: a small 3D set on a champagne ground, with no logos; only the events picture has text and people. Originals, 1200 × 896, are in `assets-inbox/flow/menu/`.
+Made on 2026-12-23 in Google Flow with Nano Banana 2.1 (free), at the owner's request, to replace the general stock pictures. One family: a small 3D set on a champagne ground, with no logos; small unnamed figures in events, PR and print, and text only in the events picture. Originals, 1200 × 896, are in `assets-inbox/flow/menu/`.
 
 | File | Picture |
 |---|---|
@@ -8,5 +8,5 @@ Made on 2026-12-23 in Google Flow with Nano Banana 2.1 (free), at the owner's re
 | `menu-02-marketing.jpg` | A reel on a phone, hearts, comments, followers and a rising chart |
 | `menu-03-software.jpg` | A website, a dashboard and a shop on a phone |
 | `menu-04-visual.jpg` | A film set with a crane, a light, a clapperboard and film |
-| `menu-05-pr.jpg` | A press podium full of microphones, newspapers and invitations |
-| `menu-06-print.jpg` | A printer rolling out a gold pattern, with bags and gifts |
+| `menu-05-pr.jpg` | A creator filming a gift, a big phone sending hearts, comments and shares over a crowd, and a press corner |
+| `menu-06-print.jpg` | A workshop printing T-shirts and banners, with caps, mugs, trophies and wrapped gifts |
