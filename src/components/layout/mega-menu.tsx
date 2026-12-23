@@ -17,14 +17,14 @@ import { listSpecialties, serviceCount, specialtyHref } from "@/content/specialt
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 
-export function MegaMenu({ id, primed, onNavigate }: { id: string; primed: boolean; onNavigate: () => void }) {
+export function MegaMenu({ id, primed, onNavigate, onMouseEnter }: { id: string; primed: boolean; onNavigate: () => void; onMouseEnter: () => void }) {
   const t = useTranslations("megaMenu");
   const locale = useLocale() as Locale;
   const specialties = listSpecialties();
   const [active, setActive] = useState(specialties[0].slug);
 
   return (
-    <div className="mega" id={id}>
+    <div className="mega" id={id} onMouseEnter={onMouseEnter}>
       <div className="container-site mega-box">
         <div className="mega-head">
           <div className="flex flex-wrap items-baseline gap-x-4">

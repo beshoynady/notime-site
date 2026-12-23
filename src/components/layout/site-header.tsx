@@ -227,8 +227,9 @@ export function SiteHeader() {
             </button>
             {/* The mega menu follows its button, so Tab goes from Services into the open menu. It is
                 placed against the header (absolute), so leaving the header closes it. */}
-            <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} />
-            <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} />
+            {/* The backdrop is inside the header, so resting on it closes the menu as leaving the header does. */}
+            <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} onMouseEnter={() => later(false, 320)} />
+            <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} onMouseEnter={() => clearTimeout(timer.current)} />
             {companyLinks.map((item, i) => (
               <Link key={item.href} href={item.href} aria-current={current === i + 1 ? "page" : undefined} onClick={closeMega} {...itemProps(i + 1)} className="hdr-item">
                 {t(`nav.${item.key}`)}

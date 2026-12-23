@@ -30,8 +30,6 @@
   --dy: calc(var(--cap-top) + (var(--cap-h) - var(--bar-h)) / 2);
 
   container-type: inline-size;
-  /* The capsule grows in from 110%: on a phone that is wider than the screen, and must not scroll it. */
-  overflow-x: clip;
   position: sticky;
   /* HEADER_FLOAT_AT in src/lib/header-hide.ts. */
   top: -60px;
@@ -41,6 +39,12 @@
   transition: translate 0.5s var(--ease-out);
   &:dir(rtl) {
     --dir: -1;
+  }
+  /* The capsule grows in from 110%: on a phone that is wider than the screen, and must not scroll it.
+     Only below 1024px: a clip on the header also stops the mega menu, which hangs below the header's
+     box, from taking the pointer, so the menu would close under the mouse. */
+  @media (width < 64rem) {
+    overflow-x: clip;
   }
   @media (width >= 64rem) {
     --bar-h: 80px;
@@ -57,6 +61,11 @@
 }
 .site-header:is([data-float], [data-open]) {
   translate: 0 var(--sy, 0px);
+}
+/* While the mega menu is open the whole header takes the pointer, so crossing the strip between the
+   nav and the menu, or an empty part of the bar, doesn't count as leaving. */
+.site-header[data-open] {
+  pointer-events: auto;
 }
 /* On the way down it slides out of view, the capsule's shadow included. */
 .site-header[data-hidden] {
