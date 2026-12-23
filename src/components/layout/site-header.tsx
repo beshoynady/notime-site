@@ -228,7 +228,7 @@ export function SiteHeader() {
           </nav>
           <div className="hdr-end flex items-center gap-3">
             <LangLink />
-            <Link href="/contact" onClick={closeMega} className={buttonClass("solid", "header")}>
+            <Link href="/contact" onClick={closeMega} className={buttonClass("solid", "header", "btn-fill")}>
               {t("header.quote")}
             </Link>
           </div>
