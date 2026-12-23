@@ -1,7 +1,8 @@
 /** The pieces every frame picture shares, the general kinds and each page's own kinds alike. */
 import Image from "next/image";
 import type { ComponentType, CSSProperties } from "react";
-import type { CaptionedPhoto, FilmData, FrameVisual, SCREEN_KEYS, ScreenWords } from "@/content/specialty-pages";
+import type { Blur, CaptionedPhoto, FilmData, FrameVisual, SCREEN_KEYS, ScreenWords } from "@/content/specialty-pages";
+import { cn } from "@/lib/cn";
 
 /**
  * What a page's own module draws, handed to the template by the page's route: the frame pictures
@@ -38,4 +39,17 @@ export function Captioned({ photo, sizes = FRAME_SIZES, className, style }: { ph
       <figcaption aria-hidden="true">{photo.caption}</figcaption>
     </figure>
   );
+}
+
+/**
+ * A picture filling its box; `eager` for a hero's, which is on screen at once (its title stays the
+ * LCP), with a `blur` copy shown until it loads.
+ */
+export function Fill({ src, sizes = FRAME_SIZES, eager, blur }: { src: string; sizes?: string; eager?: boolean; blur?: Blur }) {
+  return <Image src={src} alt="" fill sizes={sizes} loading={eager ? "eager" : undefined} placeholder={blur} className="object-cover" />;
+}
+
+/** A cut-out object (`.sp-cut`), at its box's width. */
+export function Cutout({ src, className, sizes = "160px" }: { src: string; className?: string; sizes?: string }) {
+  return <Image src={src} alt="" width={260} height={260} sizes={sizes} className={cn("sp-cut", className)} />;
 }

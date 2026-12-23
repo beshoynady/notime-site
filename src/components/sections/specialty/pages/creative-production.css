@@ -7,12 +7,6 @@
  */
 
 /* ---------- shared ---------- */
-.pv-cut {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 1.5cqh 2cqh rgb(13 8 5 / 0.45));
-}
 .pv-v {
   isolation: isolate;
 }
@@ -22,15 +16,6 @@
   position: absolute;
   inset: 0;
 }
-/* A photo sized as it covers its layer (16:9), so what is drawn on it stays on its place in the photo. */
-.pv-push {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: max(100cqw, 100cqh * 16 / 9);
-  aspect-ratio: 16 / 9;
-  translate: -50% -50%;
-}
 
 /* ==================== the hero: a live production ==================== */
 .pv-show {
@@ -38,7 +23,7 @@
   inset: 0;
   overflow: hidden;
 }
-/* The hall (a .pv-push box, so the screen and the beams sit on it at any size), pushing in on its screen. */
+/* The hall (a .sp-cover box, so the screen and the beams sit on it at any size), pushing in on its screen. */
 .pv-hall {
   transform-origin: 50% 43%;
 }
@@ -681,7 +666,7 @@
 }
 
 /* III. Motion graphics: the stage screen alive, three objects coming out of it. */
-.pv-ss .pv-push {
+.pv-ss .sp-cover {
   transform-origin: 50% 45%;
 }
 /* The screen in the photo, x 30–69.9%, y 16–74.5% of the picture as it covers the frame. */
@@ -771,8 +756,8 @@
   --w: 16cqw;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pv-ss .pv-push,
-  .pv-kit .pv-push {
+  .pv-ss .sp-cover,
+  .pv-kit .sp-cover {
     animation: pv-push 16s ease-in-out infinite alternate;
   }
   .pv-wave {
@@ -1080,14 +1065,14 @@
   unicode-bidi: plaintext;
 }
 /* The reframed campaign picture shows its end part, where the bottle stands. */
-.pv-rf .pv-push {
+.pv-rf .sp-cover {
   left: auto;
   right: 0;
   translate: 0 -50%;
 }
 /* The kit's photo (its plain wood margins made taller) covers the frame with the whole kit in sight:
    the camera, the lenses, the light and the microphone. The labels' layer is the same box. */
-.pv-kit .pv-push {
+.pv-kit .sp-cover {
   width: max(100cqw, 100cqh * 1344 / 1090);
   aspect-ratio: 1344 / 1090;
 }

@@ -1080,3 +1080,21 @@
     display: none;
   }
 }
+
+/* ---------- layered pictures (D295), shared by the pages drawn in depth ---------- */
+/* A photo sized as it covers its layer (16:9), so what is drawn on it stays on its place in the photo. */
+.sp-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+}
+/* A cut-out object, at its box's width, with a soft shadow under it. */
+.sp-cut {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1.5cqh 2cqh rgb(13 8 5 / 0.45));
+}

@@ -11,26 +11,12 @@ import Image from "next/image";
 import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
 import { ExampleTag } from "@/components/ui/example-tag";
-import type { Blur, FilmData, ScreenWords } from "@/content/specialty-pages";
-import { cn } from "@/lib/cn";
-import { type Drawn, FILM_SIZES, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
+import type { FilmData, ScreenWords } from "@/content/specialty-pages";
+import { Cutout, type Drawn, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
 import { ReelTrio } from "./creative-production-reels";
 
 /** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
 const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
-
-/**
- * A picture filling its box; `eager` for the hero's, which is on screen at once (its title stays the LCP),
- * with a `blur` copy shown until it loads.
- */
-function Fill({ src, sizes = FRAME_SIZES, eager, blur }: { src: string; sizes?: string; eager?: boolean; blur?: Blur }) {
-  return <Image src={src} alt="" fill sizes={sizes} loading={eager ? "eager" : undefined} placeholder={blur} className="object-cover" />;
-}
-
-/** A cut-out object, at its own width. */
-function Cutout({ src, className, sizes = "160px" }: { src: string; className?: string; sizes?: string }) {
-  return <Image src={src} alt="" width={260} height={260} sizes={sizes} className={cn("pv-cut", className)} />;
-}
 
 /**
  * The hero's scene, a live production in layers: a clapperboard snaps shut, the hall lights up,
@@ -42,7 +28,7 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
   return (
     <DepthField className="pv-show">
       <DepthLayer z={3}>
-        <div className="pv-push pv-hall">
+        <div className="sp-cover pv-hall">
           <Fill src={film.hall} sizes={FILM_SIZES} eager blur={film.blur} />
           <div className="pv-screen">
             <div className="pv-screen-in">
@@ -73,7 +59,7 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
       <DepthLayer z={14}>
         <div className="pv-crane-rise">
           <div className="pv-crane-tilt" data-floats>
-            <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" loading="eager" className="pv-cut" />
+            <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" loading="eager" className="sp-cut" />
           </div>
         </div>
       </DepthLayer>
@@ -135,7 +121,7 @@ function StageScreen({ visual, words }: Drawn<"stage-screen">) {
   return (
     <DepthField className="sp-v pv-v pv-ss" role="img" aria-label={words.alt}>
       <DepthLayer z={3}>
-        <div className="pv-push">
+        <div className="sp-cover">
           <Fill src={visual.src} />
           <div className="pv-led">
             <i className="pv-wave pv-wave-a" />
@@ -170,14 +156,14 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
   return (
     <DepthField className="sp-v pv-v pv-rf" role="img" aria-label={words.alt}>
       <DepthLayer z={3}>
-        <div className="pv-push">
+        <div className="sp-cover">
           <div className="pv-drift">
             <Fill src={visual.back} />
           </div>
         </div>
       </DepthLayer>
       <DepthLayer z={10}>
-        <div className="pv-push">
+        <div className="sp-cover">
           <Fill src={visual.front} />
         </div>
       </DepthLayer>
@@ -238,13 +224,13 @@ function Kit({ visual, words }: Drawn<"kit">) {
   return (
     <DepthField className="sp-v pv-v pv-kit" role="img" aria-label={words.alt}>
       <DepthLayer z={3}>
-        <div className="pv-push">
+        <div className="sp-cover">
           <Fill src={visual.src} />
         </div>
       </DepthLayer>
       {/* The labels' box is the photo's box again, so each stays on its item; both push in together (pv-push). */}
       <DepthLayer z={10}>
-        <div className="pv-push">
+        <div className="sp-cover">
           {labels.map((label, i) => (
             <span key={label} className={`pv-pin pv-pin-${i}`} style={nth(i)}>
               <i />
