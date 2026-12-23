@@ -1,7 +1,7 @@
 /**
- * What only Marketing & Social Media shows: the hero's scene and its five frame pictures, drawn in
- * code over Flow stills (D202), handed to the template by its route, so no other page downloads
- * them. The drawn screens (search, calendar, ad) are examples and say so; the social frame is real
+ * What only Marketing & Social Media shows: the hero's scene (the social page, in its own file)
+ * and its five frame pictures, drawn in code over Flow stills (D202), handed to the template by its
+ * route, so no other page downloads them. The drawn screens (search, calendar, ad) are examples and say so; the social frame is real
  * work. Each frame is one picture to screen readers, described by its `alt`.
  */
 import "./marketing-brand.css";
@@ -10,46 +10,9 @@ import type { CSSProperties } from "react";
 import { ExampleTag } from "@/components/ui/example-tag";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { NoGlyph } from "@/components/ui/no-mark";
-import type { FilmData, SceneWords, ScreenWords } from "@/content/specialty-pages";
+import type { SceneWords, ScreenWords } from "@/content/specialty-pages";
 import { type Drawn, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
-
-/** The scene's grid: five columns and seven rows on a 300×400 sheet, drawn one line after another. */
-const GRID = [...[50, 100, 150, 200, 250].map((x) => `M${x},0 V400`), ...[50, 100, 150, 200, 250, 300, 350].map((y) => `M0,${y} H300`)];
-
-/**
- * The hero's scene: a blank sheet on a desk, where the grid draws itself, the words and two real
- * posts drop into place, and the NO mark signs it. The mark's arrival is the scene's end.
- */
-function BrandSheet({ film, words }: { film: Extract<FilmData, { kind: "brand-sheet" }>; words: SceneWords<"brand-sheet"> }) {
-  return (
-    <div className="mk-cam">
-      <Image src={film.still} alt="" fill sizes="(min-width: 1024px) 1070px, 790px" loading="eager" className="object-cover" />
-      <div className="mk-sheet">
-        <svg className="mk-grid" viewBox="0 0 300 400" preserveAspectRatio="none">
-          {GRID.map((d, i) => (
-            <path key={d} d={d} pathLength={1} style={nth(i + 1)} />
-          ))}
-        </svg>
-        <i className="mk-b1">{words.title}</i>
-        <i className="mk-b2">{words.label}</i>
-        {/* The line and the time share a column, so a line that wraps pushes the time down. */}
-        <span className="mk-body">
-          <i className="mk-b3">{words.line}</i>
-          <i className="mk-b4">{words.time}</i>
-        </span>
-        <figure className="mk-t1">
-          <Image src={film.posts[0]} alt="" fill sizes="(min-width: 1024px) 170px, 125px" loading="eager" className="object-cover" />
-        </figure>
-        <figure className="mk-t2">
-          <Image src={film.posts[1]} alt="" fill sizes="(min-width: 1024px) 100px, 75px" loading="eager" className="object-cover" />
-        </figure>
-        <div className="mk-alive" data-scene-end>
-          <NoGlyph />
-        </div>
-      </div>
-    </div>
-  );
-}
+import { SocialPage } from "./marketing-brand-scene";
 
 /** The photo under a drawn card, pushing in slowly. */
 function Still({ src }: { src: string }) {
@@ -241,5 +204,5 @@ export const kinds: PageKinds = {
         return null;
     }
   },
-  Scene: ({ film, words }) => (film.kind === "brand-sheet" ? <BrandSheet film={film} words={words as SceneWords<"brand-sheet">} /> : null),
+  Scene: ({ film, words }) => (film.kind === "social-page" ? <SocialPage film={film} words={words as SceneWords<"social-page">} /> : null),
 };

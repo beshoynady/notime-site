@@ -9,12 +9,20 @@
         "lead": "Brand strategy and identity, social media, search and paid media, planned together so the brand speaks with one voice. We publish in Arabic and English, measure what runs, and report on it.",
         "quote": "Get a quote for your brand",
         "browse": "See the five services",
-        "captions": ["Every brand starts on a blank page.", "First, the grid.", "Then words and images find their place.", "And the brand comes alive."],
+        "captions": ["It starts with one post.", "People watch it, and share it.", "Then the orders come in.", "And the brand comes alive."],
         "scene": {
-          "title": "An evening worthy of your guests",
-          "label": "A new post design",
-          "line": "One identity across every channel, in Arabic and English.",
-          "time": "Goes live Thursday, 8 pm"
+          "brand": "Your brand",
+          "bio": "Gifts and moments worth sharing.",
+          "posts": "Posts",
+          "followers": "Followers",
+          "views": "Views",
+          "follow": "Follow",
+          "message": "Message",
+          "order": "New order",
+          "orderLine": "Gift box, 2 pieces",
+          "sales": "Sales",
+          "salesLine": "Up 38% this week",
+          "orders": "New orders"
         }
       },
       "way": {

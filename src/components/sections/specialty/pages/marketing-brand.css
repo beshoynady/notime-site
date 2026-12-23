@@ -1,16 +1,13 @@
 /*
  * What only Marketing & Social Media shows (marketing.html / marketing-en.html at 1440,
- * m-marketing.html / m-marketing-en.html at 390): the hero's scene and the five drawn frames. Sizes
- * are in `--k`, so a drawing keeps its shape at both sizes. Each part rests in its final state,
+ * m-marketing.html / m-marketing-en.html at 390): the five drawn frames (the hero's scene has its
+ * own file, marketing-brand-scene.css). Sizes are in `--k`, so a drawing keeps its shape at both
+ * sizes. Each part rests in its final state,
  * which is what reduced motion shows (the template stops every animation); the loops start from it.
  * The cards and the screen sit where the photos put them, so they keep their physical side in Arabic.
  */
 
-/* ---------- the hero's scene: a sheet on a desk, laid out as the captions say ---------- */
-.sp-film[data-kind="brand-sheet"] {
-  background: var(--color-champagne);
-}
-/* The photo's 16:9 frame at the film's height, pushing in slowly (held once the scene ends). */
+/* A photo's 16:9 frame at the picture's height, pushing in slowly (the paid media frame). */
 .mk-cam {
   position: absolute;
   top: 0;
@@ -29,191 +26,9 @@
     transform: scale(1.12);
   }
 }
-/*
- * The blank sheet in the photo; what is drawn on it is printed onto the paper. It is the words'
- * container, so they scale with the paper (as drawn at 1440, where the sheet is 337px wide) and
- * stay on it on a short or narrow screen.
- */
-.mk-sheet {
-  container-type: inline-size;
-  position: absolute;
-  left: 34.6%;
-  top: 14.6%;
-  width: 30.8%;
-  height: 71.6%;
-  transform: rotate(-1.2deg);
-  mix-blend-mode: multiply;
-  border-radius: 2px;
-}
-.mk-grid {
-  position: absolute;
-  inset: 4%;
-  width: 92%;
-  height: 92%;
-}
-.mk-grid path {
-  fill: none;
-  stroke: var(--color-taupe);
-  stroke-width: 0.8;
-  opacity: 0.6;
-  stroke-dasharray: 1;
-  vector-effect: non-scaling-stroke;
-}
-/* The words, set from the reading side (they wipe in from it). */
-.mk-sheet > i,
-.mk-body {
-  position: absolute;
-  inset-inline-start: 9%;
-}
-.mk-sheet i {
-  font-style: normal;
-  line-height: 1.25;
-  color: var(--color-espresso);
-  transform-origin: 0 50%;
-}
-[dir="rtl"] .mk-sheet i {
-  transform-origin: 100% 50%;
-}
-.mk-b1 {
-  top: 7%;
-  width: 64%;
-  font-size: 4.75cqi;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.mk-b2 {
-  top: 13.6%;
-  width: 46%;
-  font-size: 4.15cqi;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.mk-body {
-  top: 22.5%;
-  width: 82%;
-}
-.mk-body i {
-  display: block;
-  font-size: 3.26cqi;
-  line-height: 1.15;
-  opacity: 0.9;
-}
-.mk-sheet .mk-b2,
-.mk-body i {
-  color: var(--color-cocoa);
-}
-.mk-b4 {
-  width: 83%;
-}
-.mk-sheet figure {
-  position: absolute;
-  top: 33%;
-  margin: 0;
-  overflow: hidden;
-}
-.mk-t1 {
-  inset-inline-start: 9%;
-  width: 50%;
-  height: 48%;
-}
-.mk-t2 {
-  inset-inline-start: 63%;
-  width: 28%;
-  height: 29%;
-}
-.mk-alive {
-  position: absolute;
-  bottom: 6%;
-  inset-inline-end: 9%;
-  width: 30%;
-  color: var(--color-espresso);
-}
-.mk-alive svg {
-  display: block;
-  width: 100%;
-}
-
-/* Before the first play the sheet is blank and no line shows (the film starts on its own). */
-@media (prefers-reduced-motion: no-preference) {
-  .sp-film[data-kind="brand-sheet"]:not([data-play]) .mk-grid path {
-    stroke-dashoffset: 1;
-  }
-  .sp-film[data-kind="brand-sheet"]:not([data-play]) .mk-sheet i {
-    transform: scaleX(0);
-  }
-  .sp-film[data-kind="brand-sheet"]:not([data-play]) :is(.mk-sheet figure, .mk-alive, .sp-cap p) {
-    opacity: 0;
-  }
-}
-/* Playing: blank page, the grid line by line, the words, the two posts, then the mark. */
-.sp-film[data-play] .mk-grid path {
-  animation: mk-line 0.9s ease calc(2.6s + var(--n) * 0.07s) both;
-}
-.sp-film[data-play] .mk-sheet i {
-  animation: mk-bar 0.7s cubic-bezier(0.65, 0, 0.35, 1) both;
-}
-.sp-film[data-play] .mk-sheet .mk-b1 {
-  animation-delay: 5.1s;
-}
-.sp-film[data-play] .mk-sheet .mk-b2 {
-  animation-delay: 5.3s;
-}
-.sp-film[data-play] .mk-sheet .mk-b3 {
-  animation-delay: 5.5s;
-}
-.sp-film[data-play] .mk-sheet .mk-b4 {
-  animation-delay: 5.6s;
-}
-.sp-film[data-play] .mk-t1 {
-  animation: mk-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 5.8s both;
-}
-.sp-film[data-play] .mk-t2 {
-  animation: mk-drop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 6.1s both;
-}
-.sp-film[data-play] .mk-alive {
-  animation: mk-drop 0.8s ease 7.8s both;
-}
-/* The scene's four lines, on its own timing; the last one stays. */
-.sp-film[data-kind="brand-sheet"][data-play] .sp-cap p:nth-child(1) {
-  animation: mk-cap 2.3s ease 0.3s both;
-}
-.sp-film[data-kind="brand-sheet"][data-play] .sp-cap p:nth-child(2) {
-  animation: mk-cap 2.3s ease 2.6s both;
-}
-.sp-film[data-kind="brand-sheet"][data-play] .sp-cap p:nth-child(3) {
-  animation: mk-cap 2.4s ease 4.9s both;
-}
-.sp-film[data-kind="brand-sheet"][data-play] .sp-cap p:last-child {
-  animation: sp-cap-in 1s ease 7.4s both;
-}
 @keyframes mk-line {
   from {
     stroke-dashoffset: 1;
-  }
-}
-@keyframes mk-bar {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes mk-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-8%) scale(1.06);
-  }
-}
-@keyframes mk-cap {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  15%,
-  80% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
   }
 }
 

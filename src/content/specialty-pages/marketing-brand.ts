@@ -4,13 +4,41 @@ import type { SpecialtyPage } from ".";
 /** The five brand colours, as the brand board shows them (Espresso to Ivory), from the theme's tokens. */
 const BRAND_COLOURS = ["espresso", "cocoa", "taupe", "champagne", "ivory"].map((name) => `var(--color-${name})`);
 
+/** A mood picture (Flow, D202), in public/images/ai/. */
+const ai = (name: string) => `/images/ai/${name}.webp`;
+
 /** A calendar thumbnail: stock, shown only inside the drawn calendar marked "Example". */
 const thumb = (name: string) => `/images/stock/marketing-brand/cal-${name}.webp`;
 
 export const marketingBrand: SpecialtyPage = {
   slug: "marketing-brand",
-  // A Flow still of a desk (D202) under the drawn sheet; the two posts on it are real work.
-  film: { kind: "brand-sheet", still: "/images/ai/mk-01-desk.webp", posts: ["/images/work/post-mariam.webp", "/images/work/post-fatima.webp"] },
+  // The owner's picture of a phone with a brand's page beside a laptop (Flow, D202, D295). The page on
+  // its screen is drawn in code, from the site's own mood pictures (never client work) and example numbers.
+  film: {
+    kind: "social-page",
+    still: ai("mk-09-social-page"),
+    avatar: ai("pv-02-product"),
+    stories: ["ev-03-launch", "pv-03-food", "pv-06-stage", "ev-01-hall", "pv-09-hall"].map(ai),
+    grid: [
+      { src: ai("pv-02-product"), views: 12_400 },
+      { src: ai("pv-03-food"), views: 86_000 },
+      { src: ai("ev-03-launch"), views: 9_800 },
+      { src: ai("pv-07-bottle"), views: 41_200 },
+      { src: ai("pv-06-stage"), views: 7_300 },
+      { src: ai("ev-01-hall"), views: 22_600 },
+      { src: ai("mk-02-shoot"), views: 5_100 },
+      { src: ai("pv-09-hall"), views: 18_900 },
+      { src: ai("ev-02-conference"), views: 3_400 },
+    ],
+    // The video that grows out of the phone starts as the grid's second post, then plays on.
+    reel: [ai("pv-03-food"), ai("ev-03-launch"), ai("pv-07-bottle")],
+    counts: { posts: 128, followers: 48_600, climb: [86_000, 340_000, 760_000, 1_200_000] },
+  },
+  // The living ground behind the hero and "the way" (D295), with two of the site's faint objects.
+  ground: [
+    { src: ai("pv-11-play"), start: "44%", top: "89%", width: "6%", depth: 4, wideOnly: true },
+    { src: ai("pv-11-ring"), start: "3%", top: "86%", width: "6%", depth: 6 },
+  ],
   stories: [
     { anchor: "branding", visual: { kind: "brand-board", src: "/images/ai/mk-07-identity.webp", swatches: BRAND_COLOURS, fonts: ["Alexandria", "Montserrat"] } },
     {

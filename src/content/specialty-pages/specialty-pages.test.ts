@@ -98,6 +98,14 @@ describe("specialty pages", () => {
     }
   });
 
+  it("draws Marketing's social page from mood imagery only, never from real client work", () => {
+    const film = getSpecialtyPage("marketing-brand")!.film;
+    expect(film.kind).toBe("social-page");
+    const paths = mediaPaths(film);
+    expect(paths.length).toBeGreaterThan(9);
+    for (const p of paths) expect(p).toMatch(/^\/images\/ai\//);
+  });
+
   it("shows only NO TIME's real films under Visual Production's \"Our work\" (no AI picture, D106)", () => {
     const reels = listSpecialtyPages().flatMap((p) => p.stories.map((s) => s.visual).filter((v) => v.kind === "showreel"));
     expect(reels).toHaveLength(1);

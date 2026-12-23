@@ -63,8 +63,9 @@ The rows below are the files the new build uses. The older tables further down d
 
 | Where | File | Source | Temporary? |
 |---|---|---|---|
-| Hero scene: the desk under the drawn sheet | `public/images/ai/mk-01-desk.webp` | Google Flow still (D202), mood imagery, no tag | **Yes** (a real NO TIME desk or studio shot) |
-| Hero scene: the two posts on the sheet | `work/post-mariam.webp`, `work/post-fatima.webp` | Real NO TIME posts | No |
+| Hero scene: the phone with a brand's page beside a laptop (D295, the owner's choice); both screens are drawn in code over it | `public/images/ai/mk-09-social-page.webp` (from `assets-inbox/flow/marketing/mk-09-social-page-clean.png`, 1152×864) | Google Flow still (D202), mood imagery, no tag | **Yes** |
+| Hero scene: the pictures on the drawn page (avatar, stories, the nine videos and the video that grows out) | `public/images/ai/` `pv-02-product`, `pv-03-food`, `ev-03-launch`, `pv-07-bottle`, `pv-06-stage`, `ev-01-hall`, `mk-02-shoot`, `pv-09-hall`, `ev-02-conference` | The site's own mood pictures, never client work; the scene says "Example" | **Yes** |
+| Living ground behind the hero and "the way" | `public/images/ai/pv-11-play.webp`, `pv-11-ring.webp` | Flow cut-outs (mood), faint | **Yes** |
 | Branding frame, under the brand board | `public/images/ai/mk-07-identity.webp` | Flow still (mood) | **Yes** (a real identity the client approves) |
 | Social frame | `work/post-sulaiman.webp`, `work/post-fatima.webp`, `video/reel-mariam.webm` (poster `work/reel-mariam.webp`) | Real NO TIME work for a sports federation, labelled "from our work" | No |
 | Digital marketing frame, under the example search | `public/images/ai/mk-04-analytics.webp` | Flow still (mood) | **Yes** |

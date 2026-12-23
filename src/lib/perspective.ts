@@ -7,9 +7,9 @@ const short = (n: number) => String(+n.toFixed(3));
 /**
  * Lays a flat W×H drawing onto a quad of a picture seen at an angle (a laptop's screen, say), for an
  * SVG drawn in the picture's own pixels. SVG transforms are flat (affine), and a screen in perspective
- * is not, so each part of the drawing gets its own matrix: `place(x, y)` returns the SVG `matrix()`
- * that puts the drawing's point (x, y) exactly where it falls on the quad, its axes along the quad's
- * at that point. Small parts drawn around their own origin then look right anywhere on the screen.
+ * is not. `point(x, y)` is where the drawing's point (x, y) falls on the quad, for a path's corners;
+ * `matrix(x, y)` is the SVG `matrix()` that puts a small part drawn around its own origin there, its
+ * axes along the quad's at that point, so text and dots look right anywhere on the screen.
  */
 export function onQuad(quad: Quad, width: number, height: number) {
   // The projective map from the unit square to the quad (Heckbert's closed form).
@@ -28,17 +28,27 @@ export function onQuad(quad: Quad, width: number, height: number) {
   const d = y1 - y0 + g * y1;
   const e = y3 - y0 + h * y3;
 
-  return (x: number, y: number) => {
+  /** The drawing's point on the quad, and the projective divisor there. */
+  const project = (x: number, y: number) => {
     const u = x / width;
     const v = y / height;
     const w = g * u + h * v + 1;
-    const px = (a * u + b * v + x0) / w;
-    const py = (d * u + e * v + y0) / w;
-    // How far the picture moves for one unit of the drawing along x and along y, at this point.
-    const ax = (a - px * g) / w / width;
-    const ay = (d - py * g) / w / width;
-    const bx = (b - px * h) / w / height;
-    const by = (e - py * h) / w / height;
-    return `matrix(${[ax, ay, bx, by, px, py].map(short).join(" ")})`;
+    return [(a * u + b * v + x0) / w, (d * u + e * v + y0) / w, w] as const;
+  };
+
+  /** Where the drawing's point lands, to a hundredth of a pixel. */
+  const point = (x: number, y: number): [number, number] => {
+    const [px, py] = project(x, y);
+    return [+px.toFixed(2), +py.toFixed(2)];
+  };
+
+  return {
+    point,
+    matrix(x: number, y: number) {
+      const [px, py, w] = project(x, y);
+      // How far the picture moves for one unit of the drawing along x and along y, at this point.
+      const axes = [(a - px * g) / w / width, (d - py * g) / w / width, (b - px * h) / w / height, (e - py * h) / w / height];
+      return `matrix(${[...axes.map(short), ...point(x, y)].join(" ")})`;
+    },
   };
 }

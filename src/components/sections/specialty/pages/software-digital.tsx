@@ -112,7 +112,7 @@ function CodeScreen({ film, words }: { film: Extract<FilmData, { kind: "code-scr
           </b>
         </div>
       </Cam>
-      <ExampleTag className="sp-ex sw-film-ex" />
+      <ExampleTag className="sp-ex sp-film-ex" />
     </>
   );
 }

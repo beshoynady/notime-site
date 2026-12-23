@@ -9,34 +9,32 @@ const SCREEN: Quad = [
   [886, 641],
 ];
 
-/** Where the flat point (x, y) lands, read back from the SVG matrix placed there. */
-const origin = (m: string) => m.match(/-?[\d.]+/g)!.slice(4).map(Number);
+/** The numbers of an SVG `matrix()`. */
+const numbers = (m: string) => m.match(/-?[\d.]+/g)!.map(Number);
+
+/** How far (x, y) is from the line through p and q. */
+const offLine = ([x, y]: readonly number[], [px, py]: readonly number[], [qx, qy]: readonly number[]) =>
+  Math.abs((qx - px) * (py - y) - (px - x) * (qy - py)) / Math.hypot(qx - px, qy - py);
 
 describe("onQuad", () => {
-  const place = onQuad(SCREEN, 300, 250);
+  const { point, matrix } = onQuad(SCREEN, 300, 250);
 
   it("puts the flat drawing's corners on the quad's corners", () => {
-    expect(origin(place(0, 0))).toEqual([923, 387]);
-    expect(origin(place(300, 0))).toEqual([1200, 404]);
-    expect(origin(place(300, 250))).toEqual([1158, 683]);
-    expect(origin(place(0, 250))).toEqual([886, 641]);
+    expect([point(0, 0), point(300, 0), point(300, 250), point(0, 250)]).toEqual(SCREEN);
   });
 
   it("follows the perspective inside: the middle lands where the diagonals cross", () => {
-    // The diagonals TL–BR and TR–BL cross at the projected centre.
-    const [x, y] = origin(place(150, 125));
-    const cross = (t: number) => [923 + t * (1158 - 923), 387 + t * (683 - 387)];
-    const s = ((x - 923) / (1158 - 923) + (y - 387) / (683 - 387)) / 2;
-    const [cx, cy] = cross(s);
-    expect(Math.abs(x - cx)).toBeLessThan(0.1);
-    expect(Math.abs(y - cy)).toBeLessThan(0.1);
-    // ...and that point is on the other diagonal too.
-    const t = (x - 1200) / (886 - 1200);
-    expect(Math.abs(404 + t * (641 - 404) - y)).toBeLessThan(0.1);
+    const middle = point(150, 125);
+    expect(offLine(middle, SCREEN[0], SCREEN[2])).toBeLessThan(0.05);
+    expect(offLine(middle, SCREEN[1], SCREEN[3])).toBeLessThan(0.05);
+  });
+
+  it("places a part with a matrix whose origin is the point", () => {
+    expect(numbers(matrix(120, 80)).slice(4)).toEqual(point(120, 80).map((n) => +n.toFixed(2)));
   });
 
   it("gives a local matrix whose axes follow the quad's edges", () => {
-    const [a, b, c, d] = place(0, 0).match(/-?[\d.]+/g)!.map(Number);
+    const [a, b, c, d] = numbers(matrix(0, 0));
     // At the top-left corner, x runs along the top edge and y down the left edge.
     expect(Math.sign(a)).toBe(1);
     expect(b / a).toBeCloseTo((404 - 387) / (1200 - 923), 1);
@@ -45,6 +43,6 @@ describe("onQuad", () => {
   });
 
   it("writes a plain SVG matrix", () => {
-    expect(place(10, 20)).toMatch(/^matrix\((-?[\d.]+ ){5}-?[\d.]+\)$/);
+    expect(matrix(10, 20)).toMatch(/^matrix\((-?[\d.]+ ){5}-?[\d.]+\)$/);
   });
 });

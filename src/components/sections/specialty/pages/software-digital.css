@@ -271,19 +271,6 @@
   background: var(--color-champagne);
 }
 
-/* The scene's "Example" pill (owner, OQ 60): the free top start corner, level with the film's buttons. */
-.sp-ex.sw-film-ex {
-  top: 21px;
-  inset-inline-start: 12px;
-  inset-inline-end: auto;
-}
-@media (min-width: 1024px) {
-  .sp-ex.sw-film-ex {
-    top: 29px;
-    inset-inline-start: 18px;
-  }
-}
-
 /* Before the first play the screen is blank and no line shows (the film starts on its own). */
 @media (prefers-reduced-motion: no-preference) {
   .sp-film[data-kind="code-screen"]:not([data-play]) :is(.sw-pg, .sw-live, .sp-cap p) {

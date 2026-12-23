@@ -156,8 +156,10 @@ interface ServiceStory {
  * The hero's film: it plays once when it comes into view and holds its last frame, while the
  * captions (in the copy) take turns over it; the replay button starts it again. `video` is a clip;
  * the other kinds are scenes drawn in code over a still, by the page's own module:
- * - `brand-sheet` (Marketing): a grid draws on a blank sheet, the words and two real posts take
- *   their place, and the NO mark arrives (its words are the hero copy's `scene`).
+ * - `social-page` (Marketing, D295): a phone with an example brand's page, drawn in code over the
+ *   photo's screen: its videos fill in, one grows out and plays as its views climb, hearts rise, and
+ *   order and sales cards slide out while the laptop's sales line rises. Its pictures are mood
+ *   imagery; its numbers are examples, written in each language's own way.
  * - `code-screen` (Websites & Apps): a cursor blinks on a laptop's blank screen, lines of code type
  *   in, a wireframe draws, and the example site goes live (`photo` and `cards` are stock).
  * - `live-show` (Visual Production, D295): a live event in layers: the hall, its big screen coming
@@ -165,9 +167,22 @@ interface ServiceStory {
  */
 export type FilmData =
   | { kind: "video"; video: string; poster: string }
-  | { kind: "brand-sheet"; still: string; posts: [string, string] }
+  | { kind: "social-page"; still: string; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string, string]; counts: SocialCounts }
   | { kind: "code-screen"; still: string; photo: string; cards: [string, string, string] }
   | { kind: "live-show"; hall: string; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] };
+
+/** A video on the social page's grid, with its example views. */
+export interface SocialPost {
+  src: string;
+  views: number;
+}
+
+/** The social page's example numbers: its posts and followers, and the views its video climbs through. */
+export interface SocialCounts {
+  posts: number;
+  followers: number;
+  climb: number[];
+}
 
 /** An object that bursts out of the hall's screen, then floats at its own depth. */
 export interface ShowObject {
@@ -177,7 +192,8 @@ export interface ShowObject {
 
 /** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
 export const SCENE_KEYS = {
-  "brand-sheet": ["title", "label", "line", "time"],
+  // The example brand's page on the phone, the two cards and the laptop's headings.
+  "social-page": ["brand", "bio", "posts", "followers", "views", "follow", "message", "order", "orderLine", "sales", "salesLine", "orders"],
   // The example site, as the scene and the websites frame draw it.
   "code-screen": ["brand", "home", "services", "work", "contact", "title", "line", "cta", "events", "marketing", "gifts", "live"],
 } as const satisfies Partial<Record<FilmData["kind"], readonly string[]>>;
