@@ -2,7 +2,7 @@
 
 - **Project:** new Next.js build of the canvas design, started 2026-12-17 at `E:\NO Time\notime-site`.
 - **Branch:** `main`, the only working branch (owner, 2026-12-22). It holds everything from `build/foundation`, which was merged into it with nothing left behind. `origin` is the private repo `github.com/beshoynady/notime-site`. The test site is `notime-site-amber.vercel.app`; a push rebuilds it, and pushing needs the owner's OK.
-- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Steps 1, 2, 2b and 3 are done: the two review fixes (D292), Websites & Apps (`software-digital`, D293, D296) and Visual Production (`creative-production`, D297). Reports: `docs/review/phase7-<step>.md` (local); shots in `docs/review/phase6/` and `docs/review/phase7-visual/`. Questions for the owner's review at the end: `docs/review/phase7-for-the-owner.md` (local).
+- **Step:** Phase 7 (`docs/prompts/phase7-finish.md`, local). Steps 1, 2, 2b, 3 and 3b are done: the two review fixes (D292), Websites & Apps (`software-digital`, D293, D296), Visual Production (`creative-production`, D297) and Marketing's social page hero (D298). Reports: `docs/review/phase7-<step>.md` (local); shots in `docs/review/phase6/` and `docs/review/phase7-visual/`. Questions for the owner's review at the end: `docs/review/phase7-for-the-owner.md` (local).
 - **Last commit:** see `git log`; nothing is pushed. `tsc`, lint, `format:check`, tests and build pass; the fit check lists no picture.
 - **Reports:** [docs/review/phase4-report.md](review/phase4-report.md) (shots `docs/review/phase4/`), [docs/review/phase5-events-report.md](review/phase5-events-report.md) (shots `docs/review/phase5/`), [docs/review/phase6-marketing-brand-report.md](review/phase6-marketing-brand-report.md) (shots `docs/review/phase6/`, with the legacy keys list), [docs/review/phase6-header-report.md](review/phase6-header-report.md) and `docs/review/phase7-<step>.md`.
 - **Phase 7 steps** (done in order, one commit or more each, ticked here):
@@ -10,14 +10,14 @@
   - [x] 2. Websites & Apps, `software-digital` (plural Arabic address, owner's OK)
   - [x] 2b. The lead's review fixes: the «منشور» pill, the scene's "Example" pill (owner, D296), 44px touch areas (D294). Report `docs/review/phase7-2b.md`
   - [x] 3. Visual Production, `creative-production`, in layers with depth (D295, D297, `docs/prompts/phase7-visual.md`). Report `docs/review/phase7-3.md`
-  - [ ] 3b. Marketing's new hero scene, the social media page the owner chose (D295, `docs/prompts/phase7-marketing-hero.md`); after step 3. No stops between steps: the owner reviews everything once, at the end (2026-12-22)
+  - [x] 3b. Marketing's new hero scene, the social media page the owner chose (D295, D298, `docs/prompts/phase7-marketing-hero.md`). Report `docs/review/phase7-marketing-hero.md`. No stops between steps: the owner reviews everything once, at the end (2026-12-22)
   - [ ] 4. PR & Influencers, `pr-influencers`
   - [ ] 5. Print & Gifts, `production-print-gifts`
   - [ ] 6. Privacy, Terms and Cookies
   - [ ] 7. 404
   - [ ] 8. A simple Work index
   - [ ] 9. Whole-site check and the bilingual README
-- **Next action:** the first unticked step above. The copy review (`docs/prompts/phase6-copy.md`) runs once over all the pages after step 8. The Home hero stays as it is until the owner approves a new one; the mega menu and phone menu wait for the owner. OQ 58 and 59 are closed (D291). A push waits for the owner's OK.
+- **Next action:** step 4, PR & Influencers (`pr-influencers`): no names, faces, handles or follower counts (D178); reuse the depth layers, the pointer and the living ground; its pictures are in `assets-inbox/flow/influence/`. The copy review (`docs/prompts/phase6-copy.md`) runs once over all the pages after step 8. The Home hero stays as it is until the owner approves a new one; the mega menu and phone menu wait for the owner. OQ 58 and 59 are closed (D291). A push waits for the owner's OK.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).
@@ -72,8 +72,15 @@ Both items below are in the history of the private GitHub repo.
 - **Living ground:** a page's data may set `ground` (`SpecialtyPage.ground`); the template then draws `ui/living-ground.tsx` behind the hero and "the way" in place of the plain contours.
 - **Hero scenes that float:** a scene with a `data-floats` part never ends, so it keeps its pause button; the hero's loops rest off screen (`pauseLoopsOffscreen` on `.sp-hero`). `check-fit` measures the film as one box (`data-fit-box`).
 - **Shared frame parts:** `Visual`, `Drawn` and `nth` in `frame-parts.tsx`; the "Example" pill is `.sp-ex` (specialty.css), which also moves the frame's pause button to the start corner.
-- **Page module:** `pages/creative-production.tsx`, `.css` and `-reels.tsx` (the showreel trio, one film playing at a time). Its layers (`.pv-l`) are size containers, so their contents are placed in cqw/cqh of the picture.
+- **Page module:** `pages/creative-production.tsx`, `.css` and `-reels.tsx` (the showreel trio, one film playing at a time). Its layers are `ui/depth-layer.tsx` (`DepthLayer`, a size container at a depth), so their contents are placed in cqw/cqh of the picture.
 - **Ports used by this session:** dev on `localhost:3260`, the production check on `3261`. In Git Bash, give node a `/path` argument with `MSYS_NO_PATHCONV=1`, or it becomes a Windows path.
+
+## Phase 7 notes (Marketing's social page hero, D298)
+
+- **The scene:** film kind `social-page` (page data in `content/specialty-pages/marketing-brand.ts`), drawn by `pages/marketing-brand-scene.tsx` and `.css`. Its classes start with `so-`, because the page's frames already use `mk-`.
+- **Photo pixels:** one `.so-photo` box (the photo's 4:3 cover of the film) holds every `DepthLayer`; each layer is a size container of the photo's size, so `--px` is one pixel of the 1152px photo and every place is `var(--x) * var(--px)`. A screen's own gap and font use `--px`, because its own cqw would be the layer's.
+- **Perspective:** `lib/perspective.ts` (`onQuad`) lays a flat drawing onto a measured four-corner screen in a photo, as SVG paths and `matrix()` transforms; tested in `perspective.test.ts`.
+- **Shared now:** `compactCount` in `lib/numerals` (1.2M, «1.2 مليون»), `ai()` in `content/specialty-pages/media.ts`, `FILM_SIZES` in `frame-parts.tsx`, the scene timer `.sp-scene-end` and the film's "Example" pill `.sp-ex.sp-film-ex` in `specialty.css`.
 
 ## Phase 6 notes (Marketing)
 
