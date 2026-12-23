@@ -201,12 +201,14 @@
 }
 .so-grid {
   display: grid;
+  margin-inline-end: -1px; /* no seam of the screen between the last column and the bezel */
   grid-template-columns: repeat(3, 1fr);
   gap: 0.7cqw;
   margin-top: -1.6cqw;
 }
 .so-post {
   position: relative;
+  font-style: normal;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--color-champagne);
@@ -329,6 +331,7 @@
   font-size: calc(26 * var(--px));
   opacity: 0;
 }
+/* On a dark pill, so it reads over any shot. */
 .so-count {
   position: absolute;
   bottom: 9%;
@@ -336,6 +339,10 @@
   display: flex;
   align-items: center;
   gap: 0.35em;
+  max-width: 84%;
+  padding: 0.15em 0.45em;
+  border-radius: 99px;
+  background: rgb(46 32 23 / 0.6);
   color: var(--color-ivory);
   font-size: max(11px, calc(15 * var(--px)));
   font-weight: 700;
@@ -365,15 +372,16 @@
 }
 
 /* ---------- the two cards ---------- */
-/* Each card's end sits at x = --x on the photo, inside what a phone film shows, and grows to the left. */
+/* Each card starts at x = --x on the photo, past the phone's bezel, and grows towards the laptop. */
 .so-card {
   position: absolute;
-  right: calc((1152 - var(--x)) * var(--px));
+  left: calc(var(--x) * var(--px));
   top: calc(var(--y) * var(--px));
   display: flex;
   align-items: center;
   gap: 0.6em;
-  padding: 0.55em 0.9em 0.55em 0.6em;
+  padding-block: 0.55em;
+  padding-inline: 0.6em 0.9em;
   border-radius: 0.9em;
   background: rgb(245 233 211 / 0.97);
   color: var(--color-espresso);
@@ -398,8 +406,16 @@
   font-size: max(12px, 0.85em);
 }
 /* On a phone the photo is small: the cards keep their heading only, so they leave the phone's page in sight. */
+/* The video is small there too: its counter keeps the number only. */
 @container (max-width: 640px) {
-  .so-card small {
+  .so-card small,
+  .so-count .so-ic {
+    display: none;
+  }
+}
+/* A phone film (narrower than the photo's 587px) crops the photo's right side: the cards drop their icon to stay inside it. */
+@container (max-width: 600px) {
+  .so-card > .so-ic {
     display: none;
   }
 }
@@ -510,16 +526,21 @@
     transform: scaleX(1);
   }
 }
+/* It holds on each number, so a frame never shows two halves. */
 @keyframes so-roll {
-  0% {
+  0%,
+  18% {
     transform: none;
   }
-  33% {
+  28%,
+  46% {
     transform: translateY(-100%);
   }
-  66% {
+  56%,
+  74% {
     transform: translateY(-200%);
   }
+  84%,
   100% {
     transform: translateY(-300%);
   }

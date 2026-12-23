@@ -227,14 +227,18 @@ function LaptopScreen({ words, dir }: { words: Words; dir: "rtl" | "ltr" }) {
   );
 }
 
-/** The hearts and comments that rise from the phone: kind, place, colour, size, and which layer. */
+/**
+ * The hearts and comments that rise out of the top of the phone into the wall above it, left of the
+ * video: kind, place (where each rests mid-rise, as reduced motion shows it), colour, size, layer.
+ * Only Taupe and Cocoa, which read on the light wall.
+ */
 const RISING = [
-  { icon: "heartFill", x: 660, y: 380, tone: "taupe", size: 44, back: true },
-  { icon: "bubbleFill", x: 690, y: 318, tone: "champagne", size: 46, back: true },
-  { icon: "heartFill", x: 636, y: 268, tone: "ivory", size: 36, back: true },
-  { icon: "heartFill", x: 696, y: 430, tone: "cocoa", size: 38, back: false },
-  { icon: "bubbleFill", x: 648, y: 336, tone: "ivory", size: 40, back: false },
-  { icon: "heartFill", x: 612, y: 408, tone: "champagne", size: 48, back: false },
+  { icon: "heartFill", x: 560, y: 180, tone: "taupe", size: 44, back: true },
+  { icon: "bubbleFill", x: 618, y: 150, tone: "taupe", size: 46, back: true },
+  { icon: "heartFill", x: 510, y: 130, tone: "cocoa", size: 36, back: true },
+  { icon: "heartFill", x: 660, y: 190, tone: "cocoa", size: 38, back: false },
+  { icon: "bubbleFill", x: 540, y: 165, tone: "taupe", size: 40, back: false },
+  { icon: "heartFill", x: 600, y: 120, tone: "taupe", size: 48, back: false },
 ] as const;
 
 /** One layer of rising hearts and comments; they keep rising after the scene (`data-floats`), until paused. */
@@ -248,6 +252,9 @@ function Rising({ back }: { back: boolean }) {
     ) : null,
   );
 }
+
+/** Where the cards start: just past the phone's right bezel (it ends at about 690); they grow towards the laptop. */
+const CARD_X = 700;
 
 /** The video's place on the photo; it is 4:5. */
 const VIDEO = { x: 722, y: 150, w: 150 };
@@ -315,7 +322,7 @@ export function SocialPage({ film, words }: { film: Film; words: Words }) {
         </DepthLayer>
         <DepthLayer z={15}>
           {cards.map((card, i) => (
-            <div key={card.icon} className="so-card" style={{ ...at(905, card.y), ...nth(i) }}>
+            <div key={card.icon} className="so-card" style={{ ...at(CARD_X, card.y), ...nth(i) }}>
               <Icon name={card.icon} />
               <span>
                 <b>{card.title}</b>

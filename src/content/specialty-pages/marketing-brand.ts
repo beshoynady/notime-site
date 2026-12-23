@@ -21,7 +21,7 @@ export const marketingBrand: SpecialtyPage = {
       { src: ai("pv-02-product"), views: 12_400 },
       { src: ai("pv-03-food"), views: 86_000 },
       { src: ai("ev-03-launch"), views: 9_800 },
-      { src: ai("pv-07-bottle"), views: 41_200 },
+      { src: ai("mk-07-identity"), views: 41_200 },
       { src: ai("pv-06-stage"), views: 7_300 },
       { src: ai("ev-01-hall"), views: 22_600 },
       { src: ai("mk-02-shoot"), views: 5_100 },
@@ -29,7 +29,7 @@ export const marketingBrand: SpecialtyPage = {
       { src: ai("ev-02-conference"), views: 3_400 },
     ],
     // The video grows out of the grid's second post, then plays on to these two.
-    reel: [ai("ev-03-launch"), ai("pv-07-bottle")],
+    reel: [ai("ev-03-launch"), ai("mk-07-identity")],
     counts: { posts: 128, followers: 48_600, climb: [86_000, 340_000, 760_000, 1_200_000] },
   },
   // The living ground behind the hero and "the way" (D295), with two of the site's faint objects.
