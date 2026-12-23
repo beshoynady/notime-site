@@ -14,3 +14,5 @@ Made on 2026-12-23 in Google Flow with Nano Banana 2.1 (free), for the page's la
 | `pr-16-blanks-green.jpg` | A plain cap, medal, card stack and squeegee, on green, to print on | 1376 × 768 |
 
 The cutouts (`.png`) sit next to them. `real/` holds real pieces cut out of the company profile's photos (pages 23 and 24), not Flow pictures.
+
+`assets-inbox/drive-print/` holds the client's own cap, bag, gift and brochure designs, downloaded from the client's Drive on 2026-12-23 at the owner's request (`docs/OPEN_QUESTIONS.md` 63).
