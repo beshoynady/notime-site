@@ -1,597 +1,758 @@
 /*
- * Home hero (prototype .hero / .m-hero). Desktop: the text on the ivory side, a champagne field
- * and the collage that cycles through the six specialties every 33s, with the six-part index
- * under it. Phones: the text, one photo with three thumbnails, and the specialty tabs.
- * Sizes are the prototype's, in board pixels (--u, set on .home in home.css).
+ * Home hero: the hourglass (owner, D299). The boards are the approved Sand boards: 1440×900 (desktop,
+ * from 1024px) and 390×844 (phones; tablets use it scaled up). Arabic is the board's side; English
+ * mirrors the layout, the photo and the gallery's tilt (`--turn`), never the sand drawings.
+ *
+ * Layers, back to front: the desert photo and its WebGL picture (in the photo's own box), the grains
+ * canvas, then the words, the gallery and the bar. The photo is a normal image from the first paint;
+ * the canvases fade in over it once the scene has loaded (`[data-webgl]`).
  */
 
-/* ---------- phones (the 390 board) ---------- */
+/* ---------- phones and tablets (the 390 board) ---------- */
 .hm-hero {
-  position: relative;
-  padding: 36px var(--pad) 28px;
-  background: var(--color-ivory);
-}
-.hm-hero h1 {
-  margin: 0;
-  font-size: 34px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-:lang(en) .hm-hero h1 {
-  font-size: 36px;
-  letter-spacing: -0.025em;
-}
-.hm-hero-lead {
-  margin: 14px 0 0;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--color-cocoa);
-}
-.hm-hero-acts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 22px;
-}
-.hm-phone-photo {
-  position: relative;
-  height: 420px;
-  margin: 28px 0 0;
-  border-radius: 18px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe));
-}
-.hm-phone-zoom {
-  position: absolute;
-  inset: -4%;
-  filter: sepia(0.1) saturate(0.92) contrast(1.03);
-  animation: hm-zoom 14s ease-in-out infinite alternate;
-}
-@keyframes hm-zoom {
-  to {
-    transform: scale(1.08);
-  }
-}
-.hm-phone-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 55%;
-  background: linear-gradient(rgb(46 32 23 / 0.64), rgb(46 32 23 / 0));
-}
-.hm-phone-name {
-  position: absolute;
-  z-index: 2;
-  inset-inline: 22px;
-  top: 22px;
-  color: var(--color-ivory);
-}
-.hm-phone-name b {
-  display: block;
-  font-size: 28px;
-  line-height: 1.25;
-  font-weight: 700;
-  text-shadow: 0 2px 16px rgb(46 32 23 / 0.4);
-}
-.hm-phone-name a {
+  /* 1 on the board's side (Arabic), -1 where English mirrors it. */
+  --turn: 1;
+  --hdr: 69px;
+  /* The site's fixed quote bar at the bottom of the screen. */
+  --quote-bar: 77px;
   position: relative;
   isolation: isolate;
-  display: inline-flex;
-  align-items: center;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  /* The header floats over the hero's ground. */
+  margin-top: calc(-1 * var(--hdr));
+  padding: calc(var(--hdr) + 12px) var(--pad) calc(var(--quote-bar) + 10px);
+  /* Ivory under the words, the photo's own sand colour below it. */
+  background: linear-gradient(var(--color-ivory) 50%, rgb(204 177 141));
+  color: var(--color-espresso);
+}
+.hm-hero[data-mirrored] {
+  --turn: -1;
+}
+
+/* The words. */
+.hm-text {
+  position: relative;
+  z-index: 3;
+}
+.hm-title {
+  margin: 0;
+  font-size: 37px;
+  line-height: 1.22;
+  font-weight: 700;
+}
+:lang(en) .hm-title {
+  font-size: 43px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+/* Each line is laid out whole; the typing uncovers it (clip-path), with room for the gold's descenders. */
+.hm-ln {
+  position: relative;
+  display: block;
+  padding: 0 12px 0.34em;
+  margin: 0 -12px -0.34em;
+}
+.hm-ln > span {
+  display: block;
+  width: fit-content;
+}
+.hm-gold {
+  padding: 0 6px 0.3em;
+  margin: 0 -6px -0.3em;
+  background: linear-gradient(90deg, #96703f, var(--color-cocoa) 62%, #4a3423);
+  background-clip: text;
+  color: transparent;
+}
+.hm-caret {
+  position: absolute;
+  top: 0.16em;
+  height: 0.98em;
+  width: 4px;
+  border-radius: 2px;
+  background: #96703f;
+  animation: hm-blink 0.9s steps(1) infinite;
+  transition: opacity 0.5s;
+}
+.hm-caret.is-gone {
+  animation: none;
+  opacity: 0;
+}
+@keyframes hm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.hm-lead {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-cocoa);
+  text-wrap: balance;
+}
+.hm-acts {
+  display: flex;
   gap: 10px;
-  min-height: 44px; /* tap height */
+  margin-top: 16px;
+}
+.hm-acts > a {
+  flex: 1;
+  padding-inline: 8px;
   font-size: 15px;
-  font-weight: 500;
-  color: var(--color-champagne);
 }
-/* The ring is ivory here: the default Cocoa would vanish on the photo. */
-.hm-phone-name a:focus-visible {
-  outline-color: var(--color-ivory);
+/* The outline button keeps a soft ivory ground over the picture. */
+.hm-acts > a + a {
+  background-color: rgb(245 233 211 / 0.6);
 }
-/* A soft espresso glow behind the link only, so it reads over the bright chandelier (AA, D230). */
-.hm-phone-name a::after {
+
+/* The stage: the photo's place, the drawing and the gallery. */
+.hm-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 320px;
+  margin: 20px 0 14px;
+}
+/* The ground and the grains sit at z 0 and 1, the rest above: a negative z-index here would be lost
+   under the gallery's 3D layer in Chrome. */
+.hm-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+/* The photo: the glass's axis at 62% of the width (the board's), its neck level with the stage's middle. */
+.hm-photo {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(38cqw - var(--pad));
+  width: 237cqw;
+  aspect-ratio: 16 / 9;
+  translate: calc(var(--turn) * 50%) -50%;
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+.hm-hero[data-mirrored] .hm-photo {
+  scale: -1 1;
+}
+/* Ivory above the glass, under the words, as on the board. */
+.hm-photo::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 2px -16px;
-  border-radius: 999px;
-  background: rgb(46 32 23 / 0.75);
-  filter: blur(12px);
+  inset: 0;
+  background: linear-gradient(rgb(250 243 226 / 0.94) 8%, rgb(250 243 226 / 0) 22.7%);
 }
-.hm-phone-name a::before,
+.hm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  pointer-events: none;
+}
+.hm-hero[data-webgl] .hm-canvas {
+  opacity: 1;
+}
+.hm-grains {
+  z-index: 1;
+}
+/* Where the drawing stands: 77px from the glass toward the start side, 118px under its neck (board). */
+.hm-drawing {
+  position: absolute;
+  width: 32cqw;
+  aspect-ratio: 240 / 220;
+  inset-inline-start: calc(2.26cqw - var(--pad));
+  top: calc(50% + 15.6cqw);
+  pointer-events: none;
+}
+
+/* The gallery: one thick photo on the end side, tilted a little in 3D. It keeps the phone board's
+   204×379 on any screen under 1024px, in the middle of the stage, rather than stretching with it. */
+.hm-collage {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  width: 204px;
+  aspect-ratio: 204 / 379;
+  margin-inline-start: auto;
+  perspective: 900px;
+}
+.hm-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  translate: calc(var(--mx, 0) * -6px) calc(var(--my, 0) * -10px);
+  animation: hm-sway 14s ease-in-out infinite alternate;
+}
+/* Literal angles (no var() in the keyframes) keep the sway on the compositor. English turns the other way. */
+@keyframes hm-sway {
+  from {
+    transform: rotateY(8deg) rotateX(1deg) translateY(2px);
+  }
+  to {
+    transform: rotateY(12deg) rotateX(-1deg) translateY(-4px);
+  }
+}
+@keyframes hm-sway-en {
+  from {
+    transform: rotateY(-8deg) rotateX(1deg) translateY(2px);
+  }
+  to {
+    transform: rotateY(-12deg) rotateX(-1deg) translateY(-4px);
+  }
+}
+.hm-hero[data-mirrored] .hm-tilt {
+  animation-name: hm-sway-en;
+}
+.hm-plates,
+.hm-sets {
+  position: absolute;
+  inset: 0;
+}
+.hm-sets {
+  transform: translateZ(2px);
+}
+/* The block under each photo, its gold edge drawn by layered shadows (mirrored with the layout). */
+.hm-plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--color-taupe);
+  box-shadow:
+    -1px 0.4px 0 #fff3d2,
+    -2px 0.8px 0 #fff3d2,
+    -3px 1.3px 0 #e9cd97,
+    -4px 1.7px 0 #e9cd97,
+    -5px 2.1px 0 #cfae7c,
+    -6px 2.5px 0 #cfae7c,
+    -7px 2.9px 0 #a98560,
+    -8px 3.4px 0 #a98560,
+    -9px 3.8px 0 #7d5c41,
+    -10px 4.2px 0 #7d5c41,
+    -14px 30px 36px -8px rgb(46 32 23 / 0.5);
+}
+.hm-hero[data-mirrored] .hm-plate {
+  scale: -1 1;
+}
+.hm-plate + .hm-plate,
+.hm-sm {
+  display: none;
+}
+.hm-set {
+  position: absolute;
+  inset: 0;
+}
+/* The new set fades in over the old one; the old one goes once it is covered. */
+.hm-fr {
+  --r: 20px;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  opacity: 0;
+  transition: opacity 0s 1.2s;
+}
+.hm-set[data-on] .hm-fr {
+  opacity: 1;
+  transition: opacity 1.1s cubic-bezier(0.45, 0.05, 0.4, 1);
+}
+.hm-set[data-on] .hm-fr:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.hm-set[data-on] .hm-fr:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.hm-set[data-on] .hm-fr:nth-child(4) {
+  transition-delay: 0.24s;
+}
+.hm-ph {
+  position: absolute;
+  inset: 0;
+  filter: sepia(0.1) saturate(0.92) contrast(1.03);
+  transform: scale(1.14) translateX(1.4%);
+  transition: transform 0s 1.3s;
+}
+.hm-set[data-on] .hm-ph {
+  transform: scale(1.03) translateX(-0.6%);
+  transition: transform 6.5s cubic-bezier(0.22, 0.6, 0.3, 1);
+}
+.hm-ph img {
+  scale: 1.09;
+  translate: calc(var(--mx, 0) * -22px) calc(var(--my, 0) * -16px);
+}
+/* A soft shade, deeper at the top of the big photo under the name. */
+.hm-fr::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(rgb(46 32 23 / 0.1), rgb(46 32 23 / 0) 45%, rgb(46 32 23 / 0.22));
+  box-shadow:
+    inset 0 0 0 2px rgb(255 240 205 / 0.75),
+    inset 0 0 30px rgb(46 32 23 / 0.35);
+}
+.hm-lg::after {
+  background: linear-gradient(rgb(46 32 23 / 0.68), rgb(46 32 23 / 0) 50%, rgb(46 32 23 / 0) 72%, rgb(46 32 23 / 0.34));
+}
+.hm-fr figcaption {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 7px 12px;
+  border-radius: 16px;
+  background: rgb(245 233 211 / 0.94);
+  color: var(--color-espresso);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hm-set[data-on] figcaption {
+  opacity: 1;
+  transition: opacity 0.5s 0.8s;
+}
+
+/* The name of the service on show, word by word, and its link. */
+.hm-names {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  inset-inline: 16px;
+  transform: translateZ(24px);
+}
+.hm-nm {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+}
+.hm-big {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--color-ivory);
+  text-shadow: 0 2px 18px rgb(46 32 23 / 0.45);
+}
+.hm-wm {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.06em 0.04em 0.26em;
+  margin: -0.06em -0.04em -0.26em;
+  vertical-align: top;
+}
+.hm-wd {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(-22%);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.hm-nm[data-on] .hm-wd {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s var(--d, 0.3s),
+    transform 0.8s var(--d, 0.3s) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hm-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 2px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ivory);
+  /* A soft Espresso glow behind the words, so they read over a bright photo (AA). */
+  text-shadow:
+    0 0 10px rgb(46 32 23 / 0.9),
+    0 1px 2px rgb(46 32 23 / 0.8);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
 .hm-more::before {
   content: "";
-  width: 24px;
+  width: 18px;
   height: 1.5px;
   background: var(--color-champagne);
 }
-.hm-phone-photo figcaption {
-  position: absolute;
-  z-index: 2;
-  inset-block-end: 14px;
-  inset-inline-start: 14px;
-  padding: 9px 14px;
-  border-radius: 999px;
-  background: rgb(245 233 211 / 0.94);
-  font-size: 14px;
-  line-height: 1;
+.hm-more:focus-visible {
+  outline: 2px solid var(--color-ivory);
+  outline-offset: 2px;
 }
-.hm-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 8px;
+.hm-nm[data-on] .hm-more {
+  opacity: 1;
+  transition: opacity 0.5s 0.8s;
 }
-.hm-thumbs > div {
+
+/* The bar of the six, and the pause button at its end. */
+.hm-controls {
   position: relative;
-  height: 84px;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.hm-tabs {
+  z-index: 3;
   display: flex;
-  gap: 18px;
-  overflow-x: auto;
-  margin: 22px calc(-1 * var(--pad)) 0;
-  padding: 0 var(--pad) 6px;
-  scrollbar-width: none;
+  align-items: center;
+  gap: 12px;
 }
-.hm-tabs a {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 14px;
-  /* Cocoa, not the board's faded espresso, so the resting tabs pass AA (D226). */
-  color: var(--color-cocoa);
-  white-space: nowrap;
-}
-.hm-tabs a::before {
-  content: "";
-  height: 2px;
-  background: rgb(99 71 49 / 0.18);
-}
-.hm-tabs a[data-on] {
-  color: var(--color-espresso);
-  font-weight: 600;
-}
-.hm-tabs a[data-on]::before {
-  background: linear-gradient(to left, var(--color-espresso) 55%, rgb(99 71 49 / 0.18) 55%);
-}
-:lang(en) .hm-tabs a[data-on]::before {
-  background: linear-gradient(to right, var(--color-espresso) 55%, rgb(99 71 49 / 0.18) 55%);
-}
-.hm-collage,
 .hm-index {
   display: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hm-phone-zoom {
-    animation: none;
-  }
+.hm-bars {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+.hm-bars button {
+  position: relative;
+  flex: 1;
+  min-height: 44px;
+  cursor: pointer;
+}
+.hm-bar {
+  position: absolute;
+  top: 20px;
+  inset-inline: 0;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(99 71 49 / 0.35);
+}
+.hm-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--color-espresso);
+  transform-origin: left;
+  scale: 0 1;
+}
+.hm-bar i:dir(rtl) {
+  transform-origin: right;
+}
+.hm-bars button:focus-visible {
+  outline: 2px solid var(--color-espresso);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.hm-hero .hm-pause {
+  position: relative;
+  flex: none;
 }
 
 /* ---------- desktop (the 1440 board) ---------- */
-/* Desktop-only photo wrapper; positioned here too so next/image fill always has a positioned parent. */
-.hm-ph {
-  position: absolute;
-}
-
-@media (min-width: 1024px) {
+@media (width >= 64rem) {
   .hm-hero {
-    /* 900px on the board, less the 81px header above it. On a taller screen the board's box sits in
-       the middle of what the header leaves, the spare height shared above and below. */
-    --spare: max(0px, (var(--screen) - 820 * var(--u)) / 2);
-    height: calc(820 * var(--u) + 2 * var(--spare));
+    --hdr: 81px;
+    /* A taller screen keeps the board's box in the middle. */
+    --spare: max(0px, (100svh - 900px) / 2);
+    /* The board's y (from the top of the 900px board) is at var(--y0) + y × u. */
+    --y0: calc(var(--hdr) - 81 * var(--u) + var(--spare));
+    /* The words' inset: the board's 64px, then the page's centred column. */
+    --hx: max(calc(64 * var(--u)), calc((100cqw - 1312px) / 2));
+    /* The next section's dune rises this far into the hero: the desert runs on under it, below the
+       first screen, so the bar stays clear. */
+    --dune: calc(104 * var(--u));
+    display: block;
+    min-height: calc(100svh + var(--dune));
     padding: 0;
-    overflow: hidden;
+    background: var(--color-ivory);
   }
-  .hm-field {
+
+  .hm-text {
     position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    width: 46%;
-    background: var(--color-champagne);
+    top: calc(var(--y0) + 240 * var(--u));
+    inset-inline-start: var(--hx);
+    width: calc(680 * var(--u));
   }
-  .hm-hero-text {
-    position: absolute;
-    z-index: 4;
-    top: calc(238 * var(--u) + var(--spare));
-    inset-inline-start: var(--edge);
-    /* In type units, so the title keeps its two lines when a short screen shrinks the board. */
-    width: calc(548 * var(--tw));
+  .hm-title {
+    font-size: calc(70 * var(--u));
   }
-  .hm-hero h1 {
-    font-size: calc(58 * var(--t));
-    line-height: 1.18;
-    letter-spacing: -0.01em;
+  :lang(en) .hm-title {
+    font-size: calc(80 * var(--u));
   }
-  :lang(en) .hm-hero h1 {
-    font-size: calc(62 * var(--t));
-    line-height: 1.1;
+  .hm-lead {
+    margin-top: calc(22 * var(--u));
+    font-size: calc(20 * var(--t));
+    line-height: 1.7;
+    color: #4a3423;
   }
-  .hm-hero-lead {
-    margin-top: calc(20 * var(--u));
+  .hm-acts {
+    gap: 12px;
+    margin-top: calc(30 * var(--u));
+  }
+  .hm-acts > a {
+    flex: none;
+    padding-inline: 28px;
     font-size: calc(17 * var(--t));
   }
-  .hm-hero-acts {
-    display: flex;
-    gap: 10px;
-    margin-top: calc(26 * var(--u));
-  }
-  .hm-phone-photo,
-  .hm-thumbs,
-  .hm-tabs {
-    display: none;
-  }
 
-  /* The collage: 700×640 at 92%, anchored to the inline end. It starts 24px down, not the board's
-     48px, so it sits closer under the header (owner, 2026-12-22). */
-  .hm-collage {
+  /* The stage is the whole hero here. */
+  .hm-stage {
+    position: static;
     display: block;
-    position: absolute;
-    top: calc(24 * var(--u) + var(--spare));
-    inset-inline-end: var(--edge);
-    width: calc(700 * var(--u));
-    height: calc(640 * var(--u));
-    scale: 0.92;
-    transform-origin: 0 50%;
-  }
-  :lang(en) .hm-collage {
-    transform-origin: 100% 50%;
-  }
-  .hm-set {
-    position: absolute;
-    inset: 0;
-    animation: hm-setz 33s infinite step-end both;
-  }
-  .hm-fr {
-    position: absolute;
     margin: 0;
+  }
+  .hm-backdrop {
     overflow: hidden;
-    border-radius: var(--r);
-    background: color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe));
-    clip-path: inset(50% 50% 50% 50% round var(--r));
-    animation: hm-fr-sm 33s infinite both;
   }
-  .hm-fr.lg {
-    inset-inline-start: 0;
-    top: 0;
-    width: calc(454 * var(--u));
-    height: calc(640 * var(--u));
-    --r: 16px;
-    animation-name: hm-fr-lg;
-  }
-  .hm-fr.sm {
-    inset-inline-start: calc(470 * var(--u));
-    width: calc(230 * var(--u));
-    height: calc(178 * var(--u));
-    --r: 12px;
-  }
-  .hm-fr.lg::after {
+  /* Behind the words, a soft ivory light (on the start side). */
+  .hm-backdrop::after {
+    --at: calc(100% - var(--hx) - 224 * var(--u));
     content: "";
     position: absolute;
-    inset: 0 0 auto;
-    height: 48%;
-    background: linear-gradient(rgb(46 32 23 / 0.62), rgb(46 32 23 / 0));
-    pointer-events: none;
+    inset: 0;
+    background: radial-gradient(
+      calc(576 * var(--u)) calc(250 * var(--u)) at var(--at) calc(var(--y0) + 387 * var(--u)),
+      rgb(250 243 226 / 0.62),
+      rgb(250 243 226 / 0.48) 50%,
+      rgb(250 243 226 / 0.23) 100%,
+      rgb(250 243 226 / 0.065) 150%,
+      rgb(250 243 226 / 0) 200%
+    );
   }
-  .hm-ph {
-    inset: -2%;
-    animation: hm-ph 33s infinite both;
+  .hm-hero[data-mirrored] .hm-backdrop::after {
+    --at: calc(var(--hx) + 224 * var(--u));
   }
-  .hm-fr figcaption {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-    background: rgb(245 233 211 / 0.94);
-    color: var(--color-espresso);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1;
-    padding: 9px 14px;
-    border-radius: 999px;
-    opacity: 0;
-    animation: hm-cap 33s infinite both;
+  /*
+   * The photo: the glass's axis at 53% from the start side, covering the hero. Its neck sits where the
+   * board has it, unless the heap would then fall behind the bar; it never leaves a gap at an edge.
+   */
+  .hm-photo {
+    --ph: max(1.12 * (100% - var(--dune)), 60cqw);
+    top: max(calc(100% - var(--ph)), min(calc(var(--y0) + 396 * var(--u) - 0.5 * var(--ph)), calc(100% - var(--dune) - var(--spare) - 124 * var(--u) - 0.852 * var(--ph)), 0px));
+    inset-inline-start: 53%;
+    width: auto;
+    height: var(--ph);
+    translate: calc(var(--turn) * 50%) 0;
+    mask-image: none;
+  }
+  .hm-photo::after {
+    content: none;
+  }
+  /* 161px from the glass toward the words, under the buttons (board). */
+  .hm-drawing {
+    width: calc(225.6 * var(--u));
+    inset-inline-start: calc(53% - 273.8 * var(--u));
+    top: calc(var(--y0) + 580.6 * var(--u));
   }
 
-  /* The specialty name over the big frame, word by word. */
-  .hm-names {
+  /* The gallery: one big photo and three small ones on the end side, at 0.8 of the board's sizes. */
+  .hm-collage {
+    --k: calc(0.8 * var(--u));
     position: absolute;
-    z-index: 4;
-    top: calc(34 * var(--u));
-    inset-inline-start: calc(30 * var(--u));
-    width: calc(394 * var(--u));
-    height: calc(220 * var(--u));
-    pointer-events: none;
+    top: calc(var(--y0) + 140 * var(--u));
+    inset-inline-end: calc(var(--hx) - 2 * var(--u));
+    width: calc(722 * var(--k));
+    height: calc(640 * var(--k));
+    margin: 0;
+    perspective: calc(1500 * var(--k));
   }
-  .hm-nm {
+  /* Its shadow on the ground. */
+  .hm-collage::before {
+    content: "";
     position: absolute;
-    inset: 0;
+    inset-inline: -3% -4%;
+    top: calc(628 * var(--k));
+    height: calc(96 * var(--k));
+    background: radial-gradient(closest-side, rgb(46 32 23 / 0.42), rgb(46 32 23 / 0));
+  }
+  .hm-tilt {
+    translate: calc(var(--mx, 0) * -16px) calc(var(--my, 0) * -10px);
+    animation-name: hm-sway-wide;
+  }
+  .hm-hero[data-mirrored] .hm-tilt {
+    animation-name: hm-sway-wide-en;
+  }
+  @keyframes hm-sway-wide {
+    from {
+      transform: rotateY(11deg) rotateX(1.5deg) translateY(4px);
+    }
+    to {
+      transform: rotateY(16deg) rotateX(-1deg) translateY(-6px);
+    }
+  }
+  @keyframes hm-sway-wide-en {
+    from {
+      transform: rotateY(-11deg) rotateX(1.5deg) translateY(4px);
+    }
+    to {
+      transform: rotateY(-16deg) rotateX(-1deg) translateY(-6px);
+    }
+  }
+  .hm-plate,
+  .hm-fr {
+    inset: auto;
+  }
+  .hm-plate:first-child,
+  .hm-lg {
+    --r: calc(26 * var(--k));
+    inset-inline-start: 0;
+    top: 0;
+    width: calc(454 * var(--k));
+    height: calc(640 * var(--k));
+    border-radius: var(--r);
+  }
+  .hm-plate:first-child {
+    box-shadow:
+      -0.8px 0.3px 0 #fff3d2,
+      -1.6px 0.6px 0 #fff3d2,
+      -2.4px 1px 0 #e9cd97,
+      -3.2px 1.4px 0 #e9cd97,
+      -4px 1.7px 0 #e9cd97,
+      -4.8px 2px 0 #cfae7c,
+      -5.6px 2.3px 0 #cfae7c,
+      -6.4px 2.7px 0 #cfae7c,
+      -7.2px 3px 0 #cfae7c,
+      -8px 3.4px 0 #a98560,
+      -8.8px 3.7px 0 #a98560,
+      -9.6px 4px 0 #a98560,
+      -10.4px 4.4px 0 #a98560,
+      -11.2px 4.7px 0 #7d5c41,
+      -12px 5px 0 #7d5c41,
+      -12.8px 5.4px 0 #7d5c41,
+      -13.6px 5.7px 0 #7d5c41,
+      -21px 48px 56px -8px rgb(46 32 23 / 0.5),
+      0 0 48px rgb(255 226 160 / 0.55);
+  }
+  .hm-plate + .hm-plate,
+  .hm-sm {
+    --r: calc(20 * var(--k));
+    display: block;
+    inset-inline-start: calc(492 * var(--k));
+    width: calc(230 * var(--k));
+    height: calc(186 * var(--k));
+    border-radius: var(--r);
+  }
+  .hm-plate + .hm-plate {
+    box-shadow:
+      -0.8px 0.3px 0 #fff3d2,
+      -1.6px 0.6px 0 #fff3d2,
+      -2.4px 1px 0 #e0c18b,
+      -3.2px 1.4px 0 #e0c18b,
+      -4px 1.7px 0 #e0c18b,
+      -4.8px 2px 0 #b6946b,
+      -5.6px 2.3px 0 #b6946b,
+      -6.4px 2.7px 0 #b6946b,
+      -7.2px 3px 0 #85634a,
+      -8px 3.4px 0 #85634a,
+      -8.8px 3.7px 0 #85634a,
+      -14px 27px 32px -6px rgb(46 32 23 / 0.42);
+  }
+  .hm-plate:nth-child(2),
+  .hm-fr:nth-child(2) {
+    top: calc(20 * var(--k));
+  }
+  .hm-plate:nth-child(3),
+  .hm-fr:nth-child(3) {
+    top: calc(227 * var(--k));
+  }
+  .hm-plate:nth-child(4),
+  .hm-fr:nth-child(4) {
+    top: calc(434 * var(--k));
+  }
+  .hm-fr figcaption {
+    right: calc(16 * var(--k));
+    bottom: calc(16 * var(--k));
+    max-width: calc(100% - 32 * var(--k));
+    padding: calc(11 * var(--k)) calc(17 * var(--k));
+    border-radius: 999px;
+    font-size: max(12px, calc(17.5 * var(--k)));
+    line-height: 1.2;
+  }
+  .hm-names {
+    top: calc(38 * var(--k));
+    inset-inline: calc(34 * var(--k)) auto;
+    width: calc(390 * var(--k));
+    transform: translateZ(calc(46 * var(--k)));
   }
   .hm-big {
-    margin: 0;
-    font-size: calc(36 * var(--t));
-    line-height: 1.25;
-    color: var(--color-ivory);
-    text-shadow: 0 2px 18px rgb(46 32 23 / 0.45);
-    letter-spacing: -0.005em;
-  }
-  :lang(en) .hm-big {
-    font-size: calc(34 * var(--t));
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .hm-wm {
-    display: inline-block;
-    overflow: hidden;
-    padding: 0.06em 0.04em 0.26em;
-    margin: -0.06em -0.04em -0.26em;
-    vertical-align: top;
-  }
-  .hm-wd {
-    display: inline-block;
-    font-weight: 300;
-    transform: translateY(110%);
-    filter: blur(8px);
-    opacity: 0;
-    animation: hm-wd 33s infinite both;
+    font-size: calc(42 * var(--k));
+    line-height: 1.22;
   }
   .hm-more {
-    display: inline-flex;
-    align-items: center;
     gap: 10px;
-    margin-top: 14px;
-    font-size: calc(15 * var(--t));
-    font-weight: 500;
-    color: var(--color-ivory);
-    opacity: 0;
-    animation: hm-more 33s infinite both;
+    font-size: max(14px, calc(18 * var(--k)));
   }
   .hm-more::before {
     width: 28px;
   }
 
-  /* The six-part index along the bottom: the current specialty's bar fills. */
-  .hm-index {
-    display: grid;
+  /* The glass bar of the six along the bottom, the pause button at its end. */
+  .hm-controls {
     position: absolute;
-    z-index: 4;
-    inset-inline: 0;
-    bottom: calc(28 * var(--u) + var(--spare));
+    inset-inline: calc(var(--hx) - 16 * var(--u));
+    bottom: calc(var(--dune) + var(--spare) + 40 * var(--u));
+    gap: 16px;
   }
-  .hm-index nav {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .hm-index a {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-height: 44px;
-    font-size: calc(14 * var(--t));
-    /* Cocoa, not the board's faded espresso, so the resting links pass AA (D226). */
-    color: var(--color-cocoa);
-    animation: hm-lab 33s infinite both;
-  }
-  .hm-index .bar {
-    height: 2px;
-    background: rgb(99 71 49 / 0.18);
-    position: relative;
-    overflow: hidden;
-  }
-  .hm-index .bar i {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: 0;
-    background: var(--color-espresso);
-    animation: hm-fill 33s infinite linear both;
-  }
-}
-
-@keyframes hm-setz {
-  0% {
-    z-index: 3;
-  }
-  16.061% {
-    z-index: 1;
-  }
-  100% {
-    z-index: 1;
-  }
-}
-@keyframes hm-fr-lg {
-  0% {
-    clip-path: inset(0 0 0 100% round var(--r));
-    transform: none;
-    animation-timing-function: cubic-bezier(0.83, 0, 0.17, 1);
-  }
-  4.091% {
-    clip-path: inset(0 0 0 0 round var(--r));
-  }
-  15% {
-    clip-path: inset(0 0 0 0 round var(--r));
-    transform: none;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
-  }
-  17.424% {
-    clip-path: inset(0 0 100% 0 round var(--r));
-    transform: translateY(-24px);
-  }
-  100% {
-    clip-path: inset(0 0 100% 0 round var(--r));
-  }
-}
-@keyframes hm-fr-sm {
-  0% {
-    clip-path: inset(100% 0 0 0 round var(--r));
-    transform: translateY(48px);
-    animation-timing-function: var(--ease-out);
-  }
-  3.939% {
-    clip-path: inset(0 0 0 0 round var(--r));
-    transform: none;
-  }
-  15% {
-    clip-path: inset(0 0 0 0 round var(--r));
-    transform: none;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
-  }
-  17.424% {
-    clip-path: inset(0 0 100% 0 round var(--r));
-    transform: translateY(-24px);
-  }
-  100% {
-    clip-path: inset(0 0 100% 0 round var(--r));
-  }
-}
-@keyframes hm-ph {
-  0% {
-    transform: scale(1.35);
-    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px);
-    animation-timing-function: var(--ease-out);
-  }
-  4.545% {
-    transform: scale(1.1);
-    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0);
-  }
-  17.879% {
-    transform: scale(1.02) translateX(var(--x));
-    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(0);
-  }
-  100% {
-    transform: scale(1.35);
-    filter: sepia(0.1) saturate(0.92) contrast(1.03) blur(10px);
-  }
-}
-@keyframes hm-cap {
-  0%,
-  3.333% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  4.848%,
-  14.545% {
-    opacity: 1;
-    transform: none;
-  }
-  15.758%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes hm-wd {
-  0% {
-    transform: translateY(110%);
-    font-weight: 300;
-    filter: blur(8px);
-    opacity: 0;
-    animation-timing-function: var(--ease-out);
-  }
-  1.061% {
-    opacity: 1;
-  }
-  3.03% {
-    transform: translateY(0);
-    filter: blur(0);
-  }
-  5.758% {
-    font-weight: 700;
-  }
-  14.394% {
-    transform: translateY(0);
-    font-weight: 700;
-    filter: blur(0);
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.7, 0, 0.84, 0);
-  }
-  16.061% {
-    transform: translateY(-70%);
-    font-weight: 300;
-    filter: blur(6px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(110%);
-    opacity: 0;
-  }
-}
-@keyframes hm-more {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  1.515%,
-  11.061% {
-    opacity: 1;
-    transform: none;
-  }
-  12.424%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes hm-fill {
-  0% {
-    width: 0;
-  }
-  16.6% {
-    width: 100%;
-  }
-  16.7%,
-  100% {
-    width: 0;
-  }
-}
-@keyframes hm-lab {
-  0%,
-  16.6% {
-    color: var(--color-espresso);
-    font-weight: 600;
-  }
-  16.7%,
-  100% {
-    color: var(--color-cocoa);
-    font-weight: 400;
-  }
-}
-
-/* Reduced motion: the first set holds still, fully shown. */
-@media (prefers-reduced-motion: reduce) {
-  .hm-set,
-  .hm-fr,
-  .hm-ph,
-  .hm-fr figcaption,
-  .hm-wd,
-  .hm-more,
-  .hm-index a,
-  .hm-index .bar i {
-    animation: none !important;
-  }
-  /* Only the first specialty's set and name stay. */
-  .hm-set ~ .hm-set,
-  .hm-nm ~ .hm-nm {
+  .hm-bars {
     display: none;
   }
-  .hm-fr {
-    clip-path: none;
+  .hm-index {
+    flex: 1;
+    display: flex;
+    padding: 0 16px;
+    border-radius: 22px;
+    background: rgb(250 238 214 / 0.58);
+    box-shadow: inset 0 0 0 1px rgb(255 250 240 / 0.7);
   }
-  .hm-ph {
-    transform: none;
-    filter: none;
+  .hm-index a {
+    position: relative;
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    min-height: max(44px, calc(64 * var(--u)));
+    padding: 0 10px;
+    font-size: calc(15 * var(--t));
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-espresso);
   }
-  .hm-fr figcaption,
-  .hm-more {
-    opacity: 1;
+  .hm-index a:hover {
+    color: var(--color-cocoa);
   }
-  .hm-wd {
-    transform: none;
-    filter: none;
+  .hm-index a[data-on] {
     font-weight: 700;
-    opacity: 1;
+  }
+  /* The bold name's width is kept from the start, so the bar never shifts as the service changes. */
+  .hm-name {
+    display: grid;
+  }
+  .hm-name::after {
+    content: attr(data-name);
+    grid-area: 1 / 1;
+    height: 0;
+    overflow: hidden;
+    font-weight: 700;
+    visibility: hidden;
+  }
+  .hm-index a:focus-visible {
+    outline: 2px solid var(--color-espresso);
+    outline-offset: -4px;
+    border-radius: 12px;
+  }
+  .hm-index .hm-bar {
+    top: 0;
+    inset-inline: 14px;
+    background: none;
+  }
+}
+
+/* Reduced motion: nothing moves; the chosen service's photos, name and drawing simply show. */
+@media (prefers-reduced-motion: reduce) {
+  .hm-tilt {
+    animation: none;
+    transform: rotateY(calc(10deg * var(--turn)));
+  }
+  .hm-hero :is(.hm-fr, .hm-ph, figcaption, .hm-wd, .hm-more, .hm-canvas) {
+    transition: none !important;
+  }
+  .hm-ph,
+  .hm-set[data-on] .hm-ph {
+    transform: none;
   }
 }

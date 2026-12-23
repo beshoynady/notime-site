@@ -58,9 +58,10 @@ export const heroSets: HeroSet[] = [
   {
     slug: "creative-production",
     frames: [
-      f("creative-production", "hero-1", "Photography", "التصوير الفوتوغرافي"),
-      f("creative-production", "menu", "Video production", "إنتاج الفيديو"),
+      // Motion graphics leads, to match the hero's sand drawing (D299); Photography moves to a small frame.
       f("creative-production", "hero-3", "Motion graphics", "الموشن جرافيك"),
+      f("creative-production", "menu", "Video production", "إنتاج الفيديو"),
+      f("creative-production", "hero-1", "Photography", "التصوير الفوتوغرافي"),
       f("creative-production", "hero-4", "Set and stage design", "تصميم الديكور والمسرح"),
     ],
   },

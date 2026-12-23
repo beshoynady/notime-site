@@ -151,8 +151,10 @@ async function measureInPage() {
     return `${el.tagName.toLowerCase()}${el.classList.length ? "." + [...el.classList].slice(0, 2).join(".") : ""} ${name} (in ${section?.id || section?.className.split(" ")[0] || "main"})`;
   };
   const boxes = new Set();
-  // SVG images are drawings used as texture (contour lines, dunes), not pictures.
+  // SVG images are drawings used as texture (contour lines, dunes), not pictures, and a backdrop
+  // (`data-backdrop`, the Home hero's desert) is the ground the page is drawn on: both are left out.
   for (const el of document.querySelectorAll("main img:not([src$='.svg']), main video, main [role='img']")) {
+    if (el.closest("[data-backdrop]")) continue;
     const box = el.closest("[role='img'], [data-fit-box]") ?? el.closest("figure") ?? el;
     if (box.offsetWidth >= 48 && box.offsetHeight >= 48) boxes.add(box);
   }
