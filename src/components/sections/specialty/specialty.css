@@ -479,6 +479,13 @@
 .sp-frame:has(> .sp-v > .sp-ex) > .sp-v-btn {
   inset-inline: calc(var(--fp) + 12px) auto;
 }
+/* A drawn scene's timer: unseen, it ends the scene when its 8s animation does (data-scene-end, hero-film). */
+.sp-scene-end {
+  position: absolute;
+}
+.sp-film[data-play] .sp-scene-end {
+  animation: sp-fade 8s linear both;
+}
 /* A hero scene's "Example" pill (OQ 60): the free top start corner, level with the film's buttons,
    at the buttons' own text size (the frames' --k would shrink it on a short screen). */
 .sp-ex.sp-film-ex {

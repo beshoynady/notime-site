@@ -1,7 +1,8 @@
 /*
- * Marketing's hero scene (D295). Each layer holds a photo box (`.so-photo`), the photo's 4:3 cover of
- * the film, and a size container: `--px` is one of the photo's own pixels (it is 1152 wide), so
- * every place on the photo is `var(--x) * var(--px)` and stays on the phone at any size. Places on
+ * Marketing's hero scene (D295). One photo box (`.so-photo`), the photo's 4:3 cover of the film,
+ * holds every depth layer; each layer is a size container as big as the photo, so `--px` is one of
+ * the photo's own pixels (it is 1152 wide) in any of them: every place on the photo is
+ * `var(--x) * var(--px)` and stays on the phone at any size. Places on
  * the photo are physical (left, top), because the photo is never mirrored; the text inside follows
  * the language. Only transform and opacity move.
  */
@@ -11,6 +12,7 @@
   inset: 0;
   overflow: hidden;
   background: var(--color-champagne);
+  container-type: size;
 }
 .so-photo {
   --px: calc(100cqw / 1152);
@@ -20,7 +22,6 @@
   width: max(100cqw, 100cqh * 4 / 3);
   aspect-ratio: 4 / 3;
   translate: -50% -50%;
-  container-type: size;
   transform-origin: 50% 48%;
 }
 .so-screen,
@@ -66,7 +67,7 @@
 .so-screen > * {
   flex: none;
 }
-.so-screen > :not(.so-grid, .so-dock) {
+.so-screen > :not(.so-status, .so-grid, .so-dock) {
   padding-inline: 5cqw;
 }
 .so-status {
@@ -75,7 +76,7 @@
   align-items: center;
   justify-content: space-between;
   height: 12cqw;
-  padding-inline: 8cqw !important;
+  padding-inline: 8cqw;
   font-size: 4.6cqw;
   direction: ltr;
 }
@@ -97,15 +98,15 @@
 }
 .so-signal i {
   width: 1.1cqw;
-  height: calc(40% + var(--n, 0) * 30%);
+  height: 40%;
   border-radius: 1px;
   background: currentColor;
 }
 .so-signal i:nth-child(2) {
-  --n: 1;
+  height: 70%;
 }
 .so-signal i:nth-child(3) {
-  --n: 2;
+  height: 100%;
 }
 .so-top {
   display: flex;
@@ -296,18 +297,6 @@
   height: auto;
   filter: drop-shadow(0 2px 4px rgb(46 32 23 / 0.28));
 }
-.so-taupe {
-  color: var(--color-taupe);
-}
-.so-champagne {
-  color: var(--color-champagne);
-}
-.so-ivory {
-  color: var(--color-ivory);
-}
-.so-cocoa {
-  color: var(--color-cocoa);
-}
 
 /* ---------- the video that grows out of the phone ---------- */
 .so-video {
@@ -414,9 +403,6 @@
     display: none;
   }
 }
-.so-end {
-  position: absolute;
-}
 
 /* ---------- the timeline ---------- */
 /* Before the first play the grid is empty and nothing has come out yet (the film starts on its own). */
@@ -451,20 +437,14 @@
 .sp-film[data-play] .so-rise {
   animation: so-rise calc(4.4s + var(--n) * 0.5s) ease-out calc(3s + var(--n) * 0.6s) infinite both;
 }
-.sp-film[data-play] .so-card:nth-child(1) {
-  animation: so-slide 0.9s cubic-bezier(0.16, 1, 0.3, 1) 4.8s both;
-}
-.sp-film[data-play] .so-card:nth-child(2) {
-  animation: so-slide 0.9s cubic-bezier(0.16, 1, 0.3, 1) 5.4s both;
+.sp-film[data-play] .so-card {
+  animation: so-slide 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(4.8s + var(--n) * 0.6s) both;
 }
 .sp-film[data-play] .so-lp-line {
   animation: so-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 5s both;
 }
 .sp-film[data-play] .so-lp-row {
-  animation: so-fade 0.5s ease calc(5.6s + var(--n) * 0.3s) both;
-}
-.sp-film[data-play] .so-end {
-  animation: so-fade 8s linear both;
+  animation: sp-fade 0.5s ease calc(5.6s + var(--n) * 0.3s) both;
 }
 .sp-film[data-kind="social-page"][data-play] .sp-cap p:nth-child(1) {
   animation: sp-cap 2.2s ease 0.2s both;
@@ -475,9 +455,7 @@
 .sp-film[data-kind="social-page"][data-play] .sp-cap p:nth-child(3) {
   animation: sp-cap 2.2s ease 4.6s both;
 }
-.sp-film[data-kind="social-page"][data-play] .sp-cap p:last-child {
-  animation: sp-cap-in 1s ease 6.8s both;
-}
+/* The last line comes in at 6.8s, as on every film (specialty.css). */
 
 @keyframes so-push {
   to {
@@ -488,11 +466,6 @@
   from {
     opacity: 0;
     transform: scale(0.8);
-  }
-}
-@keyframes so-fade {
-  from {
-    opacity: 0;
   }
 }
 /* From the grid's second post (the tile's centre and size, in photo pixels) to its place, growing. */

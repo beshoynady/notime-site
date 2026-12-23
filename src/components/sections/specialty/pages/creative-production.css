@@ -169,9 +169,6 @@
   inset: 0;
   transform-origin: 11.4% 28.4%;
 }
-.pv-end {
-  position: absolute;
-}
 
 /* Before the first play the hall is dark and nothing is in place yet (the film starts on its own). */
 @media (prefers-reduced-motion: no-preference) {
@@ -227,9 +224,6 @@
 }
 .sp-film[data-play] .pv-float {
   animation: pv-float calc(5.5s + var(--n) * 0.9s) ease-in-out calc(6.2s + var(--n) * 0.3s) infinite alternate both;
-}
-.sp-film[data-play] .pv-end {
-  animation: pv-in 8s linear both;
 }
 .sp-film[data-kind="live-show"][data-play] .sp-cap p:nth-child(1) {
   animation: sp-cap 2.3s ease 0.2s both;

@@ -24,6 +24,9 @@ export type Drawn<K extends keyof typeof SCREEN_KEYS> = { visual: Visual<K>; wor
 /** An index for a staggered animation, as the `--n` its CSS reads. */
 export const nth = (n: number) => ({ "--n": n }) as CSSProperties;
 
+/** The sizes a hero film's photo asks for: the 760px film on desktop (pushed in to about 810px), the phone column below. */
+export const FILM_SIZES = "(min-width: 1024px) 830px, 100vw";
+
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
 export const FRAME_SIZES = "(min-width: 1024px) 520px, (min-width: 768px) 616px, 92vw";
 

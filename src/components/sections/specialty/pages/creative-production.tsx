@@ -13,11 +13,9 @@ import { DepthLayer } from "@/components/ui/depth-layer";
 import { ExampleTag } from "@/components/ui/example-tag";
 import type { FilmData, ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
-import { type Drawn, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
+import { type Drawn, FILM_SIZES, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
 import { ReelTrio } from "./creative-production-reels";
 
-/** The film's sizes: the 760px film on desktop (pushed in to about 810px), the phone column below. */
-const FILM_SIZES = "(min-width: 1024px) 830px, 100vw";
 /** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
 const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
 
@@ -83,7 +81,7 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
         </div>
       </DepthLayer>
       {/* Times the scene: it ends when this mark's animation does (8s). */}
-      <i className="pv-end" data-scene-end />
+      <i className="sp-scene-end" data-scene-end />
     </DepthField>
   );
 }

@@ -17,8 +17,10 @@ import { DepthLayer } from "@/components/ui/depth-layer";
 import { ExampleTag } from "@/components/ui/example-tag";
 import type { FilmData, SceneWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
+import { type Locale, localeDir } from "@/lib/locale";
+import { compactCount } from "@/lib/numerals";
 import { onQuad, type Quad } from "@/lib/perspective";
-import { nth } from "../frame-parts";
+import { FILM_SIZES, nth } from "../frame-parts";
 
 type Film = Extract<FilmData, { kind: "social-page" }>;
 type Words = SceneWords<"social-page">;
@@ -54,19 +56,17 @@ function Icon({ name, className }: { name: keyof typeof ICONS; className?: strin
   );
 }
 
-/** Example numbers as each language writes them: 1.2M in English, «1.2 مليون» in Arabic. */
-function useCount() {
-  const locale = useLocale();
-  const format = new Intl.NumberFormat(locale === "ar" ? "ar-u-nu-latn" : "en", { notation: "compact", maximumFractionDigits: 1 });
-  return (n: number) => format.format(n);
+/** A small picture on the drawn page: one 64px width everywhere, so the page asks for each picture once. */
+function Thumb({ src }: { src: string }) {
+  return <Image src={src} alt="" width={64} height={80} className="absolute inset-0 size-full object-cover" />;
 }
 
 /** The phone's screen in the photo (measured): x 472.5–679, y 216.5–666.5. */
 const PHONE = { x: 472.5, y: 216.5, w: 206.5 };
 
 /** The example brand's page, drawn on the phone's screen; its grid fills in, video by video. */
-function PhonePage({ film, words }: { film: Film; words: Words }) {
-  const count = useCount();
+function PhonePage({ film, words, locale }: { film: Film; words: Words; locale: Locale }) {
+  const count = (n: number) => compactCount(n, locale);
   const stats: [number, string][] = [
     [film.counts.posts, words.posts],
     [film.counts.followers, words.followers],
@@ -92,7 +92,7 @@ function PhonePage({ film, words }: { film: Film; words: Words }) {
       </div>
       <div className="so-profile">
         <span className="so-avatar">
-          <Image src={film.avatar} alt="" fill sizes="48px" className="object-cover" />
+          <Thumb src={film.avatar} />
         </span>
         <div className="so-who">
           <b>{words.brand}</b>
@@ -114,7 +114,7 @@ function PhonePage({ film, words }: { film: Film; words: Words }) {
       <div className="so-stories">
         {film.stories.map((src) => (
           <i key={src}>
-            <Image src={src} alt="" fill sizes="32px" className="object-cover" />
+            <Thumb src={src} />
           </i>
         ))}
       </div>
@@ -126,7 +126,7 @@ function PhonePage({ film, words }: { film: Film; words: Words }) {
       <div className="so-grid">
         {film.grid.map((post, i) => (
           <i key={post.src} className="so-post" style={nth(i)}>
-            <Image src={post.src} alt="" fill sizes="(min-width: 1024px) 64px, 48px" className="object-cover" />
+            <Thumb src={post.src} />
             <span className="so-views">
               <Icon name="playFill" />
               {count(post.views)}
@@ -180,34 +180,31 @@ const SALES: [number, number][] = [
 ];
 const LAST = SALES[SALES.length - 1];
 const BASELINE = 132;
+/** The rule under the laptop's top bar. */
+const RULE = onLaptop(
+  [
+    [0, 20],
+    [SHEET.w, 20],
+  ],
+  false,
+);
 
 /**
  * The laptop's screen: a sales chart whose line rises, and the new orders arriving. It is small, so
  * it carries only two headings; the rest is drawn. Its text starts at the language's own side.
  */
-function LaptopScreen({ words, rtl }: { words: Words; rtl: boolean }) {
-  // A point from the start side of what the photo shows of the drawing, mirrored in Arabic.
-  const start = (x: number) => (rtl ? SHEET.seen - x : x);
-  // The left of a bar w wide that begins x from the start side.
-  const left = (x: number, w: number) => (rtl ? SHEET.seen - x - w : x);
+function LaptopScreen({ words, dir }: { words: Words; dir: "rtl" | "ltr" }) {
+  // The left of a part w wide that begins x from the start side of what the photo shows, mirrored in Arabic.
+  const fromStart = (x: number, w = 0) => (dir === "rtl" ? SHEET.seen - x - w : x);
   // The line rises from its baseline's middle.
   const [ox, oy] = laptop.point((SALES[0][0] + LAST[0]) / 2, BASELINE);
   return (
     <svg className="so-laptop" viewBox="0 0 1152 864" aria-hidden="true">
       <path d={box(-2, -2, SHEET.w + 4, SHEET.h + 4)} className="so-lp-bg" />
-      <path
-        d={onLaptop(
-          [
-            [0, 20],
-            [SHEET.w, 20],
-          ],
-          false,
-        )}
-        className="so-lp-rule"
-      />
-      <circle r="4" transform={laptop.matrix(start(14), 10)} className="so-lp-dot" />
+      <path d={RULE} className="so-lp-rule" />
+      <circle r="4" transform={laptop.matrix(fromStart(14), 10)} className="so-lp-dot" />
       <path d={box(12, 30, 276, 116)} className="so-lp-card" />
-      <text transform={laptop.matrix(start(24), 50)} direction={rtl ? "rtl" : "ltr"} className="so-lp-h">
+      <text transform={laptop.matrix(fromStart(24), 50)} direction={dir} className="so-lp-h">
         {words.sales}
       </text>
       <g className="so-lp-line" style={{ transformOrigin: `${ox}px ${oy}px` }}>
@@ -216,14 +213,14 @@ function LaptopScreen({ words, rtl }: { words: Words; rtl: boolean }) {
         <circle r="3.5" transform={laptop.matrix(...LAST)} className="so-lp-end" />
       </g>
       <path d={box(12, 156, 276, 86)} className="so-lp-card" />
-      <text transform={laptop.matrix(start(24), 175)} direction={rtl ? "rtl" : "ltr"} className="so-lp-h">
+      <text transform={laptop.matrix(fromStart(24), 175)} direction={dir} className="so-lp-h">
         {words.orders}
       </text>
       {[190, 208, 226].map((y, i) => (
         <g key={y} className="so-lp-row" style={nth(i)}>
-          <circle r="4.5" transform={laptop.matrix(start(28), y)} className="so-lp-dot" />
-          <path d={box(left(40, 90), y - 3, 90, 6)} className="so-lp-bar" />
-          <path d={box(left(146, 40), y - 5, 40, 10)} className="so-lp-pill" />
+          <circle r="4.5" transform={laptop.matrix(fromStart(28), y)} className="so-lp-dot" />
+          <path d={box(fromStart(40, 90), y - 3, 90, 6)} className="so-lp-bar" />
+          <path d={box(fromStart(146, 40), y - 5, 40, 10)} className="so-lp-pill" />
         </g>
       ))}
     </svg>
@@ -240,31 +237,35 @@ const RISING = [
   { icon: "heartFill", x: 612, y: 408, tone: "champagne", size: 48, back: false },
 ] as const;
 
-/** One layer of rising hearts and comments; they keep rising after the scene, until paused. */
+/** One layer of rising hearts and comments; they keep rising after the scene (`data-floats`), until paused. */
 function Rising({ back }: { back: boolean }) {
-  return (
-    <div className="so-photo" data-floats>
-      {RISING.map((r, i) =>
-        r.back === back ? (
-          <span key={i} className={`so-rise so-${r.tone}`} style={{ ...at(r.x, r.y, r.size), ...nth(i) }}>
-            <Icon name={r.icon} />
-          </span>
-        ) : null,
-      )}
-    </div>
+  // Each keeps its place in the list (--n) for its timing.
+  return RISING.map((r, n) =>
+    r.back === back ? (
+      <span key={n} className="so-rise" data-floats style={{ ...at(r.x, r.y, r.size), ...nth(n), color: `var(--color-${r.tone})` }}>
+        <Icon name={r.icon} />
+      </span>
+    ) : null,
   );
 }
 
-/** Where the video starts: the grid's second post (centre 575.7, 455.7; 67.9 wide), from the video's centre (797, 243.75), measured. */
-const GROW = { "--gx": -221.3, "--gy": 211.95, "--gs": 0.453 } as CSSProperties;
+/** The video's place on the photo; it is 4:5. */
+const VIDEO = { x: 722, y: 150, w: 150 };
+/** The grid post it grows out of (the second), as the phone page lays it out: its centre and width, measured. */
+const POST = { index: 1, cx: 575.7, cy: 455.7, w: 67.9 };
+/** The video starts on that post: the post's centre from the video's, and its scale. */
+const GROW = {
+  "--gx": POST.cx - (VIDEO.x + VIDEO.w / 2),
+  "--gy": POST.cy - (VIDEO.y + (VIDEO.w * 5) / 8),
+  "--gs": POST.w / VIDEO.w,
+} as CSSProperties;
 
-/** The video that grows out of the phone and plays as a short loop, its views climbing. */
-function GrowingVideo({ film }: { film: Film }) {
-  const count = useCount();
+/** The video that grows out of the phone and plays as a short loop (the post, then two more), its views climbing. */
+function GrowingVideo({ film, locale }: { film: Film; locale: Locale }) {
+  const shots = [film.grid[POST.index].src, ...film.reel];
   return (
-    // It grows from the grid's second post (its centre and scale, in photo pixels, as --gx, --gy, --gs).
-    <div className="so-video" style={{ ...at(722, 150, 150), ...GROW }}>
-      {film.reel.map((src, i) => (
+    <div className="so-video" style={{ ...at(VIDEO.x, VIDEO.y, VIDEO.w), ...GROW }}>
+      {shots.map((src, i) => (
         <i key={src} className="so-shot" style={nth(i)}>
           <Image src={src} alt="" fill sizes="(min-width: 1024px) 120px, 80px" className="object-cover" />
         </i>
@@ -276,7 +277,7 @@ function GrowingVideo({ film }: { film: Film }) {
         <Icon name="eye" />
         <span className="so-roll">
           {film.counts.climb.map((n) => (
-            <b key={n}>{count(n)}</b>
+            <b key={n}>{compactCount(n, locale)}</b>
           ))}
         </span>
       </span>
@@ -285,50 +286,48 @@ function GrowingVideo({ film }: { film: Film }) {
   );
 }
 
-/** Marketing's hero scene, layer by layer: the photo and its screens, the hearts, the video, the cards. */
+/**
+ * Marketing's hero scene, layer by layer: the photo and its screens, the hearts, the video, the
+ * cards. One photo box holds every layer, so they push in together and share its pixels.
+ */
 export function SocialPage({ film, words }: { film: Film; words: Words }) {
-  const rtl = useLocale() === "ar";
+  const locale = useLocale() as Locale;
+  const cards = [
+    { icon: "bag", y: 352, title: words.order, line: words.orderLine },
+    { icon: "rise", y: 440, title: words.sales, line: words.salesLine },
+  ] as const;
   return (
     <DepthField className="so-show">
-      <DepthLayer z={2}>
-        <div className="so-photo">
-          <Image src={film.still} alt="" fill sizes="(min-width: 1024px) 830px, 100vw" loading="eager" className="object-cover" />
-          <PhonePage film={film} words={words} />
-          <LaptopScreen words={words} rtl={rtl} />
-        </div>
-      </DepthLayer>
-      <DepthLayer z={5}>
-        <Rising back />
-      </DepthLayer>
-      <DepthLayer z={8}>
-        <Rising back={false} />
-      </DepthLayer>
-      <DepthLayer z={11}>
-        <div className="so-photo">
-          <GrowingVideo film={film} />
-        </div>
-      </DepthLayer>
-      <DepthLayer z={15}>
-        <div className="so-photo">
-          <div className="so-card" style={at(905, 352)}>
-            <Icon name="bag" />
-            <span>
-              <b>{words.order}</b>
-              <small>{words.orderLine}</small>
-            </span>
-          </div>
-          <div className="so-card" style={at(905, 440)}>
-            <Icon name="rise" />
-            <span>
-              <b>{words.sales}</b>
-              <small>{words.salesLine}</small>
-            </span>
-          </div>
-        </div>
-      </DepthLayer>
+      <div className="so-photo">
+        <DepthLayer z={2}>
+          <Image src={film.still} alt="" fill sizes={FILM_SIZES} loading="eager" className="object-cover" />
+          <PhonePage film={film} words={words} locale={locale} />
+          <LaptopScreen words={words} dir={localeDir(locale)} />
+        </DepthLayer>
+        <DepthLayer z={5}>
+          <Rising back />
+        </DepthLayer>
+        <DepthLayer z={8}>
+          <Rising back={false} />
+        </DepthLayer>
+        <DepthLayer z={11}>
+          <GrowingVideo film={film} locale={locale} />
+        </DepthLayer>
+        <DepthLayer z={15}>
+          {cards.map((card, i) => (
+            <div key={card.icon} className="so-card" style={{ ...at(905, card.y), ...nth(i) }}>
+              <Icon name={card.icon} />
+              <span>
+                <b>{card.title}</b>
+                <small>{card.line}</small>
+              </span>
+            </div>
+          ))}
+        </DepthLayer>
+      </div>
       <ExampleTag className="sp-ex sp-film-ex" />
       {/* Times the scene: it ends when this mark's animation does (8s); the hearts float on. */}
-      <i className="so-end" data-scene-end />
+      <i className="sp-scene-end" data-scene-end />
     </DepthField>
   );
 }

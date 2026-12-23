@@ -167,7 +167,7 @@ interface ServiceStory {
  */
 export type FilmData =
   | { kind: "video"; video: string; poster: string }
-  | { kind: "social-page"; still: string; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string, string]; counts: SocialCounts }
+  | { kind: "social-page"; still: string; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string]; counts: SocialCounts }
   | { kind: "code-screen"; still: string; photo: string; cards: [string, string, string] }
   | { kind: "live-show"; hall: string; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] };
 
@@ -177,11 +177,11 @@ export interface SocialPost {
   views: number;
 }
 
-/** The social page's example numbers: its posts and followers, and the views its video climbs through. */
+/** The social page's example numbers: its posts and followers, and the four views its video climbs through (the CSS rolls four). */
 export interface SocialCounts {
   posts: number;
   followers: number;
-  climb: number[];
+  climb: [number, number, number, number];
 }
 
 /** An object that bursts out of the hall's screen, then floats at its own depth. */

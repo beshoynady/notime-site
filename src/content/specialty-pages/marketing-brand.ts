@@ -1,11 +1,9 @@
 /** Marketing & Social Media's structure: its scene and one story per service (the copy is in the messages). */
 import type { SpecialtyPage } from ".";
+import { ai } from "./media";
 
 /** The five brand colours, as the brand board shows them (Espresso to Ivory), from the theme's tokens. */
 const BRAND_COLOURS = ["espresso", "cocoa", "taupe", "champagne", "ivory"].map((name) => `var(--color-${name})`);
-
-/** A mood picture (Flow, D202), in public/images/ai/. */
-const ai = (name: string) => `/images/ai/${name}.webp`;
 
 /** A calendar thumbnail: stock, shown only inside the drawn calendar marked "Example". */
 const thumb = (name: string) => `/images/stock/marketing-brand/cal-${name}.webp`;
@@ -30,8 +28,8 @@ export const marketingBrand: SpecialtyPage = {
       { src: ai("pv-09-hall"), views: 18_900 },
       { src: ai("ev-02-conference"), views: 3_400 },
     ],
-    // The video that grows out of the phone starts as the grid's second post, then plays on.
-    reel: [ai("pv-03-food"), ai("ev-03-launch"), ai("pv-07-bottle")],
+    // The video grows out of the grid's second post, then plays on to these two.
+    reel: [ai("ev-03-launch"), ai("pv-07-bottle")],
     counts: { posts: 128, followers: 48_600, climb: [86_000, 340_000, 760_000, 1_200_000] },
   },
   // The living ground behind the hero and "the way" (D295), with two of the site's faint objects.

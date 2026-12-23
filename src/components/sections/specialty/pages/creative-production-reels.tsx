@@ -7,8 +7,9 @@
  * The frame's pause button stops them (its `data-loop` box gets `data-paused`), and so does the
  * story while the frame is out of sight (`.is-off`). Under reduced motion only the posters load.
  */
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { loopsRunning } from "@/components/motion/loops";
+import { DepthLayer } from "@/components/ui/depth-layer";
 import type { Clip } from "@/content/specialty-pages";
 import { useNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
@@ -53,7 +54,7 @@ export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
     <div ref={box} className="pv-trio">
       {clips.map((clip, i) => (
         // Each film is a layer at its depth: the screen behind, the two reels closer.
-        <div key={clip.video} className="depth-layer depth-box" style={{ "--z": i ? 12 : 3 } as CSSProperties}>
+        <DepthLayer key={clip.video} z={i ? 12 : 3}>
           <div className={`pv-film pv-film-${i}`} data-on={i === turn || undefined}>
             <video
               ref={(el) => {
@@ -67,7 +68,7 @@ export function ReelTrio({ main, reels }: { main: Clip; reels: [Clip, Clip] }) {
               preload="metadata"
             />
           </div>
-        </div>
+        </DepthLayer>
       ))}
     </div>
   );

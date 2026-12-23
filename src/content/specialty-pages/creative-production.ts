@@ -1,8 +1,6 @@
 /** Visual Production's structure: its live-show scene and one story per service (the copy is in the messages). */
 import type { SpecialtyPage } from ".";
-
-/** A picture made for this page (Flow, D202; cut into layers, D295). */
-const ai = (name: string) => `/images/ai/${name}.webp`;
+import { ai } from "./media";
 
 /** One of NO TIME's real films, with its poster (the same files Home shows). */
 const film = (name: string) => ({ video: `/video/${name}.webm`, poster: `/images/work/${name}.webp` });

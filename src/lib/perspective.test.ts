@@ -30,7 +30,7 @@ describe("onQuad", () => {
   });
 
   it("places a part with a matrix whose origin is the point", () => {
-    expect(numbers(matrix(120, 80)).slice(4)).toEqual(point(120, 80).map((n) => +n.toFixed(2)));
+    expect(numbers(matrix(120, 80)).slice(4)).toEqual(point(120, 80));
   });
 
   it("gives a local matrix whose axes follow the quad's edges", () => {

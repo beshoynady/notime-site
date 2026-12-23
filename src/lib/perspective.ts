@@ -1,8 +1,8 @@
 /** A four-cornered shape in a picture: top-left, top-right, bottom-right, bottom-left, in its pixels. */
 export type Quad = readonly [readonly [number, number], readonly [number, number], readonly [number, number], readonly [number, number]];
 
-/** Three decimals are plenty for a picture's pixels, and keep the SVG short. */
-const short = (n: number) => String(+n.toFixed(3));
+/** Rounds to a thousandth: plenty for a picture's pixels, and it keeps the SVG short. */
+const round = (n: number) => +n.toFixed(3);
 
 /**
  * Lays a flat W×H drawing onto a quad of a picture seen at an angle (a laptop's screen, say), for an
@@ -36,19 +36,16 @@ export function onQuad(quad: Quad, width: number, height: number) {
     return [(a * u + b * v + x0) / w, (d * u + e * v + y0) / w, w] as const;
   };
 
-  /** Where the drawing's point lands, to a hundredth of a pixel. */
-  const point = (x: number, y: number): [number, number] => {
-    const [px, py] = project(x, y);
-    return [+px.toFixed(2), +py.toFixed(2)];
-  };
-
   return {
-    point,
+    point(x: number, y: number): [number, number] {
+      const [px, py] = project(x, y);
+      return [round(px), round(py)];
+    },
     matrix(x: number, y: number) {
       const [px, py, w] = project(x, y);
       // How far the picture moves for one unit of the drawing along x and along y, at this point.
       const axes = [(a - px * g) / w / width, (d - py * g) / w / width, (b - px * h) / w / height, (e - py * h) / w / height];
-      return `matrix(${[...axes.map(short), ...point(x, y)].join(" ")})`;
+      return `matrix(${[...axes, px, py].map(round).join(" ")})`;
     },
   };
 }
