@@ -158,12 +158,14 @@
   z-index: 1;
 }
 /* Where the drawing stands: 77px from the glass toward the start side, 118px under its neck (board). */
+/* Its bottom never passes the stage's, 14px above the bar: on a tablet the drawing grows with the
+   width and would otherwise reach the bar (owner, D305). */
 .hm-drawing {
   position: absolute;
   width: 32cqw;
   aspect-ratio: 240 / 220;
   inset-inline-start: calc(2.26cqw - var(--pad));
-  top: calc(50% + 15.6cqw);
+  top: min(calc(50% + 15.6cqw), calc(100% - 32cqw * 220 / 240));
   pointer-events: none;
 }
 
@@ -690,11 +692,12 @@
     width: 28px;
   }
 
-  /* The glass bar of the six along the bottom, the pause button at its end. */
+  /* The glass bar of the six right at the bottom of the first screen, the pause button at its end,
+     so it covers none of the drawing (owner, D305). */
   .hm-controls {
     position: absolute;
     inset-inline: calc(var(--hx) - 16 * var(--u));
-    bottom: calc(var(--dune) + var(--spare) + 40 * var(--u));
+    bottom: var(--dune);
     gap: 16px;
   }
   .hm-bars {
