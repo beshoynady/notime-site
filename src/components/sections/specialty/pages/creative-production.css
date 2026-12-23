@@ -432,7 +432,7 @@
   height: var(--c);
   border: 0 solid rgb(245 233 211 / 0.9);
 }
-/* The corners keep clear of the pause button and the "Example" pill. */
+/* The corners keep clear of the pause button. */
 .pv-tl {
   top: 13cqh;
   left: 12cqw;
@@ -467,7 +467,7 @@
   border: 1.5px solid rgb(245 233 211 / 0.85);
   border-radius: 2px;
 }
-/* REC sits in the middle of the top edge, clear of the pause button and the "Example" pill, on a
+/* REC sits in the middle of the top edge, clear of the pause button, on a
    dark pill so it reads over the chandeliers. */
 .pv-rec {
   position: absolute;

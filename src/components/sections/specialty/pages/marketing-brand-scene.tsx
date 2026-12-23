@@ -1,12 +1,12 @@
 /**
  * Marketing's hero scene (D295): the owner's photo of a phone with a brand's page beside a laptop,
  * with both screens drawn in code over the photo's own, in each language and its direction. In about
- * 8 seconds the page's videos fill in, one grows out of the phone and plays while its views climb,
+ * 8 seconds the page's videos fill in, one grows out of the phone and plays,
  * hearts and comments rise, and two cards slide out ("New order", "Sales") as the laptop's sales line
  * rises; then the hearts keep rising until paused. The layers sit at depths (the photo at the back,
  * the cards in front) and move a little with the pointer. Every place is in the photo's own pixels
- * (1152×864), so the drawing stays on the phone at any size. The brand, its pictures (mood imagery)
- * and its numbers are examples, and the scene says so.
+ * (1152×864), so the drawing stays on the phone at any size. The brand and its pictures (mood
+ * imagery) are examples; the scene shows movement, never a figure (owner, 2026-12-23).
  */
 import "./marketing-brand-scene.css";
 import Image from "next/image";
@@ -14,11 +14,9 @@ import { useLocale } from "next-intl";
 import type { CSSProperties } from "react";
 import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
-import { ExampleTag } from "@/components/ui/example-tag";
 import type { FilmData, SceneWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 import { type Locale, localeDir } from "@/lib/locale";
-import { compactCount } from "@/lib/numerals";
 import { onQuad, type Quad } from "@/lib/perspective";
 import { FILM_SIZES, nth } from "../frame-parts";
 
@@ -65,13 +63,7 @@ function Thumb({ src }: { src: string }) {
 const PHONE = { x: 472.5, y: 216.5, w: 206.5 };
 
 /** The example brand's page, drawn on the phone's screen; its grid fills in, video by video. */
-function PhonePage({ film, words, locale }: { film: Film; words: Words; locale: Locale }) {
-  const count = (n: number) => compactCount(n, locale);
-  const stats: [number, string][] = [
-    [film.counts.posts, words.posts],
-    [film.counts.followers, words.followers],
-    [film.counts.climb[film.counts.climb.length - 1], words.views],
-  ];
+function PhonePage({ film, words }: { film: Film; words: Words }) {
   return (
     <div className="so-screen" style={at(PHONE.x, PHONE.y, PHONE.w)}>
       <div className="so-status lat">
@@ -96,14 +88,6 @@ function PhonePage({ film, words, locale }: { film: Film; words: Words; locale: 
         </span>
         <div className="so-who">
           <b>{words.brand}</b>
-          <div className="so-stats">
-            {stats.map(([n, label]) => (
-              <span key={label}>
-                <b>{count(n)}</b>
-                {label}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
       <div className="so-actions">
@@ -124,12 +108,11 @@ function PhonePage({ film, words, locale }: { film: Film; words: Words; locale: 
         <Icon name="tag" />
       </div>
       <div className="so-grid">
-        {film.grid.map((post, i) => (
-          <i key={post.src} className="so-post" style={nth(i)}>
-            <Thumb src={post.src} />
+        {film.grid.map((src, i) => (
+          <i key={src} className="so-post" style={nth(i)}>
+            <Thumb src={src} />
             <span className="so-views">
               <Icon name="playFill" />
-              {count(post.views)}
             </span>
           </i>
         ))}
@@ -270,9 +253,9 @@ const GROW = {
   "--gs": POST.w / VIDEO.w,
 } as CSSProperties;
 
-/** The video that grows out of the phone and plays as a short loop (the post, then two more), its views climbing. */
-function GrowingVideo({ film, locale }: { film: Film; locale: Locale }) {
-  const shots = [film.grid[POST.index].src, ...film.reel];
+/** The video that grows out of the phone and plays as a short loop (the post, then two more). */
+function GrowingVideo({ film }: { film: Film }) {
+  const shots = [film.grid[POST.index], ...film.reel];
   return (
     <div className="so-video" style={{ ...at(VIDEO.x, VIDEO.y, VIDEO.w), ...GROW }}>
       {shots.map((src, i) => (
@@ -282,14 +265,6 @@ function GrowingVideo({ film, locale }: { film: Film; locale: Locale }) {
       ))}
       <span className="so-play">
         <Icon name="playFill" />
-      </span>
-      <span className="so-count">
-        <Icon name="eye" />
-        <span className="so-roll">
-          {film.counts.climb.map((n) => (
-            <b key={n}>{compactCount(n, locale)}</b>
-          ))}
-        </span>
       </span>
       <i className="so-progress" />
     </div>
@@ -311,7 +286,7 @@ export function SocialPage({ film, words }: { film: Film; words: Words }) {
       <div className="so-photo">
         <DepthLayer z={2}>
           <Image src={film.still} alt="" fill sizes={FILM_SIZES} loading="eager" placeholder={film.blur} className="object-cover" />
-          <PhonePage film={film} words={words} locale={locale} />
+          <PhonePage film={film} words={words} />
           <LaptopScreen words={words} dir={localeDir(locale)} />
         </DepthLayer>
         <DepthLayer z={5}>
@@ -321,7 +296,7 @@ export function SocialPage({ film, words }: { film: Film; words: Words }) {
           <Rising back={false} />
         </DepthLayer>
         <DepthLayer z={11}>
-          <GrowingVideo film={film} locale={locale} />
+          <GrowingVideo film={film} />
         </DepthLayer>
         <DepthLayer z={15}>
           <div className="so-cards" style={at(CARDS.x, CARDS.y)}>
@@ -337,7 +312,6 @@ export function SocialPage({ film, words }: { film: Film; words: Words }) {
           </div>
         </DepthLayer>
       </div>
-      <ExampleTag className="sp-ex sp-film-ex" />
       {/* Times the scene: it ends when this mark's animation does (8s); the hearts float on. */}
       <i className="sp-scene-end" data-scene-end />
     </DepthField>

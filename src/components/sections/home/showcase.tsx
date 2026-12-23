@@ -1,6 +1,6 @@
 /**
  * "From screen to lens": everything made in-house. NO TIME's own photos fly past an example
- * dashboard (a drawing, tagged "Example") inside a camera viewfinder. The whole stage is
+ * dashboard (a drawing with no figures) inside a camera viewfinder. The whole stage is
  * decorative; the heading and the lead carry the message.
  */
 import "./showcase.css";
@@ -30,10 +30,11 @@ const floating = [
   { src: "/images/work/showreel.webp", left: "67.2%", top: 230, w: 112, h: 120, r: "-4deg", z: "-140px", dl: "-5.1s" },
 ] as const;
 
+// The tiles show movement, never a figure: the dashboard is illustrative (owner, 2026-12-23).
 const tiles = [
-  { key: "visits", value: "12,480", w: "78%" },
-  { key: "orders", value: "326", w: "54%" },
-  { key: "bookings", value: "58", w: "66%" },
+  { key: "visits", w: "78%" },
+  { key: "orders", w: "54%" },
+  { key: "bookings", w: "66%" },
 ] as const;
 const bars = ["38%", "62%", "48%", "80%", "56%", "92%", "70%", "84%", "60%", "96%"];
 
@@ -59,14 +60,17 @@ function Viewfinder({ className, timecode }: { className: string; timecode?: boo
 
 export function Showcase() {
   const t = useTranslations("home.showcase");
-  const common = useTranslations("common");
-  // The example figures, shared by both dashboards.
+  // The three tiles, each with a rising line in place of a number, shared by both dashboards.
   const tileList = (bar: boolean) => (
     <div className="hm-db-tiles">
       {tiles.map((tile, i) => (
         <div key={tile.key}>
           <span>{t(tile.key)}</span>
-          <i className="lat">{tile.value}</i>
+          <i aria-hidden="true">
+            <svg viewBox="0 0 40 14">
+              <path d="M1 12 L11 8 L19 10 L29 4 L39 2" />
+            </svg>
+          </i>
           {bar && <b style={{ "--w": tile.w, "--i": i } as CSSProperties} />}
         </div>
       ))}
@@ -125,7 +129,6 @@ export function Showcase() {
                     <div className="hm-db-top">
                       {brand}
                       <span>{t("dashboard")}</span>
-                      <em>{common("example")}</em>
                     </div>
                     <div className="hm-db-body">
                       <div className="hm-db-side">
@@ -171,7 +174,6 @@ export function Showcase() {
           <div className="hm-dbp-top">
             {brand}
             <span>{t("dashboard")}</span>
-            <em>{common("example")}</em>
           </div>
           {tileList(false)}
           <svg viewBox="0 0 262 92">

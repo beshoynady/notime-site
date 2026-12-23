@@ -13,15 +13,12 @@
         "scene": {
           "brand": "Your brand",
           "bio": "Gifts and moments worth sharing.",
-          "posts": "Posts",
-          "followers": "Followers",
-          "views": "Views",
           "follow": "Follow",
           "message": "Message",
           "order": "New order",
           "orderLine": "Gift box, 2 pieces",
           "sales": "Sales",
-          "salesLine": "Up 38% this week",
+          "salesLine": "Climbing this week",
           "orders": "New orders"
         }
       },

@@ -5,7 +5,7 @@ import { ai } from "./media";
 /** The five brand colours, as the brand board shows them (Espresso to Ivory), from the theme's tokens. */
 const BRAND_COLOURS = ["espresso", "cocoa", "taupe", "champagne", "ivory"].map((name) => `var(--color-${name})`);
 
-/** A calendar thumbnail: stock, shown only inside the drawn calendar marked "Example". */
+/** A calendar thumbnail: stock, shown only inside the drawn example calendar. */
 const thumb = (name: string) => `/images/stock/marketing-brand/cal-${name}.webp`;
 
 export const marketingBrand: SpecialtyPage = {
@@ -19,19 +19,18 @@ export const marketingBrand: SpecialtyPage = {
     avatar: ai("pv-02-product"),
     stories: ["ev-03-launch", "pv-03-food", "pv-06-stage", "ev-01-hall", "pv-09-hall"].map(ai),
     grid: [
-      { src: ai("pv-02-product"), views: 12_400 },
-      { src: ai("pv-03-food"), views: 86_000 },
-      { src: ai("ev-03-launch"), views: 9_800 },
-      { src: ai("mk-07-identity"), views: 41_200 },
-      { src: ai("pv-06-stage"), views: 7_300 },
-      { src: ai("ev-01-hall"), views: 22_600 },
-      { src: ai("mk-02-shoot"), views: 5_100 },
-      { src: ai("pv-09-hall"), views: 18_900 },
-      { src: ai("ev-02-conference"), views: 3_400 },
+      ai("pv-02-product"),
+      ai("pv-03-food"),
+      ai("ev-03-launch"),
+      ai("mk-07-identity"),
+      ai("pv-06-stage"),
+      ai("ev-01-hall"),
+      ai("mk-02-shoot"),
+      ai("pv-09-hall"),
+      ai("ev-02-conference"),
     ],
     // The video grows out of the grid's second post, then plays on to these two.
     reel: [ai("ev-03-launch"), ai("mk-07-identity")],
-    counts: { posts: 128, followers: 48_600, climb: [86_000, 340_000, 760_000, 1_200_000] },
   },
   // The living ground behind the hero and "the way" (D295), with two of the site's faint objects.
   ground: [

@@ -1,4 +1,4 @@
-/** A small pill label: «مثال» / "Example", «من عملنا», «رقم مؤقت» / "Temporary number". */
+/** A small pill label: «من عملنا», «رقم مؤقت» / "Temporary number". */
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 

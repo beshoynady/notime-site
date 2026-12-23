@@ -1036,10 +1036,6 @@
   fill: var(--color-cocoa);
   font-size: 18px;
 }
-.pi-wall-v {
-  font-size: 28px;
-  font-weight: 700;
-}
 .pi-wall-area {
   fill: color-mix(in srgb, var(--color-taupe) 35%, transparent);
 }

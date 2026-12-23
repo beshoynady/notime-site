@@ -1,7 +1,7 @@
 /*
  * "From screen to lens" (prototype .k-sh / .m-sh). Desktop: real NO TIME photos fly out of a
  * tunnel past an example dashboard that turns slowly, framed by a camera viewfinder. Phones:
- * four photos float around the dashboard. The dashboard is a drawing marked "Example".
+ * four photos float around the dashboard. The dashboard is a drawing with no figures, only movement.
  */
 
 /* ---------- the dashboard (both sizes) ---------- */
@@ -34,15 +34,6 @@
 .hm-db-top b span,
 .hm-dbp-top b span {
   color: var(--color-taupe);
-}
-.hm-db-top em {
-  margin-inline-start: auto;
-  font-style: normal;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgb(245 233 211 / 0.08);
-  color: var(--color-champagne);
 }
 .hm-db-body {
   flex: 1;
@@ -96,6 +87,18 @@
   font-style: normal;
   font-size: 17px;
   font-weight: 600;
+}
+/* A tile's rising line, in place of a figure (more specific than .hm-dbp svg). */
+.hm-db-tiles i svg {
+  display: block;
+  width: 40px;
+  height: 1em;
+  margin: 0;
+  fill: none;
+  stroke: var(--color-ivory);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .hm-db-tiles b {
   display: block;
@@ -218,14 +221,6 @@
   align-items: center;
   gap: 8px;
   font-size: var(--text-min);
-}
-.hm-dbp-top em {
-  margin-inline-start: auto;
-  font-style: normal;
-  font-size: 12px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgb(187 154 121 / 0.3);
 }
 .hm-dbp .hm-db-tiles {
   gap: 6px;

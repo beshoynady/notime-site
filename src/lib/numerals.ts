@@ -38,14 +38,3 @@ export function serviceNumeral(index: number, locale: Locale, arabicDigits = fal
   const n = index + 1;
   return locale === "ar" && arabicDigits ? String(n).padStart(2, "0") : toRoman(n);
 }
-
-/** One short-number writer per language, made once: Arabic keeps the site's Latin digits. */
-const COMPACT: Record<Locale, Intl.NumberFormat> = {
-  en: new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }),
-  ar: new Intl.NumberFormat("ar-u-nu-latn", { notation: "compact", maximumFractionDigits: 1 }),
-};
-
-/** An example count written short, as each language does: 1.2M in English, «1.2 مليون» in Arabic. */
-export function compactCount(n: number, locale: Locale): string {
-  return COMPACT[locale].format(n);
-}

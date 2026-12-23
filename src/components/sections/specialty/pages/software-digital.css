@@ -662,9 +662,15 @@
   font-size: 2.8cqh;
   color: var(--color-cocoa);
 }
-.sw-kp strong {
-  font-size: 6.4cqh;
-  font-weight: 700;
+/* A measure's rising line, in place of a figure. */
+.sw-kp svg {
+  width: 60%;
+  height: 4.6cqh;
+  fill: none;
+  stroke: var(--color-espresso);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .sw-cw {
   display: grid;
@@ -703,7 +709,7 @@
 .sw-th,
 .sw-tr {
   display: grid;
-  grid-template-columns: 1.6fr 0.8fr 1fr;
+  grid-template-columns: 1.6fr 1fr;
   gap: 2cqw;
   padding: 0.8cqh 1cqw;
 }

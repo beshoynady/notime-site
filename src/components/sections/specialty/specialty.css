@@ -462,7 +462,7 @@
   top: calc(var(--fp) + 12px);
   inset-inline-end: calc(var(--fp) + 12px);
 }
-/* The "Example" pill (ui/example-tag.tsx) on a drawn picture, in its top end corner; the frame's
+/* A label pill on a frame's picture ("Our work" on real films), in its top end corner; the frame's
    pause button then takes the start corner. */
 .sp-ex {
   position: absolute;
@@ -490,21 +490,6 @@
 }
 .sp-film[data-play] .sp-scene-end {
   animation: sp-fade 8s linear both;
-}
-/* A hero scene's "Example" pill (OQ 60): the free top start corner, level with the film's buttons,
-   at the buttons' own text size (the frames' --k would shrink it on a short screen). */
-.sp-ex.sp-film-ex {
-  top: 21px;
-  inset-inline-start: 12px;
-  inset-inline-end: auto;
-  padding: 3px 10px;
-  font-size: 12px;
-}
-@media (min-width: 1024px) {
-  .sp-ex.sp-film-ex {
-    top: 29px;
-    inset-inline-start: 18px;
-  }
 }
 
 /* a looping video with a photo pinned to its corner */

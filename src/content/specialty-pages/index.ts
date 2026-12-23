@@ -42,8 +42,8 @@ export interface CaptionedPhoto {
  * - `calendar`: an example month, its posting days filling in, marked Arabic or English;
  * - `ad`: an example sponsored post on the phone in the photo, beside a budget card.
  *
- * Websites & Apps' drawn screens, each drawn on a blank screen in a Flow still (`src`), marked
- * "Example"; the small photos inside them (`photo`, `cards`, `feed`, `products`) are stock:
+ * Websites & Apps' drawn screens, each drawn on a blank screen in a Flow still (`src`), illustrative,
+ * with no label; the small photos inside them (`photo`, `cards`, `feed`, `products`) are stock:
  * - `site`: one example site on a monitor, turning between its Arabic and English pages;
  * - `app`: an example events app on two phones, its feed scrolling and a booking tapped;
  * - `dashboard`: an example orders dashboard on a wall screen, filling in, with three team roles;
@@ -52,7 +52,7 @@ export interface CaptionedPhoto {
  * - `workshop`: three sticky notes on a whiteboard, joined by marker arrows.
  *
  * Visual Production's layered pictures (D295), each in two or three layers that move at different
- * depths; every one but `showreel` is marked "Example":
+ * depths; `showreel` is real work, under "Our work":
  * - `viewfinder`: an event seen through a moving camera's viewfinder; each shot lands as a print in front;
  * - `showreel`: NO TIME's real films, one large screen with two vertical reels closer at its sides,
  *   playing one at a time, under "Our work";
@@ -61,7 +61,7 @@ export interface CaptionedPhoto {
  * - `build-up`: a stage building up from a line drawing, to a white model, to the lit stage;
  * - `kit`: the kit seen from above, each label pointing at its item.
  *
- * PR & Influencers' layered pictures (D178, D295), all marked "Example", the words the board's:
+ * PR & Influencers' layered pictures (D178, D295), illustrative, the words the board's:
  * - `press`: a press conference behind, a press release landing in front, the microphone closest;
  * - `plan-board`: a campaign board, its goal, audience and platforms, five phases filling in along a timeline;
  * - `styles`: three styles of content (food, travel, gifts), checked against the brand; the one that fits comes forward;
@@ -84,7 +84,7 @@ export type FrameVisual =
   | { kind: "ad"; src: string; shot: string; shares: { channel: string; percent: number }[] }
   | { kind: "site"; src: string; photo: string; cards: [string, string, string] }
   | { kind: "app"; src: string; feed: string[]; detail: string }
-  | { kind: "dashboard"; src: string; today: number; progress: number; rows: { orders: number; done: boolean }[] }
+  | { kind: "dashboard"; src: string; rows: { done: boolean }[] }
   | { kind: "shop"; src: string; products: [string, string, string, string] }
   | { kind: "ux"; src: string; feed: string[] }
   | { kind: "workshop"; src: string }
@@ -131,7 +131,6 @@ export const SCREEN_KEYS = {
     "today",
     "progress",
     "prep",
-    "prepTime",
     "week",
     "days",
     "branch",
@@ -161,7 +160,7 @@ export const SCREEN_KEYS = {
   styles: ["food", "travel", "gifts", "audience", "audienceText", "style", "styleText", "values", "valuesText", "platform", "platformText", "shortlist", "alt"],
   brief: ["title", "messages", "message1", "message2", "message3", "say", "say1", "say2", "say3", "avoid", "avoid1", "avoid2", "avoid3", "alt"],
   posting: ["post", "awaiting", "approved", "live", "alt"],
-  report: ["title", "reach", "reachValue", "saves", "savesValue", "clicks", "clicksValue", "next", "next1", "next2", "alt"],
+  report: ["title", "reach", "saves", "clicks", "next", "next1", "next2", "alt"],
 } as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
 
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
@@ -193,26 +192,13 @@ interface ServiceStory {
  */
 export type FilmData =
   | { kind: "video"; video: string; poster: string }
-  | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string]; counts: SocialCounts }
+  | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: string[]; reel: [string, string] }
   | { kind: "code-screen"; still: string; blur: Blur; photo: string; cards: [string, string, string] }
   | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] }
   | { kind: "news-spread"; launch: string; blur: Blur; hands: string; objects: Record<NewsObject, string>; posts: [string, string, string] };
 
 /** A picture's tiny blurred copy, as a data URL (next/image takes it as the `placeholder`). */
 export type Blur = `data:image/${string}`;
-
-/** A video on the social page's grid, with its example views. */
-export interface SocialPost {
-  src: string;
-  views: number;
-}
-
-/** The social page's example numbers: its posts and followers, and the four views its video climbs through (the CSS rolls four). */
-export interface SocialCounts {
-  posts: number;
-  followers: number;
-  climb: [number, number, number, number];
-}
 
 /** An object that bursts out of the hall's screen, then floats at its own depth. */
 export interface ShowObject {
@@ -226,7 +212,7 @@ export type NewsObject = "heart" | "comment" | "star" | "megaphone" | "microphon
 /** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
 export const SCENE_KEYS = {
   // The example brand's page on the phone, the two cards and the laptop's headings.
-  "social-page": ["brand", "bio", "posts", "followers", "views", "follow", "message", "order", "orderLine", "sales", "salesLine", "orders"],
+  "social-page": ["brand", "bio", "follow", "message", "order", "orderLine", "sales", "salesLine", "orders"],
   // The example site, as the scene and the websites frame draw it.
   "code-screen": ["brand", "home", "services", "work", "contact", "title", "line", "cta", "events", "marketing", "gifts", "live"],
 } as const satisfies Partial<Record<FilmData["kind"], readonly string[]>>;

@@ -12,7 +12,6 @@ import Image from "next/image";
 import { useLocale } from "next-intl";
 import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
-import { ExampleTag } from "@/components/ui/example-tag";
 import type { FilmData, NewsObject, ScreenWords } from "@/content/specialty-pages";
 import { type Locale, localeDir } from "@/lib/locale";
 import { onQuad, type Quad } from "@/lib/perspective";
@@ -121,7 +120,6 @@ function NewsSpread({ film }: { film: Extract<FilmData, { kind: "news-spread" }>
       {placed("star", 14)}
       {placed("comment", 16)}
       {placed("heart", 18)}
-      <ExampleTag className="sp-ex sp-film-ex" />
       {/* Times the scene: it ends when this mark's animation does (8s); the objects float on. */}
       <i className="sp-scene-end" data-scene-end />
     </DepthField>
@@ -153,7 +151,6 @@ function Press({ visual, words }: Drawn<"press">) {
           <Cutout src={visual.mic} sizes="80px" />
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -207,7 +204,6 @@ function PlanBoard({ visual, words }: Drawn<"plan-board">) {
           </ol>
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -249,7 +245,6 @@ function Styles({ visual, words }: Drawn<"styles">) {
           <b className="pi-shortlist">{words.shortlist}</b>
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -288,7 +283,6 @@ function Brief({ visual, words }: Drawn<"brief">) {
           </div>
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -330,7 +324,6 @@ function Posting({ visual, words }: Drawn<"posting">) {
           </div>
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -375,16 +368,26 @@ const WALL_PATHS = {
   cover: onWall(box(14, 120, 180, 98)),
 };
 
-/** VI. The meeting room's screen filled with the report: three figures, a rising line and the posts; the next campaign's notes in front. */
+/** VI. The meeting room's screen filled with the report: three measures, each with a small rising line (no figures), a rising line and the posts; the next campaign's notes in front. */
 function Report({ visual, words }: Drawn<"report">) {
   const dir = localeDir(useLocale() as Locale);
   // Where a line of text that starts x from the sheet's start side begins, mirrored in Arabic.
   const fromStart = (x: number) => (dir === "rtl" ? SHEET.w - x : x);
-  const figures = [
-    [words.reach, words.reachValue],
-    [words.saves, words.savesValue],
-    [words.clicks, words.clicksValue],
-  ];
+  const figures = [words.reach, words.saves, words.clicks];
+  // A measure's small rising line, 56 units wide, under its label from the start side (it rises left to right in both languages).
+  const spark = (i: number) => {
+    const x = dir === "rtl" ? SHEET.w - (20 + i * 92) - 56 : 20 + i * 92;
+    return onWall(
+      [
+        [x, 102],
+        [x + 14, 95],
+        [x + 26, 98],
+        [x + 40, 89],
+        [x + 56, 84],
+      ],
+      false,
+    );
+  };
   const textAt = (x: number, y: number) => ({ transform: wall.matrix(fromStart(x), y), direction: dir }) as const;
   return (
     <DepthField className="sp-v pi-v pi-report" role="img" aria-label={words.alt}>
@@ -396,14 +399,12 @@ function Report({ visual, words }: Drawn<"report">) {
             <text {...textAt(20, 34)} className="pi-wall-h">
               {words.title}
             </text>
-            {figures.map(([label, value], i) => (
+            {figures.map((label, i) => (
               <g key={label} className="pi-wall-fig" style={nth(i)}>
                 <text {...textAt(20 + i * 92, 70)} className="pi-wall-l">
                   {label}
                 </text>
-                <text {...textAt(20 + i * 92, 102)} className="pi-wall-v lat">
-                  {value}
-                </text>
+                <path d={spark(i)} className="pi-wall-line" />
               </g>
             ))}
             <path d={WALL_PATHS.area} className="pi-wall-area" />
@@ -433,7 +434,6 @@ function Report({ visual, words }: Drawn<"report">) {
           </ul>
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }

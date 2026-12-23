@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compactCount, serviceNumeral } from "./numerals";
+import { serviceNumeral } from "./numerals";
 
 describe("serviceNumeral", () => {
   it("counts in Roman numerals in English", () => {
@@ -17,15 +17,5 @@ describe("serviceNumeral", () => {
 
   it("keeps Roman in Arabic on the other pages", () => {
     expect([0, 1, 4].map((i) => serviceNumeral(i, "ar"))).toEqual(["I", "II", "V"]);
-  });
-});
-
-describe("compactCount", () => {
-  it("writes example numbers short, as English does", () => {
-    expect([128, 48_600, 86_000, 1_200_000].map((n) => compactCount(n, "en"))).toEqual(["128", "48.6K", "86K", "1.2M"]);
-  });
-
-  it("writes them as Arabic does, with Latin digits (the site's own) and a no-break space before the word", () => {
-    expect([128, 48_600, 1_200_000].map((n) => compactCount(n, "ar"))).toEqual(["128", "48.6\u00a0ألف", "1.2\u00a0مليون"]);
   });
 });

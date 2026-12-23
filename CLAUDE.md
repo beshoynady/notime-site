@@ -62,7 +62,7 @@ There is no backend: no server actions, no route handlers that receive data, no 
 - **Never invent claims:** no made-up years, project counts, ratings, awards, client logos or testimonials. No pricing. No comparison with other agencies.
 - **PR & influencer campaigns are a service, not a roster (D178).** No influencer names, photos, handles, follower counts or talent lists.
 - Mark every placeholder with `// TODO: replace placeholder` (or `{/* TODO: replace placeholder */}` in JSX). It must be obvious and never look like a real claim.
-- Keep "Example" on demo items and "Preview" on product concept screens.
+- **No "Example" label (owner, 2026-12-23):** illustrative pictures and screens carry no «مثال» / "Example" pill. So nothing reads as a false claim, they show no made-up results (no follower, view, sales, visit or order figures, no growth percentages; show movement instead), and «من عملنا» / "Our work" goes only on real work. Neutral interface content (a date, a seat count, a product name) may stay. Keep "Preview" on product concept screens.
 
 ## Images
 

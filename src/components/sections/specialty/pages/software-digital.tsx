@@ -8,7 +8,6 @@ import "./software-digital.css";
 import { getLocale, getMessages } from "next-intl/server";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { ExampleTag } from "@/components/ui/example-tag";
 import { NoGlyph } from "@/components/ui/no-mark";
 import { getSpecialtyCopy, type Blur, type FilmData, type SceneWords, type ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
@@ -115,7 +114,6 @@ function CodeScreen({ film, words }: { film: Extract<FilmData, { kind: "code-scr
           </b>
         </div>
       </Cam>
-      <ExampleTag className="sp-ex sp-film-ex" />
     </>
   );
 }
@@ -139,7 +137,6 @@ async function Site({ visual, words }: Drawn<"site">) {
           </span>
         </div>
       </Cam>
-      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -203,18 +200,13 @@ function App({ visual, words }: Drawn<"app">) {
           </div>
         </div>
       </Cam>
-      <ExampleTag className="sp-ex" />
     </div>
   );
 }
 
-/** III. An example orders dashboard on a wall screen: the figures, the week's line and the branches fill in; three roles below. */
+/** III. An example orders dashboard on a wall screen: three measures with rising lines (no figures), the week's line and the branches fill in; three roles below. */
 function Dashboard({ visual, words }: Drawn<"dashboard">) {
-  const figures = [
-    [words.today, visual.today],
-    [words.progress, visual.progress],
-    [words.prep, words.prepTime],
-  ];
+  const measures = [words.today, words.progress, words.prep];
   const branches = [words.branch1, words.branch2, words.branch3];
   return (
     <div className="sp-v sw-v sw-dash" role="img" aria-label={words.alt}>
@@ -230,10 +222,12 @@ function Dashboard({ visual, words }: Drawn<"dashboard">) {
           </div>
           <div className="sw-mn">
             <div className="sw-kp">
-              {figures.map(([label, value]) => (
+              {measures.map((label) => (
                 <div key={label}>
                   <small>{label}</small>
-                  <strong>{value}</strong>
+                  <svg viewBox="0 0 40 14" aria-hidden="true">
+                    <path d="M1 12 L11 8 L19 10 L29 4 L39 2" />
+                  </svg>
                 </div>
               ))}
             </div>
@@ -251,13 +245,11 @@ function Dashboard({ visual, words }: Drawn<"dashboard">) {
             <div className="sw-tbl">
               <div className="sw-th">
                 <small>{words.branch}</small>
-                <small>{words.orders}</small>
                 <small>{words.status}</small>
               </div>
               {visual.rows.map((row, i) => (
                 <div key={i} className="sw-tr" style={nth(i)}>
                   <small>{branches[i]}</small>
-                  <small>{row.orders}</small>
                   <small className={row.done ? "sw-done" : "sw-busy"}>{row.done ? words.done : words.busy}</small>
                 </div>
               ))}
@@ -272,7 +264,6 @@ function Dashboard({ visual, words }: Drawn<"dashboard">) {
           </span>
         ))}
       </div>
-      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -313,7 +304,6 @@ function Shop({ visual, words }: Drawn<"shop">) {
           </div>
         </div>
       </Cam>
-      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -333,7 +323,6 @@ async function Ux({ visual, words }: Drawn<"ux">) {
           <AppFeed words={app} feed={visual.feed} />
         </div>
       </Cam>
-      <ExampleTag className="sp-ex" />
     </div>
   );
 }
@@ -363,7 +352,6 @@ function Workshop({ visual, words }: Drawn<"workshop">) {
           </svg>
         </div>
       </Cam>
-      <ExampleTag className="sp-ex" />
     </div>
   );
 }

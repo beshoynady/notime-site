@@ -1,7 +1,7 @@
 /** Websites & Apps' structure: its scene and one story per service (the copy is in the messages). */
 import type { SpecialtyPage } from ".";
 
-/** A small photo inside a drawn screen: stock, shown only on the screens marked "Example". */
+/** A small photo inside a drawn screen: stock, shown only on the drawn example screens. */
 const stock = (name: string) => `/images/stock/software-digital/${name}.webp`;
 
 /** The example site's photos (its hero and its three cards), shared by the scene and the websites frame. */
@@ -27,13 +27,7 @@ export const softwareDigital: SpecialtyPage = {
       visual: {
         kind: "dashboard",
         src: "/images/ai/sw-04-screen.webp",
-        today: 128,
-        progress: 9,
-        rows: [
-          { orders: 42, done: true },
-          { orders: 37, done: false },
-          { orders: 29, done: true },
-        ],
+        rows: [{ done: true }, { done: false }, { done: true }],
       },
     },
     { anchor: "e-commerce", visual: { kind: "shop", src: "/images/ai/sw-05-store.webp", products: [stock("g1"), stock("g2"), stock("g3"), stock("g4")] } },

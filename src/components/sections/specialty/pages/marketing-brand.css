@@ -72,17 +72,6 @@
   font-weight: 600;
   color: var(--color-cocoa);
 }
-.mk-ex {
-  position: absolute;
-  top: calc(12 * var(--k));
-  inset-inline-end: calc(14 * var(--k));
-  padding: calc(3 * var(--k)) calc(10 * var(--k));
-  border-radius: 999px;
-  background: var(--color-champagne);
-  color: var(--color-cocoa);
-  font-size: calc(12 * var(--k));
-  font-style: normal;
-}
 @keyframes mk-pop {
   0%,
   8% {
@@ -565,7 +554,7 @@
   top: calc(22 * var(--k));
   width: calc(240 * var(--k));
 }
-/* The title starts under the "Example" pill, so the pill never covers its end. */
+/* The title starts a little down, clear of the frame's top corner. */
 .mk-bud .mk-title {
   margin-top: calc(20 * var(--k));
 }

@@ -7,8 +7,7 @@
   "common": {
     "skipToContent": "Skip to content",
     "preview": "Preview",
-    "comingSoon": "In development",
-    "example": "Example"
+    "comingSoon": "In development"
   },
   "video": {
     "pause": "Pause video",

@@ -10,7 +10,6 @@ import "./creative-production.css";
 import Image from "next/image";
 import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
-import { ExampleTag } from "@/components/ui/example-tag";
 import type { FilmData, ScreenWords } from "@/content/specialty-pages";
 import { Cutout, type Drawn, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
 import { ReelTrio } from "./creative-production-reels";
@@ -101,7 +100,6 @@ function Viewfinder({ visual, words }: Drawn<"viewfinder">) {
           </figure>
         ))}
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -145,7 +143,6 @@ function StageScreen({ visual, words }: Drawn<"stage-screen">) {
           </div>
         </DepthLayer>
       ))}
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -191,7 +188,6 @@ function Reframe({ visual, words }: Drawn<"reframe">) {
           </span>
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -213,7 +209,6 @@ function BuildUp({ visual, words }: Drawn<"build-up">) {
           </span>
         ))}
       </div>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }
@@ -239,7 +234,6 @@ function Kit({ visual, words }: Drawn<"kit">) {
           ))}
         </div>
       </DepthLayer>
-      <ExampleTag className="sp-ex" />
     </DepthField>
   );
 }

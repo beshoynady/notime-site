@@ -7,7 +7,6 @@
 import "./marketing-brand.css";
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { ExampleTag } from "@/components/ui/example-tag";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { NoGlyph } from "@/components/ui/no-mark";
 import type { SceneWords, ScreenWords } from "@/content/specialty-pages";
@@ -84,7 +83,6 @@ function Search({ visual, words }: Drawn<"search">) {
     <div className="sp-v mk-v mk-seo" role="img" aria-label={words.alt}>
       <Still src={visual.src} />
       <div className="mk-card mk-serp" aria-hidden="true">
-        <ExampleTag className="mk-ex" />
         <div className="mk-q">{words.query}</div>
         <div className="mk-me">
           <small className="mk-u lat">{visual.yours}</small>
@@ -118,7 +116,6 @@ function Calendar({ visual, words }: Drawn<"calendar">) {
     <div className="sp-v mk-v mk-content" role="img" aria-label={words.alt}>
       <Still src={visual.src} />
       <div className="mk-card mk-cal" aria-hidden="true">
-        <ExampleTag className="mk-ex" />
         <b className="mk-title">{words.month}</b>
         <div className="mk-g">
           {days.map((day) => {
@@ -166,7 +163,6 @@ function Ad({ visual, words }: Drawn<"ad">) {
         </div>
       </div>
       <div className="mk-card mk-bud" aria-hidden="true">
-        <ExampleTag className="mk-ex" />
         <b className="mk-title">{words.budget}</b>
         {visual.shares.map((share) => (
           <div key={share.channel} className="mk-bar">
