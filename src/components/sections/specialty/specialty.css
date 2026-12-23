@@ -473,11 +473,16 @@
   border-radius: 999px;
   background: var(--color-ivory);
   color: var(--color-cocoa);
-  font-size: calc(12 * var(--k));
+  font-size: max(12px, calc(12 * var(--k)));
   font-style: normal;
 }
 .sp-frame:has(> .sp-v > .sp-ex) > .sp-v-btn {
   inset-inline: calc(var(--fp) + 12px) auto;
+}
+/* How far from the picture's top start corner a drawn card starts, to stay clear of that button
+   (12px in, 44px with its band). */
+.specialty {
+  --sp-btn-clear: 60px;
 }
 /* A drawn scene's timer: unseen, it ends the scene when its 8s animation does (data-scene-end, hero-film). */
 .sp-scene-end {

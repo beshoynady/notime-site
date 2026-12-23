@@ -9,7 +9,7 @@
  * its own depth (the `depth-layer` utility in globals.css: `--z` is its most movement, in px).
  * GSAP eases the variables with `quickTo`, so a layer never has a second tool moving it. Under
  * reduced motion nothing is set, so every layer rests in place, and a pause button (`data-paused`
- * on a box around it) holds the pointer movement too.
+ * on a box around it) holds the pointer and the touch-scroll movement too.
  */
 import { useRef, type ComponentProps } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
@@ -39,7 +39,7 @@ export function DepthField({ drift = false, className, children, ...rest }: Comp
       end: "bottom top",
       onUpdate: ({ progress }) => {
         if (drift) toS(progress * 2 - 1);
-        if (!finePointer) toY(progress * 2 - 1);
+        if (!finePointer && !el.closest("[data-paused]")) toY(progress * 2 - 1);
       },
     });
     if (!finePointer) return;
