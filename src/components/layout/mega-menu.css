@@ -1,45 +1,61 @@
 /*
  * The desktop mega menu (.mm in the prototype): a row of six picture panels under the header.
  * The open panel grows, its picture shows whole on the end side and its services rise in on the
- * start side; the rest show their picture's subject and their name. With the header it takes about
- * three quarters of the screen's height at most (owner, D303), so it never runs past the bottom.
- * Open state: `[data-open]` on the header. Active panel: `[data-active]`.
+ * start side; the rest show their picture's subject and their name. It never runs past the bottom
+ * of the screen (see `.mega-row`). Open state: `[data-open]` on the header. Active panel: `[data-active]`.
  */
 .mega {
   position: absolute;
   inset-inline: 0;
   top: 100%;
   z-index: 2;
-  background: var(--color-ivory);
-  color: var(--color-espresso);
   visibility: hidden;
-  clip-path: inset(0 0 100% 0);
-  transition:
-    clip-path 0.5s cubic-bezier(0.7, 0, 0.84, 0),
-    visibility 0s 0.5s;
+  transition: visibility 0s 0.5s;
 }
 [data-open] .mega {
   visibility: visible;
-  /* -44px lets the dune edge below the panel show. */
+  transition: none;
+}
+/* The sheet: the menu itself, which opens as a wipe from the top. */
+.mega-sheet {
+  position: relative;
+  z-index: 1;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.84, 0);
+}
+[data-open] .mega-sheet {
+  /* -44px lets the dune edge below the sheet show. */
   clip-path: inset(0 0 -44px 0);
   transition: clip-path 0.85s var(--ease-out);
 }
+/*
+ * The page under the menu dims, and from the sheet's bottom edge down it blurs too. The blur never
+ * lies under the sheet: with a backdrop filter under the panels, Chrome painted a strip of picture
+ * slices under the wave (D304). Behind the sheet a plain dim (`::before`) covers the page while the
+ * wipe runs, so the opening looks the same.
+ */
+.mega::before,
 .mega-backdrop {
+  content: "";
   position: absolute;
   inset-inline: 0;
+  background: rgb(13 8 5 / 0.5);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.mega::before {
+  inset-block: 0;
+}
+.mega-backdrop {
   top: 100%;
   height: 100vh;
-  background: rgb(13 8 5 / 0.5);
   backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.45s ease,
-    visibility 0s 0.45s;
 }
+[data-open] .mega::before,
 [data-open] .mega-backdrop {
   opacity: 1;
-  visibility: visible;
   transition: opacity 0.5s ease;
 }
 .mega-box {
@@ -53,14 +69,17 @@
   gap: 24px;
   padding-bottom: 10px;
 }
-/* 304px, less on a low window: the header (81px) and the menu's own rows take about 155px more. */
+/* With the header and the wave it takes about 90% of a low window and leaves the page showing under
+   the wave (D304): the header (81px) and the menu's own rows take about 155px more than the row. */
 .mega-row {
-  --row: clamp(250px, 75svh - 155px, 304px);
+  --row: clamp(250px, 88svh - 155px, 420px);
   display: flex;
   gap: 10px;
   height: var(--row);
 }
 .mega-panel {
+  /* The open panel's wash runs from the reading start towards the picture. */
+  --wash-to: left;
   position: relative;
   flex: 1 1 0;
   min-width: 0;
@@ -94,6 +113,9 @@
   transform-origin: left center;
   transition: transform 0.9s var(--ease-out);
 }
+.mega-panel:dir(ltr) {
+  --wash-to: right;
+}
 .mega-panel:dir(rtl)::before {
   transform-origin: right center;
 }
@@ -110,13 +132,10 @@
   pointer-events: none;
 }
 .mega-panel[data-active]::after {
-  background: linear-gradient(to left, var(--color-ivory) 48%, rgb(245 233 211 / 0.85) 54%, rgb(245 233 211 / 0) 62%);
-}
-.mega-panel[data-active]:dir(ltr)::after {
-  background: linear-gradient(to right, var(--color-ivory) 48%, rgb(245 233 211 / 0.85) 54%, rgb(245 233 211 / 0) 62%);
+  background: linear-gradient(to var(--wash-to), var(--color-ivory) 52%, rgb(245 233 211 / 0.85) 58%, rgb(245 233 211 / 0) 66%);
 }
 /* The picture's box: the whole panel when closed (its subject in the middle); when open, the picture
-   whole on the end side, as tall as the row and never more than half the panel. */
+   whole on the end side, as tall as the row and at most 46% of the panel, so the text has room (D304). */
 .mega-pic {
   position: absolute;
   inset: 0;
@@ -124,7 +143,7 @@
 .mega-panel[data-active] .mega-pic {
   inset: 50% auto auto;
   inset-inline-end: 0;
-  width: min(50%, var(--row) * 1200 / 896);
+  width: min(46%, var(--row) * 1200 / 896);
   aspect-ratio: 1200 / 896;
   translate: 0 -50%;
   /* Its top and bottom edges fade into the panel, so a picture shorter than the row shows no seam. */
@@ -164,11 +183,12 @@
   transition-delay: 0s;
 }
 .mega-detail {
+  --pad: 28px;
   position: absolute;
   z-index: 2;
-  inset-inline-start: 22px;
-  bottom: 10px;
-  width: calc(56% - 22px);
+  inset-inline-start: var(--pad);
+  bottom: 14px;
+  width: calc(60% - var(--pad));
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
@@ -236,12 +256,11 @@
   .mega-panel[data-active] .mega-pic {
     opacity: 0;
   }
-  .mega-panel[data-active]::after,
-  .mega-panel[data-active]:dir(ltr)::after {
+  .mega-panel[data-active]::after {
     background: var(--color-ivory);
   }
   .mega-detail {
-    width: calc(100% - 44px);
+    width: calc(100% - 2 * var(--pad));
   }
 }
 /* A low window: the specialty's line gives way, so its services and link fit (D303). */
@@ -252,9 +271,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .mega,
+  .mega::before,
   .mega *,
-  .mega *::before,
-  .mega-backdrop {
+  .mega *::before {
     transition: none !important;
   }
 }

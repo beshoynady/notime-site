@@ -65,6 +65,9 @@ function useHeaderScroll(header: React.RefObject<HTMLElement | null>, locked: bo
   return { hidden: hidden && !locked, floating, ready };
 }
 
+/** How long the pointer may be away from the open mega menu before it closes (ms). */
+const CLOSE_DELAY = 320;
+
 /** The logo link: the full logo at the top of the page, the NO mark alone in the capsule. */
 function HomeLink({ logoWidth, onClick }: { logoWidth: number; onClick?: () => void }) {
   const t = useTranslations("header");
@@ -173,12 +176,17 @@ export function SiteHeader() {
         data-float={(floating && !megaOpen) || undefined}
         data-hidden={hidden || undefined}
         data-ready={ready || undefined}
-        onMouseEnter={() => {
-          clearTimeout(timer.current);
-          setPrimed(true);
+        onMouseEnter={() => setPrimed(true)}
+        // The backdrop is inside the header: while the menu is open, the pointer on it counts as
+        // having left, and anywhere else in the header as being back. (Only while open, so it
+        // never cancels the pause before the menu opens.)
+        onMouseOver={(e) => {
+          if (!megaOpen) return;
+          if ((e.target as Element).closest(".mega-backdrop")) later(false, CLOSE_DELAY);
+          else clearTimeout(timer.current);
         }}
         onFocus={() => setPrimed(true)}
-        onMouseLeave={() => megaOpen && later(false, 320)}
+        onMouseLeave={() => megaOpen && later(false, CLOSE_DELAY)}
         // Keyboard users leaving the header close the mega menu too.
         onBlur={(e) => {
           if (megaOpen && !e.currentTarget.contains(e.relatedTarget as Node | null)) setMegaOpen(false);
@@ -228,10 +236,9 @@ export function SiteHeader() {
               <ChevronIcon className={cn("transition-transform duration-500 ease-out", megaOpen && "rotate-180")} />
             </button>
             {/* The mega menu follows its button, so Tab goes from Services into the open menu. It is
-                placed against the header (absolute), so leaving the header closes it. */}
-            {/* The backdrop is inside the header, so resting on it closes the menu as leaving the header does. */}
-            <div className="mega-backdrop" aria-hidden="true" onClick={closeMega} onMouseEnter={() => later(false, 320)} />
-            <MegaMenu id="mega-menu" primed={primed} onNavigate={closeMega} onMouseEnter={() => clearTimeout(timer.current)} />
+                placed against the header (absolute), so leaving the header, or resting on the menu's
+                backdrop, closes it. */}
+            <MegaMenu id="mega-menu" primed={primed} onClose={closeMega} />
             {companyLinks.map((item, i) => (
               <Link key={item.href} href={item.href} aria-current={current === i + 1 ? "page" : undefined} onClick={closeMega} {...itemProps(i + 1)} className="hdr-item">
                 {t(`nav.${item.key}`)}
