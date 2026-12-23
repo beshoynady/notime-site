@@ -173,7 +173,11 @@
   position: relative;
   z-index: 2;
   align-self: center;
-  width: 204px;
+  /* Seen whole between the header and the quote bar, with 12px clear above and below it, even on
+     a short or zoomed screen (D290). The two heights are this file's copies until the owner answers
+     on shared tokens (phase7-for-the-owner, 3d). */
+  --cw: min(204px, (100svh - var(--hdr) - var(--quote-bar) - 2 * 12px) * 204 / 379);
+  width: var(--cw);
   aspect-ratio: 204 / 379;
   margin-inline-start: auto;
   perspective: 900px;
@@ -294,8 +298,10 @@
     inset 0 0 0 2px rgb(255 240 205 / 0.75),
     inset 0 0 30px rgb(46 32 23 / 0.35);
 }
+/* The big photo's top third holds the name and its link: its shade stays deep down to the link, so
+   both read over the brightest photo (AA, measured at the loop's brightest moment). */
 .hm-lg::after {
-  background: linear-gradient(rgb(46 32 23 / 0.68), rgb(46 32 23 / 0) 50%, rgb(46 32 23 / 0) 72%, rgb(46 32 23 / 0.34));
+  background: linear-gradient(rgb(46 32 23 / 0.8), rgb(46 32 23 / 0.74) 44%, rgb(46 32 23 / 0) 66%, rgb(46 32 23 / 0) 72%, rgb(46 32 23 / 0.34));
 }
 .hm-fr figcaption {
   position: absolute;
@@ -323,7 +329,7 @@
   position: absolute;
   z-index: 2;
   top: 18px;
-  inset-inline: 16px;
+  inset-inline: min(16px, 0.07 * var(--cw));
   transform: translateZ(24px);
 }
 .hm-nm {
@@ -333,7 +339,9 @@
 }
 .hm-big {
   margin: 0;
-  font-size: 23px;
+  /* 23px on the board's 204px photo, smaller only where the photo is (a short screen). */
+  font-size: clamp(13px, 0.113 * var(--cw), 23px);
+  overflow-wrap: break-word;
   line-height: 1.3;
   font-weight: 700;
   color: var(--color-ivory);

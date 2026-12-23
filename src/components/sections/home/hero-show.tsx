@@ -7,6 +7,7 @@
  * - One loop (requestAnimationFrame) moves the clock; the bar's fill, the photos, the name and the
  *   sand all read it. It stops while the hero is out of sight, the tab is hidden, the visitor has
  *   paused it, or they prefer reduced motion; then the current drawing shows finished and still.
+ *   Keyboard focus in the gallery or the bar holds it the same way, until focus leaves them.
  * - The picture is a normal image from the first paint. The WebGL scene (`hero-sand`) starts after
  *   the page has loaded, in a worker that draws on the two canvases handed to it, so it never holds
  *   up the page; it fades in over the same picture. Without a GPU, or OffscreenCanvas, the picture stays.
@@ -37,6 +38,8 @@ const PHONE = "(max-width: 1023.98px)";
 const REDUCE = "(prefers-reduced-motion: reduce)";
 /** How long the pointer must rest on a service in the bar before it is chosen. */
 const HOVER_DELAY = 120;
+/** Where keyboard focus holds the turn: the gallery and the bar (not the pause button, which acts at once). */
+const HOLD_ZONE = ".hm-stage, .hm-index, .hm-bars";
 
 /**
  * Sets the bars from the clock: the current service's bars (the desktop link's and the phone
@@ -203,6 +206,11 @@ export function HeroShow({
   const aim = useRef<[number, number]>([0, 0]);
   const [shown, setShown] = useState(0);
   const [paused, setPaused] = useState(false);
+  // Keyboard focus in the gallery or the bar holds the turn, as a pause does, so the focused link
+  // never goes inert under the visitor and the service they reached stays on show (WCAG 2.2.2, 2.4.3).
+  const [held, setHeld] = useState(false);
+  // Nothing moves the show on its own now: it shows still, its drawing finished.
+  const still = reduce || paused || held;
   const [webgl, setWebgl] = useState(false);
   // Each newly shown set is laid over the one before it, so the photos cross-fade new over old.
   const [layers, setLayers] = useState<number[]>(() => services.map((_, i) => (i === 0 ? 1 : 0)));
@@ -234,9 +242,10 @@ export function HeroShow({
       if (k === clock.current.k) return;
       clock.current = chooseService(clock.current, k);
       show(k);
-      if (clock.current.paused || reduce) drawStill();
+      // Nothing moves it on its own now (paused, held, reduced motion): show it finished.
+      if (!running.current) drawStill();
     },
-    [show, drawStill, reduce],
+    [show, drawStill],
   );
 
   /** Bar hover or focus: chosen only if the pointer stays 120ms; the last one asked for wins. */
@@ -258,7 +267,7 @@ export function HeroShow({
   useEffect(() => {
     const hero = root.current;
     if (!hero) return;
-    if (reduce || paused) {
+    if (still) {
       drawStill();
       return;
     }
@@ -311,7 +320,7 @@ export function HeroShow({
       watch.disconnect();
       document.removeEventListener("visibilitychange", run);
     };
-  }, [reduce, paused, phone, services.length, show, drawStill]);
+  }, [still, phone, services.length, show, drawStill]);
 
   // The WebGL scene, after the page has loaded; rebuilt when the layout switches at 1024px.
   useEffect(() => {
@@ -361,8 +370,8 @@ export function HeroShow({
 
   // Draw the still state once the scene is there, when nothing else moves it.
   useEffect(() => {
-    if (webgl && (reduce || paused)) drawStill();
-  }, [webgl, reduce, paused, drawStill]);
+    if (webgl && still) drawStill();
+  }, [webgl, still, drawStill]);
 
   // A canvas handed to the worker can't be handed over again: a new layout gets new canvases.
   const canvasKey = `${phone ? "phone" : "desk"}-${mirrored ? "mirrored" : "board"}`;
@@ -381,6 +390,13 @@ export function HeroShow({
         aim.current = [(e.clientX - box.left) / box.width - 0.5, (e.clientY - box.top) / box.height - 0.5];
       }}
       onPointerLeave={() => (aim.current = [0, 0])}
+      onFocus={(e) => {
+        if (e.target.closest(HOLD_ZONE) && e.target.matches(":focus-visible")) setHeld(true);
+      }}
+      onBlur={(e) => {
+        const next = e.relatedTarget;
+        setHeld(next instanceof Element && e.currentTarget.contains(next) && !!next.closest(HOLD_ZONE));
+      }}
     >
       <canvas key={`grains-${canvasKey}`} ref={grainCanvas} className="hm-canvas hm-grains" aria-hidden="true" />
 
