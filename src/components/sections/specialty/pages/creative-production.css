@@ -103,11 +103,11 @@
   mix-blend-mode: screen;
   opacity: 0.5;
 }
-/* The hall in the dark, before the lights come up. */
+/* The hall dimmed, before the lights come up: always in sight, never a dark box. */
 .pv-dark {
   position: absolute;
   inset: 0;
-  background: rgb(13 8 5 / 0.84);
+  background: rgb(13 8 5 / 0.45);
   opacity: 0;
 }
 /* The objects: each bursts out of the screen's centre to its place (--tx, --ty), then floats. */
@@ -170,9 +170,10 @@
   transform-origin: 11.4% 28.4%;
 }
 
-/* Before the first play the hall is dark and nothing is in place yet (the film starts on its own). */
+/* Before the first play (until its pictures have loaded) the hall is dimmed and nothing is in place
+   yet: the beams wait for the hall (the film starts on its own). */
 @media (prefers-reduced-motion: no-preference) {
-  .sp-film[data-kind="live-show"]:not([data-play]) :is(.pv-burst, .pv-crane-rise, .sp-cap p) {
+  .sp-film[data-kind="live-show"]:not([data-play]) :is(.pv-burst, .pv-crane-rise, .pv-beam, .sp-cap p) {
     opacity: 0;
   }
   .sp-film[data-kind="live-show"]:not([data-play]) .pv-dark {
@@ -1078,23 +1079,29 @@
   white-space: nowrap;
   unicode-bidi: plaintext;
 }
-/* The kit's photo shows its end part (the lenses, the light, the microphone); the crane holds the camera. */
-.pv-kit .pv-push,
+/* The reframed campaign picture shows its end part, where the bottle stands. */
 .pv-rf .pv-push {
   left: auto;
   right: 0;
   translate: 0 -50%;
 }
-.pv-pin-0 {
-  top: 63cqh;
-  left: 47cqw;
+/* The kit's photo (its plain wood margins made taller) covers the frame with the whole kit in sight:
+   the camera, the lenses, the light and the microphone. The labels' layer is the same box. */
+.pv-kit .pv-push {
+  width: max(100cqw, 100cqh * 1344 / 1090);
+  aspect-ratio: 1344 / 1090;
 }
+.pv-pin-0 {
+  top: 51%;
+  left: 22%;
+}
+/* The bottom lens: the other two rows carry the light's and the microphone's labels. */
 .pv-pin-1 {
-  top: 40%;
-  left: 49%;
+  top: 65.5%;
+  left: 48%;
 }
 .pv-pin-2 {
-  top: 26%;
+  top: 33.5%;
   left: 71%;
 }
 .pv-pin-3 {
@@ -1106,13 +1113,6 @@
 .pv-pin-3 {
   flex-direction: row-reverse;
   translate: calc(-100% + 7px) -50%;
-}
-/* The photos are not turned in Arabic, so the crane keeps its side too, its camera reaching in. */
-.pv-kit-crane {
-  position: absolute;
-  bottom: -2cqh;
-  left: -4cqw;
-  width: 58cqw;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pv-pin {

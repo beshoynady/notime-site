@@ -10,7 +10,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { ExampleTag } from "@/components/ui/example-tag";
 import { NoGlyph } from "@/components/ui/no-mark";
-import { getSpecialtyCopy, type FilmData, type SceneWords, type ScreenWords } from "@/content/specialty-pages";
+import { getSpecialtyCopy, type Blur, type FilmData, type SceneWords, type ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locale";
 import { type Drawn, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
@@ -26,12 +26,15 @@ async function copyIn(locale: string) {
   return getSpecialtyCopy(await getMessages({ locale }), "software-digital");
 }
 
-/** The photo the interface is drawn on, pushing in slowly, with the screen moving as one with it. */
-function Cam({ src, className, sizes = FRAME_SIZES, children }: { src: string; className?: string; sizes?: string; children: ReactNode }) {
+/**
+ * The photo the interface is drawn on, pushing in slowly, with the screen moving as one with it. The
+ * hero film's photo comes with its `blur` copy and loads at once.
+ */
+function Cam({ src, className, sizes = FRAME_SIZES, blur, children }: { src: string; className?: string; sizes?: string; blur?: Blur; children: ReactNode }) {
   return (
     <div className="sw-view" aria-hidden="true">
       <div className={cn("sw-cam", className)}>
-        <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
+        <Image src={src} alt="" fill sizes={sizes} loading={blur ? "eager" : undefined} placeholder={blur} className="object-cover" />
         {children}
       </div>
     </div>
@@ -91,7 +94,7 @@ function CodeScreen({ film, words }: { film: Extract<FilmData, { kind: "code-scr
   const code = ['<section class="hero">', `  <h1>${words.title}</h1>`, `  <a class="cta">${words.cta}</a>`, "</section>", '<nav class="services">', '  <a href="/events">…</a>'];
   return (
     <>
-      <Cam src={film.still} className="sw-film-cam" sizes="(min-width: 1024px) 1070px, 790px">
+      <Cam src={film.still} blur={film.blur} className="sw-film-cam" sizes="(min-width: 1024px) 1070px, 790px">
         <div className="sw-scr sw-fs">
           <i className="sw-cur" />
           <div className="sw-code" dir="ltr">

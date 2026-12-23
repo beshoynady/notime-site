@@ -29,6 +29,21 @@ interface HeroFilmProps {
   replayLabel: string;
 }
 
+/** The longest a scene waits for its pictures before it plays anyway (a picture that never comes). */
+const PICTURES_WAIT = 8000;
+
+/**
+ * Resolves once every picture shown in the box has loaded and decoded (or failed), or after
+ * PICTURES_WAIT. A picture that isn't displayed (a phone hides some) is skipped, as it never loads.
+ */
+function picturesLoaded(box: HTMLElement) {
+  const shown = [...box.querySelectorAll("img")].filter((img) => img.getClientRects().length > 0);
+  let timer = 0;
+  const all = Promise.all(shown.map((img) => img.decode().catch(() => {})));
+  const late = new Promise((done) => (timer = window.setTimeout(done, PICTURES_WAIT)));
+  return Promise.race([all, late]).finally(() => clearTimeout(timer));
+}
+
 /** "still" before the first play and on the last frame, "running" while the scene plays (or floats on), "paused" by the visitor. */
 type FilmState = "still" | "running" | "paused";
 
@@ -63,20 +78,26 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
     setState("running");
   }, [takes]);
 
-  // Plays the scene once, the first time it is well in view.
+  // Plays the scene once, the first time it is well in view and its pictures have loaded (a clip has
+  // none, so it starts at once): a drawn scene never starts on an empty film.
   useEffect(() => {
     const el = box.current;
     if (!el || prefersReducedMotion()) return;
+    let gone = false;
     const view = new IntersectionObserver(
-      ([e]) => {
+      async ([e]) => {
         if (!e.isIntersecting) return;
         view.disconnect();
-        setTakes((n) => n + 1);
+        await picturesLoaded(el);
+        if (!gone) setTakes((n) => n + 1);
       },
       { threshold: 0.35 },
     );
     view.observe(el);
-    return () => view.disconnect();
+    return () => {
+      gone = true;
+      view.disconnect();
+    };
   }, []);
 
   const running = state === "running";

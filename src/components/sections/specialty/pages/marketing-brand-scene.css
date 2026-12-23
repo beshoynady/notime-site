@@ -372,11 +372,20 @@
 }
 
 /* ---------- the two cards ---------- */
-/* Each card starts at x = --x on the photo, past the phone's bezel, and grows towards the laptop. */
-.so-card {
+/* The cards stack under the video, from x = --x on the photo (past the phone's bezel) towards the
+   laptop. They stop before its chart (it starts at about 915 on the photo, so 210 pixels on): the line
+   under a heading wraps to fit. */
+.so-cards {
   position: absolute;
   left: calc(var(--x) * var(--px));
   top: calc(var(--y) * var(--px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(10 * var(--px));
+}
+.so-card {
+  max-width: calc(210 * var(--px));
   display: flex;
   align-items: center;
   gap: 0.6em;
@@ -386,8 +395,11 @@
   background: rgb(245 233 211 / 0.97);
   color: var(--color-espresso);
   font-size: max(12px, calc(15 * var(--px)));
-  white-space: nowrap;
+  line-height: 1.3;
   box-shadow: 0 calc(12 * var(--px)) calc(28 * var(--px)) calc(-8 * var(--px)) rgb(13 8 5 / 0.45);
+}
+.so-card b {
+  white-space: nowrap;
 }
 .so-card > .so-ic {
   box-sizing: content-box;
@@ -404,6 +416,7 @@
 .so-card small {
   color: var(--color-cocoa);
   font-size: max(12px, 0.85em);
+  text-wrap: balance;
 }
 /* On a phone the photo is small: the cards keep their heading only, so they leave the phone's page in sight. */
 /* The video is small there too: its counter keeps the number only. */

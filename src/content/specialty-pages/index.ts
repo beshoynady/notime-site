@@ -58,7 +58,7 @@ export interface CaptionedPhoto {
  * - `stage-screen`: a stage screen alive with drawn motion, and three objects coming out of it;
  * - `reframe`: a campaign picture with the bottle in front of drifting dunes, reframed to three sizes;
  * - `build-up`: a stage building up from a line drawing, to a white model, to the lit stage;
- * - `kit`: the camera crane in front of the kit, each label pointing at its item.
+ * - `kit`: the kit seen from above, each label pointing at its item.
  */
 export type FrameVisual =
   | { kind: "video-inset"; video: string; poster: string; inset: CaptionedPhoto }
@@ -83,7 +83,7 @@ export type FrameVisual =
   | { kind: "stage-screen"; src: string; objects: [string, string, string] }
   | { kind: "reframe"; back: string; front: string }
   | { kind: "build-up"; drawing: string; model: string; src: string }
-  | { kind: "kit"; src: string; crane: string };
+  | { kind: "kit"; src: string };
 
 /** A real film: its video and its poster. */
 export interface Clip {
@@ -164,12 +164,17 @@ interface ServiceStory {
  *   in, a wireframe draws, and the example site goes live (`photo` and `cards` are stock).
  * - `live-show` (Visual Production, D295): a live event in layers: the hall, its big screen coming
  *   alive, a camera crane in front, and objects bursting out of the screen, then floating.
+ * Every drawn scene's `blur` is a tiny blurred copy of its main picture (`still` or `hall`, a 24px webp data
+ * URL), shown until the picture loads, so the film is never a dark box on a slow connection.
  */
 export type FilmData =
   | { kind: "video"; video: string; poster: string }
-  | { kind: "social-page"; still: string; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string]; counts: SocialCounts }
-  | { kind: "code-screen"; still: string; photo: string; cards: [string, string, string] }
-  | { kind: "live-show"; hall: string; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] };
+  | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: SocialPost[]; reel: [string, string]; counts: SocialCounts }
+  | { kind: "code-screen"; still: string; blur: Blur; photo: string; cards: [string, string, string] }
+  | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] };
+
+/** A picture's tiny blurred copy, as a data URL (next/image takes it as the `placeholder`). */
+export type Blur = `data:image/${string}`;
 
 /** A video on the social page's grid, with its example views. */
 export interface SocialPost {

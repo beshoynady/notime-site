@@ -106,13 +106,13 @@ The pictures are Flow stills (D202), mood imagery with no tag, cut into layers t
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Hero: the hall (back layer, and its screen's drifting copy) | `public/images/ai/pv-09-hall.webp` | Flow still | **Yes** |
-| Hero and the equipment frame: the camera crane and its operator | `public/images/ai/pv-10-crane.webp` | Flow still on green, keyed and despilled in this build | **Yes** |
+| Hero: the camera crane and its operator | `public/images/ai/pv-10-crane.webp` | Flow still on green, keyed and despilled in this build | **Yes** |
 | Hero, the motion frame and the living ground: the ribbon, sphere, ring, film strip, play sign, and the clapperboard in two parts | `public/images/ai/pv-11-{ribbon,sphere,ring,film,play,clapper-arm,clapper-body}.webp` | Flow still on green, keyed, split into objects | **Yes** |
 | Photography frame: the prints | `pv-09-hall`, `pv-02-product`, `pv-03-food` | Flow stills | **Yes** |
 | Motion frame: the stage | `pv-05-screen.webp` (its screen drawn in code) | Flow still | **Yes** |
 | AI content frame: the dunes and the bottle with the near sand | `pv-07-dunes.webp`, `pv-07-bottle.webp` | Made from the Flow still `pv-07-key`: the bottle painted out of the dunes, and cut with the near sand | **Yes** |
 | Set & stage frame: the drawing, the white model, the lit stage | `pv-06-stage-drawing.webp`, `pv-06-stage-model.webp`, `pv-06-stage.webp` | The Flow still `pv-06-stage`, and two versions made from it in code (edges; grey) | **Yes** |
-| Equipment frame: the kit | `pv-08-kit.webp` | Flow still | **Yes** |
+| Equipment frame: the kit | `pv-08-kit-tall.webp` | Flow still, its plain wood margins stretched taller in this build | **Yes** |
 
 ## Where the generation log lives
 

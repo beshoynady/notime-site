@@ -13,7 +13,12 @@ const FEED = ["e1", "e3", "e2", "e4", "v1"].map(stock);
 export const softwareDigital: SpecialtyPage = {
   slug: "software-digital",
   // A Flow still of a laptop (D202) with its screen drawn in code.
-  film: { kind: "code-screen", still: "/images/ai/sw-01-laptop.webp", ...SITE },
+  film: {
+    kind: "code-screen",
+    still: "/images/ai/sw-01-laptop.webp",
+    blur: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAA4APu1krU2ppaSiMAgBMB2JQBadBClchxCNjnNJav04gAD+1qP9CYfhN2LT+HWSGWbM+nwH662Hp0tPUwgOBc5ov9uEwle6DFKq6dTsiok5OnldwDOVilbn7k1Iae9dPLVOaWXb3wEiiqizLMxlPUFEzg4c6yny06gvUwAAAA==",
+    ...SITE,
+  },
   stories: [
     { anchor: "websites", visual: { kind: "site", src: "/images/ai/sw-02-monitor.webp", ...SITE } },
     { anchor: "apps", visual: { kind: "app", src: "/images/ai/sw-03-phones.webp", feed: FEED, detail: stock("e3") } },

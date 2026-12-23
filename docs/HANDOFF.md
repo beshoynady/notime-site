@@ -11,7 +11,7 @@
   - [x] 2b. The lead's review fixes: the «منشور» pill, the scene's "Example" pill (owner, D296), 44px touch areas (D294). Report `docs/review/phase7-2b.md`
   - [x] 3. Visual Production, `creative-production`, in layers with depth (D295, D297, `docs/prompts/phase7-visual.md`). Report `docs/review/phase7-3.md`
   - [x] 3b. Marketing's new hero scene, the social media page the owner chose (D295, D298, `docs/prompts/phase7-marketing-hero.md`). Report `docs/review/phase7-marketing-hero.md`. No stops between steps: the owner reviews everything once, at the end (2026-12-22)
-  - [ ] 3c. The lead's review fixes for steps 3 and 3b, in `docs/prompts/phase7-finish.md`
+  - [x] 3c. The lead's review fixes for steps 3 and 3b: films open on their picture (blur placeholders, the scene waits for its pictures), Marketing's cards show their lines on desktop, the equipment frame without the crane. Report `docs/review/phase7-3c.md`
   - [ ] 4. PR & Influencers, `pr-influencers`
   - [ ] 5. Print & Gifts, `production-print-gifts`
   - [ ] 6. Privacy, Terms and Cookies
@@ -19,7 +19,7 @@
   - [ ] 8. A simple Work index
   - [ ] 8b. The new Home hero, the hourglass (owner, D299, `docs/prompts/hero-redesign.md`)
   - [ ] 9. Whole-site check and the bilingual README
-- **Next action:** step 3c, the lead's fixes, then step 4, PR & Influencers (`pr-influencers`): no names, faces, handles or follower counts (D178); reuse the depth layers, the pointer and the living ground; its pictures are in `assets-inbox/flow/influence/`. The copy review (`docs/prompts/phase6-copy.md`) runs once over all the pages after step 8. The Home hero stays as it is until step 8b (D299); the mega menu and phone menu wait for the owner. OQ 58 and 59 are closed (D291). A push waits for the owner's OK.
+- **Next action:** step 4, PR & Influencers (`pr-influencers`): no names, faces, handles or follower counts (D178); reuse the depth layers, the pointer and the living ground; its pictures are in `assets-inbox/flow/influence/`. The copy review (`docs/prompts/phase6-copy.md`) runs once over all the pages after step 8. The Home hero stays as it is until step 8b (D299); the mega menu and phone menu wait for the owner. OQ 58 and 59 are closed (D291). A push waits for the owner's OK.
 - **WhatsApp number:** the owner's test number `201122455010` is in `src/config/contact.ts` (`TEST_WHATSAPP`, marked TODO), shown with the «رقم مؤقت» tag. Replace it with the company's official number (OQ 26), or set `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Dev server note:** on this machine the first compile of a page after a restart can take several minutes. Scripts should wait for `domcontentloaded` with a long timeout.
 - **Owner preferences (2026-12-20):** after each section or page, run Prettier and then `simplify`, and use clear names. README and repo docs go in both Arabic and English, with screenshots in both. Use `find-skills` at the start of a task and install skills globally (`-g`). The global rules are already written in `~/.claude/CLAUDE.md` (owner, 2026-12-20).

@@ -253,8 +253,11 @@ function Rising({ back }: { back: boolean }) {
   );
 }
 
-/** Where the cards start: just past the phone's right bezel (it ends at about 690); they grow towards the laptop. */
-const CARD_X = 700;
+/**
+ * Where the cards stack: just past the phone's right bezel (it ends at about 690), under the video
+ * (it ends at 338). How wide they may grow before the laptop's chart is in the CSS (.so-card).
+ */
+const CARDS = { x: 700, y: 346 };
 
 /** The video's place on the photo; it is 4:5. */
 const VIDEO = { x: 722, y: 150, w: 150 };
@@ -300,14 +303,14 @@ function GrowingVideo({ film, locale }: { film: Film; locale: Locale }) {
 export function SocialPage({ film, words }: { film: Film; words: Words }) {
   const locale = useLocale() as Locale;
   const cards = [
-    { icon: "bag", y: 352, title: words.order, line: words.orderLine },
-    { icon: "rise", y: 440, title: words.sales, line: words.salesLine },
+    { icon: "bag", title: words.order, line: words.orderLine },
+    { icon: "rise", title: words.sales, line: words.salesLine },
   ] as const;
   return (
     <DepthField className="so-show">
       <div className="so-photo">
         <DepthLayer z={2}>
-          <Image src={film.still} alt="" fill sizes={FILM_SIZES} loading="eager" className="object-cover" />
+          <Image src={film.still} alt="" fill sizes={FILM_SIZES} loading="eager" placeholder={film.blur} className="object-cover" />
           <PhonePage film={film} words={words} locale={locale} />
           <LaptopScreen words={words} dir={localeDir(locale)} />
         </DepthLayer>
@@ -321,15 +324,17 @@ export function SocialPage({ film, words }: { film: Film; words: Words }) {
           <GrowingVideo film={film} locale={locale} />
         </DepthLayer>
         <DepthLayer z={15}>
-          {cards.map((card, i) => (
-            <div key={card.icon} className="so-card" style={{ ...at(CARD_X, card.y), ...nth(i) }}>
-              <Icon name={card.icon} />
-              <span>
-                <b>{card.title}</b>
-                <small>{card.line}</small>
-              </span>
-            </div>
-          ))}
+          <div className="so-cards" style={at(CARDS.x, CARDS.y)}>
+            {cards.map((card, i) => (
+              <div key={card.icon} className="so-card" style={nth(i)}>
+                <Icon name={card.icon} />
+                <span>
+                  <b>{card.title}</b>
+                  <small>{card.line}</small>
+                </span>
+              </div>
+            ))}
+          </div>
         </DepthLayer>
       </div>
       <ExampleTag className="sp-ex sp-film-ex" />

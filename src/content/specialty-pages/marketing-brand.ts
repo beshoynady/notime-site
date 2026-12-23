@@ -15,6 +15,7 @@ export const marketingBrand: SpecialtyPage = {
   film: {
     kind: "social-page",
     still: ai("mk-09-social-page"),
+    blur: "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAAAQBQCdASoYABIAPu1sq1EppaOiqAqpMB2JYwCdAYzka7DYrFMXlBblOFp6JCS06AmIAPzsGfSkTDEw2LbyNsSUVuKvVF+ukMcMPWK7PUaUcz76AfdJlvUNDexZyaEi342AFapCV/n75sLHnujb7DAllU1u1x7uDCBbMZIO+08hrhQWF88XIZFgY2Nyt3SJ33L2nkcTjV9e+faf5y0g1oXDViE/CyikmYV1gzamvAM9Y5J0nfGpI60tFyiQ/v4BgAA=",
     avatar: ai("pv-02-product"),
     stories: ["ev-03-launch", "pv-03-food", "pv-06-stage", "ev-01-hall", "pv-09-hall"].map(ai),
     grid: [

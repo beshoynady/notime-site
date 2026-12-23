@@ -11,7 +11,7 @@ import Image from "next/image";
 import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
 import { ExampleTag } from "@/components/ui/example-tag";
-import type { FilmData, ScreenWords } from "@/content/specialty-pages";
+import type { Blur, FilmData, ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 import { type Drawn, FILM_SIZES, FRAME_SIZES, nth, type PageKinds } from "../frame-parts";
 import { ReelTrio } from "./creative-production-reels";
@@ -19,9 +19,12 @@ import { ReelTrio } from "./creative-production-reels";
 /** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
 const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
 
-/** A picture filling its box; `eager` for the hero's, which is on screen at once (its title stays the LCP). */
-function Fill({ src, sizes = FRAME_SIZES, eager }: { src: string; sizes?: string; eager?: boolean }) {
-  return <Image src={src} alt="" fill sizes={sizes} loading={eager ? "eager" : undefined} className="object-cover" />;
+/**
+ * A picture filling its box; `eager` for the hero's, which is on screen at once (its title stays the LCP),
+ * with a `blur` copy shown until it loads.
+ */
+function Fill({ src, sizes = FRAME_SIZES, eager, blur }: { src: string; sizes?: string; eager?: boolean; blur?: Blur }) {
+  return <Image src={src} alt="" fill sizes={sizes} loading={eager ? "eager" : undefined} placeholder={blur} className="object-cover" />;
 }
 
 /** A cut-out object, at its own width. */
@@ -40,7 +43,7 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
     <DepthField className="pv-show">
       <DepthLayer z={3}>
         <div className="pv-push pv-hall">
-          <Fill src={film.hall} sizes={FILM_SIZES} eager />
+          <Fill src={film.hall} sizes={FILM_SIZES} eager blur={film.blur} />
           <div className="pv-screen">
             <div className="pv-screen-in">
               <Fill src={film.hall} sizes={FILM_SIZES} eager />
@@ -229,25 +232,26 @@ function BuildUp({ visual, words }: Drawn<"build-up">) {
   );
 }
 
-/** VI. The camera crane in front of the kit, at two depths, with each label pointing at its item (the camera on the crane). */
+/** VI. The kit seen from above, each label pointing at its item; the labels float on a nearer layer. */
 function Kit({ visual, words }: Drawn<"kit">) {
-  const pin = (label: string, i: number) => (
-    <span key={label} className={`pv-pin pv-pin-${i}`} style={nth(i)}>
-      <i />
-      <b>{label}</b>
-    </span>
-  );
+  const labels = [words.cameras, words.lenses, words.lighting, words.audio];
   return (
     <DepthField className="sp-v pv-v pv-kit" role="img" aria-label={words.alt}>
       <DepthLayer z={3}>
         <div className="pv-push">
           <Fill src={visual.src} />
-          {[words.lenses, words.lighting, words.audio].map((label, i) => pin(label, i + 1))}
         </div>
       </DepthLayer>
-      <DepthLayer z={12}>
-        <Image src={visual.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 320px, 220px" className="pv-cut pv-kit-crane" />
-        {pin(words.cameras, 0)}
+      {/* The labels' box is the photo's box again, so each stays on its item; both push in together (pv-push). */}
+      <DepthLayer z={10}>
+        <div className="pv-push">
+          {labels.map((label, i) => (
+            <span key={label} className={`pv-pin pv-pin-${i}`} style={nth(i)}>
+              <i />
+              <b>{label}</b>
+            </span>
+          ))}
+        </div>
       </DepthLayer>
       <ExampleTag className="sp-ex" />
     </DepthField>
