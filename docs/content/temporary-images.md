@@ -114,6 +114,22 @@ The pictures are Flow stills (D202), mood imagery with no tag, cut into layers t
 | Set & stage frame: the drawing, the white model, the lit stage | `pv-06-stage-drawing.webp`, `pv-06-stage-model.webp`, `pv-06-stage.webp` | The Flow still `pv-06-stage`, and two versions made from it in code (edges; grey) | **Yes** |
 | Equipment frame: the kit | `pv-08-kit-tall.webp` | Flow still, its plain wood margins stretched taller in this build | **Yes** |
 
+## PR & Influencers page, new build (Phase 7, D295, D300)
+
+The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imagery with no tag, cut into layers that move at different depths. Every frame and the hero carry "Example". A service, not a roster (D178): creators are seen from behind or only their hands; no name, handle, count or face as an influencer.
+
+| Where | File | Source | Temporary? |
+|---|---|---|---|
+| Hero, back: the launch on a terrace in Dubai | `public/images/ai/ir-08-unveiling.webp` | Flow still | **Yes** |
+| Hero, front: two hands filming with a phone | `public/images/ai/ir-09-hands.webp` | Flow still on green, keyed again in this build a pixel tighter, despilled | **Yes** |
+| Hero and the living ground: the heart, comment, star, megaphone, microphone and camera | `public/images/ai/ir-10-{heart,comment,star,megaphone,microphone,camera}.webp` | Flow still on green, cut into objects | **Yes** |
+| Hero's post cards, the board's pictures, the styles, the brief, the calendar, the phone | `ir-12-food.webp`, `ir-13-desert.webp`, `ir-14-unboxing.webp` | Flow stills | **Yes** |
+| Report's screen: the posts' squares | `ir-12-food-thumb.webp`, `ir-13-desert-thumb.webp`, `ir-14-unboxing-thumb.webp` | 240px squares of the three above | **Yes** |
+| PR frame: the press conference | `ir-11-press.webp` | Flow still | **Yes** |
+| Campaign planning frame: the planning wall, blurred | `ir-03-plan.webp` | Flow still | **Yes** |
+| Coordination frame: the desk by the window, blurred | `ir-06-coord.webp` | Flow still | **Yes** |
+| Report frame: the meeting room (its screen drawn in code) | `ir-07-report.webp` | Flow still | **Yes** |
+
 ## Where the generation log lives
 
 - Prompts, the grade and the inspection notes: [image-prompts.md](image-prompts.md).

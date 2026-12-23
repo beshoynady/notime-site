@@ -22,7 +22,16 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PAGES = ["/", "/about", "/contact", "/services/events-hospitality", "/services/marketing-brand", "/services/software-digital", "/services/creative-production"];
+const PAGES = [
+  "/",
+  "/about",
+  "/contact",
+  "/services/events-hospitality",
+  "/services/marketing-brand",
+  "/services/software-digital",
+  "/services/creative-production",
+  "/services/pr-influencers",
+];
 const SIZES = ["1280x600", "1366x641", "1440x900", "1536x730", "1920x950", "2560x1300", "1024x768", "768x1024", "390x664", "360x560"];
 
 /** Reads `--name=value` arguments, with defaults. */
