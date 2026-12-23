@@ -112,3 +112,5 @@ Items that need an answer from Rand or the user before the related work can be b
 60. ~~**Stock photos in the Websites & Apps hero scene, with no "Example" pill.**~~ Closed 2026-12-22: the owner asked for the pill; the scene carries "Example" / «مثال» in its free top start corner (D296).
 
 61. ~~**The pause buttons are under the 44px touch-target rule (site-wide).**~~ Closed 2026-12-22: the lead keeps the drawn size and gives each button an unseen 44px touch area (D294).
+
+62. **The gift set photo on Print & Gifts (profile p.23, `uae-pro-league-5`) carries another company's name, "mediamakers GROUP".** Did NO TIME make this set? Until the owner confirms, the page uses the awards box in its place, and the pieces cut out of that photo (flask, pen, USB) stay out.
