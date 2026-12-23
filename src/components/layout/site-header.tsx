@@ -123,13 +123,15 @@ export function SiteHeader() {
     timer.current = setTimeout(() => setMegaOpen(open), ms);
   };
 
-  // Esc closes the mega menu and gives focus back to its trigger.
+  // Esc closes the mega menu and gives focus back to its trigger. Without preventScroll the browser
+  // scrolls to the trigger's place in the stuck header (60px above the screen), the page jumps to
+  // the top and the menu reopens under the pointer.
   useEffect(() => {
     if (!megaOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setMegaOpen(false);
-      trigger.current?.focus();
+      trigger.current?.focus({ preventScroll: true });
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
