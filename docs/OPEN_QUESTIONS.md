@@ -115,6 +115,6 @@ Items that need an answer from Rand or the user before the related work can be b
 
 62. ~~**The gift set photo on Print & Gifts (profile p.23, `uae-pro-league-5`) carries another company's name, "mediamakers GROUP".**~~ Closed 2026-12-23: the owner confirmed the set is NO TIME's work. Only its cutouts (flask, pen, USB) are shown, never the photo with that name.
 
-63. **The National Archive caps, bags and gift sets from the client's Drive.** The owner wants them on Print & Gifts. Were any of them produced, or are they designs? The pictures were made with AI tools, so until then they carry "Our design" / «من تصميمنا», not "Our work". Needed before launch: the client's permission, and no picture with the UAE state emblem or the Archive's logo.
+63. **The National Archive caps, bags and gift sets from the client's Drive.** Answered 2026-12-23: the owner confirms they were produced, so they carry "Our work" / «من عملنا». Still needed before launch: which of the many designs were the produced ones, real photos to replace the design pictures (made with AI tools), and the client's permission. No picture with the UAE state emblem or the Archive's logo.
 
 64. **The UAE Athletics Federation's printed work.** The owner says it is NO TIME's and should be on the site. The Drive's print folders and the project hold none, only social posts and reels. Waiting for the owner to send the files. D121 withdrew the Federation's case; its social posts came back in D181.
