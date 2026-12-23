@@ -13,8 +13,8 @@ The rows below are the files the new build uses. The older tables further down d
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Home hero backdrop, the hourglass in the desert (D299) | `public/images/ai/home-hourglass.webp` (1920×1080) | AI mood image from the approved hero redesign, graded to the brand; the WebGL sand scene draws over it | **Yes** |
-| Mega menu and mobile menu, one per specialty | `public/images/stock/<specialty>/menu.webp` (from the prototype's `img/px/e1, m1, w1, v2, r3, g2`) | Stock photos picked on the canvas | **Yes** |
-| Home hero collage (four frames per specialty) and the six specialty cards | `public/images/stock/<specialty>/menu.webp` and `hero-{1–4}.webp` (prototype `img/px`) | Stock photos picked on the canvas; captioned as services, never as projects | **Yes** |
+| Mega menu, phone menu, Home specialty cards and About's ring, one per specialty (D303) | `public/images/ai/menu-01-events.webp`, `menu-02-marketing`, `menu-03-software`, `menu-04-visual`, `menu-05-pr`, `menu-06-print` (1000×747) | AI mood illustrations from `assets-inbox/flow/menu/` (owner, 2026-12-23; `menu-04-visual` is the gimbal picture that replaced the crane one). They replace the stock `menu.webp` photos | **Yes** |
+| Home hero collage (four frames per specialty) | `hero-{1–4}.webp` (prototype `img/px`) | Stock photos picked on the canvas; captioned as services, never as projects | **Yes** |
 | Home screen-to-lens tunnel, Projects, UAEAF case study | `public/images/work/` (`uae-pro-league-2`, `egyptair-pavilion-1`, `private-celebrations-1`, `-8`, `heritage-5`, `post-sulaiman`, `post-mariam`, `post-fatima`) | Real NO TIME photos and posts from the prototype | No |
 | Home reels and film (posters and clips) | `public/images/work/{reel-mariam, reel-sulaiman, reel-salma, up-stand, showreel}.webp` and `public/video/*.webm` | Real NO TIME reels and the Ultimate Power Solution film | No |
 

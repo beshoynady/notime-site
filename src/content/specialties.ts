@@ -20,7 +20,7 @@ export interface Specialty {
   inSentence?: Localized<string>;
   /** The one line under the name in the menus. */
   line: Localized<string>;
-  /** Menu photo (stock, temporary: docs/content/temporary-images.md). */
+  /** Menu picture, a mood illustration of what the specialty does (AI, temporary: docs/content/temporary-images.md). Also on the Home cards, the phone menu and About's ring. */
   menuImage: string;
   services: SpecialtyService[];
 }
@@ -36,7 +36,7 @@ const specialties: Specialty[] = [
       en: "Celebrations, conferences and exhibitions, with hospitality to match.",
       ar: "حفلات ومؤتمرات ومعارض، بضيافة على أعلى مستوى.",
     },
-    menuImage: "/images/stock/events-hospitality/menu.webp",
+    menuImage: "/images/ai/menu-01-events.webp",
     services: [
       s("conferences", "Conferences & summits", "المؤتمرات والقمم"),
       s("exhibitions", "Exhibitions & booths", "المعارض والأجنحة"),
@@ -53,7 +53,7 @@ const specialties: Specialty[] = [
       en: "Brand identity, social media management and paid ads with measurable results.",
       ar: "هوية بصرية وإدارة حسابات وإعلانات ممولة بنتائج تُقاس.",
     },
-    menuImage: "/images/stock/marketing-brand/menu.webp",
+    menuImage: "/images/ai/menu-02-marketing.webp",
     services: [
       s("branding", "Branding & identity", "الهوية التجارية"),
       s("social", "Social media management", "إدارة وسائل التواصل الاجتماعي"),
@@ -70,7 +70,7 @@ const specialties: Specialty[] = [
       en: "Websites, apps and systems designed for your business.",
       ar: "مواقع وتطبيقات وأنظمة تُصمَّم حسب احتياج أعمالكم.",
     },
-    menuImage: "/images/stock/software-digital/menu.webp",
+    menuImage: "/images/ai/menu-03-software.webp",
     services: [
       s("websites", "Websites", "المواقع الإلكترونية"),
       s("apps", "Mobile apps", "تطبيقات الجوّال"),
@@ -87,7 +87,7 @@ const specialties: Specialty[] = [
       en: "Photography, video and motion graphics, from concept to final cut.",
       ar: "تصوير وفيديو وموشن جرافيك، من الفكرة حتى المونتاج.",
     },
-    menuImage: "/images/stock/creative-production/menu.webp",
+    menuImage: "/images/ai/menu-04-visual.webp",
     services: [
       s("photography", "Photography", "التصوير الفوتوغرافي"),
       s("video", "Video production", "إنتاج الفيديو"),
@@ -106,7 +106,7 @@ const specialties: Specialty[] = [
       en: "Media relations, coverage and influencer campaigns.",
       ar: "علاقات إعلامية وتغطية وحملات مع المؤثرين.",
     },
-    menuImage: "/images/stock/pr-influencers/menu.webp",
+    menuImage: "/images/ai/menu-05-pr.webp",
     services: [
       s("pr", "Public relations & media coverage", "العلاقات العامة والتغطية الإعلامية"),
       s("campaign-planning", "Influencer campaign planning", "تخطيط حملات المؤثرين"),
@@ -123,7 +123,7 @@ const specialties: Specialty[] = [
       en: "Print, packaging and gifts that carry your brand.",
       ar: "مطبوعات وتغليف وهدايا تحمل هويتكم.",
     },
-    menuImage: "/images/stock/production-print-gifts/menu.webp",
+    menuImage: "/images/ai/menu-06-print.webp",
     services: [
       s("printing", "Commercial & large-format printing", "الطباعة التجارية وكبيرة الحجم"),
       s("fabrication", "Stand fabrication & signage", "تصنيع الأجنحة واللافتات"),

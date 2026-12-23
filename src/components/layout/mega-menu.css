@@ -1,6 +1,8 @@
 /*
  * The desktop mega menu (.mm in the prototype): a row of six picture panels under the header.
- * The open panel grows, its photo sharpens and its services rise in; the rest show their names.
+ * The open panel grows, its picture shows whole on the end side and its services rise in on the
+ * start side; the rest show their picture's subject and their name. With the header it takes about
+ * three quarters of the screen's height at most (owner, D303), so it never runs past the bottom.
  * Open state: `[data-open]` on the header. Active panel: `[data-active]`.
  */
 .mega {
@@ -40,10 +42,23 @@
   visibility: visible;
   transition: opacity 0.5s ease;
 }
+.mega-box {
+  padding-block: 14px 16px;
+}
+/* The heading and its line on one row, with the "all services" link at the end. */
+.mega-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 10px;
+}
+/* 304px, less on a low window: the header (81px) and the menu's own rows take about 155px more. */
 .mega-row {
+  --row: clamp(250px, 75svh - 155px, 304px);
   display: flex;
   gap: 10px;
-  height: 432px;
+  height: var(--row);
 }
 .mega-panel {
   position: relative;
@@ -64,7 +79,7 @@
   opacity: 1;
 }
 .mega-panel[data-active] {
-  flex-grow: 3.6;
+  flex-grow: 5.6;
 }
 /* The cocoa line that draws across the top of the open panel, from the reading start. */
 .mega-panel::before {
@@ -85,22 +100,39 @@
 .mega-panel[data-active]::before {
   transform: scaleX(1);
 }
-/* The ivory wash that keeps the text readable over the photo. */
+/* The Ivory wash, only under the words: behind a closed panel's name, and on the open panel's start
+   side, fading out where its picture begins (AA for the text, the picture's subject left clear). */
 .mega-panel::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(245 233 211 / 0.97) 8%, rgb(245 233 211 / 0.55) 52%, rgb(245 233 211 / 0.1) 80%);
+  background: linear-gradient(to top, rgb(245 233 211 / 0.96) 0, rgb(245 233 211 / 0.82) 22%, rgb(245 233 211 / 0) 44%);
   pointer-events: none;
 }
 .mega-panel[data-active]::after {
-  background: linear-gradient(to top, rgb(245 233 211 / 0.97) 0, rgb(245 233 211 / 0.9) 52%, rgb(245 233 211 / 0.35) 82%, rgb(245 233 211 / 0.08) 100%);
+  background: linear-gradient(to left, var(--color-ivory) 48%, rgb(245 233 211 / 0.85) 54%, rgb(245 233 211 / 0) 62%);
 }
-.mega-photo {
+.mega-panel[data-active]:dir(ltr)::after {
+  background: linear-gradient(to right, var(--color-ivory) 48%, rgb(245 233 211 / 0.85) 54%, rgb(245 233 211 / 0) 62%);
+}
+/* The picture's box: the whole panel when closed (its subject in the middle); when open, the picture
+   whole on the end side, as tall as the row and never more than half the panel. */
+.mega-pic {
   position: absolute;
   inset: 0;
+}
+.mega-panel[data-active] .mega-pic {
+  inset: 50% auto auto;
+  inset-inline-end: 0;
+  width: min(50%, var(--row) * 1200 / 896);
+  aspect-ratio: 1200 / 896;
+  translate: 0 -50%;
+  /* Its top and bottom edges fade into the panel, so a picture shorter than the row shows no seam. */
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+}
+.mega-photo {
   transform: scale(1.14);
-  filter: saturate(0.85) brightness(0.72);
+  filter: saturate(0.95) brightness(0.97);
   clip-path: inset(100% 0 0 0);
   transition:
     transform 1.1s var(--ease-out),
@@ -112,14 +144,14 @@
 }
 .mega-panel[data-active] .mega-photo {
   transform: scale(1);
-  filter: saturate(1) brightness(0.95);
+  filter: none;
 }
 .mega-name {
   position: absolute;
   z-index: 2;
-  inset-inline: 18px;
-  bottom: 20px;
-  font-size: 17px;
+  inset-inline: 10px;
+  bottom: 16px;
+  font-size: clamp(13px, 1.13vw, 15.5px);
   font-weight: 600;
   line-height: 1.4;
   transition:
@@ -134,9 +166,9 @@
 .mega-detail {
   position: absolute;
   z-index: 2;
-  inset-inline-start: 28px;
-  bottom: 26px;
-  width: min(476px, calc(100% - 56px));
+  inset-inline-start: 22px;
+  bottom: 10px;
+  width: calc(56% - 22px);
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
@@ -190,6 +222,33 @@
 }
 .mega-go:dir(rtl):hover svg {
   translate: -5px 0;
+}
+/* A narrow desktop (1024–1279px): the open panel grows less, so the closed names keep their words
+   whole, and its text takes the whole panel on the Ivory ground; the closed panels keep their
+   pictures (D303). */
+@media (max-width: 1279.98px) {
+  .mega-panel[data-active] {
+    flex-grow: 4;
+  }
+  .mega-name {
+    inset-inline: 6px;
+  }
+  .mega-panel[data-active] .mega-pic {
+    opacity: 0;
+  }
+  .mega-panel[data-active]::after,
+  .mega-panel[data-active]:dir(ltr)::after {
+    background: var(--color-ivory);
+  }
+  .mega-detail {
+    width: calc(100% - 44px);
+  }
+}
+/* A low window: the specialty's line gives way, so its services and link fit (D303). */
+@media (max-height: 640px) {
+  .mega-line {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .mega,

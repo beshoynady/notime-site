@@ -135,6 +135,15 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [megaOpen]);
 
+  // Scrolling the page closes the mega menu (it fits the screen, so nothing in it needs a scroll).
+  useEffect(() => {
+    if (!megaOpen) return;
+    const from = window.scrollY;
+    const onScroll = () => Math.abs(window.scrollY - from) > 24 && setMegaOpen(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [megaOpen]);
+
   useEffect(() => () => clearTimeout(timer.current), []);
 
   // The phone menu only exists below 1024px: widening the window past it closes the menu.
