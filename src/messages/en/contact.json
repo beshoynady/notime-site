@@ -94,11 +94,10 @@
       }
     },
     "direct": {
-      "title": "Or reach us directly",
+      "title": "Reach us directly",
       "email": "Email",
       "whatsapp": "WhatsApp",
-      "base": "Based in Dubai",
-      "baseValue": "Dubai, United Arab Emirates"
+      "base": "Based in Dubai, United Arab Emirates"
     },
     "after": {
       "title": "What happens after you send it",

@@ -1,0 +1,36 @@
+/*
+ * The social links' platform colours (D310). At rest the caller's look; on hover (only where a
+ * pointer can hover, so a touch leaves nothing stuck) and on keyboard focus the link fills with its
+ * platform's colour and its logo and name turn white. Both colours hold white text at 4.5:1 or
+ * more: Facebook's #0866FF (4.8:1) and Instagram's #E1306C darkened to #D62A64 (4.8:1).
+ */
+.soc-instagram {
+  --soc: #d62a64;
+}
+.soc-facebook {
+  --soc: #0866ff;
+}
+.soc {
+  transition:
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out,
+    color 0.3s ease-out,
+    translate 0.3s ease-out;
+}
+.soc:focus-visible {
+  border-color: var(--soc);
+  background-color: var(--soc);
+  color: #fff;
+}
+@media (hover: hover) {
+  .soc:hover {
+    border-color: var(--soc);
+    background-color: var(--soc);
+    color: #fff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soc {
+    transition: none;
+  }
+}

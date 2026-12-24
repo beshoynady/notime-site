@@ -27,5 +27,15 @@
     "youtube": "YouTube",
     "google": "Google",
     "print": "a printed QR code"
+  },
+  "social": {
+    "instagram": {
+      "name": "Instagram",
+      "label": "NO TIME on Instagram"
+    },
+    "facebook": {
+      "name": "Facebook",
+      "label": "NO TIME on Facebook"
+    }
   }
 }

@@ -639,42 +639,92 @@
   color: var(--color-cocoa);
 }
 
-/* or reach us directly */
-.q-alt {
+/* reach us directly (D310): four buttons two by two, in the site's button look. Their place in
+   the page is after the preview, where phones show them; from 1024px they stand above it. */
+.q-reach {
   margin-top: 26px;
 }
-.q-row {
+.q-reach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  container-type: inline-size;
+}
+.q-btn {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  width: 100%;
+  gap: 10px;
+  min-width: 0;
   min-height: 52px;
-  padding: 10px 0;
-  border: 0;
-  border-top: 1px solid rgb(46 32 23 / 0.14);
-  background: none;
+  padding: 6px 16px;
+  border: 1px solid rgb(46 32 23 / 0.45);
+  border-radius: 999px;
+  background: transparent;
   font: inherit;
   font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--color-espresso);
   text-align: start;
-}
-.q-row:last-child {
-  border-bottom: 1px solid rgb(46 32 23 / 0.14);
-}
-button.q-row {
   cursor: pointer;
+  transition:
+    background-color 0.3s ease-out,
+    border-color 0.3s ease-out,
+    color 0.3s ease-out,
+    translate 0.3s ease-out;
 }
-.q-row > span:first-child {
-  flex-basis: 100%;
+.q-btn svg {
+  flex: none;
+}
+.q-btn-solid {
+  border-color: var(--color-espresso);
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+@media (hover: hover) {
+  .q-btn:hover {
+    translate: 0 -2px;
+  }
+  .q-btn-line:hover {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+}
+/* the value beside the logo, with the «رقم مؤقت» tag under the number */
+.q-btn-t {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  min-width: 0;
   font-size: var(--text-min);
+}
+/* In a narrow pair (phones, 1024px) the logo stands above its words, so the address keeps its
+   «@notimehub.com» whole inside the button; below 340px the four take one column each. */
+@container (max-width: 360px) {
+  .q-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 20px;
+  }
+}
+@media (max-width: 339.98px) {
+  .q-reach-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .q-reach-grid .q-btn {
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+}
+.q-base {
+  margin: 14px 0 0;
+  font-size: 14px;
   color: var(--color-cocoa);
-}
-.q-row b {
-  font-weight: 600;
-}
-:is(a, button).q-row:hover b {
-  text-decoration: underline;
 }
 
 /* ---------- what happens after you send it ---------- */
@@ -765,8 +815,9 @@ button.q-row {
     max-width: calc(760 * var(--tw));
   }
   .q-grid {
-    grid-template-columns: minmax(0, 1fr) calc(420 * var(--u));
-    gap: calc(56 * var(--u));
+    /* The side column follows the width (`--uw`), so a short screen keeps room for its buttons. */
+    grid-template-columns: minmax(0, 1fr) calc(420 * var(--uw));
+    gap: calc(56 * var(--uw));
     margin-top: calc(48 * var(--u));
   }
 
@@ -875,9 +926,20 @@ button.q-row {
     justify-content: center;
   }
 
+  /* 96px clears the floating header capsule; the buttons and the preview then fit whole under it
+     down to 1366×551 (D310). */
   .q-side {
     position: sticky;
-    top: 110px;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+  }
+  .q-reach {
+    order: -1;
+    margin: 0 0 12px;
+  }
+  .q-reach .q-sl {
+    margin-bottom: 8px;
   }
   .q-sl {
     font-size: max(var(--text-min), calc(14 * var(--t)));

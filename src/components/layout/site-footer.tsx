@@ -8,8 +8,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { ButtonLink, buttonClass } from "@/components/ui/button-link";
 import { DuneEdge } from "@/components/ui/dune-edge";
 import { EmailAddress } from "@/components/ui/email-address";
-import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { WhatsAppIcon } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/logo";
+import { SocialLinks } from "@/components/ui/social-links";
 import { contact } from "@/config/contact";
 import { companyLinks } from "@/config/nav";
 import { site } from "@/config/site";
@@ -23,8 +24,8 @@ import { WhatsAppButton } from "./whatsapp-sheet";
 /** Footer link with the prototype's underline that draws in on hover and marks the current page. */
 const linkClass = "link-underline aria-[current=page]:font-semibold";
 const heading = "mt-0 mb-3.5 text-sm font-semibold text-cocoa";
-const social =
-  "grid size-11 place-items-center rounded-full border border-espresso/30 transition-[background-color,color,border-color,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-espresso hover:bg-espresso hover:text-ivory motion-reduce:transition-none";
+/** The round social icons at rest; `SocialLinks` fills them with the platform's colour on hover. */
+const social = "grid size-11 place-items-center rounded-full border border-espresso/30 hover:-translate-y-0.5";
 
 export function SiteFooter() {
   const t = useTranslations("footer");
@@ -99,12 +100,7 @@ export function SiteFooter() {
               <span>{t("address")}</span>
             </li>
             <li className="mt-1 flex gap-2.5">
-              <a href={contact.instagram} target="_blank" rel="noopener" aria-label={t("instagram")} className={social}>
-                <InstagramIcon />
-              </a>
-              <a href={contact.facebook} target="_blank" rel="noopener" aria-label={t("facebook")} className={social}>
-                <FacebookIcon />
-              </a>
+              <SocialLinks className={social} />
             </li>
           </ul>
         </div>

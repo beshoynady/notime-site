@@ -168,9 +168,11 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
         </form>
         <div className="q-ok">{sent && <BriefSent message={message} href={href} titleRef={sentTitle} onAgain={startAgain} />}</div>
       </div>
-      <MessagePreview hi={labels.hi} rows={rows} closing={channelLine(labels, channel)} glow={edited}>
+      {/* The side column: the preview, then the direct ways to reach us (above it from 1024px). */}
+      <div className="q-side ct-rise" style={revealDelay(0.27)}>
+        <MessagePreview hi={labels.hi} rows={rows} closing={channelLine(labels, channel)} glow={edited} />
         {direct}
-      </MessagePreview>
+      </div>
     </div>
   );
 }

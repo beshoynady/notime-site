@@ -109,6 +109,16 @@ export function FacebookIcon(props: IconProps) {
   );
 }
 
+/** An envelope (outline), for the email button. */
+export function MailIcon(props: IconProps) {
+  return (
+    <Svg strokeWidth={1.7} strokeLinejoin="round" {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="m3.8 6.5 8.2 6.3 8.2-6.3" />
+    </Svg>
+  );
+}
+
 /** Solid play triangle, for the video pause/play toggle. */
 export function PlayIcon(props: IconProps) {
   return (

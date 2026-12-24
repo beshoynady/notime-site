@@ -27,5 +27,15 @@
     "youtube": "يوتيوب",
     "google": "جوجل",
     "print": "رمز QR مطبوع"
+  },
+  "social": {
+    "instagram": {
+      "name": "إنستغرام",
+      "label": "إنستغرام NO TIME"
+    },
+    "facebook": {
+      "name": "فيسبوك",
+      "label": "فيسبوك NO TIME"
+    }
   }
 }
