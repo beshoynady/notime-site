@@ -30,16 +30,6 @@ import { softwareDigital } from "./software-digital";
  * - `ux`: the sketched screens on a desk (`src`), and the finished app screen they become;
  * - `workshop`: three sticky notes on a whiteboard (`src`).
  *
- * Visual Production's layered pictures (D295), each in two or three layers that move at different
- * depths; `showreel` is real work, under "Our work":
- * - `viewfinder`: an event seen through a moving camera's viewfinder; each shot lands as a print in front;
- * - `showreel`: NO TIME's real films, one large screen with two vertical reels closer at its sides,
- *   playing one at a time, under "Our work";
- * - `stage-screen`: a stage screen alive with drawn motion, and three objects coming out of it;
- * - `reframe`: a campaign picture with the bottle in front of drifting dunes, reframed to three sizes;
- * - `build-up`: a stage building up from a line drawing, to a white model, to the lit stage;
- * - `kit`: the kit seen from above, each label pointing at its item.
- *
  * PR & Influencers' layered pictures (D178, D295), illustrative, the words the board's:
  * - `press`: a press conference behind, a press release landing in front, the microphone closest;
  * - `plan-board`: a campaign board, its goal, audience and platforms, five phases filling in along a timeline;
@@ -56,24 +46,12 @@ export type FrameVisual =
   | { kind: "shop"; products: [string, string, string, string] }
   | { kind: "ux"; src: string; feed: string[] }
   | { kind: "workshop"; src: string }
-  | { kind: "viewfinder"; src: string; prints: [string, string, string] }
-  | { kind: "showreel"; main: Clip; reels: [Clip, Clip] }
-  | { kind: "stage-screen"; src: string; objects: [string, string, string] }
-  | { kind: "reframe"; back: string; front: string }
-  | { kind: "build-up"; drawing: string; model: string; src: string }
-  | { kind: "kit"; src: string }
   | { kind: "press"; src: string; mic: string }
   | { kind: "plan-board"; src: string; shots: [string, string] }
   | { kind: "styles"; styles: [string, string, string] }
   | { kind: "brief"; src: string }
   | { kind: "posting"; src: string; posts: [string, string, string, string] }
   | { kind: "report"; src: string; thumbs: [string, string, string] };
-
-/** A real film: its video and its poster. */
-export interface Clip {
-  video: string;
-  poster: string;
-}
 
 /** The example app's words, shared by its feed in the apps and UX frames: five events and four tabs. */
 export const APP_KEYS = ["title", "event1", "time1", "event2", "time2", "event3", "time3", "event4", "time4", "event5", "time5", "home", "bookings", "tickets", "account"] as const;
@@ -112,12 +90,6 @@ export const SCREEN_KEYS = {
   // The finished screen is the app's feed, in the apps story's words.
   ux: ["alt"],
   workshop: ["review", "reviewText", "pilot", "pilotText", "team", "teamText", "alt"],
-  viewfinder: ["alt"],
-  showreel: ["ours", "alt"],
-  "stage-screen": ["title", "brand", "alt"],
-  reframe: ["direction", "palette", "sizes", "alt"],
-  "build-up": ["drawing", "model", "build", "alt"],
-  kit: ["cameras", "lenses", "lighting", "audio", "alt"],
   press: ["label", "release", "headline", "place", "body", "availability", "contact", "alt"],
   "plan-board": ["goal", "goalText", "audience", "audienceText", "platforms", "instagram", "tiktok", "snapchat", "youtube", "plan", "match", "brief", "publish", "report", "alt"],
   styles: ["food", "travel", "gifts", "audience", "audienceText", "style", "styleText", "values", "valuesText", "platform", "platformText", "shortlist", "alt"],

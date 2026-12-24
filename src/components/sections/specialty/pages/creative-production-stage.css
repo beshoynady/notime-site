@@ -1,0 +1,442 @@
+/*
+ * Visual Production's services stage, "the edit" (specialty-layouts.md): its layouts in the shared
+ * .stg-fit box, which is the size container of everything here. Its opening scene is in
+ * creative-production-scene.css.
+ * - Phones and tablets: the player at full width, the service's name under it, and a timeline that
+ *   slides under a playhead standing in its middle.
+ * - A wide box: the player with the service's name and points beside it, over a full-width timeline.
+ * `--pw` and `--ph` are the player's size, `--side` the column beside it, `--foot` the row under it,
+ * `--clip` a clip's height, `--ruler` the ruler's, and `--pic` a clip's picture's width.
+ */
+.ve {
+  --clip: 56px;
+  --ruler: 16px;
+  --gap: 10px;
+  --foot: 104px;
+  --side: 0px;
+  --pic: 48px;
+  --clip-w: 162px;
+  --time: calc(var(--clip) + var(--ruler));
+  --pw: calc(100cqw - var(--side));
+  --ph: calc(100cqh - var(--time) - var(--gap) - var(--foot));
+  /* the player's left edge */
+  --ox: 0px;
+  position: relative;
+  height: 100%;
+  color: var(--color-espresso);
+}
+[dir="rtl"] .ve {
+  --ox: calc(100cqw - var(--pw));
+}
+
+/* ---------- pause or replay, and the request ---------- */
+.ve-ctl {
+  position: absolute;
+  z-index: 8;
+  top: 10px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ve-ctl .stg-scene-btn {
+  position: static;
+}
+.ve-ctl .vid-toggle,
+.ve-ctl .stg-replay {
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--color-espresso);
+  font-size: 0;
+}
+/* the phone's bottom bar has the request below 1024px */
+.ve-ctl .ve-request {
+  display: none;
+}
+@media (min-width: 1024px) {
+  /* both at the end of the heading's row, off the picture */
+  .ve-ctl {
+    top: auto;
+    bottom: calc(100% + 8px);
+    inset-inline-end: 0;
+  }
+  .ve-ctl .ve-request {
+    display: inline-flex;
+  }
+  .sp-one .sp-sv-head:has(+ .stg-fit .ve) {
+    padding-inline-end: 350px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .sp-one.sp-stage .sp-sv-head:has(+ .stg-fit .ve) .sp-h2 {
+    font-size: 24px;
+  }
+}
+
+/* ---------- the player ---------- */
+.ve-player {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: var(--pw);
+  height: var(--ph);
+  overflow: hidden;
+  border-radius: 14px;
+  touch-action: pan-y;
+}
+/* The anchors stay on the page while their pictures are not, so a link to one still lands on the stage. */
+.ve-service {
+  position: absolute;
+  inset: 0;
+}
+.ve-service:not([data-on], [data-prev]) > * {
+  display: none;
+}
+.ve-service[data-on] {
+  z-index: 1;
+}
+/* A whole 16:9 photo covering the player, moved so its subject (--fx, --fy) stays in sight: its size
+   and its place. The scene's shots and frozen frames are placed by the same photo. */
+.ve-photo,
+.vo-shot,
+.vo-frozen {
+  --bw: max(var(--pw), var(--ph) * 16 / 9);
+  --bh: calc(var(--bw) * 9 / 16);
+  --left: clamp(var(--pw) - var(--bw), var(--pw) / 2 - var(--fx) * var(--bw), 0px);
+  --top: clamp(var(--ph) - var(--bh), var(--ph) / 2 - var(--fy) * var(--bh), 0px);
+}
+.ve-photo,
+.vo-photo {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--bw);
+  height: var(--bh);
+  background-size: 100% 100%;
+}
+.ve-pic {
+  object-fit: cover;
+}
+
+/* NO TIME's own reels, on a card of their own so the label isn't read as the photo's */
+.ve-work {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 38px 6px 6px;
+  border-radius: 14px;
+  background: var(--color-ivory);
+  box-shadow: 0 14px 30px -10px rgb(20 10 5 / 0.65);
+}
+.ve-work > div {
+  /* no wider than the guests beside the couple */
+  width: calc(var(--pw) * 0.27);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--color-champagne);
+}
+.ve-work > div + div {
+  display: none;
+}
+.ve-work figcaption {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+}
+.ve-work .ve-work-btn {
+  bottom: 10px;
+  inset-inline-end: 10px;
+}
+
+/* ---------- the service's name, line and points ---------- */
+.ve-side {
+  position: absolute;
+  top: calc(var(--ph) + 10px);
+  inset-inline: 0;
+  height: calc(var(--foot) - 10px);
+}
+.ve-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+}
+.ve-panel h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ve-panel p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-cocoa);
+}
+.ve-points {
+  display: none;
+}
+.ve-panel .stg-more-body {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 4px);
+  inset-inline: 0;
+  padding: 4px 18px 16px;
+  border-radius: 14px;
+  background: var(--color-ivory);
+  box-shadow: 0 24px 50px -18px rgb(46 32 23 / 0.5);
+}
+
+/* ---------- the timeline ---------- */
+.ve-time {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--time);
+}
+.ve-ruler {
+  height: var(--ruler);
+  background: repeating-linear-gradient(to right, rgb(99 71 49 / 0.55) 0 1px, transparent 1px 12px) 0 5px / 100% 6px no-repeat;
+}
+.ve .ve-clips {
+  gap: 0;
+  height: var(--clip);
+  /* the first and the last clip can stand under the playhead too */
+  padding-inline: calc(50cqw - var(--clip-w) / 2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* a clip on its way in or out fades at the edge, so no name is cut */
+  mask-image: linear-gradient(to right, transparent, #000 44px calc(100% - 44px), transparent);
+}
+.ve .stg-thumb {
+  flex: 0 0 var(--clip-w);
+  grid-template-columns: var(--pic) minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 12px;
+  height: var(--clip);
+  padding: 4px;
+  /* a clip and its cut */
+  border-inline-end: 3px solid var(--color-ivory);
+  border-radius: 8px;
+  background: var(--color-champagne);
+  font-size: 13px;
+  text-align: start;
+  transition: background-color 0.25s ease-out;
+}
+.ve .stg-thumb-pic {
+  height: calc(var(--clip) - 8px);
+  aspect-ratio: auto;
+  border-radius: 5px;
+}
+.ve .stg-thumb[aria-selected="true"] {
+  background: var(--color-espresso);
+  box-shadow: none;
+  translate: none;
+}
+/* the playhead marks the chosen clip, so it needs no bar */
+.ve .stg-thumb[aria-selected="true"]::after {
+  display: none;
+}
+.ve .stg-thumb:focus-visible {
+  outline-offset: -5px;
+}
+.ve .stg-thumb[aria-selected="true"]:focus-visible {
+  outline-color: var(--color-ivory);
+}
+@media (hover: hover) {
+  .ve .stg-thumb:not([aria-selected="true"]):hover {
+    background: color-mix(in srgb, var(--color-champagne) 70%, var(--color-taupe));
+    translate: none;
+  }
+}
+/* The playhead, between a clip's picture and its name; on phones it stands still and the clips slide. */
+.ve-head {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ve-head i,
+.vo-run b {
+  position: absolute;
+  top: 2px;
+  bottom: -5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--color-espresso);
+  box-shadow: 0 0 0 1.5px var(--color-ivory);
+}
+.ve-head i {
+  inset-inline-start: calc(50% - var(--clip-w) / 2 + var(--pic) + 8.5px);
+  /* it ends on the clip's top edge, clear of the name */
+  bottom: calc(var(--clip) + 1px);
+}
+.ve-head i::before,
+.vo-run b::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 17px;
+  height: 17px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--color-espresso);
+  translate: -50% 0;
+  rotate: -45deg;
+}
+
+/* a very narrow phone: some lines take three rows */
+@container (max-width: 330px) {
+  .ve {
+    --foot: 128px;
+  }
+}
+
+/* ---------- the player at full width, on a tablet ---------- */
+@container (min-width: 640px) {
+  .ve {
+    --clip: 64px;
+    --foot: 92px;
+    --pic: 88px;
+    --clip-w: 210px;
+  }
+  .ve-panel h3 {
+    font-size: 24px;
+  }
+  .ve-panel p {
+    font-size: 16px;
+  }
+  .ve-panel .stg-more-body {
+    inset-inline: auto 0;
+    width: 420px;
+  }
+}
+
+/* ---------- the player beside the name, in a wide box ---------- */
+@container (min-width: 860px) {
+  .ve {
+    --gap: 12px;
+    --foot: 0px;
+    --clip: clamp(50px, 11cqh, 80px);
+    --pic: calc((var(--clip) - 8px) * 1.25);
+    --side: clamp(258px, 25cqw, 330px);
+  }
+  .ve-side {
+    top: 0;
+    inset-inline: auto 0;
+    display: grid;
+    align-content: center;
+    width: calc(var(--side) - 26px);
+    height: var(--ph);
+  }
+  .ve-panel:not([hidden]) {
+    display: block;
+  }
+  .ve-panel h3 {
+    font-size: clamp(22px, 5cqh, 32px);
+    line-height: 1.25;
+  }
+  .ve-panel p {
+    margin-top: 6px;
+    font-size: clamp(14px, 2.6cqh, 17px);
+  }
+  .ve-panel .stg-more {
+    display: none;
+  }
+  .ve-points {
+    display: grid;
+    margin: clamp(8px, 2.6cqh, 22px) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(13px, 2.4cqh, 16px);
+    line-height: 1.4;
+  }
+  .ve-points li {
+    padding-block: clamp(4px, 1.5cqh, 12px);
+    border-top: 1px solid rgb(99 71 49 / 0.25);
+  }
+  .ve-work {
+    bottom: 16px;
+    left: 16px;
+  }
+  .ve-work > div {
+    width: min(var(--ph) * 0.68 * 9 / 16, var(--pw) * 0.17);
+  }
+  .ve-work > div + div {
+    display: block;
+  }
+
+  /* the whole timeline in sight: the playhead moves along it */
+  .ve-ruler {
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  .ve .ve-clips {
+    display: grid;
+    grid-template-columns: var(--clips);
+    padding: 0;
+    overflow: visible;
+    mask-image: none;
+  }
+  .ve .stg-thumb {
+    font-size: clamp(13px, 2cqh, 14px);
+  }
+  .ve-head {
+    translate: calc(var(--dir) * var(--at) * 100%) 0;
+    transition: translate 0.55s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .ve-head i {
+    inset-inline-start: calc(var(--pic) + 8.5px);
+  }
+}
+
+/* from 1024px a #service link lands with the section's heading in view, under the floating header */
+@media (min-width: 1024px) {
+  .ve .ve-service {
+    scroll-margin-top: 54px;
+  }
+}
+
+/* The player cuts to the chosen clip, then moves in slowly. */
+@media (prefers-reduced-motion: no-preference) {
+  .ve-service[data-enter] {
+    animation: ve-cut 0.3s ease-out both;
+  }
+  .ve-service[data-on] .ve-pic {
+    animation: ve-in 7s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  .ve-work {
+    animation: ve-work 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ve-head {
+    transition: none;
+  }
+}
+@keyframes ve-cut {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ve-in {
+  to {
+    transform: scale(1.05);
+  }
+}
+@keyframes ve-work {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

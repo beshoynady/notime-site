@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/messages/ar";
 import en from "@/messages/en";
 import { getSpecialty } from "../specialties";
+import { OUR_REELS } from "./creative-production";
 import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages, SCENE_KEYS, SCREEN_KEYS, stageItems } from ".";
 
 /** Every string a value holds, walked through its nested fields, with its path. */
@@ -118,9 +119,8 @@ describe("specialty pages", () => {
   });
 
   it("shows only NO TIME's real films under Visual Production's \"Our work\" (no AI picture, D106)", () => {
-    const reels = listSpecialtyPages().flatMap((p) => p.stories.map((s) => s.visual).filter((v) => v?.kind === "showreel"));
-    expect(reels).toHaveLength(1);
-    for (const path of mediaPaths(reels)) expect(path).toMatch(/^\/(video\/[a-z-]+\.webm|images\/work\/[a-z-]+\.webp)$/);
+    expect(OUR_REELS.length).toBeGreaterThan(0);
+    for (const path of mediaPaths(OUR_REELS)) expect(path).toMatch(/^\/(video\/[a-z-]+\.webm|images\/work\/[a-z-]+\.webp)$/);
   });
 
   it("describes every staged scene and real photo in both languages, and nothing else", () => {

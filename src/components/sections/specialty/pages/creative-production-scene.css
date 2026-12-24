@@ -1,0 +1,295 @@
+/*
+ * Visual Production's opening scene (creative-production-opening.tsx), over the stage it becomes. It
+ * uses the stage's own measures (creative-production-stage.css), so the player and the timeline stay
+ * where they are when it ends. 14.6 seconds:
+ *   0.0  the wedding entrance fills the stage       2.5  it settles into the player
+ *   3.5, 5.0, 6.5  the camera frame closes on each moment and shoots; the frame drops onto the timeline
+ *   8.0  the playhead runs along the three clips while the cut plays
+ *  10.0  the cut becomes the reel on a phone        13.4  the phone leaves; the services are in place
+ * `--z` is how far the photos are pushed in for the camera frame, `--z0` how large the wedding starts
+ * (it covers the whole stage), and `--drop` a frozen frame's size when it reaches the timeline.
+ */
+.vo {
+  --z: 1;
+  --z0: 1.42;
+  --drop: 0.18;
+  --shot: 1.5s;
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+}
+.vo i,
+.vo b,
+.vo em {
+  display: block;
+}
+
+/* ---------- the photos ---------- */
+/* The whole stage at first, then the player's place in it (the clip is measured from the left). */
+.vo-view {
+  --right: calc(100cqw - var(--ox) - var(--pw));
+  --below: calc(100cqh - var(--ph));
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0 round 14px);
+}
+.vo-shot,
+.vo-frozen {
+  /* the framed point in the player (the photo's size and place are .ve-photo's), and how far it is moved to frame it */
+  --px: calc(var(--left) + var(--fx) * var(--bw));
+  --py: calc(var(--top) + var(--fy) * var(--bh));
+  --sy: clamp(var(--ph) - var(--py) - (1 - var(--fy)) * var(--bh) * var(--z), var(--ph) / 2 - var(--py), var(--fy) * var(--bh) * var(--z) - var(--py));
+  /* the vertical frame: 0.53 of the photo's height */
+  --fh: calc(var(--bh) * var(--z) * 0.53);
+}
+.vo-shot,
+.vo-soft {
+  position: absolute;
+  top: 0;
+  left: var(--ox);
+  width: var(--pw);
+  height: var(--ph);
+}
+.vo-shot:not(.vo-shot-0),
+.vo-soft {
+  opacity: 0;
+}
+.vo-photo {
+  transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+}
+/* The wedding's first place: covering the stage, the couple as near its middle as the photo allows. */
+.vo-shot-0 .vo-photo {
+  --x: calc(var(--ox) + var(--px));
+  --tx: calc(clamp(100cqw - (1 - var(--fx)) * var(--bw) * var(--z0), 50cqw, var(--fx) * var(--bw) * var(--z0)) - var(--x));
+  --ty: calc(clamp(100cqh - (1 - var(--fy)) * var(--bh) * var(--z0), 50cqh, var(--fy) * var(--bh) * var(--z0)) - var(--py));
+  transform: translate(var(--tx), var(--ty)) scale(var(--z0));
+}
+/* the wedding out of focus: as far in as the video service's picture is by then (ve-in), so it only comes into focus */
+.vo-soft .ve-photo {
+  transform: scale(1.05);
+}
+.vo-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+/* ---------- the camera's frame ---------- */
+.vo-camera {
+  position: absolute;
+  top: calc(var(--py) + var(--sy) - var(--fh) / 2);
+  left: calc(var(--px) - var(--fh) * 9 / 32);
+  width: calc(var(--fh) * 9 / 16);
+  height: var(--fh);
+  opacity: 0;
+}
+/* the four corners */
+.vo-camera i {
+  --c: 26px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--c);
+  height: var(--c);
+  border: 0 solid #fff;
+  border-width: 4px 0 0 4px;
+  border-top-left-radius: 6px;
+  filter: drop-shadow(0 0 3px rgb(20 10 5 / 0.6));
+}
+.vo-camera i:nth-of-type(2) {
+  left: auto;
+  right: 0;
+  rotate: 90deg;
+}
+.vo-camera i:nth-of-type(3) {
+  top: auto;
+  left: auto;
+  right: 0;
+  bottom: 0;
+  rotate: 180deg;
+}
+.vo-camera i:nth-of-type(4) {
+  top: auto;
+  bottom: 0;
+  rotate: 270deg;
+}
+/* the focus square */
+.vo-camera b {
+  position: absolute;
+  top: var(--lock-y, 48%);
+  left: var(--lock-x, 50%);
+  width: var(--lock-w, 44%);
+  aspect-ratio: 1;
+  border: 2px solid #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 4px rgb(20 10 5 / 0.5);
+  translate: -50% -50%;
+}
+/* on the couple, on the stage, on the glass */
+.vo-shot-0 {
+  --lock-w: 64%;
+}
+.vo-shot-1 {
+  --lock-x: 62%;
+}
+.vo-shot-2 {
+  --lock-x: 34%;
+  --lock-y: 74%;
+}
+/* the red recording dot */
+.vo-camera em {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #e0322b;
+  translate: -50% 0;
+}
+
+/* ---------- a frozen frame, and the clips it becomes ---------- */
+.vo-frozen {
+  --cx: calc(var(--ox) + var(--px));
+  --cy: calc(var(--py) + var(--sy));
+  /* the first picture of its clip on the timeline */
+  --slot: calc(var(--n) * 100cqw / 3 + var(--clip) * 9 / 32 + 4px);
+  --to-x: calc(50cqw + var(--dir) * (var(--slot) - 50cqw) - var(--cx));
+  --to-y: calc(100cqh - var(--clip) / 2 - var(--cy));
+  position: absolute;
+  top: calc(var(--cy) - var(--fh) / 2);
+  left: calc(var(--cx) - var(--fh) * 9 / 32);
+  width: calc(var(--fh) * 9 / 16);
+  height: var(--fh);
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 24px 40px -14px rgb(20 10 5 / 0.7);
+  opacity: 0;
+}
+.vo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* the timeline while it is being cut: its own ground, over the services' clips */
+.vo-track {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--clip);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-champagne) 45%, var(--color-ivory));
+  opacity: 0;
+}
+.vo-track > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: calc(var(--n) * 100% / 3);
+  width: calc(100% / 3 - 3px);
+  border: 4px solid var(--color-espresso);
+  border-radius: 8px;
+  background: var(--color-espresso) 0 50% / auto 100% repeat-x;
+  clip-path: inset(0 100% 0 0);
+}
+[dir="rtl"] .vo-track > i {
+  background-position: 100% 50%;
+  clip-path: inset(0 0 0 100%);
+}
+.vo-run {
+  position: absolute;
+  inset: calc(-1 * var(--ruler)) 0 0;
+  opacity: 0;
+}
+
+/* ---------- the cut, then the phone ---------- */
+.vo-phone {
+  --h: min(var(--ph) - 12px, 640px);
+  position: absolute;
+  top: calc((var(--ph) - var(--h)) / 2);
+  left: calc(var(--ox) + (var(--pw) - var(--h) * 0.5) / 2);
+  width: calc(var(--h) * 0.5);
+  height: var(--h);
+  opacity: 0;
+}
+.vo-body {
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--h) * 0.075);
+  background: #17120f;
+  box-shadow:
+    inset 0 0 0 1.5px #75695f,
+    0 18px 34px -14px rgb(20 10 5 / 0.75),
+    0 4px 14px rgb(20 10 5 / 0.35);
+}
+.vo-reel {
+  position: absolute;
+  inset: calc(var(--h) * 0.018);
+  overflow: hidden;
+  border-radius: calc(var(--h) * 0.06);
+}
+.vo-reel > div {
+  position: absolute;
+  inset: 0;
+}
+.vo-ui svg {
+  position: absolute;
+  right: 6%;
+  bottom: 12%;
+  width: 13%;
+  filter: drop-shadow(0 1px 3px rgb(20 10 5 / 0.6));
+}
+.vo-ui span {
+  position: absolute;
+  right: 6%;
+  bottom: 5%;
+  left: 6%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.4);
+}
+.vo-ui span i {
+  height: 100%;
+  background: #fff;
+  transform-origin: 0 50%;
+}
+.vo-end {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Until the scene ends, the services' clips wait under it. */
+.ve:not([data-scene="done"]) :is(.ve-clips .stg-thumb, .ve-head) {
+  opacity: 0;
+}
+
+/* ---------- each layout's measures ---------- */
+@container (min-width: 860px) and (max-aspect-ratio: 11 / 4) {
+  .vo {
+    --z: 1.2;
+  }
+}
+@container (min-width: 860px) and (max-aspect-ratio: 9 / 4) {
+  .vo {
+    --z: 1.42;
+  }
+}
+@container (min-width: 860px) and (max-aspect-ratio: 2 / 1) {
+  .vo {
+    --z: 1.6;
+    --drop: 0.15;
+  }
+}
+@container (max-width: 859px) {
+  .vo {
+    --z: 1.62;
+    --z0: 1.62;
+  }
+}

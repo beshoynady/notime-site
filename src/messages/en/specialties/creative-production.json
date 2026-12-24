@@ -33,69 +33,54 @@
         ]
       },
       "services": {
-        "title": "Everything your production needs, in six services.",
-        "lead": "Start with one shoot, or hand us the whole production. Either way, one team takes it from the idea to the final frame.",
+        "title": "Visual production services",
+        "lead": "Start with one shoot, or hand us the whole production.",
+        "scene": {
+          "alt": "A camera films a couple’s wedding entrance, then a celebration on stage, then a drink being poured in a café. Each shot drops onto an editing timeline, and together they become one reel that plays on a phone."
+        },
         "stories": {
           "photography": {
+            "short": "Photography",
             "promise": "Event, product and portrait photography, lit with intent.",
             "points": ["Event coverage", "Product photography", "Food styling and photography", "Portraits", "Light planned for each shot"],
-            "screen": {
-              "alt": "An example: an event in a hall, seen through a camera’s viewfinder; each shot lands as a print: the event, a product and a dish."
-            }
+            "scene": "A photographer shoots a plate of fruit against a coloured backdrop in a studio."
           },
           "video": {
+            "short": "Video",
             "promise": "From script and shoot to the final edit and colour.",
-            "points": ["Script and shoot", "Cinematic product and brand videos", "Short event videos and coverage", "Editing and colour", "Sound design and post-production"],
-            "screen": {
-              "ours": "Our work",
-              "alt": "Our work: NO TIME’s showreel on a large screen, between two vertical reels, one we shot at an exhibition and one with motion graphics we made."
-            }
+            "points": [
+              "Reels, short videos and event coverage",
+              "Wedding and event videos",
+              "Product and brand videos",
+              "Script, shoot, editing and colour",
+              "Sound design and post-production"
+            ],
+            "scene": "A videographer with a handheld camera films a couple’s wedding entrance among their guests.",
+            "work": "Our work: a reel we shot at an exhibition, and a motion graphics reel of a hurdler."
           },
           "motion": {
+            "short": "Motion graphics",
             "promise": "Titles, explainers and screen content that move with purpose.",
             "points": ["Motion graphics and logo animation", "Titles and explainers", "Short videos and motion for social media", "Screen content for events and stages"],
-            "screen": {
-              "title": "Launch night",
-              "brand": "Your brand",
-              "alt": "An example: a stage screen alive with moving shapes, a title and a chart, with three gold objects coming out of it."
-            }
+            "scene": "A designer works on colourful moving shapes on a large screen."
           },
           "ai-content": {
+            "short": "AI content",
             "promise": "AI-assisted imagery and video, art-directed to the brand.",
-            "points": [
-              "AI video ads and short videos",
-              "Cinematic AI video",
-              "AI imagery and campaign key visuals",
-              "Art direction true to your brand",
-              "Editing, sound and finishing"
-            ],
-            "screen": {
-              "direction": "Art direction",
-              "palette": "Brand palette",
-              "sizes": "Sizes",
-              "alt": "An example: a campaign picture of a perfume bottle in front of desert dunes, reframed to 16:9, 1:1 and 9:16."
-            }
+            "points": ["AI video ads and short videos", "AI imagery and campaign key visuals", "Art direction true to your brand", "Editing, sound and finishing"],
+            "scene": "A large screen showing the Dubai skyline among giant flowers, a picture made with AI."
           },
           "set-design": {
+            "short": "Set & stage",
             "promise": "Sets and stages drawn, modelled and built for the camera and the room.",
             "points": ["Set and stage concepts", "Drawings and 3D models", "Sets built for the camera", "Stages built for the room"],
-            "screen": {
-              "drawing": "Drawing",
-              "model": "3D model",
-              "build": "Build",
-              "alt": "An example: a stage building up from a line drawing, to a white 3D model, to the finished, lit stage."
-            }
+            "scene": "A team builds a stage of coloured arches and flowers inside a hall."
           },
           "rental": {
+            "short": "Camera rental",
             "promise": "Cameras, lenses and lighting, ready for your production.",
             "points": ["Cameras", "Lenses", "Lighting", "Audio"],
-            "screen": {
-              "cameras": "Cameras",
-              "lenses": "Lenses",
-              "lighting": "Lighting",
-              "audio": "Audio",
-              "alt": "An example: a kit of cameras, lenses, lighting and audio, each one labelled."
-            }
+            "scene": "A camera, lenses, a gimbal, microphones and a light laid out on a blue table."
           }
         }
       },

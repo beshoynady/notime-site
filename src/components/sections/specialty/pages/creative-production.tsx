@@ -1,18 +1,16 @@
 /**
- * What only Visual Production shows (D295): the hero's live-show scene, a living ground behind the
- * hero and "the way", and six frame pictures, each in two or three layers that move at different
- * depths (with the pointer on desktop, with the scroll on touch). Every picture but the showreel is
- * an example and says so; the showreel is NO TIME's own films, under "Our work". The pictures are
- * Flow stills (D202), cut into layers. Each frame is one picture to screen readers, described by
- * its `alt`; the film is decorative, as on every specialty page.
+ * What only Visual Production shows, handed to the template by its route so no other page downloads
+ * it: the hero's live-show scene (D295) and the services, "the edit". The hero's pictures are Flow
+ * stills (D202), cut into layers that move at different depths; the film is decorative, as on every
+ * specialty page.
  */
 import "./creative-production.css";
 import Image from "next/image";
 import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
-import type { FilmData, ScreenWords } from "@/content/specialty-pages";
-import { Cutout, type Drawn, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
-import { ReelTrio } from "./creative-production-reels";
+import type { FilmData } from "@/content/specialty-pages";
+import { Cutout, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
+import { EditServices } from "./creative-production-services";
 
 /** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
 const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
@@ -74,190 +72,9 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
   );
 }
 
-/** I. An event through a camera's viewfinder, which moves and takes shots; each lands as a print in front. */
-function Viewfinder({ visual, words }: Drawn<"viewfinder">) {
-  return (
-    <DepthField className="sp-v pv-v" role="img" aria-label={words.alt}>
-      <DepthLayer z={3}>
-        <div className="pv-pan">
-          <Fill src={visual.src} />
-        </div>
-      </DepthLayer>
-      <DepthLayer z={7} className="pv-vf-ui">
-        {["tl", "tr", "bl", "br"].map((c) => (
-          <i key={c} className={`pv-corner pv-${c}`} />
-        ))}
-        <i className="pv-focus" />
-        <b className="pv-rec lat">REC</b>
-        <i className="pv-flash" />
-      </DepthLayer>
-      <DepthLayer z={13} className="pv-prints">
-        {visual.prints.map((src, i) => (
-          <figure key={src} className="pv-print" style={nth(i)}>
-            <span>
-              <Fill src={src} sizes="200px" />
-            </span>
-          </figure>
-        ))}
-      </DepthLayer>
-    </DepthField>
-  );
-}
-
-/** II. NO TIME's own films: the showreel on a large screen, two vertical reels closer at its sides, one playing at a time. */
-function Showreel({ visual, words }: Drawn<"showreel">) {
-  return (
-    <DepthField className="sp-v pv-v pv-sr" role="img" aria-label={words.alt}>
-      <ReelTrio main={visual.main} reels={visual.reels} />
-      <em className="sp-ex pv-ours">{words.ours}</em>
-    </DepthField>
-  );
-}
-
-/** III. A stage screen alive with drawn motion (shapes, a title, a chart), and three objects coming out of it. */
-function StageScreen({ visual, words }: Drawn<"stage-screen">) {
-  return (
-    <DepthField className="sp-v pv-v pv-ss" role="img" aria-label={words.alt}>
-      <DepthLayer z={3}>
-        <div className="sp-cover">
-          <Fill src={visual.src} />
-          <div className="pv-led">
-            <i className="pv-wave pv-wave-a" />
-            <i className="pv-wave pv-wave-b" />
-            <div className="pv-led-t">
-              <small>{words.title}</small>
-              <strong>{words.brand}</strong>
-            </div>
-            <div className="pv-bars">
-              {[0, 1, 2, 3, 4].map((n) => (
-                <i key={n} style={nth(n)} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </DepthLayer>
-      {visual.objects.map((src, i) => (
-        <DepthLayer key={src} z={8 + i * 3} className={`pv-so-${i}`}>
-          <div className="pv-emerge" style={nth(i)}>
-            <Cutout src={src} sizes="120px" />
-          </div>
-        </DepthLayer>
-      ))}
-    </DepthField>
-  );
-}
-
-/** IV. A campaign picture with real depth (the bottle in front, the dunes drifting behind), reframed to three sizes. */
-function Reframe({ visual, words }: Drawn<"reframe">) {
-  const sizes = ["16:9", "1:1", "9:16"];
-  return (
-    <DepthField className="sp-v pv-v pv-rf" role="img" aria-label={words.alt}>
-      <DepthLayer z={3}>
-        <div className="sp-cover">
-          <div className="pv-drift">
-            <Fill src={visual.back} />
-          </div>
-        </div>
-      </DepthLayer>
-      <DepthLayer z={10}>
-        <div className="sp-cover">
-          <Fill src={visual.front} />
-        </div>
-      </DepthLayer>
-      <div className="pv-crops">
-        {sizes.map((size, i) => (
-          <i key={size} className={`pv-crop pv-crop-${i}`} style={nth(i)}>
-            <span className="lat">{size}</span>
-          </i>
-        ))}
-      </div>
-      <DepthLayer z={14}>
-        <div className="pv-dir">
-          <b>{words.direction}</b>
-          <small>{words.palette}</small>
-          <span className="pv-sw">
-            {[0, 1, 2, 3, 4].map((n) => (
-              <i key={n} />
-            ))}
-          </span>
-          <small>{words.sizes}</small>
-          <span className="pv-sz lat">
-            {sizes.map((size) => (
-              <span key={size}>{size}</span>
-            ))}
-          </span>
-        </div>
-      </DepthLayer>
-    </DepthField>
-  );
-}
-
-/** V. A stage building up in three layers: the line drawing, then the white model, then the lit stage. */
-function BuildUp({ visual, words }: Drawn<"build-up">) {
-  const steps = [words.drawing, words.model, words.build];
-  return (
-    <DepthField className="sp-v pv-v" role="img" aria-label={words.alt}>
-      {[visual.drawing, visual.model, visual.src].map((src, i) => (
-        <DepthLayer key={src} z={3 + i * 4} className="pv-bu-l">
-          <Fill src={src} />
-        </DepthLayer>
-      ))}
-      <div className="pv-steps">
-        {steps.map((step, i) => (
-          <span key={step} style={nth(i)}>
-            {step}
-          </span>
-        ))}
-      </div>
-    </DepthField>
-  );
-}
-
-/** VI. The kit seen from above, each label pointing at its item; the labels float on a nearer layer. */
-function Kit({ visual, words }: Drawn<"kit">) {
-  const labels = [words.cameras, words.lenses, words.lighting, words.audio];
-  return (
-    <DepthField className="sp-v pv-v pv-kit" role="img" aria-label={words.alt}>
-      <DepthLayer z={3}>
-        <div className="sp-cover">
-          <Fill src={visual.src} />
-        </div>
-      </DepthLayer>
-      {/* The labels' box is the photo's box again, so each stays on its item; both push in together (pv-push). */}
-      <DepthLayer z={10}>
-        <div className="sp-cover">
-          {labels.map((label, i) => (
-            <span key={label} className={`pv-pin pv-pin-${i}`} style={nth(i)}>
-              <i />
-              <b>{label}</b>
-            </span>
-          ))}
-        </div>
-      </DepthLayer>
-    </DepthField>
-  );
-}
-
-/** Visual Production's own kinds, for its route: the scene and the six layered frames. */
-// The copy is checked against SCREEN_KEYS by the tests, so its words can be typed by them.
+/** Visual Production's own parts, for its route: the hero's scene and its services, "the edit". */
 export const kinds: PageKinds = {
-  Visual({ visual, screen }) {
-    switch (visual.kind) {
-      case "viewfinder":
-        return <Viewfinder visual={visual} words={screen as ScreenWords<"viewfinder">} />;
-      case "showreel":
-        return <Showreel visual={visual} words={screen as ScreenWords<"showreel">} />;
-      case "stage-screen":
-        return <StageScreen visual={visual} words={screen as ScreenWords<"stage-screen">} />;
-      case "reframe":
-        return <Reframe visual={visual} words={screen as ScreenWords<"reframe">} />;
-      case "build-up":
-        return <BuildUp visual={visual} words={screen as ScreenWords<"build-up">} />;
-      case "kit":
-        return <Kit visual={visual} words={screen as ScreenWords<"kit">} />;
-      default:
-        return null;
-    }
-  },
   Scene: ({ film }) => (film.kind === "live-show" ? <LiveShow film={film} /> : null),
+  Services: EditServices,
+  oneScreen: true,
 };

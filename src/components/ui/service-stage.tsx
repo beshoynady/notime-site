@@ -163,7 +163,7 @@ export function StageThumbs({
           className="stg-thumb"
           onClick={() => onSelect(i)}
         >
-          {item.scene && <Image src={item.scene.src} alt="" width={160} height={90} sizes="(min-width: 1024px) 128px, 64px" className="stg-thumb-pic" />}
+          {item.scene && <Image src={item.scene.src} alt="" width={160} height={90} sizes="(min-width: 1024px) 160px, 120px" className="stg-thumb-pic" />}
           <span className="stg-thumb-name" aria-hidden="true">
             {item.short}
           </span>
