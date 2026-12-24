@@ -25,25 +25,42 @@
       "way": {
         "title": "One plan, from the strategy to the report.",
         "steps": [
-          { "title": "Strategy", "text": "Your goals and audience, turned into one brand plan." },
-          { "title": "Identity", "text": "Name, mark, voice and the system that holds them together." },
-          { "title": "Content", "text": "A monthly calendar, written and designed in Arabic and English." },
-          { "title": "Measurement", "text": "Analytics and a written report on what ran and what worked." }
+          {
+            "title": "Strategy",
+            "text": "Your goals and audience, turned into one brand plan."
+          },
+          {
+            "title": "Identity",
+            "text": "Name, mark, voice and the system that holds them together."
+          },
+          {
+            "title": "Content",
+            "text": "A monthly calendar, written and designed in Arabic and English."
+          },
+          {
+            "title": "Measurement",
+            "text": "Analytics and a written report on what ran and what worked."
+          }
         ]
       },
       "services": {
-        "title": "Everything the brand needs, in five services.",
-        "lead": "Pick one or hand us the whole brand. Either way, the identity, the content and the campaigns follow one plan.",
+        "title": "Marketing & social media services",
+        "lead": "Pick one or hand us the whole brand.",
+        "scene": {
+          "pick": "Choose a product",
+          "order": "New order",
+          "back": "All services",
+          "alt": "A client chooses a product, an orange shoe. The same shoe appears on a street billboard, in a search result and on people’s phones, and one of them orders it."
+        },
         "stories": {
           "branding": {
+            "short": "Branding",
             "promise": "Name, mark, voice and system, built to hold together.",
             "points": ["Brand strategy", "Naming", "Logo and visual identity", "Tone of voice", "Brand guidelines"],
-            "screen": {
-              "label": "Brand board",
-              "alt": "A brand board: the NO mark over its construction lines, the five brand colours and the two typefaces."
-            }
+            "scene": "A Dubai street with a shoe on the billboard, above a shop, a van and shopping bags in one brand’s pattern."
           },
           "social": {
+            "short": "Social media",
             "promise": "Planned calendars, content and community, week after week.",
             "points": [
               "Content strategy and a monthly calendar",
@@ -53,51 +70,26 @@
               "Community management",
               "Paid campaigns and growth"
             ],
-            "screen": {
-              "published": "Published in Arabic and English",
-              "note": "Social media for a sports federation, from our work",
-              "alt": "Two achievement posts and a reel we made for a sports federation, published in Arabic and English."
-            }
+            "scene": "A hand in a café holds a phone showing a post with the same shoe, with hearts rising around it.",
+            "work": "An achievement post we designed for a sports federation, published in Arabic and English."
           },
           "digital-marketing": {
+            "short": "Digital marketing",
             "promise": "Search, site speed and measurement that show what works.",
             "points": ["Search engine optimisation", "Site speed and Core Web Vitals", "Analytics and reporting", "Measurement across search and your site"],
-            "screen": {
-              "query": "event management dubai",
-              "result1": "A guide to planning events in the UAE",
-              "result2": "The best venues for corporate dinners",
-              "result3": "How to plan a conference that works",
-              "yours": "Corporate event management in Dubai",
-              "load": "Load",
-              "response": "Response",
-              "stability": "Stability",
-              "alt": "An example search for event management in Dubai, with your page rising to the top, and three site speed scores."
-            }
+            "scene": "A man at a café table searches on his laptop, and the shoe is the first result."
           },
           "content-strategy": {
+            "short": "Content strategy",
             "promise": "What to say, where and when, written down and agreed.",
             "points": ["Messages and topics per channel", "A monthly content calendar", "Arabic and English content", "Content systems and templates"],
-            "screen": {
-              "month": "December",
-              "arabic": "ع",
-              "english": "EN",
-              "alt": "An example content calendar for December, with posts in Arabic and English on set days."
-            }
+            "scene": "A man and a woman plan content on a glass wall of pictures and notes, with the shoe’s picture between them."
           },
           "paid-media": {
+            "short": "Paid media",
             "promise": "Google and Meta campaigns, with the channels, budgets and timing behind them matched to the audience.",
             "points": ["Google Ads campaigns", "Meta campaigns on Facebook and Instagram", "Channel and budget planning", "Campaign timing and flighting", "Performance reporting"],
-            "screen": {
-              "brand": "Your brand",
-              "sponsored": "Sponsored",
-              "line": "The new collection is here.",
-              "cta": "Shop now",
-              "budget": "Budget by channel",
-              "seen": "Seen",
-              "visit": "Visit",
-              "order": "Order",
-              "alt": "An example sponsored post on a phone, and a budget split between Google and Meta."
-            }
+            "scene": "Hands lift an orange shoe out of its box in front of a phone on a ring light."
           }
         }
       },
@@ -116,7 +108,10 @@
             "question": "Can one team handle the identity, the content and the ads?",
             "answer": "Yes. Strategy, identity, content, social media, PR and paid media sit under one roof and follow one plan."
           },
-          { "question": "How do you report results?", "answer": "With analytics and a written report: what ran, who it reached and what worked." },
+          {
+            "question": "How do you report results?",
+            "answer": "With analytics and a written report: what ran, who it reached and what worked."
+          },
           {
             "question": "What do you need from me to start?",
             "answer": "Your goals, your audience, the channels you use today, and your brand guidelines if you have them. We’ll come back with a plan and a proposal."

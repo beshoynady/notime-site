@@ -66,12 +66,11 @@ The rows below are the files the new build uses. The older tables further down d
 | Hero scene: the phone with a brand's page beside a laptop (D295, the owner's choice); both screens are drawn in code over it | `public/images/ai/mk-09-social-page.webp` (from `assets-inbox/flow/marketing/mk-09-social-page-clean.png`, 1152×864) | Google Flow still (D202), mood imagery, no tag | **Yes** |
 | Hero scene: the pictures on the drawn page (avatar, stories, the nine videos and the video that grows out) | `public/images/ai/` `pv-02-product`, `pv-03-food`, `ev-03-launch`, `mk-07-identity`, `pv-06-stage`, `ev-01-hall`, `mk-02-shoot`, `pv-09-hall`, `ev-02-conference` | The site's own mood pictures, never client work; the scene says "Example" | **Yes** |
 | Living ground behind the hero and "the way" | `public/images/ai/pv-11-play.webp`, `pv-11-ring.webp` | Flow cut-outs (mood), faint | **Yes** |
-| Branding frame, under the brand board | `public/images/ai/mk-07-identity.webp` | Flow still (mood) | **Yes** (a real identity the client approves) |
-| Social frame | `work/post-sulaiman.webp`, `work/post-fatima.webp`, `video/reel-mariam.webm` (poster `work/reel-mariam.webp`) | Real NO TIME work for a sports federation, labelled "from our work" | No |
-| Digital marketing frame, under the example search | `public/images/ai/mk-04-analytics.webp` | Flow still (mood) | **Yes** |
-| Content strategy frame, under the example calendar | `public/images/ai/mk-03-planning.webp` | Flow still (mood) | **Yes** |
-| Content strategy frame, the eight post thumbnails inside the calendar marked "Example" | `public/images/stock/marketing-brand/cal-{m1,v1,e2,m3,g1,v3,e4,m2}.webp` (prototype `img/px`, 240px) | Stock, only inside the drawn "Example" screen | **Yes** (real posts once approved) |
-| Paid media frame: the phone, and the photo in the example ad | `public/images/ai/mk-06-phone.webp`, `public/images/ai/mk-02-shoot.webp` | Flow stills (mood); the ad is marked "Example" | **Yes** |
+| Services stage, "the wall" (D315): branding, social media, digital marketing, content strategy, paid media | `public/images/ai/` `mk-brand-street`, `mk-reel`, `mk-search`, `mk-planning`, `mk-unboxing` | Google Flow stills in natural colours, mood imagery, no tag | **Yes** |
+| Services stage: the shoe that travels to every screen, and the two other products in the picker | `public/images/ai/` `mk-shoe` (cut from `mk-unboxing`), `mk-pick-cap`, `mk-pick-bottle` (from the `pt-*` cut-outs), and the hand with a phone `mk-hand` (cut from `mk-reel`) | Flow cut-outs | **Yes** |
+| Social media, opened: "Our work" | `work/post-sulaiman.webp` | Real NO TIME work for a sports federation | No |
+
+Not used since D315: `ai/mk-03-planning`, `ai/mk-04-analytics`, `ai/mk-06-phone`, `stock/marketing-brand/cal-*`.
 
 ## In the data, not rendered yet
 
@@ -91,13 +90,17 @@ The product pages show concept screens drawn in code with the "Preview" label. D
 
 ## Websites & Apps page, new build (Phase 7)
 
-Every interface on this page is drawn in code on the blank screen of a Flow still, and every frame is marked "Example".
+Every interface on this page is drawn in code. The hero's is on the blank screen of a Flow still; the services stage draws its own window and phone (D316).
 
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Hero scene: the laptop | `public/images/ai/sw-01-laptop.webp` | Google Flow still (D202), mood imagery, no tag | **Yes** |
-| Frames: the monitor, two phones, the wall screen, the store tablet, the sketches, the whiteboard | `public/images/ai/sw-0{2..7}-*.webp` | Flow stills (mood) | **Yes** |
-| The small photos inside the drawn screens (the example site, the app's events, the store's products) | `public/images/stock/software-digital/{e1,e2,e3,e4,m1,v1,g1,g2,g3,g4}.webp` (prototype `img/px`, 480px) | Stock, only inside drawn screens marked "Example" (the hero scene shows the same example site, OQ 60) | **Yes** |
+| Hero scene: the small photos inside the example site | `public/images/stock/software-digital/{e1,e2,m1,g2}.webp` (prototype `img/px`, 480px) | Stock, only inside the drawn screen (OQ 60) | **Yes** |
+| Services stage: the photos in the example site and app | `public/images/ai/` `ev-majlis`, `ev-wedding`, `ev-stage`, `ev-launch`, `ev-exhibition`, `ev-award`, `ir-12-food` | Flow stills, mood imagery | **Yes** |
+| Services stage: the example shop's four products | `public/images/ai/sw-product-{notebook,bottle,giftbox,bag}.webp` (from the `pt-*` cut-outs) | Flow cut-outs | **Yes** |
+| Services stage: the sketches and the whiteboard | `public/images/ai/sw-06-sketch.webp`, `sw-07-workshop.webp` | Flow stills | **Yes** |
+
+Not used since D316: `ai/sw-0{2,3,4,5}-*`, and the other files in `stock/software-digital/`.
 
 ## Visual Production page, new build (Phase 7, D295)
 

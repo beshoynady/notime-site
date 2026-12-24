@@ -1,0 +1,191 @@
+/*
+ * What every service on Websites & Apps' stage is drawn on: the window's content box and the phones,
+ * sized in the stage's units (software-digital-stage.css), and the change from one service to the
+ * next. A phone's text is sized by its own width. The services themselves are in
+ * software-digital-screens.css.
+ */
+.sws {
+  position: absolute;
+  inset: 0;
+  text-align: start;
+}
+.sws :is(figure, p) {
+  margin: 0;
+}
+.sws em {
+  font-style: normal;
+}
+.sws-win {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-champagne);
+}
+.sws-photo {
+  position: relative;
+  overflow: hidden;
+}
+.sws-photo > .sw-shot,
+.sws-ground {
+  position: absolute;
+  inset: 0;
+}
+.sws .sw-shot {
+  display: block;
+}
+@container (min-width: 640px) {
+  .sws-win {
+    inset-inline-end: var(--out);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 34px 60px -30px rgb(46 32 23 / 0.55);
+  }
+}
+
+/* ---------- a phone ---------- */
+.sws-phone {
+  overflow: hidden;
+  width: var(--mw);
+  height: var(--mh);
+  padding: calc(var(--mw) * 0.035);
+  border-radius: calc(var(--mw) * 0.15);
+  background: var(--color-espresso);
+  box-shadow:
+    0 calc(var(--mw) * 0.16) calc(var(--mw) * 0.3) calc(var(--mw) * -0.1) rgb(46 32 23 / 0.65),
+    0 calc(var(--mw) * 0.02) calc(var(--mw) * 0.05) rgb(46 32 23 / 0.3);
+}
+.sws-phone-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--mw) * 0.12);
+  background: var(--color-ivory);
+  font-size: max(12px, var(--mw) * 0.068);
+  line-height: 1.35;
+}
+.sws-phone small {
+  font-size: max(11px, 0.88em);
+  color: var(--color-cocoa);
+}
+/* the one in front: in the middle on phones, over the window's bottom end corner beyond */
+.sws-front {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  bottom: 4px;
+  margin-inline: auto;
+}
+@container (min-width: 640px) {
+  .sws-front {
+    inset-inline: auto 0;
+    bottom: calc(var(--foot) * -1 + 4px);
+  }
+}
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-front {
+    bottom: -14px;
+  }
+}
+.sws-phone .sws-photo {
+  flex: 0 0 43%;
+}
+:is(.sws-apps, .sws-shop) .sws-photo {
+  flex-basis: 54%;
+}
+.sws-pad {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 0.6em;
+  min-height: 0;
+  padding: 0.9em;
+}
+.sws-big {
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sws-row {
+  padding: 0.45em 0.8em;
+  border-radius: 0.7em;
+  background: var(--color-champagne);
+}
+.sws-cta {
+  align-self: end;
+  padding: 0.6em 0.5em;
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-weight: 600;
+  text-align: center;
+}
+/* the button at the foot of the phone's screen */
+.sws-photo + .sws-pad {
+  grid-auto-rows: min-content;
+  grid-template-rows: repeat(3, auto) 1fr;
+}
+.sws-shop .sws-photo + .sws-pad {
+  grid-template-rows: repeat(2, auto) 1fr;
+}
+/* a finger's tap on that button */
+.sws-tap {
+  position: absolute;
+  bottom: 1.07em;
+  left: 74%;
+  width: 2.2em;
+  height: 2.2em;
+  margin-left: -1.1em;
+  border: 2px solid var(--color-ivory);
+  border-radius: 50%;
+  background: rgb(187 154 121 / 0.75);
+  opacity: 0;
+}
+.sws-tabs {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3em;
+  padding: 0.75em 0.6em;
+  border-top: 1px solid rgb(46 32 23 / 0.14);
+  background: var(--color-ivory);
+}
+.sws-tabs [data-on] {
+  font-weight: 700;
+  color: var(--color-espresso);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- the change of service ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .swb-service[data-enter] .sws-win {
+    animation: sws-in 0.5s ease-out both;
+  }
+  .swb-service[data-enter] .sws-front {
+    animation:
+      sws-in 0.4s ease-out 0.15s both,
+      sws-rise 0.8s var(--ease-out) 0.15s both;
+  }
+  .swb-service[data-prev] .sws-front {
+    animation: sws-out 0.3s ease-in both;
+  }
+}
+@keyframes sws-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sws-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sws-rise {
+  from {
+    translate: 0 40px;
+  }
+}

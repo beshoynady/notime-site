@@ -13,7 +13,9 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { getSpecialty, type SpecialtySlug } from "@/content/specialties";
 import { LivingGround } from "@/components/ui/living-ground";
 import { getSpecialtyCopy, getSpecialtyPage, stageItems } from "@/content/specialty-pages";
+import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locale";
+import { quoteHref } from "@/lib/quote-brief";
 import { SpecialtyClose } from "./close";
 import { SpecialtyFaq } from "./faq";
 import type { PageKinds } from "./frame-parts";
@@ -43,7 +45,7 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
   if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
   const lang = locale as Locale;
   const copy = await copyFor(slug, lang);
-  const { Scene, Services } = kinds;
+  const { Scene, Services, Visual } = kinds;
   const ground = page.ground && <LivingGround objects={page.ground} />;
   const t = await getTranslations({ locale: lang, namespace: "specialtyPage" });
 
@@ -59,8 +61,18 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
       />
       <SpecialtyWay way={copy.way} ground={ground} />
       {Services ? (
-        <ServicesSection title={copy.services.title} lead={copy.services.lead} className="sp-stage">
-          <Services items={stageItems(specialty, page.stories, copy.services, lang)} labels={{ services: t("services"), details: t("details"), ourWork: t("ourWork") }} />
+        <ServicesSection title={copy.services.title} lead={copy.services.lead} className={cn("sp-stage", kinds.oneScreen && "sp-one")}>
+          <Services
+            items={stageItems(specialty, page.stories, copy.services, lang)}
+            visuals={Object.fromEntries(
+              page.stories.flatMap(({ anchor, visual }) =>
+                visual && Visual ? [[anchor, <Visual key={anchor} visual={visual} screen={copy.services.stories[anchor].screen ?? {}} />]] : [],
+              ),
+            )}
+            words={copy.services.scene ?? {}}
+            request={{ href: quoteHref(slug), label: copy.hero.quote }}
+            labels={{ services: t("services"), details: t("details"), ourWork: t("ourWork"), replay: t("replay") }}
+          />
         </ServicesSection>
       ) : (
         <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />

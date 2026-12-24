@@ -597,6 +597,35 @@
     align-items: end;
     gap: calc(48 * var(--uw));
   }
+  /* A stage that shares one screen with its heading: a smaller heading on one row with its lead, under
+     the floating header (96px), then the stage in all the height that is left. */
+  .sp-one {
+    padding: 96px 0 24px;
+  }
+  .sp-one .sp-box {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: clamp(12px, 2.4svh, 22px);
+    min-height: calc(100svh - 96px - 24px);
+    /* The board's gutters grow on a short window; here the picture takes that room. */
+    max-width: 1440px;
+    padding-inline: 48px;
+  }
+  .sp-one.sp-stage .sp-sv-head .sp-h2 {
+    font-size: clamp(24px, 4.2svh, 36px);
+  }
+  /* The lead follows the title on the same line. */
+  .sp-one.sp-stage .sp-sv-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 24px;
+    padding-inline-end: 112px; /* room for a stage's two round buttons at the end of the row */
+  }
+  .sp-one.sp-stage .sp-sv-head .sp-lead {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
   /* The steps are drawn shorter than the screen: they fill it, their content in the middle and their
      heading below the floating header's capsule. */
   .sp-way {

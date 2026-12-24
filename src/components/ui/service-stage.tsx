@@ -104,8 +104,8 @@ function keyTarget(key: string, current: number, count: number, rtl: boolean): n
 }
 
 /**
- * The services as thumbnails: the tabs pattern, one real button per service with its picture and
- * short name (the button reads the full one, which contains it). The arrow keys, Home and End move
+ * The services as thumbnails: the tabs pattern, one real button per service with its picture (if
+ * it has one) and short name (the button reads the full one, which contains it). The arrow keys, Home and End move
  * between them and choose as they go; each controls the service's card (`<anchor>-panel`). Where
  * the row scrolls sideways (phones), it brings the current one into view after every change,
  * scrolling only the row.
@@ -163,7 +163,7 @@ export function StageThumbs({
           className="stg-thumb"
           onClick={() => onSelect(i)}
         >
-          <Image src={item.scene.src} alt="" width={160} height={90} sizes="(min-width: 1024px) 128px, 64px" className="stg-thumb-pic" />
+          {item.scene && <Image src={item.scene.src} alt="" width={160} height={90} sizes="(min-width: 1024px) 128px, 64px" className="stg-thumb-pic" />}
           <span className="stg-thumb-name" aria-hidden="true">
             {item.short}
           </span>

@@ -1,697 +1,592 @@
 /*
- * What only Marketing & Social Media shows (marketing.html / marketing-en.html at 1440,
- * m-marketing.html / m-marketing-en.html at 390): the five drawn frames (the hero's scene has its
- * own file, marketing-brand-scene.css). Sizes are in `--k`, so a drawing keeps its shape at both
- * sizes. Each part rests in its final state,
- * which is what reduced motion shows (the template stops every animation); the loops start from it.
- * The cards and the screen sit where the photos put them, so they keep their physical side in Arabic.
+ * Marketing & Social Media's services stage, "the wall" (specialty-layouts.md, mk.jpg): five tiles of
+ * different sizes that fill the stage's box (.stg-fit), and a service opened over all of them. The
+ * tiles keep the menu's order in the reading direction. The box's shape chooses the layout: two
+ * columns on phones, three on a tall screen, four on a low laptop window. The photos keep their
+ * natural colours; every name and line stands on its own Ivory ground.
  */
-
-/* A photo's 16:9 frame at the picture's height, pushing in slowly (the paid media frame). */
-.mk-cam {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  height: 100%;
-  aspect-ratio: 16 / 9;
-  translate: -50% 0;
-  transform-origin: 50% 45%;
-  animation: mk-cam 22s ease-in-out infinite alternate;
-}
-@keyframes mk-cam {
-  from {
-    transform: scale(1.02);
-  }
-  to {
-    transform: scale(1.12);
-  }
-}
-@keyframes mk-line {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-/* ---------- the frames: drawn cards over photos ---------- */
-/* A frame's pause button takes the top corner its card leaves free (the cards keep their side). */
-.sp-frame:has(.mk-brand, .mk-paid) > .sp-v-btn {
-  inset-inline: auto;
-  right: calc(var(--fp) + 12px);
-}
-.sp-frame:has(.mk-seo) > .sp-v-btn {
-  inset-inline: auto;
-  left: calc(var(--fp) + 12px);
-}
-/* Light ground under the drawings (D201); two classes, so it wins over the template frame's
-   dark ground whichever stylesheet loads first. */
-.sp-v.mk-v {
-  background: var(--color-champagne);
-}
-.mk-kb {
-  transform: scale(1.03);
-  animation: mk-kb 18s ease-in-out infinite alternate;
-}
-@keyframes mk-kb {
-  to {
-    transform: scale(1.13) translate(-1.5%, -1.5%);
-  }
-}
-.mk-card {
-  position: absolute;
-  z-index: 2;
-  padding: calc(18 * var(--k)) calc(20 * var(--k));
-  border-radius: calc(16 * var(--k));
-  background: var(--color-ivory);
-  color: var(--color-espresso);
-  box-shadow: 0 calc(30 * var(--k)) calc(60 * var(--k)) calc(-30 * var(--k)) rgb(46 32 23 / 0.55);
-}
-.mk-title {
-  display: block;
-  margin-bottom: calc(10 * var(--k));
-  font-size: calc(14 * var(--k));
-  font-weight: 600;
-  color: var(--color-cocoa);
-}
-@keyframes mk-pop {
-  0%,
-  8% {
-    opacity: 0;
-    transform: translateY(calc(8 * var(--k)));
-  }
-  16%,
-  86% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* I. the brand board: the mark rises out of its construction lines, the swatches fill in */
-.mk-brand .mk-card {
-  left: calc(22 * var(--k));
-  top: calc(22 * var(--k));
-  width: calc(260 * var(--k));
-}
-/* The lines fade as one (the circles never overlap), so the fade runs on the compositor. */
-.mk-cons {
-  display: block;
-  width: 100%;
-  height: calc(84 * var(--k));
-  animation: mk-fade 10s linear infinite;
-}
-.mk-cons circle {
-  fill: none;
-  stroke: var(--color-taupe);
-  stroke-width: 1;
-  stroke-dasharray: 1;
-  animation: mk-line 1.6s ease both;
-}
-.mk-mark {
-  position: absolute;
-  top: calc(44 * var(--k));
-  inset-inline-start: calc(20 * var(--k));
-  width: calc(240 * var(--k));
-  height: calc(84 * var(--k));
-  color: var(--color-espresso);
-  animation: mk-mark 10s ease infinite;
-}
-.mk-mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.mk-sw {
-  display: flex;
-  gap: calc(6 * var(--k));
-  margin-top: calc(14 * var(--k));
-}
-.mk-sw i {
-  flex: 1;
-  height: calc(26 * var(--k));
-  border: 1px solid rgb(46 32 23 / 0.12);
-  border-radius: calc(6 * var(--k));
-  animation: mk-sw 10s ease calc(2.4s + var(--n) * 0.12s) infinite both;
-}
-.mk-ty {
-  display: flex;
-  align-items: baseline;
-  gap: calc(10 * var(--k));
-  margin-top: calc(12 * var(--k));
-}
-.mk-ty-ar,
-.mk-ty-en {
-  font-size: calc(28 * var(--k));
-}
-.mk-ty-ar {
-  font-family: var(--font-arabic);
-  font-weight: 700;
-}
-.mk-ty-en {
-  font-weight: 300;
-}
-.mk-ty small {
-  font-size: calc(12 * var(--k));
-  color: var(--color-cocoa);
-}
-@keyframes mk-mark {
-  0%,
-  14% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  22%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes mk-fade {
-  0%,
-  14% {
-    opacity: 1;
-  }
-  22%,
-  92% {
-    opacity: 0.25;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-@keyframes mk-sw {
-  0%,
-  20% {
-    transform: scaleY(0);
-  }
-  28%,
-  92% {
-    transform: none;
-  }
-  100% {
-    transform: scaleY(0);
-  }
-}
-
-/* II. social media: real posts fanned behind a phone playing a real reel */
-.mk-social {
-  display: grid;
-  place-items: center;
-}
-.mk-fan {
+.mw-wall {
+  --gap: 10px;
+  container-type: size;
   position: absolute;
   inset: 0;
-}
-.mk-fan img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(190 * var(--k));
-  height: auto;
-  border-radius: calc(14 * var(--k));
-  box-shadow: 0 calc(20 * var(--k)) calc(40 * var(--k)) calc(-20 * var(--k)) rgb(46 32 23 / 0.5);
-}
-.mk-fan img:first-child {
-  transform: translate(-118%, -48%) rotate(-8deg);
-  animation: mk-fan-a 9s ease-in-out infinite alternate;
-}
-.mk-fan img:last-child {
-  transform: translate(18%, -52%) rotate(7deg);
-  animation: mk-fan-b 9s ease-in-out infinite alternate;
-}
-.mk-phone {
-  position: relative;
-  z-index: 2;
-  width: calc(184 * var(--k));
-  height: calc(326 * var(--k));
-  margin-top: calc(30 * var(--k));
-  padding: calc(7 * var(--k));
-  border-radius: calc(30 * var(--k));
-  background: var(--color-espresso);
-  box-shadow: 0 calc(40 * var(--k)) calc(70 * var(--k)) calc(-30 * var(--k)) rgb(46 32 23 / 0.7);
-}
-.mk-phone video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: calc(24 * var(--k));
-}
-.mk-pub,
-.mk-note {
-  position: absolute;
-  z-index: 3;
-  border-radius: 999px;
-  background: var(--color-ivory);
-  font-size: calc(13 * var(--k));
-}
-.mk-pub {
-  bottom: calc(22 * var(--k));
-  inset-inline-end: calc(22 * var(--k));
-  padding: calc(8 * var(--k)) calc(14 * var(--k));
   color: var(--color-espresso);
-  box-shadow: 0 calc(10 * var(--k)) calc(24 * var(--k)) calc(-12 * var(--k)) rgb(46 32 23 / 0.5);
-  animation: mk-pop 6s ease infinite;
 }
-.mk-note {
-  top: calc(18 * var(--k));
-  inset-inline-start: calc(18 * var(--k));
-  padding: calc(6 * var(--k)) calc(12 * var(--k));
-  color: var(--color-cocoa);
-  font-style: normal;
-}
-@keyframes mk-fan-a {
-  to {
-    transform: translate(-124%, -52%) rotate(-11deg);
-  }
-}
-@keyframes mk-fan-b {
-  to {
-    transform: translate(24%, -48%) rotate(10deg);
-  }
-}
-
-/* III. search: an example query, your result rising past the others to its own place at the top
-   of the list, three speed scores */
-.mk-serp {
-  right: calc(22 * var(--k));
-  top: calc(22 * var(--k));
-  width: calc(240 * var(--k));
-  padding-bottom: calc(12 * var(--k));
-}
-.mk-q {
-  margin: calc(16 * var(--k)) 0 calc(8 * var(--k));
-  padding: calc(6 * var(--k)) calc(12 * var(--k));
-  border: 1px solid rgb(46 32 23 / 0.18);
-  border-radius: 999px;
-  font-size: calc(12 * var(--k));
-}
-.mk-serp ol {
+.mw-tiles {
+  position: absolute;
+  inset: 0;
   display: grid;
-  gap: calc(4 * var(--k));
+  gap: var(--gap);
+  grid-template:
+    "bra soc" minmax(0, 1fr)
+    "dig con" minmax(0, 1fr)
+    "pai pai" minmax(0, 0.86fr) / minmax(0, 1fr) minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-/* The prototype draws the results like the services list: a rule above each, and a dot. */
-.mk-serp li {
-  position: relative;
-  display: grid;
-  gap: 1px;
-  padding: calc(7 * var(--k)) 0;
-  padding-inline-start: calc(22 * var(--k));
-  border-top: 1px solid rgb(99 71 49 / 0.16);
-  line-height: 1.5;
+
+/* ---------- a picture in a box ---------- */
+/* The photo is a 16:9 layer that covers its box, enlarged by --zoom, with its subject (--fx, --fy: a
+   place in the photo) moved to a place in the box (--at-x, --at-y), as far as the photo's edges allow. */
+.mw-pic {
+  container-type: size;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
-.mk-serp li::before {
+.mw-photo {
+  --pw: calc(max(100cqw, 100cqh * 1376 / 768) * var(--zoom, 1));
+  --ph: calc(var(--pw) * 768 / 1376);
+  position: absolute;
+  left: clamp(100cqw - var(--pw), 100cqw * var(--at-x, 0.5) - var(--pw) * var(--fx), 0px);
+  top: clamp(100cqh - var(--ph), 100cqh * var(--at-y, 0.5) - var(--ph) * var(--fy), 0px);
+  width: var(--pw);
+  height: var(--ph);
+  background: center / cover no-repeat;
+  transform-origin: 0 0;
+}
+.mw-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-photo="branding"] {
+  --fx: 0.354;
+  --fy: 0.18;
+}
+[data-photo="social"] {
+  --fx: 0.522;
+  --fy: 0.478;
+}
+[data-photo="digital-marketing"] {
+  --fx: 0.55;
+  --fy: 0.6;
+}
+[data-photo="content-strategy"] {
+  --fx: 0.5;
+  --fy: 0.36;
+}
+[data-photo="paid-media"] {
+  --fx: 0.61;
+  --fy: 0.42;
+}
+
+/* ---------- the tiles ---------- */
+.mw-tile {
+  position: relative;
+}
+.mw-tile.mw-branding {
+  grid-area: bra;
+  --zoom: 1.1;
+}
+.mw-tile.mw-social {
+  grid-area: soc;
+  --zoom: 1.1;
+}
+.mw-tile.mw-digital-marketing {
+  grid-area: dig;
+  --zoom: 1.35;
+}
+.mw-tile.mw-content-strategy {
+  grid-area: con;
+  --zoom: 1.2;
+}
+.mw-tile.mw-paid-media {
+  grid-area: pai;
+  --zoom: 1.1;
+}
+.mw-tile button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-champagne);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: translate 0.35s ease-out;
+}
+.mw-tile button:focus-visible {
+  outline: 3px solid var(--color-espresso);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 3px var(--color-ivory);
+}
+/* phones: the picture above, the name and line in a band under it */
+.mw-tile {
+  --band: 106px;
+}
+.mw-tile .mw-pic {
+  inset: 0 0 var(--band);
+}
+.mw-name {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  align-content: center;
+  height: var(--band);
+  padding: 5px 9px 7px;
+  background: var(--color-champagne);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-cocoa);
+}
+.mw-name b {
+  margin-bottom: 1px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-espresso);
+}
+/* a small plus: the tile opens (the whole tile is the button) */
+.mw-more {
+  position: absolute;
+  top: -13px;
+  inset-inline-end: 9px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  transition: scale 0.3s ease-out;
+}
+.mw-more svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+/* the wide tile keeps its picture whole beside its words */
+.mw-tile.mw-paid-media .mw-pic {
+  inset: 0;
+  inset-inline-end: 42%;
+}
+.mw-tile.mw-paid-media .mw-name {
+  inset: 0;
+  inset-inline-start: 58%;
+  height: auto;
+}
+.mw-tile.mw-paid-media .mw-more {
+  top: 8px;
+}
+
+/* one tile moves at a time: its photo comes a little closer, its shoe a little more */
+.mw-tile .mw-photo {
+  transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+}
+.mw-wall[data-scene="done"]:not([data-open]) .mw-tile .mw-photo {
+  animation: mw-turn 22.5s ease-in-out calc(1s + var(--n) * 4.5s) infinite;
+}
+.mw-ink-shoe {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mw-wall[data-scene="done"]:not([data-open]) .mw-tile .mw-ink-shoe {
+  animation: mw-turn-shoe 22.5s ease-in-out calc(1s + var(--n) * 4.5s) infinite;
+}
+@keyframes mw-turn {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scale(1.07);
+  }
+}
+@keyframes mw-turn-shoe {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  7%,
+  13% {
+    transform: scale(1.12) rotate(-5deg);
+  }
+}
+
+/* ---------- the buttons on the wall ---------- */
+/* The request: from 1024px, in the wall's own cell (a phone's bottom bar has it). */
+.mw-act {
+  display: none;
+}
+/* The stage's own controls, together and one size: during the scene on phones, in the picture's top
+   end corner; then under the wall. From 1024px, always above the wall, at the end of the heading. */
+.mw-fit {
+  margin-bottom: 60px;
+}
+.mw-ctl {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 12px);
+  inset-inline-end: 0;
+  display: flex;
+  gap: 8px;
+}
+.mw-wall:not([data-scene="done"]) .mw-ctl {
+  top: 10px;
+  inset-inline-end: 10px;
+}
+.mw-wall[data-open] .mw-ctl {
+  visibility: hidden;
+}
+.mw-ctl .stg-scene-btn {
+  position: static;
+}
+.mw-ctl .vid-toggle,
+.mw-ctl .stg-replay {
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--color-espresso);
+  font-size: 0;
+}
+
+/* ---------- an open service ---------- */
+.mw-open {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  border-radius: 16px;
+  background: var(--color-champagne);
+  touch-action: pan-y;
+}
+.mw-open[data-on] {
+  visibility: visible;
+}
+/* The photo grows from its tile's place, which may be outside this box: the panel clips it. */
+.mw-open .mw-pic {
+  overflow: visible;
+  inset: 0 0 auto;
+  height: 36%;
+}
+.mw-card {
+  position: absolute;
+  inset: 36% 0 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  overflow: auto;
+  background: var(--color-champagne);
+}
+.mw-card h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.mw-card > p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-cocoa);
+}
+.mw-card ul {
+  display: grid;
+  gap: 5px;
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.mw-card li {
+  position: relative;
+  padding-inline-start: 18px;
+}
+.mw-card li::before {
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: calc(15 * var(--k));
-  width: calc(7 * var(--k));
-  height: calc(7 * var(--k));
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--color-taupe);
+  background: var(--color-cocoa);
 }
-.mk-serp li strong {
-  font-size: calc(11.5 * var(--k));
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--color-cocoa);
+.mw-card-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
 }
-.mk-u {
-  font-size: calc(10 * var(--k));
-  color: var(--color-taupe);
+.mw-back {
+  rotate: 180deg;
 }
-.mk-me {
-  position: relative;
+.mw-card-ask {
+  display: none;
+}
+/* a real picture of the service, smaller, on the photo */
+.mw-work {
+  position: absolute;
   z-index: 1;
-  margin-bottom: calc(5 * var(--k));
-  padding: calc(6 * var(--k)) calc(10 * var(--k));
-  border-radius: calc(8 * var(--k));
-  background: var(--color-champagne);
-  box-shadow: 0 calc(10 * var(--k)) calc(20 * var(--k)) calc(-12 * var(--k)) rgb(46 32 23 / 0.5);
-  animation: mk-rank 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-.mk-me b {
-  display: block;
-  font-size: calc(12 * var(--k));
-  font-weight: 600;
-  line-height: 1.3;
-}
-.mk-me .mk-u {
-  color: var(--color-cocoa);
-}
-.mk-cwv {
-  display: flex;
-  gap: calc(8 * var(--k));
-  margin-top: calc(8 * var(--k));
-}
-.mk-cwv span {
-  flex: 1;
-  font-size: calc(11 * var(--k));
-  text-align: center;
-  color: var(--color-cocoa);
-}
-/* A true circle, as wide as it is high. */
-.mk-cwv i {
-  display: block;
-  width: calc(36 * var(--k));
-  height: calc(36 * var(--k));
-  margin: 0 auto calc(4 * var(--k));
-  border-radius: 50%;
-  background: conic-gradient(var(--color-cocoa) calc(var(--p) * 360deg), rgb(46 32 23 / 0.1) 0);
-  mask: radial-gradient(circle, transparent 52%, #000 54%);
-  animation: mk-spin 8s ease infinite;
-}
-/* From the last result's place up to its own. */
-@keyframes mk-rank {
-  0%,
-  10% {
-    transform: translateY(calc(190 * var(--k)));
-  }
-  45%,
-  90% {
-    transform: none;
-  }
-  100% {
-    transform: translateY(calc(190 * var(--k)));
-  }
-}
-@keyframes mk-spin {
-  0%,
-  30% {
-    opacity: 0.25;
-  }
-  50%,
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.25;
-  }
-}
-
-/* IV. content strategy: an example month, its posting days filling in */
-.mk-cal {
-  left: calc(22 * var(--k));
-  bottom: calc(22 * var(--k));
-  width: calc(250 * var(--k));
-}
-.mk-g {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: calc(5 * var(--k));
-}
-.mk-g i {
-  position: relative;
+  top: 10px;
+  inset-inline-end: 10px;
+  height: 62cqh;
+  margin: 0;
   overflow: hidden;
-  aspect-ratio: 1;
-  border-radius: calc(5 * var(--k));
-  background: rgb(46 32 23 / 0.07);
-  font-style: normal;
+  border: 3px solid var(--color-ivory);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -18px rgb(46 32 23 / 0.6);
 }
-.mk-g small {
+.mw-work img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+.mw-work figcaption {
   position: absolute;
-  inset-inline-start: calc(3 * var(--k));
-  top: calc(2 * var(--k));
-  font-size: calc(8.5 * var(--k));
-  color: var(--color-cocoa);
+  bottom: 6px;
+  inset-inline-start: 6px;
 }
-.mk-g .mk-on {
-  animation: mk-cell 9s ease calc(0.6s + var(--n) * 0.35s) infinite both;
-}
-.mk-g .mk-on small {
-  color: var(--color-ivory);
-  text-shadow: 0 1px 2px rgb(46 32 23 / 0.6);
-}
-.mk-g .mk-ar {
-  background: var(--color-cocoa);
-  box-shadow: inset 0 0 0 calc(2 * var(--k)) var(--color-cocoa);
-}
-.mk-g .mk-en {
-  box-shadow: inset 0 0 0 calc(2 * var(--k)) var(--color-taupe);
-}
-.mk-lg {
-  display: flex;
-  gap: calc(12 * var(--k));
-  margin-top: calc(10 * var(--k));
-  font-size: calc(12 * var(--k));
-}
-.mk-lg span::before {
-  content: "";
-  display: inline-block;
-  width: calc(9 * var(--k));
-  height: calc(9 * var(--k));
-  margin-inline-end: calc(5 * var(--k));
-  border-radius: calc(3 * var(--k));
-  vertical-align: -1px;
-}
-.mk-lg .mk-ar::before {
-  background: var(--color-cocoa);
-}
-.mk-lg .mk-en::before {
-  background: var(--color-taupe);
-}
-@keyframes mk-cell {
-  0% {
-    transform: scale(0);
+
+@media (hover: hover) {
+  .mw-tile button:hover {
+    translate: 0 -3px;
   }
-  6%,
-  88% {
-    transform: none;
-  }
-  96%,
-  100% {
-    transform: scale(0);
+  .mw-tile button:hover .mw-more {
+    scale: 1.18;
   }
 }
 
-/* V. paid media: an example ad on the phone in the photo, beside the budget by channel. The ad's
-   words keep the board's sizes, capped at its scale (--k) so they still fit the screen at 1024. */
-.mk-paid-cam {
-  transform-origin: 68% 50%;
-  animation-duration: 20s;
-}
-.mk-scr {
-  position: absolute;
-  left: 60.4%;
-  top: 17.6%;
-  width: 17.1%;
-  height: 64.2%;
-  overflow: hidden;
-  border-radius: 9% / 5%;
-  background: var(--color-ivory);
-}
-.mk-ad {
-  position: absolute;
-  inset: 6% 7% auto;
-  animation: mk-ad 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-.mk-hd {
-  display: flex;
-  align-items: center;
-  gap: 6%;
-  margin-bottom: 6%;
-}
-.mk-hd i {
-  display: grid;
-  place-items: center;
-  width: 16%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--color-espresso);
-  color: var(--color-champagne);
-}
-.mk-hd i svg {
-  width: 62%;
-}
-.mk-hd b {
-  display: grid;
-  flex: 1;
-  font-size: min(clamp(6px, 1cqw, 12px), calc(12 * var(--k)));
-  font-weight: 700;
-  color: var(--color-espresso);
-}
-.mk-hd small {
-  font-size: 0.8em;
-  font-weight: 400;
-  color: var(--color-taupe);
-}
-.mk-ad img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 6px;
-}
-.mk-ln {
-  display: block;
-  margin-top: 8%;
-  font-size: min(clamp(6px, 0.95cqw, 12px), calc(12 * var(--k)));
-  font-weight: 500;
-  color: var(--color-espresso);
-}
-.mk-cta {
-  display: block;
-  margin-top: 9%;
-  padding: 4% 0;
-  border-radius: 999px;
-  background: var(--color-espresso);
-  color: var(--color-ivory);
-  font-size: min(clamp(6px, 0.9cqw, 11px), calc(11 * var(--k)));
-  font-weight: 600;
-  text-align: center;
-  animation: mk-cta 8s ease infinite;
-}
-.mk-bud {
-  left: calc(22 * var(--k));
-  top: calc(22 * var(--k));
-  width: calc(240 * var(--k));
-}
-/* The title starts a little down, clear of the frame's top corner. */
-.mk-bud .mk-title {
-  margin-top: calc(20 * var(--k));
-}
-.mk-bar {
-  display: grid;
-  grid-template-columns: calc(56 * var(--k)) 1fr calc(30 * var(--k));
-  align-items: center;
-  gap: calc(10 * var(--k));
-  margin-top: calc(8 * var(--k));
-  font-size: calc(12 * var(--k));
-  color: var(--color-cocoa);
-}
-.mk-bar i {
-  display: block;
-  width: var(--w);
-  height: calc(12 * var(--k));
-  border-radius: calc(6 * var(--k));
-  background: linear-gradient(90deg, var(--color-cocoa), var(--color-taupe));
-  animation: mk-bud 8s ease infinite both;
-}
-.mk-bar + .mk-bar i {
-  animation-delay: 0.3s;
-}
-.mk-bar em {
-  font-size: calc(11 * var(--k));
-  font-style: normal;
-  font-weight: 600;
-  color: var(--color-espresso);
-}
-.mk-fl {
-  display: flex;
-  gap: calc(6 * var(--k));
-  margin-top: calc(14 * var(--k));
-}
-.mk-fl i {
-  display: grid;
-  flex: 1;
-  place-items: center;
-  height: calc(22 * var(--k));
-  border-radius: calc(5 * var(--k));
-  background: rgb(46 32 23 / 0.08);
-  font-size: calc(10.5 * var(--k));
-  font-style: normal;
-  color: var(--color-cocoa);
-}
-.mk-fl i:nth-child(n + 2) {
-  background: var(--color-champagne);
-  animation: mk-pop 8s ease infinite;
-}
-@keyframes mk-ad {
-  0%,
-  6% {
-    transform: translateY(110%);
-    opacity: 0;
+/* ---------- tablets ---------- */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .mw-name {
+    padding-inline: 16px;
+    font-size: 15px;
   }
-  16%,
-  84% {
-    transform: none;
-    opacity: 1;
+  .mw-name b {
+    font-size: 18px;
   }
-  96%,
-  100% {
-    transform: translateY(-30%);
-    opacity: 0;
+  .mw-tile.mw-paid-media .mw-pic {
+    inset-inline-end: 38%;
   }
-}
-@keyframes mk-cta {
-  0%,
-  40% {
-    box-shadow: 0 0 0 0 rgb(99 71 49 / 0.5);
+  .mw-tile.mw-paid-media .mw-name {
+    inset-inline-start: 62%;
   }
-  50% {
-    box-shadow: 0 0 0 6px rgb(99 71 49 / 0);
+  .mw-card {
+    inset-block-start: 48%;
+    padding: 24px 28px;
   }
-  60%,
-  100% {
-    box-shadow: 0 0 0 0 rgb(99 71 49 / 0);
+  .mw-card h3 {
+    font-size: 26px;
   }
-}
-@keyframes mk-bud {
-  0%,
-  8% {
-    width: 0;
+  .mw-card > p,
+  .mw-card ul {
+    font-size: 17px;
   }
-  35%,
-  88% {
-    width: var(--w);
+  .mw-card ul {
+    gap: 10px;
+    margin: 18px 0;
   }
-  100% {
-    width: 0;
+  .mw-open .mw-pic {
+    height: 48%;
   }
 }
 
-/* Phones and tablets: the cards at 72% from their corner, a smaller phone and smaller pills. */
-@media (max-width: 1023.98px) {
-  .mk-card {
-    scale: 0.72;
-    transform-origin: 0 0;
+/* ---------- desktop: names float on the pictures ---------- */
+@media (min-width: 1024px) {
+  .mw-wall {
+    --gap: 12px;
   }
-  .mk-serp {
-    transform-origin: 100% 0;
+  .mw-tiles,
+  .mw-act {
+    grid-template:
+      "bra soc dig" calc((100% - var(--gap)) * 0.46)
+      "con soc pai" minmax(0, 1fr)
+      "con act pai" 48px / minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
   }
-  .mk-cal {
-    transform-origin: 0 100%;
+  .mw-tile .mw-pic {
+    inset: 0;
   }
-  .mk-phone {
-    width: 124px;
-    height: 220px;
-    margin-top: 34px;
-    border-radius: 22px;
-  }
-  .mk-note {
-    top: 10px;
-    font-size: 11px;
-  }
-  .mk-pub {
-    bottom: 12px;
-    font-size: 11px;
-  }
-  .mk-fan img {
-    width: 130px;
-  }
-  .mk-serp li {
-    padding-block: 4px;
-  }
-  /* A tablet's frame is wider than the photo at its 300px height, so the photo covers the width
-     and is centred down the frame (on a phone this is the same 533px as the board). */
-  .mk-paid-cam {
-    top: 50%;
-    width: max(100%, calc(300px * 16 / 9));
+  .mw-tile .mw-name,
+  .mw-tile.mw-paid-media .mw-name {
+    inset: auto 10px 10px;
     height: auto;
-    translate: -50% -50%;
+    padding: 9px 14px 10px;
+    border-radius: 10px;
+    background: var(--color-ivory);
+    font-size: 13px;
+    line-height: 1.45;
   }
-  /* The note spans the top of the social frame here, so its pause button takes the bottom start corner. */
-  .sp-frame:has(.mk-social) > .sp-v-btn {
+  .mw-name b {
+    padding-inline-end: 30px;
+    font-size: 17px;
+  }
+  .mw-more {
+    top: 9px;
+    inset-inline-end: 10px;
+  }
+  .mw-tile {
+    --at-y: 0.36;
+  }
+  .mw-tile.mw-social {
+    --zoom: 1;
+    --at-y: 0.42;
+  }
+  .mw-tile.mw-digital-marketing {
+    --at-y: 0.28;
+  }
+  .mw-tile.mw-paid-media .mw-pic {
+    inset: 0;
+  }
+
+  /* The request's cell lies on the tiles' own grid, above the opening scene. */
+  .mw-act {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: grid;
+    gap: var(--gap);
+    pointer-events: none;
+  }
+  /* Its ground, as wide as the gap, keeps the scene's large pictures clear of its round ends. */
+  .mw-act a {
+    grid-area: act;
+    box-shadow: 0 0 0 var(--gap) var(--color-ivory);
+    pointer-events: auto;
+  }
+  .mw-fit {
+    margin-bottom: 0;
+  }
+  .mw-ctl,
+  .mw-wall:not([data-scene="done"]) .mw-ctl {
     top: auto;
-    bottom: calc(var(--fp) + 12px);
-    inset-inline: calc(var(--fp) + 12px) auto;
+    bottom: calc(100% + 8px);
+    inset-inline-end: 0;
+  }
+
+  .mw-open {
+    --card: clamp(360px, 100cqw - 100cqh * 1.72, 44cqw);
+  }
+  .mw-open .mw-pic {
+    inset: 0;
+    inset-inline-start: var(--card);
+    height: auto;
+  }
+  .mw-card {
+    inset: 0;
+    inset-inline-end: calc(100% - var(--card));
+    justify-content: center;
+    padding: 20px 28px;
+  }
+  .mw-work {
+    height: min(100cqh - 20px, 260px);
+  }
+  .mw-card h3 {
+    font-size: clamp(20px, 4cqh, 26px);
+  }
+  .mw-card > p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+  .mw-card ul {
+    gap: 7px 20px;
+    margin: 16px 0 20px;
+    font-size: 15px;
+  }
+  .mw-card-act {
+    margin-top: 0;
+  }
+  .mw-card-ask {
+    display: inline-flex;
+  }
+}
+
+/* a low laptop window: four columns, so no picture becomes a strip */
+@media (min-width: 1024px) {
+  @container (min-aspect-ratio: 5 / 2) {
+    .mw-tiles,
+    .mw-act {
+      grid-template:
+        "bra soc dig pai" calc((100% - var(--gap)) / 2)
+        "bra soc con pai" minmax(0, 1fr)
+        "bra soc con act" 48px / minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 2.05fr) minmax(0, 1.05fr);
+    }
+    .mw-tile {
+      --at-y: 0.34;
+    }
+    .mw-tile.mw-branding,
+    .mw-tile.mw-paid-media {
+      --zoom: 1.12;
+    }
+    .mw-tile.mw-paid-media {
+      --at-y: 0.42;
+    }
+    .mw-tile.mw-social {
+      --zoom: 1.22;
+      --at-y: 0.4;
+    }
+    .mw-tile .mw-name,
+    .mw-tile.mw-paid-media .mw-name {
+      inset: auto 8px 8px;
+      padding: 7px 11px 8px;
+      font-size: 13px;
+      line-height: 1.38;
+    }
+    .mw-name b {
+      font-size: 15px;
+    }
+    .mw-more {
+      top: 6px;
+      inset-inline-end: 8px;
+      width: 22px;
+      height: 22px;
+    }
+    /* the two wide tiles: the words beside the picture, so nobody in it is covered */
+    .mw-tile.mw-digital-marketing,
+    .mw-tile.mw-content-strategy {
+      --at-y: 0.5;
+      --zoom: 1;
+    }
+    .mw-tile.mw-digital-marketing .mw-pic,
+    .mw-tile.mw-content-strategy .mw-pic {
+      inset-inline-start: 36%;
+    }
+    .mw-tile.mw-digital-marketing .mw-name,
+    .mw-tile.mw-content-strategy .mw-name {
+      inset: 0;
+      inset-inline-end: 64%;
+      padding: 12px 14px;
+      border-radius: 0;
+      background: var(--color-champagne);
+    }
+    .mw-tile.mw-digital-marketing .mw-name b,
+    .mw-tile.mw-content-strategy .mw-name b {
+      padding: 0;
+    }
+    .mw-tile.mw-digital-marketing .mw-more,
+    .mw-tile.mw-content-strategy .mw-more {
+      top: 10px;
+      inset-inline-end: 10px;
+    }
+    .mw-card ul {
+      grid-template-columns: 1fr 1fr;
+      margin: 12px 0 16px;
+      font-size: 14px;
+    }
+    .mw-card {
+      padding: 14px 24px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mw-tile button {
+    transition: none;
   }
 }

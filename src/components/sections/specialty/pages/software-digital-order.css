@@ -1,0 +1,335 @@
+/*
+ * The second half of Websites & Apps' opening scene (software-digital-scene.css): the dashboard
+ * arrives, a tap on the phone's button sends one order, and two pulses carry it along the phone's
+ * side to the dashboard and to the site, where it appears as they arrive. The pulses' way is worked
+ * out from the same sizes that place the parts: `--pb` and `--bb` are the phone's and the dashboard's
+ * feet, `--fs` and `--rows` the dashboard's text and rows, `--k` the phone's scale, `--lane` the line
+ * beside the phone, and `--top` the site's notice.
+ */
+.sws {
+  --k: 0.84;
+  --pb: 4px;
+  --bb: 4px;
+  --fs: 14px;
+  --rows: 3;
+  --lane: calc(var(--mw) * var(--k) + 10px);
+  --top: 32px;
+  --view: calc(100cqh - 52px - var(--foot));
+  --turn: calc(100cqw - var(--lane) - 158px);
+  /* the middle of the phone's button, up from its foot */
+  --btn: calc(var(--pb) + var(--k) * (var(--mw) * 0.035 + 2.17 * max(12px, var(--mw) * 0.068)));
+}
+@container (min-width: 640px) {
+  .sws {
+    --k: 1;
+    --pb: calc(4px - var(--foot));
+    --bb: calc(-22 * var(--s));
+    --fs: calc(15 * var(--s));
+    --lane: calc(var(--mw) + 10 * var(--s));
+    --top: calc(90 * var(--s));
+    --view: calc(100cqh - 54px - var(--foot));
+    --turn: 0px;
+  }
+}
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws {
+    --pb: -14px;
+    --bb: -8px;
+    --rows: 2;
+    --top: calc(82 * var(--s));
+    --view: calc(100cqh - 68px);
+  }
+}
+
+/* ---------- the dashboard ---------- */
+.sws .sws-board {
+  position: absolute;
+  z-index: 2;
+  bottom: var(--bb);
+  inset-inline-start: 0;
+  width: 58%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-ivory);
+  box-shadow:
+    0 30px 60px -20px rgb(46 32 23 / 0.7),
+    0 2px 8px rgb(46 32 23 / 0.2);
+  font-size: var(--fs);
+  animation:
+    sws-in 0.4s ease-out 5s both,
+    sws-board 1s var(--ease-out) 5s both,
+    sws-out 0.5s ease-in 12.6s forwards;
+}
+.sws-board-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.7em 0.9em;
+  background: var(--color-champagne);
+}
+.sws-board-head .sw-shot {
+  flex: none;
+  width: 4.4em;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.5em;
+}
+.sws-board-head strong {
+  margin-inline-end: auto;
+  font-size: 1.15em;
+}
+.sws-board-rows {
+  position: relative;
+  padding-top: 3em;
+  overflow: hidden;
+}
+.sws-board-rows p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  height: 3em;
+  padding-inline: 0.9em;
+  border-top: 1px solid rgb(46 32 23 / 0.12);
+}
+/* the rows the new one pushes down */
+.sws-board-old {
+  animation: sws-shift 0.5s var(--ease-out) 9.1s both;
+}
+.sws-board small {
+  font-size: max(12px, 0.88em);
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+.sws-board .sws-board-new {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  justify-content: start;
+  border: 0;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  animation:
+    sws-in 0.3s ease-out 9.1s both,
+    sws-drop 0.5s var(--ease-out) 9.1s both;
+}
+@keyframes sws-board {
+  from {
+    translate: 0 60px;
+    scale: 0.92;
+  }
+}
+@keyframes sws-shift {
+  from {
+    translate: 0 -3em;
+  }
+}
+@keyframes sws-drop {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+/* ---------- the order: the tap, the pulses and the notices ---------- */
+.sws-tick {
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+}
+.sws-tick circle {
+  fill: var(--color-ivory);
+}
+.sws-tick path {
+  fill: none;
+  stroke: var(--color-espresso);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swb:not([data-scene="done"]) .sws .sws-notice {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding-block: 0.6em;
+  padding-inline: 0.7em 1.1em;
+  border-radius: 0.9em;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 2px var(--color-ivory),
+    0 1em 1.6em -0.6em rgb(46 32 23 / 0.8);
+  animation:
+    sws-pop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) 9.1s both,
+    sws-out 0.4s ease-in 12.6s forwards;
+}
+.swb:not([data-scene="done"]) .sws-phone .sws-notice {
+  top: 1em;
+  inset-inline: 0.7em;
+  font-size: 1.05em;
+}
+.swb:not([data-scene="done"]) .sws-win > .sws-notice {
+  top: 12px;
+  inset-inline-start: 12px;
+  font-size: 14px;
+}
+@keyframes sws-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@container (max-width: 639.98px) {
+  .sws-board small {
+    display: none;
+  }
+}
+@container (min-width: 640px) {
+  .sws .sws-board {
+    inset-inline: auto calc(var(--mw) + 20 * var(--s));
+    width: calc(340 * var(--s));
+  }
+  .swb:not([data-scene="done"]) .sws-win > .sws-notice {
+    top: calc(68 * var(--s));
+    inset-inline: auto var(--clear);
+    font-size: calc(19 * var(--s));
+  }
+}
+/* in a narrow window, above the phone: the title has the other side */
+@container (min-width: 640px) and (max-width: 899.98px) {
+  .swb:not([data-scene="done"]) .sws-win > .sws-notice {
+    inset-inline-end: 12px;
+  }
+  .sws-pulse-site {
+    --turn: -24px;
+  }
+}
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws .sws-board {
+    width: calc(276 * var(--s));
+  }
+  .sws-board-rows p:last-child {
+    display: none;
+  }
+  .swb:not([data-scene="done"]) .sws-win > .sws-notice {
+    top: calc(62 * var(--s));
+    font-size: calc(17 * var(--s));
+  }
+}
+
+/* ---------- the tap: a finger lands, the button gives, and a ring spreads from it ---------- */
+.swb:not([data-scene="done"]) .sws-site .sws-cta {
+  animation: sws-press 0.7s ease 7s both;
+}
+.swb:not([data-scene="done"]) .sws-site .sws-tap {
+  z-index: 1;
+  background: var(--color-ivory);
+  animation: sws-finger 1.5s ease 6.4s both;
+}
+.swb:not([data-scene="done"]) .sws-site .sws-tap::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 4px solid var(--color-cocoa);
+  border-radius: 50%;
+  animation: sws-ring 0.8s ease-out 7.2s both;
+}
+@keyframes sws-press {
+  30%,
+  55% {
+    scale: 0.88;
+  }
+}
+@keyframes sws-finger {
+  0% {
+    opacity: 0;
+    scale: 2;
+  }
+  30% {
+    opacity: 0.95;
+    scale: 1.2;
+  }
+  45%,
+  62% {
+    opacity: 0.95;
+    scale: 0.85;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+@keyframes sws-ring {
+  from {
+    opacity: 1;
+    scale: 0.6;
+  }
+  to {
+    opacity: 0;
+    scale: 3.4;
+  }
+}
+
+/* ---------- the pulses: out of the button, up beside the phone, and in at their targets ---------- */
+.sws-pulse {
+  /* the way across, from the button to the line beside the phone */
+  --beside: calc(var(--dir) * (var(--mw) * var(--k) * 0.9 - var(--lane)));
+  --to: calc(var(--view) - var(--btn) - var(--top));
+  position: absolute;
+  z-index: 4;
+  bottom: calc(var(--btn) - 8px);
+  inset-inline-end: calc(var(--mw) * var(--k) * 0.9 - 8px);
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--color-ivory);
+  border-radius: 50%;
+  background: var(--color-espresso);
+  box-shadow: 0 0 0 1.5px var(--color-espresso);
+  animation:
+    sws-pulse-in 1.4s linear 7.8s both,
+    sws-pulse 1.4s linear 7.8s both;
+}
+.sws-pulse-board {
+  --to: calc(var(--bb) + (var(--rows) * 3 + 1.5) * var(--fs) - var(--btn));
+  --turn: 0px;
+}
+@keyframes sws-pulse-in {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes sws-pulse {
+  0% {
+    translate: 0 0;
+    animation-timing-function: ease-out;
+  }
+  22% {
+    translate: var(--beside) 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  85% {
+    translate: var(--beside) calc(var(--to) * -1);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    translate: calc(var(--beside) - var(--dir) * (var(--turn) + 12px)) calc(var(--to) * -1);
+  }
+}
+/* Unseen: as long as the scene. */
+.sws-clock {
+  position: absolute;
+  animation: sws-clock 13.4s linear both;
+}
+@keyframes sws-clock {
+  from,
+  to {
+    opacity: 0;
+  }
+}

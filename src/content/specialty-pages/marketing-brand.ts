@@ -1,12 +1,6 @@
-/** Marketing & Social Media's structure: its scene and one story per service (the copy is in the messages). */
+/** Marketing & Social Media's structure: its scene and one stage per service (the copy is in the messages). */
 import type { SpecialtyPage } from ".";
 import { ai } from "./media";
-
-/** The five brand colours, as the brand board shows them (Espresso to Ivory), from the theme's tokens. */
-const BRAND_COLOURS = ["espresso", "cocoa", "taupe", "champagne", "ivory"].map((name) => `var(--color-${name})`);
-
-/** A calendar thumbnail: stock, shown only inside the drawn example calendar. */
-const thumb = (name: string) => `/images/stock/marketing-brand/cal-${name}.webp`;
 
 export const marketingBrand: SpecialtyPage = {
   slug: "marketing-brand",
@@ -37,51 +31,43 @@ export const marketingBrand: SpecialtyPage = {
     { src: ai("pv-11-play"), start: "44%", top: "89%", width: "6%", depth: 4, wideOnly: true },
     { src: ai("pv-11-ring"), start: "3%", top: "86%", width: "6%", depth: 6 },
   ],
+  // The wall: a Flow photo per service (natural colours). The page's own module draws the client's shoe
+  // (`mk-unboxing`) onto the screens in the others. The social tile opens with a real post beside it.
   stories: [
-    { anchor: "branding", visual: { kind: "brand-board", src: "/images/ai/mk-07-identity.webp", swatches: BRAND_COLOURS, fonts: ["Alexandria", "Montserrat"] } },
+    {
+      anchor: "branding",
+      stage: {
+        scene: ai("mk-brand-street"),
+        blur: "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBACdASoYAA0APtFUpEuoJKOhsAgBABoJZQAu/8WwciFQ0swrcncvx+oAAP5r/JYu9c5jub/WShdfqj3jc4keG2IhRB/VJfyJTGw/nDku4StRsH4euuTEELKQUeShaMF/81omBNZ7x3/5z0Exu5Bvi5J/yN6n+398gyu67hD9ntLZ3GG3MFODUIJxVtCtkPpC+0AZxfWTzct9SK2jXYPDy45ib9bf8MkwTOQ38RLZx7SrOF+qAAAA",
+      },
+    },
     {
       anchor: "social",
-      // Real work for a sports federation (the posts and the reel Home shows), so it says "from our work".
-      visual: {
-        kind: "social-fan",
-        posts: ["/images/work/post-sulaiman.webp", "/images/work/post-fatima.webp"],
-        video: "/video/reel-mariam.webm",
-        poster: "/images/work/reel-mariam.webp",
+      stage: {
+        scene: ai("mk-reel"),
+        blur: "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBACdASoYAA0APtFUo0uoJKMhsAgBABoJbACdIE3J/i19WASqEF15x1xceAAA3g8HOHOUKNj7njhzh0AOutot7cXPtrwI9Au71CeqmCvPKONZ9VP9C9cxQCifmdY/vcE0afRLc9RXIni7qXcfGkoKkzvpVtGJ13zjrilwiq9G9jPuxB88VKkxIn/9/g3UAcAj2+Dz9IFojzCWz+UUrHE1boHREUzlldPJ5SSQG/H/Ugd/dHPcPR6XPhIPHed8n4LD03q1TJ2e6cT1FQgODLPiT8mWt4Ku2AAAAA==",
+        work: "/images/work/post-sulaiman.webp",
       },
     },
     {
       anchor: "digital-marketing",
-      visual: { kind: "search", src: "/images/ai/mk-04-analytics.webp", sites: ["guide.ae", "venues.ae", "events.ae"], yours: "yourbrand.ae" },
+      stage: {
+        scene: ai("mk-search"),
+        blur: "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAABwBACdASoYAA0APtFUo0uoJKMhsAgBABoJZgCdAYwm1boLaHTikv/Si/t5QAD+tzzLCnh7s+w3+CeIMJWcuGRk+oVG97K4j+z72yHBPwLosUdYOXimWeJf5z9ek44aagPdiPSJ2KB1Ro1gADmHL/PQJN2rrAjXSSIvNDwA6fFmHb4b1UxnhEdQ/bitihjPhH07pY0Kxchqt2xp+L4PLJbXjZVeFVdgdWw/zd8DOEoOJkCgAAA=",
+      },
     },
     {
       anchor: "content-strategy",
-      visual: {
-        kind: "calendar",
-        src: "/images/ai/mk-03-planning.webp",
-        days: 28,
-        posts: [
-          { day: 3, lang: "ar", src: thumb("m1") },
-          { day: 6, lang: "en", src: thumb("v1") },
-          { day: 9, lang: "ar", src: thumb("e2") },
-          { day: 12, lang: "en", src: thumb("m3") },
-          { day: 16, lang: "en", src: thumb("g1") },
-          { day: 20, lang: "en", src: thumb("v3") },
-          { day: 23, lang: "ar", src: thumb("e4") },
-          { day: 27, lang: "ar", src: thumb("m2") },
-        ],
+      stage: {
+        scene: ai("mk-planning"),
+        blur: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoYAA0APtFUo0uoJKMhsAgBABoJZQAD4/HEXhj9I2j3XbVMH4Y0AAD+6pv3zKVmDy77kIRsRGbttdG5AYEpuaEKyXkXgPtpu+VY2aQUgZO6zdrVIMzeyis/nDUWYCucqYhaPK3Y71WTymLZyYDosfjfXtIi8AYjwXLZHCV6OcpggiWr/psjXftqLup8a26+GW2DmSXXbu5nBgaHxc7qVVVAAAA=",
       },
     },
     {
       anchor: "paid-media",
-      // The phone and the ad's photo are Flow stills; the shares are an example, as the card says.
-      visual: {
-        kind: "ad",
-        src: "/images/ai/mk-06-phone.webp",
-        shot: "/images/ai/mk-02-shoot.webp",
-        shares: [
-          { channel: "Google", percent: 58 },
-          { channel: "Meta", percent: 42 },
-        ],
+      stage: {
+        scene: ai("mk-unboxing"),
+        blur: "data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACwBACdASoYAA0APtFUo0uoJKMhsAgBABoJbACdMoJYA9CUiKhIyISfQjjCurKAAP4zgcOaRwQFXsXavOoFH6pF0zVDh8g66g0XLaPAJPRrgzrlD4KSDUcetCV+wMWc5eC2VFx+NlNTPIQUMXKuC9Jk1P8cl4QWAQqmjqcaIzvCTzExFPe4z/0x2JlsHhFN/7WR4cHqMbufraP24pjtnUl4oxcbn2kpJM7De8/Kfj/Hdj/JMkIUyng7k/KqOZASPY1Shwdjcl7grA76/cmVIX7a32+ja/2naklgAA==",
       },
     },
   ],

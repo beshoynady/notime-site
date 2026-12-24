@@ -39,13 +39,13 @@ export function EventsServices({ items, labels }: StageProps) {
               key={item.anchor}
               id={item.anchor}
               className="ev-scene"
-              style={{ backgroundImage: `url("${item.scene.blur}")` }}
+              style={{ backgroundImage: item.scene && `url("${item.scene.blur}")` }}
               data-on={i === current || undefined}
               data-prev={i === previous || undefined}
               data-enter={(i === current && previous !== null) || undefined}
               aria-hidden={i !== current}
             >
-              {seen.has(i) && (
+              {item.scene && seen.has(i) && (
                 <>
                   <div className="ev-shot">
                     <Image src={item.scene.src} alt={item.scene.alt} fill sizes={SCENE_SIZES} fetchPriority={i === current ? "high" : undefined} className="ev-pic" />

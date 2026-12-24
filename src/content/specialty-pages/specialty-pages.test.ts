@@ -97,10 +97,10 @@ describe("specialty pages", () => {
 
   it("shows only real work or mood imagery (ai/), and stock only inside a drawn example screen", () => {
     // Real work: photos in work/ and the reels (Home shows the same). Stock: the small photos inside
-    // the drawn example screens (the calendar's posts, the example sites, apps and store),
+    // the drawn example screens (the example sites, apps and store),
     // from the page's own stock folder. Websites & Apps' scene shows the same example site (OQ 60).
     const allowed = /^\/(images\/(work|ai)\/|video\/(ai\/|reel-|showreel\.|up-stand\.))/;
-    const drawnExamples = ["calendar", "site", "app", "shop", "ux", "code-screen"];
+    const drawnExamples = ["site", "app", "shop", "ux", "code-screen"];
     for (const page of pages) {
       const stock = (value: { kind: string }) => (drawnExamples.includes(value.kind) ? mediaPaths(value).filter((p) => p.startsWith(`/images/stock/${page.slug}/`)) : []);
       for (const value of [page.film, ...page.stories.map((s) => s.visual ?? { kind: "stage", ...s.stage })]) {

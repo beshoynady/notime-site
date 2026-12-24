@@ -1,0 +1,703 @@
+/*
+ * The six services' screens on Websites & Apps' stage, on the window and phones of
+ * software-digital-devices.css. Each part rests in its final state, which is what reduced motion
+ * shows; only the service on the stage is drawn, so only it moves.
+ */
+
+/* ---------- I. websites ---------- */
+.sws-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-ivory);
+}
+.sws-page:lang(en) {
+  font-family: var(--font-latin);
+}
+.sws-page:lang(ar) {
+  font-family: var(--font-arabic);
+}
+.sws-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(28 * var(--s));
+  height: calc(52 * var(--s));
+  padding-inline: calc(26 * var(--s));
+  font-size: calc(15 * var(--s));
+}
+.sws-nav strong {
+  font-size: calc(19 * var(--s));
+}
+.sws-nav span {
+  color: var(--color-cocoa);
+}
+.sws-nav em {
+  margin-inline-start: auto;
+  padding: calc(6 * var(--s)) calc(18 * var(--s));
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+.sws-page .sws-photo {
+  flex: 1;
+}
+/* The photo is a little wider than its box, on the phone's side in Arabic and the other in English, so
+   the coffee being poured stays clear of the title, the dashboard and the phone. */
+.sws-page .sws-photo .sw-shot {
+  inset: 0 0 0 -16%;
+}
+[dir="rtl"] .swb .sws-page .sws-photo .sw-shot {
+  inset: 0 -8% 0 0;
+}
+.sws-page .sw-shot img {
+  object-position: var(--focus, 50%) 33%;
+}
+.sws-title {
+  position: absolute;
+  bottom: calc(28 * var(--s));
+  inset-inline-start: calc(28 * var(--s));
+  display: grid;
+  justify-items: start;
+  gap: calc(12 * var(--s));
+  max-width: 62%;
+  padding: calc(18 * var(--s)) calc(24 * var(--s));
+  border-radius: calc(16 * var(--s));
+  background: var(--color-ivory);
+}
+.sws-title strong {
+  font-size: calc(28 * var(--s));
+  line-height: 1.25;
+}
+.sws-title em {
+  padding: calc(8 * var(--s)) calc(22 * var(--s));
+  border-radius: 99px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-size: calc(15 * var(--s));
+}
+/* The page's other language reads the other way: its title stays clear of the phone. */
+.sws-page:not([data-main]) {
+  opacity: 0;
+}
+.sws-page:not([data-main]) .sws-title {
+  inset-inline-start: calc(var(--clear) + 10 * var(--s));
+}
+.sws-langs {
+  position: absolute;
+  top: calc(68 * var(--s));
+  inset-inline-start: calc(28 * var(--s));
+  display: flex;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--color-ivory);
+  font-size: calc(15 * var(--s));
+  line-height: 1.7;
+}
+.sws-langs b {
+  min-width: calc(42 * var(--s));
+  border-radius: 99px;
+  text-align: center;
+}
+[dir="rtl"] .sws-langs b:first-child,
+[dir="ltr"] .sws-langs b:last-child {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+/* in a low window the phone reaches the site's bar, which stays clear of it */
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-page[data-main] .sws-nav {
+    padding-inline-end: var(--clear);
+  }
+  .sws-page:not([data-main]) .sws-nav {
+    padding-inline-start: var(--clear);
+  }
+  .sws-title {
+    padding: calc(14 * var(--s)) calc(20 * var(--s));
+  }
+  .sws-title strong {
+    font-size: calc(21 * var(--s));
+  }
+  .sws-front .sws-tabs :last-child,
+  .sws-site .sws-front .sws-row:nth-of-type(2) {
+    display: none;
+  }
+  /* the photo takes what the phone's text leaves */
+  .sws-site .sws-front .sws-photo {
+    flex: 1;
+  }
+  .sws-site .sws-front .sws-pad {
+    flex: none;
+  }
+}
+/* in a low or a narrow window the title is at the top, over the sky, and the pour under it is clear */
+@container ((min-width: 640px) and (max-width: 899.98px)) or ((min-width: 900px) and (min-aspect-ratio: 12 / 5)) {
+  .sws-title {
+    top: calc(72 * var(--s));
+    bottom: auto;
+    max-width: 45%;
+  }
+  .sws-langs {
+    top: auto;
+    bottom: calc(24 * var(--s));
+  }
+}
+/* the title's lines are short in English, so it ends before the host's face */
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-page .sws-photo .sw-shot {
+    inset: 0 0 0 -8%;
+  }
+  .sws-title {
+    max-width: 36%;
+  }
+}
+@container (min-width: 640px) and (max-width: 899.98px) {
+  .sws-page .sws-photo .sw-shot,
+  [dir="rtl"] .swb .sws-page .sws-photo .sw-shot {
+    inset: 0;
+  }
+  .swb {
+    --focus: 34%;
+  }
+  [dir="rtl"] .swb {
+    --focus: 63%;
+  }
+}
+/* on phones the site is the phone's; the window joins it only in the scene */
+@container (max-width: 639.98px) {
+  .sws-site .sws-win {
+    opacity: 0;
+  }
+  .sws-nav span,
+  .sws-langs {
+    display: none;
+  }
+}
+
+/* ---------- II. apps ---------- */
+.sws-apps .sws-win {
+  display: flex;
+  justify-content: center;
+  gap: calc(34 * var(--s));
+  padding-top: calc(24 * var(--s));
+}
+.sws-apps .sws-win .sws-phone {
+  position: relative;
+  flex: none;
+}
+.sws-feed {
+  display: grid;
+  gap: 0.8em;
+}
+.sws-feed figure {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  align-items: center;
+  gap: 0.7em;
+}
+.sws-feed .sw-shot {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.6em;
+}
+.sws-feed figcaption {
+  display: grid;
+}
+.sws-feed small {
+  white-space: nowrap;
+}
+.sws-ticket {
+  display: grid;
+}
+.sws-ticket .sw-shot {
+  aspect-ratio: 16 / 9;
+  margin-bottom: 0.4em;
+  border-radius: 0.8em;
+}
+/* the two phones in the window are larger, their foot below its edge */
+@container (min-width: 640px) {
+  .sws-apps .sws-win {
+    padding-inline-end: calc(var(--clear) - 20 * var(--s));
+  }
+  .sws-apps .sws-win .sws-phone {
+    --mw: min(290 * var(--s), 26cqw);
+    --mh: calc(var(--mw) * 2.05);
+  }
+  .sws-apps .sws-win .sws-phone:last-child {
+    margin-top: calc(34 * var(--s));
+  }
+}
+/* a narrow, tall window has the height for larger phones, above the one in front */
+@container (min-width: 640px) and (max-width: 899.98px) {
+  .sws-apps .sws-win {
+    padding-inline-end: 0;
+  }
+  .sws-apps .sws-win .sws-phone {
+    --mw: 32cqw;
+  }
+}
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-apps .sws-win .sws-phone {
+    --mw: calc(218 * var(--s));
+  }
+}
+/* on phones the list stands behind, and the booking in front */
+@container (max-width: 639.98px) {
+  .sws-apps .sws-win {
+    justify-content: start;
+    padding: 14px 0 0;
+    padding-inline-start: 14px;
+  }
+  .sws-apps .sws-win .sws-phone {
+    --mw: 46cqw;
+    --mh: 92cqw;
+  }
+  .sws-apps .sws-win .sws-phone:last-child {
+    display: none;
+  }
+  .sws-apps .sws-front {
+    --mh: min(340px, 100cqh - 210px);
+    margin-inline: auto 12px;
+  }
+}
+
+/* ---------- III. systems ---------- */
+.sws-dash .sws-win {
+  display: grid;
+  grid-template: minmax(0, 1fr) / calc(150 * var(--s)) minmax(0, 1fr);
+  background: var(--color-ivory);
+  font-size: calc(15 * var(--s));
+}
+.sws-side {
+  display: grid;
+  align-content: start;
+  gap: calc(6 * var(--s));
+  padding: calc(20 * var(--s)) calc(12 * var(--s));
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+.sws-side span {
+  padding: calc(8 * var(--s)) calc(12 * var(--s));
+  border-radius: calc(10 * var(--s));
+}
+.sws-side [data-on] {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-weight: 700;
+}
+.sws-main {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: calc(14 * var(--s)) calc(20 * var(--s));
+  min-width: 0;
+  padding: calc(18 * var(--s)) calc(22 * var(--s));
+  padding-inline-end: var(--clear);
+}
+.sws-main-head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: calc(8 * var(--s));
+}
+.sws-main-head strong {
+  margin-inline-end: auto;
+  font-size: calc(24 * var(--s));
+}
+.sws-main-head small {
+  padding: calc(4 * var(--s)) calc(14 * var(--s));
+  border: 1px solid var(--color-taupe);
+  border-radius: 99px;
+  font-size: calc(13 * var(--s));
+}
+.sws-week,
+.sws-branches {
+  min-height: 0;
+  padding: calc(14 * var(--s)) calc(18 * var(--s));
+  border-radius: calc(14 * var(--s));
+}
+.sws-week {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--s));
+  background: var(--color-champagne);
+}
+.sws-week .sws-line {
+  flex: 1;
+}
+.sws-line {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: 4.5em;
+}
+.sws-line path {
+  fill: none;
+  stroke: var(--color-espresso);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sws-days {
+  display: flex;
+  justify-content: space-between;
+  font-size: calc(13 * var(--s));
+  color: var(--color-cocoa);
+}
+.sws-days small {
+  font-size: inherit;
+}
+.sws-branches {
+  display: grid;
+  grid-template-rows: auto repeat(3, minmax(0, 5em));
+  align-content: start;
+  background: rgb(234 212 171 / 0.35);
+}
+.sws-branch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2em 0.6em;
+  padding-block: 0.7em;
+  border-top: 1px solid rgb(46 32 23 / 0.14);
+}
+.sws-branches strong + .sws-branch {
+  margin-top: 0.5em;
+}
+.sws-branch small {
+  font-weight: 600;
+}
+/* the line takes the height the rest leaves */
+.sws-dash .sws-front .sws-pad {
+  grid-template-rows: auto minmax(3em, 1fr);
+}
+.sws-dash .sws-front .sws-line {
+  height: 100%;
+}
+.sws-dash .sws-front .sws-branch {
+  padding-block: 0.4em;
+}
+/* on phones, and in a narrow window, the dashboard is the phone's, or one column */
+@container (max-width: 899.98px) {
+  .sws-main {
+    grid-template: auto minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr);
+  }
+}
+@container (max-width: 639.98px) {
+  .sws-dash .sws-win {
+    display: none;
+  }
+}
+
+/* ---------- IV. e-commerce ---------- */
+.sws-shop .sws-win {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: calc(14 * var(--s));
+  padding: calc(16 * var(--s));
+  background: var(--color-ivory);
+}
+.sws-win > figure {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: calc(14 * var(--s));
+  border-radius: calc(16 * var(--s));
+  background: var(--color-champagne);
+  font-size: calc(16 * var(--s));
+  font-weight: 600;
+  text-align: center;
+}
+.sws-win > figure .sws-product {
+  flex: 1;
+  min-height: 0;
+  margin-bottom: calc(10 * var(--s));
+}
+.sws-win > figure[data-picked] {
+  box-shadow: inset 0 0 0 3px var(--color-espresso);
+}
+.sws .sws-product img {
+  object-fit: contain;
+}
+.sws-shop .sws-photo {
+  background: var(--color-champagne);
+}
+.sws-shop .sws-photo .sws-product {
+  inset: 10%;
+}
+.sws-placed {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.8em;
+  background: var(--color-ivory);
+  font-size: 1.3em;
+  opacity: 0;
+}
+.sws-placed svg {
+  width: 3.4em;
+  padding: 0.7em;
+  border-radius: 50%;
+  background: var(--color-espresso);
+}
+.sws-placed path {
+  fill: none;
+  stroke: var(--color-ivory);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@container (min-width: 640px) {
+  .sws-shop .sws-win {
+    padding-inline-end: var(--clear);
+  }
+}
+/* a low window: the four products in one row */
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-shop .sws-win {
+    grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width: 639.98px) {
+  .sws-shop .sws-front {
+    display: none;
+  }
+}
+
+/* ---------- V. UI/UX ---------- */
+/* a marker frame over each sketched screen, placed as a share of the photo */
+.sw-flow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+}
+.sw-flow i {
+  position: absolute;
+  top: 31.9%;
+  left: calc(32.8% + var(--n) * 12.6%);
+  width: 10.2%;
+  height: 36.4%;
+  border: 3px solid var(--color-cocoa);
+  border-radius: 2.3cqh;
+  opacity: 0;
+}
+.sws-wire {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 5%;
+  padding: 10%;
+  background: var(--color-ivory);
+  opacity: 0;
+}
+.sws-wire i {
+  border: 2px dashed var(--color-cocoa);
+  border-radius: 8px;
+}
+@container (max-width: 639.98px) {
+  .sws-ux .sws-front {
+    --mh: min(330px, 100cqh - 220px);
+    margin-inline: auto 12px;
+  }
+}
+
+/* ---------- VI. AI consulting ---------- */
+/* the photo from its top, so its whiteboard is whole behind the notes */
+.sws-work .sws-ground img {
+  object-position: 50% 0;
+}
+.sws-notes {
+  position: absolute;
+  inset: 6% 5%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: center;
+  gap: 14px;
+}
+.sws-notes p {
+  display: grid;
+  align-content: center;
+  gap: calc(6 * var(--s));
+  aspect-ratio: 1;
+  padding: calc(16 * var(--s));
+  background: var(--color-champagne);
+  box-shadow: 0 calc(14 * var(--s)) calc(22 * var(--s)) calc(-10 * var(--s)) rgb(46 32 23 / 0.5);
+  rotate: calc((var(--n) - 1) * 2deg);
+}
+.sws-notes p:nth-child(2) {
+  background: var(--color-ivory);
+}
+.sws-notes strong {
+  font-size: calc(21 * var(--s));
+  line-height: 1.25;
+}
+.sws-notes span {
+  font-size: calc(15 * var(--s));
+  line-height: 1.45;
+}
+@container (max-width: 639.98px) {
+  .sws-work .sws-ground img {
+    scale: 1.6;
+    transform-origin: 50% 0;
+  }
+  .sws-notes p:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 7px);
+  }
+}
+@container (min-width: 640px) {
+  .sws-notes {
+    inset: 12% 0 auto;
+    grid-template-columns: repeat(3, calc(184 * var(--s)));
+    justify-content: center;
+    gap: calc(30 * var(--s));
+  }
+}
+@container (min-width: 900px) {
+  .sws-notes {
+    top: 20%;
+    grid-template-columns: repeat(3, calc(230 * var(--s)));
+  }
+}
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-notes {
+    top: 27%;
+    grid-template-columns: repeat(3, calc(172 * var(--s)));
+  }
+}
+
+/* ---------- the quiet loops ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="done"] .sws-page:not([data-main]) {
+    animation: sws-turn 9s ease-in-out 2s infinite;
+  }
+  .sws-apps .sws-win .sws-feed {
+    animation: sws-feed 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .sws-apps .sws-tap,
+  .sws-shop .sws-tap {
+    animation: sws-tap 7s ease infinite;
+  }
+  .sws-week .sws-line {
+    animation: sws-draw 7s var(--ease-out) infinite;
+  }
+  .sws-dash .sws-branches .sws-branch {
+    animation: sws-in 0.6s ease-out calc(0.5s + var(--n) * 0.25s) both;
+  }
+  .sws-placed {
+    animation: sws-placed 7s ease infinite;
+  }
+  .sws-ux .sw-flow i {
+    animation: sws-sketch 9s ease calc(var(--n) * 1.3s) infinite;
+  }
+  .sws-wire {
+    animation: sws-wire 9s ease infinite;
+  }
+  .sws-notes p {
+    animation:
+      sws-in 0.4s ease-out calc(0.2s + var(--n) * 0.35s) both,
+      sws-note 0.7s var(--ease-out) calc(0.2s + var(--n) * 0.35s) both;
+  }
+}
+@keyframes sws-note {
+  from {
+    translate: 0 -24px;
+    scale: 1.12;
+  }
+}
+@keyframes sws-turn {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  15%,
+  50% {
+    opacity: 1;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sws-feed {
+  0%,
+  20%,
+  100% {
+    translate: none;
+  }
+  45%,
+  75% {
+    translate: 0 -34%;
+  }
+}
+@keyframes sws-tap {
+  0%,
+  36% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  41% {
+    opacity: 1;
+    scale: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+@keyframes sws-placed {
+  0%,
+  48% {
+    opacity: 0;
+  }
+  53%,
+  88% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+/* the line is a time line, read left to right in both languages */
+@keyframes sws-draw {
+  0% {
+    clip-path: inset(-5% 100% -5% 0);
+  }
+  35%,
+  100% {
+    clip-path: inset(-5% 0 -5% 0);
+  }
+}
+@keyframes sws-sketch {
+  0%,
+  4% {
+    opacity: 0;
+  }
+  9%,
+  18% {
+    opacity: 1;
+  }
+  24%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sws-wire {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  52%,
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

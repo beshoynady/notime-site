@@ -21,22 +21,14 @@ import { softwareDigital } from "./software-digital";
  * The picture inside a service's frame in the shared services story. Each kind is one way of
  * showing the work, drawn by its page's module in `pages/`.
  *
- * Marketing & Social Media's drawn pictures, each a card drawn in code over a slow push-in on
- * `src`, their words in the story's `screen` (keys in `SCREEN_KEYS`):
- * - `brand-board`: construction lines, the NO mark, the brand's swatches and its two typefaces;
- * - `social-fan`: two real posts fanned behind a phone playing a real reel;
- * - `search`: an example search, with your result rising to the top, and three speed scores;
- * - `calendar`: an example month, its posting days filling in, marked Arabic or English;
- * - `ad`: an example sponsored post on the phone in the photo, beside a budget card.
- *
- * Websites & Apps' drawn screens, each drawn on a blank screen in a Flow still (`src`), illustrative,
- * with no label; the small photos inside them (`photo`, `cards`, `feed`, `products`) are stock:
- * - `site`: one example site on a monitor, turning between its Arabic and English pages;
- * - `app`: an example events app on two phones, its feed scrolling and a booking tapped;
- * - `dashboard`: an example orders dashboard on a wall screen, filling in, with three team roles;
+ * Websites & Apps' drawn screens (D316), drawn large in the services stage's window and on the phone in
+ * front of it, illustrative, with no label; their photos are mood imagery:
+ * - `site`: one example site, turning between its Arabic and English pages;
+ * - `app`: an example events app, its feed scrolling and a seat booked, over a photo of an event (`src`);
+ * - `dashboard`: an example orders dashboard, filling in, with three team roles;
  * - `shop`: an example store, where a product is picked, added to the cart and ordered;
- * - `ux`: the sketched screens on a desk light up in turn, then the finished app screen arrives;
- * - `workshop`: three sticky notes on a whiteboard, joined by marker arrows.
+ * - `ux`: the sketched screens on a desk (`src`), and the finished app screen they become;
+ * - `workshop`: three sticky notes on a whiteboard (`src`).
  *
  * Visual Production's layered pictures (D295), each in two or three layers that move at different
  * depths; `showreel` is real work, under "Our work":
@@ -58,15 +50,10 @@ import { softwareDigital } from "./software-digital";
  *   drawn in its SVG), the next campaign's notes in front.
  */
 export type FrameVisual =
-  | { kind: "brand-board"; src: string; swatches: string[]; fonts: [string, string] }
-  | { kind: "social-fan"; posts: [string, string]; video: string; poster: string }
-  | { kind: "search"; src: string; sites: [string, string, string]; yours: string }
-  | { kind: "calendar"; src: string; days: number; posts: { day: number; lang: "ar" | "en"; src: string }[] }
-  | { kind: "ad"; src: string; shot: string; shares: { channel: string; percent: number }[] }
-  | { kind: "site"; src: string; photo: string; cards: [string, string, string] }
+  | { kind: "site"; photo: string }
   | { kind: "app"; src: string; feed: string[]; detail: string }
-  | { kind: "dashboard"; src: string; rows: { done: boolean }[] }
-  | { kind: "shop"; src: string; products: [string, string, string, string] }
+  | { kind: "dashboard"; rows: { done: boolean }[] }
+  | { kind: "shop"; products: [string, string, string, string] }
   | { kind: "ux"; src: string; feed: string[] }
   | { kind: "workshop"; src: string }
   | { kind: "viewfinder"; src: string; prints: [string, string, string] }
@@ -96,11 +83,6 @@ export const APP_KEYS = ["title", "event1", "time1", "event2", "time2", "event3"
  * (`ScreenWords`), and the tests check every page's copy has them.
  */
 export const SCREEN_KEYS = {
-  "brand-board": ["label", "alt"],
-  "social-fan": ["published", "note", "alt"],
-  search: ["query", "result1", "result2", "result3", "yours", "load", "response", "stability", "alt"],
-  calendar: ["month", "arabic", "english", "alt"],
-  ad: ["brand", "sponsored", "line", "cta", "budget", "seen", "visit", "order", "alt"],
   // The site's words are the hero scene's, in both languages (it shows both pages).
   site: ["alt"],
   app: [...APP_KEYS, "seats", "book", "alt"],
@@ -258,25 +240,26 @@ export interface StagePicture {
   alt: string;
 }
 
-/** One staged service in the page's language: what the stage, its card and its thumbnail show. */
+/** One service in the page's language, for a page's own stage: what the stage, its card and its thumbnail show. */
 export interface StageItem {
   anchor: string;
   title: string;
   short: string;
   promise: string;
   points: string[];
-  scene: StagePicture & { blur: Blur };
+  /** Its scene, unless the page draws the service (its `visual`). */
+  scene?: StagePicture & { blur: Blur };
   work?: StagePicture;
 }
 
-/** The staged services of a page, in the menu's order, with their copy in the page's language. */
+/** The services of a page with its own stage, in the menu's order, with their copy in the page's language. */
 export function stageItems(specialty: Specialty, stories: SpecialtyPage["stories"], copy: SpecialtyCopy["services"], locale: Locale): StageItem[] {
-  return stories.flatMap(({ anchor, stage }) => {
-    if (!stage) return [];
+  return stories.map(({ anchor, stage }) => {
     const text = copy.stories[anchor];
     const title = specialty.services.find((s) => s.anchor === anchor)?.title[locale] ?? anchor;
-    const work = stage.work ? { src: stage.work, alt: text.work ?? "" } : undefined;
-    return [{ anchor, title, short: text.short ?? title, promise: text.promise, points: text.points, scene: { src: stage.scene, alt: text.scene ?? "", blur: stage.blur }, work }];
+    const scene = stage && { src: stage.scene, alt: text.scene ?? "", blur: stage.blur };
+    const work = stage?.work ? { src: stage.work, alt: text.work ?? "" } : undefined;
+    return { anchor, title, short: text.short ?? title, promise: text.promise, points: text.points, scene, work };
   });
 }
 
@@ -295,7 +278,13 @@ export interface SpecialtyCopy {
     scene?: Record<string, string>;
   };
   way: { title: string; steps: { title: string; text: string }[] };
-  services: { title: string; lead: string; stories: Record<string, StoryCopy> };
+  services: {
+    title: string;
+    lead: string;
+    stories: Record<string, StoryCopy>;
+    /** The words the stage's opening scene writes, by key, with `alt` telling what happens in it. */
+    scene?: Record<string, string>;
+  };
   faq: { title: string; items: { question: string; answer: string }[] };
   close: { title: string; lead: string };
 }

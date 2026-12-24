@@ -68,6 +68,54 @@
   }
 }
 
+/* The box a stage fills (it is a size container: size the stage in cqw/cqh). On phones, the screen
+   between where a #service link lands and the bottom bar; from 1024px, what a one-screen section
+   (.sp-one) leaves under its heading. */
+.stg-fit {
+  container-type: size;
+  position: relative;
+  height: calc(100svh - 88px - 84px - 8px);
+  min-height: 440px;
+  margin-top: 22px;
+}
+@media (min-width: 1024px) {
+  .stg-fit {
+    height: auto;
+    min-height: 340px;
+    margin-top: 0;
+  }
+}
+
+/* the scene's button (pause, then replay): the page sets its corner */
+.stg-scene-btn {
+  position: absolute;
+  z-index: 5;
+}
+/* the scene's replay button, on a picture: its own Espresso ground, two-tone focus */
+.stg-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgb(234 212 171 / 0.4);
+  border-radius: 999px;
+  background: rgb(46 32 23 / 0.88);
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-ivory);
+  cursor: pointer;
+}
+.stg-replay:focus-visible {
+  outline-color: var(--color-espresso);
+  box-shadow: 0 0 0 3px var(--color-ivory);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-replay {
+    display: none;
+  }
+}
+
 /* the Details toggle: the site's small outline button (buttonClass), with a + that turns to − */
 .stg-more summary {
   list-style: none;

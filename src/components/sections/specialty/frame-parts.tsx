@@ -3,7 +3,7 @@
  * services section's id, a services stage's props, and the pieces every frame picture uses.
  */
 import Image from "next/image";
-import type { ComponentType, CSSProperties } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import type { Blur, FilmData, FrameVisual, SCREEN_KEYS, ScreenWords, StageItem } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 
@@ -19,6 +19,8 @@ export interface PageKinds {
   Scene?: ComponentType<{ film: FilmData; words: Record<string, string> }>;
   /** The page's own services layout (`specialty-layouts.md`), in place of the shared story. */
   Services?: ComponentType<StageProps>;
+  /** The heading and the stage share one screen from 1024px (`.sp-one`), the stage in a `.stg-fit` box. */
+  oneScreen?: boolean;
 }
 
 /** The id of the services section (the hero's "See the six services" button jumps to it). */
@@ -27,7 +29,13 @@ export const SERVICES_ID = "services";
 /** What a page's own services stage receives (the template draws the section and its heading). */
 export interface StageProps {
   items: StageItem[];
-  labels: { services: string; details: string; ourWork: string };
+  /** The page's drawn pictures by service anchor (`PageKinds.Visual`), for a stage that shows them. */
+  visuals: Record<string, ReactNode>;
+  /** The words of the stage's opening scene (the copy's `services.scene`). */
+  words: Record<string, string>;
+  /** The request button: the page's quote label, to Contact with the specialty chosen. */
+  request: { href: string; label: string };
+  labels: { services: string; details: string; ourWork: string; replay: string };
 }
 
 /** A kind's data from `FrameVisual`. */
