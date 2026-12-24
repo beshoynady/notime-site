@@ -1,9 +1,19 @@
-/** Any address with no page of its own, an unknown service included: a 404 in the address's language (not-found.tsx). */
+/**
+ * The 404 of each language, built ahead of time at /en/404 and /ar/404; what it shows is
+ * not-found.tsx. The proxy sends every address with no page here (src/proxy.ts), so the answer has
+ * the 404 status: rendered on request, it would start streaming and answer 200.
+ */
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { NOT_FOUND_PATH } from "@/lib/known-paths";
 
-/** Rendered whole on request: the address is only known then, and a streamed page would answer 200. */
+/** The one address built. */
+export function generateStaticParams() {
+  return [{ rest: [NOT_FOUND_PATH.slice(1)] }];
+}
+
+/** The rest of the route may wait for a request (the proxy never lets one through). */
 export const instant = false;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/[...rest]">): Promise<Metadata> {

@@ -28,6 +28,7 @@ const PAGES = [
   "/",
   "/about",
   "/contact",
+  "/work",
   "/services/events-hospitality",
   "/services/marketing-brand",
   "/services/software-digital",

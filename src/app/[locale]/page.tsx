@@ -17,12 +17,13 @@ import { Projects } from "@/components/sections/home/projects";
 import { Reels } from "@/components/sections/home/reels";
 import { Showcase } from "@/components/sections/home/showcase";
 import { Specialties } from "@/components/sections/home/specialties";
+import { pageAlternates } from "@/lib/page-urls";
 
 /** The Home title, per locale. */
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: { absolute: t("homeTitle") } };
+  return { title: { absolute: t("homeTitle") }, alternates: pageAlternates(locale, "/") };
 }
 
 export default function HomePage() {

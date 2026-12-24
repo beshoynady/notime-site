@@ -10,12 +10,13 @@ import { ContactAfterSend } from "@/components/sections/contact/after-send";
 import { ContactMotion } from "@/components/sections/contact/contact-motion";
 import { ContactFaq } from "@/components/sections/contact/faq";
 import { ContactHero } from "@/components/sections/contact/hero";
+import { pageAlternates } from "@/lib/page-urls";
 
 /** The Contact title and description, per locale. */
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contactPage" });
-  return { title: { absolute: t("metaTitle") }, description: t("metaDescription") };
+  return { title: { absolute: t("metaTitle") }, description: t("metaDescription"), alternates: pageAlternates(locale, "/contact") };
 }
 
 export default function ContactPage() {

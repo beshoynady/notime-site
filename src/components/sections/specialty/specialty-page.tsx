@@ -8,10 +8,11 @@
 import "./specialty.css";
 import type { Metadata } from "next";
 import { getMessages, getTranslations } from "next-intl/server";
-import { getSpecialty, type SpecialtySlug } from "@/content/specialties";
+import { getSpecialty, specialtyHref, type SpecialtySlug } from "@/content/specialties";
 import { LivingGround } from "@/components/ui/living-ground";
 import { getSpecialtyCopy, getSpecialtyPage, stageItems } from "@/content/specialty-pages";
 import type { Locale } from "@/lib/locale";
+import { pageAlternates } from "@/lib/page-urls";
 import { quoteHref } from "@/lib/quote-brief";
 import { SpecialtyClose } from "./close";
 import { SpecialtyFaq } from "./faq";
@@ -32,7 +33,7 @@ async function copyFor(slug: SpecialtySlug, locale: string) {
 /** The page's own title and description, per locale. */
 export async function specialtyMetadata(slug: SpecialtySlug, locale: string): Promise<Metadata> {
   const { meta } = await copyFor(slug, locale);
-  return { title: { absolute: meta.title }, description: meta.description };
+  return { title: { absolute: meta.title }, description: meta.description, alternates: pageAlternates(locale, specialtyHref(slug)) };
 }
 
 /** The page itself, from its data and copy, with the kinds its own module draws. */

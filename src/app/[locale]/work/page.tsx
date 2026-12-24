@@ -9,12 +9,13 @@ import { CaseStudy } from "@/components/sections/home/case-study";
 import { Close } from "@/components/sections/home/close";
 import { Projects } from "@/components/sections/home/projects";
 import { WorkMotion } from "@/components/sections/work/work-motion";
+import { pageAlternates } from "@/lib/page-urls";
 
 /** The Work title and description, per locale. */
 export async function generateMetadata({ params }: PageProps<"/[locale]/work">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "workPage" });
-  return { title: { absolute: t("metaTitle") }, description: t("metaDescription") };
+  return { title: { absolute: t("metaTitle") }, description: t("metaDescription"), alternates: pageAlternates(locale, "/work") };
 }
 
 export default async function WorkPage() {
