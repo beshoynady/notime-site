@@ -243,6 +243,31 @@
               "alt": "A desert camp’s website where an automated assistant answers a visitor: it asks how many guests are coming and offers a time on Thursday evening."
             }
           }
+        },
+        "details": {
+          "labels": {
+            "gets": "What you receive",
+            "who": "Who it suits",
+            "request": "Request a free intro call"
+          },
+          "sections": {
+            "websites": {
+              "title": "Websites",
+              "what": "We design and build your website in Arabic and English from day one, each laid out in its own direction. It opens fast on phones and computers, and search engines can find it.",
+              "gets": ["A live website on your own domain", "A panel to update text and photos", "Search engine setup", "Support and maintenance after launch"],
+              "who": "Companies, restaurants, clinics and events that need a new website, or a fresh start for the one they have.",
+              "steps": ["In English", "In Arabic", "Your team edits"],
+              "alt": "A restaurant’s website in English, then the same site in Arabic with its layout mirrored, then the restaurant’s team changes the page’s headline and photo and publishes the change.",
+              "words": {
+                "title": "Ramadan evenings at your table",
+                "line": "Family seating from iftar to suhoor.",
+                "toolTitle": "Headline",
+                "toolPhoto": "Photo",
+                "toolLink": "Link",
+                "publish": "Publish"
+              }
+            }
+          }
         }
       },
       "faq": {

@@ -1,0 +1,46 @@
+/* A service section's scene (scene-steps.tsx): the drawing, and its steps' buttons in a row. A section
+   sets the buttons' colours (--on, --on-text, --off, --off-text) and their place. */
+.scn {
+  --on: var(--color-espresso);
+  --on-text: var(--color-ivory);
+  --off: #fff;
+  --off-text: var(--color-espresso);
+  position: relative;
+}
+.scn-picture {
+  position: relative;
+}
+.scn-steps {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.scn-steps button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--off);
+  color: var(--off-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
+}
+.scn-steps button[aria-pressed="true"] {
+  background: var(--on);
+  color: var(--on-text);
+}
+.scn-steps button:focus-visible {
+  outline: 2px solid var(--color-espresso);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+@media (hover: hover) {
+  .scn-steps button:not([aria-pressed="true"]):hover {
+    background: var(--color-champagne);
+  }
+}

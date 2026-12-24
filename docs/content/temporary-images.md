@@ -97,11 +97,13 @@ Every interface on this page is drawn in code. The hero's is on the blank screen
 |---|---|---|---|
 | Hero scene: the laptop | `public/images/ai/sw-01-laptop.webp` | Google Flow still (D202), mood imagery, no tag | **Yes** |
 | Hero scene: the small photos inside the example site | `public/images/stock/software-digital/{e1,e2,m1,g2}.webp` (prototype `img/px`, 480px) | Stock, only inside the drawn screen (OQ 60) | **Yes** |
-| Services stage: the photos in the example site and app | `public/images/ai/` `ev-majlis`, `ev-wedding`, `ev-stage`, `ev-launch`, `ev-exhibition`, `ev-award`, `ir-12-food` | Flow stills, mood imagery | **Yes** |
-| Services stage: the example shop's four products | `public/images/ai/sw-product-{notebook,bottle,giftbox,bag}.webp` (from the `pt-*` cut-outs) | Flow cut-outs | **Yes** |
-| Services stage: the sketches and the whiteboard | `public/images/ai/sw-06-sketch.webp`, `sw-07-workshop.webp` | Flow stills | **Yes** |
+| Services stage and the Websites section: the restaurant's site, its dishes and its photo choices | `public/images/ai/` `pv-03-food`, `ir-12-food`, `ir-food`, `pv-frame-drink`, `ev-majlis` | Flow stills, mood imagery | **Yes** |
+| Services stage: the trips app and the camp's site | `public/images/ai/` `ir-desert`, `ev-majlis` | Flow stills, mood imagery | **Yes** |
+| Services stage: the example shop's four products | `public/images/ai/` `mk-shoe`, `pt-shirt`, `pt-cap`, `pt-bottle` | Flow cut-outs | **Yes** |
 
 Not used since D316: `ai/sw-0{2,3,4,5}-*`, and the other files in `stock/software-digital/`.
+
+Not used since D325: `ai/sw-06-sketch`, `ai/sw-07-workshop` and `ai/sw-product-{notebook,bottle,giftbox,bag}`.
 
 ## Visual Production page, new build (Phase 7, D295)
 

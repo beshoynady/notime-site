@@ -128,3 +128,5 @@ Items that need an answer from Rand or the user before the related work can be b
 68. **Work's final design** (D323). The page is a simple index made of Home's own sections. It gets its design when the project material and the clients' permission arrive (17).
 
 69. **The test site can be found by search engines.** `notime-site-amber.vercel.app` sends no "noindex". Its canonical links point to `notimehub.com`, which today shows another site. Should the test site be hidden from search until launch? *Suggestion:* yes, with one setting that launch day removes.
+
+70. **"What you receive" on Websites & Apps (D325).** The lists come from the agreed drawing and promise deliverables, so the owner should confirm each. Websites: a live website on the client's domain; a panel to update text and photos; search engine setup; support and maintenance after launch (for how long?). The other services' lists are added here as their sections are built. Also: the new sections' button says «اطلبوا مكالمة تعارف مجانية» as drawn, while the stage's says «احجزوا مكالمة تعارف مجانية (30 دقيقة)»; keep both, or one wording?

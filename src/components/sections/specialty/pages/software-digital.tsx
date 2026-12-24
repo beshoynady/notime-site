@@ -8,6 +8,7 @@ import type { FilmData, ScreenWords } from "@/content/specialty-pages";
 import { nth, type PageKinds } from "../frame-parts";
 import { Cam, Shot } from "./software-digital-parts";
 import { AppScreens, AssistantScreens, DashboardScreens, ShopScreens, UxScreens } from "./software-digital-screens";
+import { ServiceDetailSections } from "./software-digital-details";
 import { BrowserServices } from "./software-digital-services";
 import { SiteScreens, type SiteWords } from "./software-digital-site";
 
@@ -101,5 +102,6 @@ export const kinds: PageKinds = {
   },
   Scene: ({ film, words }) => (film.kind === "code-screen" ? <CodeScreen film={film} words={words as SiteWords} /> : null),
   Services: BrowserServices,
+  Details: ServiceDetailSections,
   oneScreen: true,
 };

@@ -1,0 +1,42 @@
+/* What the services' own sections share (software-digital-details.tsx): their type, check list and
+   button. Each section's layout and scene are in its own file. */
+.svc {
+  position: relative;
+  color: var(--color-espresso);
+}
+.svc h2 {
+  margin: 0;
+  font-size: clamp(28px, 40 * var(--t), 40px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.svc h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.svc p {
+  margin: 0;
+  font-size: max(15px, 17 * var(--t));
+  line-height: 1.75;
+  color: var(--color-cocoa);
+}
+.svc-checks {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: max(15px, 16.5 * var(--t));
+  line-height: 1.5;
+}
+.svc-checks li {
+  display: flex;
+  gap: 9px;
+}
+.svc-checks .sws-ic {
+  margin-top: 0.15em;
+  width: 1.15em;
+  height: 1.15em;
+  stroke-width: 3;
+}

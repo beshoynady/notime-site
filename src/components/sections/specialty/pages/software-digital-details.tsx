@@ -1,0 +1,68 @@
+/**
+ * Websites & Apps' services, each in a section of its own under the stage (owner, D325): a full
+ * explanation, what the client receives, who it suits and one button, with a layout and a scene that
+ * belong to that service alone. What they share is here: the type, the check list and the button.
+ */
+import "./software-digital-details.css";
+import type { ReactNode } from "react";
+import type { ServiceDetail } from "@/content/specialty-pages";
+import { ButtonLink } from "@/components/ui/button-link";
+import { cn } from "@/lib/cn";
+import type { DetailsProps } from "../frame-parts";
+import { LineIcon } from "./software-digital-icons";
+import { WebsitesSection } from "./software-digital-websites";
+
+/** What every service's section receives: its own copy, the headings they share, and the request's address. */
+export interface ServiceSectionProps {
+  detail: ServiceDetail;
+  labels: DetailsProps["details"]["labels"];
+  requestHref: string;
+}
+
+/** A service's section, with the anchor every link to that service lands on, named by its heading. */
+export function ServiceSection({ anchor, className, children }: { anchor: string; className: string; children: ReactNode }) {
+  return (
+    <section id={anchor} className={cn("svc", className)} aria-labelledby={`${anchor}-title`}>
+      {children}
+    </section>
+  );
+}
+
+/** The service's name and its full explanation. */
+export function ServiceIntro({ anchor, detail, className }: { anchor: string; detail: ServiceDetail; className?: string }) {
+  return (
+    <div className={className}>
+      <h2 id={`${anchor}-title`}>{detail.title}</h2>
+      <p>{detail.what}</p>
+    </div>
+  );
+}
+
+/** What the client receives, as a check list. */
+export function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="svc-checks">
+      {items.map((item) => (
+        <li key={item}>
+          <LineIcon name="check" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The section's one button, to Contact with the specialty chosen. */
+export function RequestButton({ label, href }: { label: string; href: string }) {
+  return (
+    <ButtonLink href={href} className="svc-request">
+      {label}
+    </ButtonLink>
+  );
+}
+
+/** The sections, in the menu's order. */
+export function ServiceDetailSections({ details, requestHref }: DetailsProps) {
+  const { labels, sections } = details;
+  return <WebsitesSection detail={sections.websites} labels={labels} requestHref={requestHref} />;
+}
