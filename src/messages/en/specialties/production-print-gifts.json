@@ -1,0 +1,112 @@
+{
+  "specialtyPages": {
+    "production-print-gifts": {
+      "meta": {
+        "title": "Print & Gifts · NO TIME Creative House",
+        "description": "Stands and signage, commercial and large-format print, packaging, corporate gifts and merchandise, produced to brand standard."
+      },
+      "hero": {
+        "lead": "Stands and signage, commercial and large-format print, packaging, corporate gifts and merchandise, produced to brand standard. We design, fabricate and install, and finish each gift with the branding method that suits it.",
+        "quote": "Get a quote for your order",
+        "browse": "See the six services",
+        "captions": ["Your logo, printed on fabric.", "Stitched on a cap, engraved on a medal.", "Pressed in gold on your cards.", "One identity on every piece."]
+      },
+      "way": {
+        "title": "From design to delivery, to your brand standard.",
+        "steps": [
+          {
+            "title": "Design",
+            "text": "Stands, boxes and print, designed to your brand standard."
+          },
+          {
+            "title": "Produce",
+            "text": "Printed and fabricated, with the branding method that suits each item."
+          },
+          {
+            "title": "Install and deliver",
+            "text": "Stands installed on the event floor, and gifts delivered to your clients and team."
+          }
+        ]
+      },
+      "services": {
+        "title": "Print & gifts services",
+        "lead": "Order one item, or hand us the whole run, from the stand to the gifts that go home with your guests.",
+        "scene": {
+          "approved": "Proof approved",
+          "alt": "A notebook and a bottle are picked from a table of gifts. The NO TIME logo is printed on the notebook, engraved on the bottle and pressed on a gift box. The notebook and the bottle go into the box, it is closed with a ribbon, and two hands open it."
+        },
+        "stories": {
+          "printing": {
+            "short": "Printing",
+            "promise": "From business cards and brochures to banners, backdrops and wall graphics, printed to scale.",
+            "points": ["Roll-up banners", "Feather flags", "Business cards", "Brochures", "Backdrops and wall graphics"],
+            "scene": "A print shop where a large printer runs a colourful design. In front, a roll-up banner, a feather flag and business cards carry the NO TIME logo."
+          },
+          "fabrication": {
+            "short": "Stand fabrication",
+            "promise": "Exhibition stands, activations and branded spaces, designed, fabricated and installed, with the signage that guides guests.",
+            "points": ["Stand design", "Fabrication", "Installation on site", "Activations and branded spaces", "Wayfinding signage"],
+            "scene": "A workshop where a team builds a red exhibition stand. In front, a small model of a stand and a wayfinding sign.",
+            "work": "Our work: an exhibition stand on the event floor, black with orange light frames."
+          },
+          "packaging": {
+            "short": "Packaging",
+            "promise": "Boxes and wraps that open like part of the brand.",
+            "points": ["Custom boxes and wraps", "Packaging for awards and gift sets", "Structure and dielines", "Print-ready artwork"],
+            "scene": "A family of boxes, bags and tins in one colourful pattern.",
+            "work": "Our work: an ivory gift box with a woven stripe, holding a cap, a bottle and a leather case, beside a black awards box."
+          },
+          "gifts": {
+            "short": "Corporate gifts",
+            "promise": "Gifts chosen, branded and delivered for clients and teams.",
+            "points": ["Gift sets", "Branded bottles", "Bags", "Notebooks & pens", "Giveaways", "Screen printing, UV, foiling, debossing and laser engraving"],
+            "scene": "Two hands open the ribbon of a blue gift box with a notebook, a pen, a bottle and dates inside.",
+            "work": "Our work: a heritage gift set in its box, and a cotton bag with a matching cap."
+          },
+          "print-ordering": {
+            "short": "Print ordering",
+            "promise": "Order approved print items online, on brand every time.",
+            "points": ["Choose the item and the quantity", "Send your artwork, or ask for a reprint", "Approve the proof before printing", "Printed to brand standard"],
+            "scene": "Two people choose colours for a print order. In front, the proof of a shirt and the printed shirt."
+          },
+          "merchandise": {
+            "short": "Merchandise",
+            "promise": "Apparel and objects carrying the brand with restraint.",
+            "points": ["Apparel", "Bags and totes", "Desk and everyday objects", "Printed or engraved, to suit the material"],
+            "scene": "A shop display of folded shirts, caps, bottles and bags in bright colours.",
+            "work": "Our work: three beige caps, one printed with running horses, one with a leather patch and one with a metal plate, and a bottle with the same horses."
+          }
+        }
+      },
+      "faq": {
+        "title": "Questions we’re asked about print and gifts",
+        "items": [
+          {
+            "question": "Which branding methods do you use?",
+            "answer": "Screen printing, UV printing, foiling, debossing and laser engraving, chosen to suit each item."
+          },
+          {
+            "question": "Do you install the stands you build?",
+            "answer": "Yes. We design, fabricate and install exhibition stands, activations and branded spaces."
+          },
+          {
+            "question": "Can I order prints online?",
+            "answer": "Yes. Tell us the item and the quantity, send your artwork, and we’ll confirm the details and the proof with you before printing."
+          },
+          {
+            "question": "Do you make packaging for gifts and awards?",
+            "answer": "Yes: custom boxes and wraps for gift sets and awards."
+          },
+          {
+            "question": "What do you need from me to start?",
+            "answer": "The item, the quantity, the sizes, your deadline, and your artwork or logo files. We’ll come back with options and a proposal."
+          }
+        ]
+      },
+      "close": {
+        "title": "What should we make for you?",
+        "lead": "Tell us the item, the quantity and your deadline, and send your logo. We’ll come back with options and a proposal."
+      }
+    }
+  }
+}

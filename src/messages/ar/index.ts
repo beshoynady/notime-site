@@ -11,6 +11,7 @@ import creative from "./specialties/creative-production.json";
 import events from "./specialties/events-hospitality.json";
 import marketing from "./specialties/marketing-brand.json";
 import pr from "./specialties/pr-influencers.json";
+import print from "./specialties/production-print-gifts.json";
 import software from "./specialties/software-digital.json";
 import specialties from "./specialties/shared.json";
 
@@ -30,6 +31,7 @@ export const files = {
   "specialties/software-digital.json": software satisfies SpecialtyFile,
   "specialties/creative-production.json": creative satisfies SpecialtyFile,
   "specialties/pr-influencers.json": pr satisfies SpecialtyFile,
+  "specialties/production-print-gifts.json": print satisfies SpecialtyFile,
   "legacy.json": legacy,
 };
 

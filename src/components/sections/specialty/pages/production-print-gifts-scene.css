@@ -1,0 +1,285 @@
+/*
+ * Print & Gifts' opening scene (production-print-gifts-opening.tsx), over the picture it becomes: this
+ * file is its first frame, and production-print-gifts-scene-play.css moves it. Everything is measured
+ * in one unit, `--s`, so the scene keeps its shape in any picture: about 170 of them fit across, and
+ * 85 above the table.
+ */
+.po {
+  --s: min(1cqh, 0.56cqw);
+  --base: calc(var(--tab) * 0.45);
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.po :is(i, span) {
+  display: block;
+}
+.po img:not(.object-cover) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.po-shop {
+  position: absolute;
+  inset: 0;
+  /* its table stays under the pieces that stand on it */
+  isolation: isolate;
+}
+
+/* ---------- the pieces on the table: `--x` is a piece's middle from the picture's, `--w` its width ---------- */
+.po-o {
+  position: absolute;
+  bottom: var(--base);
+  left: calc(50% + var(--x) * var(--s));
+  width: calc(var(--w) * var(--s));
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+.po-o::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -4% -4%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(30 16 8 / 0.5), rgb(30 16 8 / 0.18) 60%, transparent);
+}
+.po-hop {
+  position: relative;
+}
+/* the notebook and the bottle at the size they are branded; at first they stand small, in the row */
+.po-notebook {
+  --x: -36;
+  --w: 48;
+  transform: scale(0.62);
+}
+.po-bottle {
+  --x: 34;
+  --w: 22;
+  transform: scale(0.62);
+}
+.po-cover,
+.po-sheet {
+  position: absolute;
+  opacity: 0;
+}
+.po-cover {
+  top: 40%;
+  left: 9%;
+  width: 64%;
+}
+.po-sheet {
+  top: 33%;
+  left: 2%;
+  width: 78%;
+  padding: 7% 7%;
+  border-radius: 3px;
+  background: #2e2017;
+  box-shadow: 0 10px 20px -5px rgb(20 10 5 / 0.6);
+}
+.po-side {
+  position: absolute;
+  /* along the bottle, from its foot to its neck */
+  top: 60%;
+  left: 50%;
+  width: 190%;
+  rotate: -90deg;
+  translate: -50% -50%;
+}
+.po-mask,
+.po-mask > span {
+  overflow: hidden;
+}
+.po-mask,
+.po-tool {
+  transform: translateX(-100%);
+}
+.po-mask > span {
+  transform: translateX(100%);
+}
+.po-tool {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.po-tool i {
+  position: absolute;
+  inset: -28% -1px -28% auto;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff4a2e, #fff2d8 50%, #ff4a2e);
+  box-shadow: 0 0 10px 2px rgb(255 86 48 / 0.75);
+}
+.po-pointer {
+  position: absolute;
+  bottom: var(--base);
+  left: 50%;
+  width: calc(11 * var(--s));
+  filter: drop-shadow(0 3px 4px rgb(20 10 5 / 0.5));
+  transform: translate(calc(6 * var(--s)), calc(6 * var(--s)));
+}
+
+/* ---------- the gift box, in 3D ---------- */
+.po-boxes {
+  --bw: calc(58 * var(--s));
+  --bh: calc(19 * var(--s));
+  --bd: calc(36 * var(--s));
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform-origin: 50% 80%;
+}
+.po-box {
+  position: absolute;
+  bottom: calc(var(--base) - 5 * var(--s));
+  left: calc(50% + 2 * var(--s));
+  width: var(--bw);
+  height: var(--bh);
+  translate: -50% 0;
+  perspective: calc(260 * var(--s));
+  perspective-origin: 50% -60%;
+}
+.po-box-back::before {
+  content: "";
+  position: absolute;
+  inset: auto -6% -14%;
+  height: 60%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(20 10 8 / 0.6), rgb(20 10 8 / 0.25) 60%, transparent);
+}
+.po-box-in,
+.po-lid {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.po-box-in {
+  transform: rotateX(-24deg);
+  transform-origin: 50% 100%;
+}
+.po-box-in > :is(i, .po-front) {
+  position: absolute;
+}
+.po-front {
+  inset: 0;
+  overflow: hidden;
+  border-top: 1px solid #5a75a8;
+  background: linear-gradient(#2c4478, #22345f 75%, #1b2a4f);
+}
+.po-wall {
+  inset: 0;
+  background: linear-gradient(#1c2b50, #162342);
+  transform: translateZ(calc(-1 * var(--bd)));
+}
+.po-floor {
+  inset: auto 0 0;
+  height: var(--bd);
+  background:
+    repeating-linear-gradient(63deg, rgb(120 82 42 / 0.4) 0 2px, transparent 2px 9px), repeating-linear-gradient(-48deg, rgb(255 236 200 / 0.4) 0 2px, transparent 2px 8px), #c9a06a;
+  transform: translateY(calc(-9 * var(--s))) rotateX(90deg);
+  transform-origin: 50% 100%;
+}
+.po-end {
+  inset: 0 auto 0 0;
+  width: var(--bd);
+  background: linear-gradient(90deg, #26396a, #1a294d);
+  transform: rotateY(90deg);
+  transform-origin: 0 50%;
+}
+.po-end-b {
+  left: 100%;
+}
+/* the lid stands open on the box's back edge, leaning back a little */
+.po-lid {
+  inset: auto 0 100%;
+  height: var(--bd);
+  transform: translateZ(calc(-1 * var(--bd))) rotateX(13deg);
+  transform-origin: 50% 100%;
+}
+.po-lid > div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #4a6498;
+  border-radius: 2px;
+  backface-visibility: hidden;
+  background: linear-gradient(160deg, #3b5794, #2a4176 60%, #243868);
+}
+.po-lid img {
+  width: 66% !important;
+}
+.po-lid .po-lid-in img {
+  opacity: 0;
+}
+.po-lid .po-lid-out {
+  background: linear-gradient(#2c447a, #34508c);
+  transform: rotateX(180deg);
+}
+.po-lid .po-lid-out img {
+  width: 48% !important;
+  margin-left: 26%;
+}
+.po-gleam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 244 205 / 0.75) 50%, transparent 58%);
+  opacity: 0;
+}
+.po-ribbon {
+  position: absolute;
+  inset-block: 0;
+  left: 15%;
+  width: 11%;
+  background: linear-gradient(90deg, #1d3fa0, #3f69d8 35%, #2b52bd 70%, #1d3fa0);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.po img.po-bow {
+  position: absolute;
+  bottom: calc(var(--base) + 14 * var(--s));
+  left: calc(50% - 15 * var(--s));
+  width: calc(19 * var(--s));
+  opacity: 0;
+  translate: -50% 0;
+}
+/* the brass block that presses the logo on the lid */
+.po-press {
+  position: absolute;
+  bottom: calc(var(--base) + 33 * var(--s));
+  left: calc(50% + 2 * var(--s));
+  width: calc(46 * var(--s));
+  height: calc(17 * var(--s));
+  border-radius: 4px;
+  background: linear-gradient(100deg, #a98541, #f3e2ab 28%, #cfae66 52%, #efdca0 74%, #a07c3a);
+  box-shadow: 0 12px 20px -5px rgb(10 8 20 / 0.65);
+  opacity: 0;
+  translate: -50% 0;
+}
+.po-press i {
+  position: absolute;
+  bottom: 100%;
+  left: 42%;
+  width: 16%;
+  height: calc(40 * var(--s));
+  background: linear-gradient(90deg, #5d6167, #d8dbdf 40%, #5d6167);
+}
+
+/* ---------- the hands that open it: the corporate gifts service's own photo, first over the whole picture ---------- */
+.po-hands {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.po-hands .pg-photo {
+  transform: scale(1.62);
+  /* the side of the lid, so its logo stays whole */
+  transform-origin: 75% 0;
+}
+.po-end-mark {
+  position: absolute;
+}

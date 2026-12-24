@@ -15,6 +15,7 @@ import { eventsHospitality } from "./events-hospitality";
 import { marketingBrand } from "./marketing-brand";
 import { creativeProduction } from "./creative-production";
 import { prInfluencers } from "./pr-influencers";
+import { printGifts } from "./production-print-gifts";
 import { softwareDigital } from "./software-digital";
 
 /**
@@ -114,6 +115,8 @@ interface ServiceStory {
  *   alive, a camera crane in front, and objects bursting out of the screen, then floating.
  * - `news-spread` (PR & Influencers, D295): a launch in Dubai; flashes go off in the crowd, a pair of
  *   hands rises filming it on a phone, and the news leaves the phone: objects and three post cards.
+ * - `print-live` (Print & Gifts, D295): NO TIME's logo is printed on a shirt, stitched on a cap,
+ *   engraved on a medal and pressed on cards while you watch, then the whole set stands together.
  * Every drawn scene's `blur` is a tiny blurred copy of its main picture (`still` or `hall`, a 24px webp data
  * URL), shown until the picture loads, so the film is never a dark box on a slow connection.
  */
@@ -122,7 +125,8 @@ export type FilmData =
   | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: string[]; reel: [string, string] }
   | { kind: "code-screen"; still: string; blur: Blur; photo: string; cards: [string, string, string] }
   | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] }
-  | { kind: "news-spread"; launch: string; blur: Blur; hands: string; objects: Record<NewsObject, string>; posts: [string, string, string] };
+  | { kind: "news-spread"; launch: string; blur: Blur; hands: string; objects: Record<NewsObject, string>; posts: [string, string, string] }
+  | { kind: "print-live"; atelier: string; blur: Blur; pieces: Record<PrintedPiece, string> };
 
 /** A picture's tiny blurred copy, as a data URL (next/image takes it as the `placeholder`). */
 export type Blur = `data:image/${string}`;
@@ -135,6 +139,9 @@ export interface ShowObject {
 
 /** An object of the news: the heart, the comment and the star leave the phone; the others come in from the sides. */
 export type NewsObject = "heart" | "comment" | "star" | "megaphone" | "microphone" | "camera";
+
+/** What the print scene is made of: the pieces that carry the logo, and the squeegee that prints the shirt. */
+export type PrintedPiece = "shirt" | "squeegee" | "cap" | "medal" | "cards" | "bag" | "box" | "mug";
 
 /** The words a drawn scene needs from the hero copy's `scene`, per kind (they type them, and the tests check them). */
 export const SCENE_KEYS = {
@@ -241,7 +248,7 @@ export interface SpecialtyCopy {
 }
 
 /** The specialty pages built so far; the others are added as data when they are built. */
-const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital, creativeProduction, prInfluencers];
+const pages: SpecialtyPage[] = [eventsHospitality, marketingBrand, softwareDigital, creativeProduction, prInfluencers, printGifts];
 
 /** Every built specialty page. */
 export function listSpecialtyPages(): SpecialtyPage[] {

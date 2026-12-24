@@ -1,0 +1,505 @@
+/*
+ * Print & Gifts' hero scene, printed in front of you (D295). Every layer (`DepthLayer`, `.depth-box`)
+ * covers the film and is a size container, so a piece is placed in cqw/cqh of the film; its depth
+ * movement is `translate` on the layer, its arrival is on `.pp-in` and its float on `.pp-float`.
+ * What a piece carries is placed in % of the piece. Only transform and opacity move. The route
+ * imports this file before the template's CSS, so a rule here that overrides the template needs two
+ * classes.
+ */
+.pp-show {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.pp-show :is(i, span) {
+  display: block;
+}
+.pp-show img:not(.sp-cut, .object-cover) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- the pieces, in their places at the end ---------- */
+.pp-in {
+  position: absolute;
+  inset-inline-start: var(--x);
+  top: var(--y);
+  width: var(--w);
+}
+.pp-float {
+  position: relative;
+}
+.pp-shirt {
+  --x: 19cqw;
+  --y: 10cqh;
+  --w: 62cqw;
+}
+.pp-cap {
+  --x: 1cqw;
+  --y: 2cqh;
+  --w: 35cqw;
+}
+.pp-medal {
+  --x: 76cqw;
+  --y: -1cqh;
+  --w: 22cqw;
+}
+.pp-cards {
+  --x: 2cqw;
+  --y: 47cqh;
+  --w: 36cqw;
+}
+.pp-bag {
+  --x: 68cqw;
+  --y: 38cqh;
+  --w: 31cqw;
+}
+.pp-wide {
+  display: none;
+}
+@media (min-width: 640px) {
+  .pp-wide {
+    display: block;
+  }
+  .pp-shirt {
+    --x: 28cqw;
+    --y: 3cqh;
+    --w: 44cqw;
+  }
+  .pp-cap {
+    --x: 3cqw;
+    --y: 4cqh;
+    --w: 26cqw;
+  }
+  .pp-medal {
+    --x: 76cqw;
+    --y: -4cqh;
+    --w: 18cqw;
+  }
+  .pp-cards {
+    --x: 3cqw;
+    --y: 41cqh;
+    --w: 24cqw;
+  }
+  .pp-bag {
+    --x: 73cqw;
+    --y: 40cqh;
+    --w: 24cqw;
+  }
+  .pp-box {
+    --x: 21cqw;
+    --y: 48cqh;
+    --w: 17cqw;
+  }
+  .pp-mug {
+    --x: 60cqw;
+    --y: 53cqh;
+    --w: 15cqw;
+  }
+}
+
+/* ---------- the logo on each piece ---------- */
+.pp-mark {
+  position: absolute;
+}
+.pp-mark-stitched {
+  top: 34%;
+  left: 21%;
+  width: 58%;
+}
+.pp-mark-engraved {
+  top: 74.4%;
+  left: 21%;
+  width: 58%;
+}
+/* a fine ring around the engraving, dark with a light edge under it */
+.pp-mark-engraved::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 122%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(46 32 23 / 0.5);
+  border-radius: 50%;
+  box-shadow: 0 1px 0 rgb(255 244 205 / 0.8);
+  translate: -50% -50%;
+}
+.pp-mark-foil {
+  top: 30%;
+  left: 20%;
+  width: 60%;
+}
+/* The brown panel with a fine gold line, following the bag's face (and flat on the mug). */
+.pp-panel {
+  position: absolute;
+  display: grid;
+  align-items: center;
+  top: 62%;
+  left: 27%;
+  width: 60%;
+  padding: 4% 6%;
+  border: 1px solid #c19875;
+  background: #3a221b;
+  transform: skewY(-6deg);
+}
+.pp-mug .pp-panel {
+  top: 38%;
+  left: 7%;
+  width: 62%;
+  padding: 5%;
+  transform: none;
+}
+.pp-tag {
+  position: absolute;
+  top: 44%;
+  left: 28%;
+  width: 50%;
+  padding: 6% 5%;
+  border-radius: 3px;
+  background: #fbf6ea;
+  box-shadow: 0 4px 8px -2px rgb(20 10 5 / 0.6);
+  transform: rotate(-5deg);
+}
+
+/* ---------- the printing ---------- */
+/* The chest under the printing screen: the ink, the blade and the frame share this box, so the
+   print's edge travels with the blade. */
+.pp-chest {
+  position: absolute;
+  top: 17%;
+  left: 21%;
+  width: 58%;
+  aspect-ratio: 1.45;
+}
+.pp-ink,
+.pp-ink > span {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* printed in the cloth: its folds show through the ink */
+.pp-ink {
+  mix-blend-mode: multiply;
+}
+.pp-ink img {
+  position: absolute;
+  top: 36%;
+  left: 10%;
+  width: 80% !important;
+}
+.pp-wet {
+  position: absolute;
+  inset: 30% 6% 30%;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.85) 50%, transparent 62%);
+  opacity: 0;
+}
+/* The wooden frame and its fine see-through mesh. */
+.pp-screen {
+  position: absolute;
+  inset: -7%;
+  overflow: hidden;
+  border: 1.5cqw solid;
+  border-color: #dcb27c #b98a55 #a87945 #cfa26a;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, rgb(90 110 105 / 0.16) 0 1px, transparent 1px 4px), repeating-linear-gradient(0deg, rgb(90 110 105 / 0.16) 0 1px, transparent 1px 4px),
+    rgb(214 228 222 / 0.12);
+  box-shadow: 0 14px 26px -8px rgb(20 10 5 / 0.55);
+  opacity: 0;
+}
+.pp-blade {
+  position: absolute;
+  inset: 0;
+  transform: translateY(-46%);
+}
+/* its lower half only, so the print shows close behind the blade */
+.pp-blade img {
+  position: absolute;
+  bottom: 0;
+  left: 9%;
+  width: 82% !important;
+  height: 29% !important;
+  object-fit: cover;
+  object-position: 50% 100%;
+  border-radius: 4px 4px 0 0;
+  filter: drop-shadow(0 5px 6px rgb(20 10 5 / 0.45));
+}
+/* the wet ink under the blade */
+.pp-blade i {
+  position: absolute;
+  bottom: -2%;
+  left: 11%;
+  width: 78%;
+  height: 4%;
+  border-radius: 99px;
+  background: #311f16;
+}
+
+/* the same trick across, for the needle and the point of light */
+.pp-mask,
+.pp-mask > span {
+  overflow: hidden;
+}
+.pp-tool {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.pp-needle {
+  position: absolute;
+  right: -1px;
+  bottom: 30%;
+  width: 3px;
+  height: 210%;
+  border-radius: 3px 3px 50% 50%;
+  background: linear-gradient(90deg, #8b9096, #fff 45%, #8b9096);
+  box-shadow: 2px 3px 4px rgb(20 10 5 / 0.5);
+}
+.pp-spark {
+  position: absolute;
+  top: 40%;
+  right: 0;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff 8%, rgb(255 226 150 / 0.95) 20%, rgb(255 196 90 / 0.35) 45%, transparent 68%);
+  translate: 50% -50%;
+}
+.pp-glint {
+  position: absolute;
+  inset: 3% 2% 15%;
+  overflow: hidden;
+}
+.pp-glint i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgb(255 244 205 / 0.95) 50%, transparent 58%);
+  opacity: 0;
+}
+
+/* ---------- the timeline ---------- */
+/* Before the first play the shirt is on the press with its print already started, and nothing else is there yet. */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-film[data-kind="print-live"]:not([data-play]) {
+    :is(.pp-in, .sp-cap p) {
+      opacity: 0;
+    }
+    :is(.pp-shirt .pp-in, .sp-cap p:first-child) {
+      opacity: 1;
+    }
+    .pp-shirt .pp-in {
+      transform: var(--near);
+    }
+    .pp-screen {
+      opacity: 1;
+    }
+    .pp-ink {
+      transform: translateY(-46%);
+    }
+    .pp-ink > span {
+      transform: translateY(46%);
+    }
+  }
+}
+/* The shirt starts larger, on its chest. */
+.pp-shirt {
+  --near: translateY(5%) scale(1.22);
+}
+.pp-shirt .pp-in {
+  transform-origin: 50% 20%;
+}
+/* About 9 seconds: 0.2 the squeegee prints the shirt, 1.9 the screen lifts away; 2.2 the shirt
+   steps back; 2.5 the cap comes and is stitched; 3.9 the medal comes and is engraved; 5.2 the cards
+   come and are pressed; 6.5 the bag, the box and the mug join. */
+.sp-film[data-play] {
+  .pp-ink,
+  .pp-blade {
+    animation: pp-down 1.6s cubic-bezier(0.45, 0.1, 0.5, 1) 0.2s both;
+  }
+  .pp-ink > span {
+    animation: pp-down-in 1.6s cubic-bezier(0.45, 0.1, 0.5, 1) 0.2s both;
+  }
+  .pp-blade {
+    transform: none;
+  }
+  .pp-screen {
+    animation: pp-lift 0.7s cubic-bezier(0.5, 0, 0.8, 0.5) 1.95s both;
+  }
+  .pp-wet {
+    animation: pp-shine 1.1s ease-in-out 2.2s both;
+  }
+  .pp-shirt .pp-in {
+    animation: pp-back 1.3s cubic-bezier(0.6, 0, 0.2, 1) 2.2s both;
+  }
+  :is(.pp-cap, .pp-medal, .pp-cards, .pp-bag, .pp-box, .pp-mug) .pp-in {
+    animation: pp-arrive 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
+  }
+  .pp-mask {
+    animation: pp-across 1.15s linear calc(var(--at) + 0.35s) both;
+  }
+  .pp-mask > span {
+    animation: pp-across-in 1.15s linear calc(var(--at) + 0.35s) both;
+  }
+  .pp-tool {
+    animation:
+      pp-across 1.15s linear calc(var(--at) + 0.35s) both,
+      pp-use 1.35s linear calc(var(--at) + 0.25s) both;
+  }
+  .pp-needle {
+    animation: pp-stitch 0.12s ease-in-out calc(var(--at) + 0.35s) 10 alternate;
+  }
+  .pp-spark {
+    animation: pp-flicker 0.17s ease-in-out calc(var(--at) + 0.35s) 7 alternate;
+  }
+  .pp-mark-foil {
+    animation: pp-press 0.55s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--at) + 0.45s) both;
+  }
+  .pp-glint i {
+    animation: pp-shine 1s ease-in-out calc(var(--at) + 0.95s) both;
+  }
+  .pp-float {
+    animation: pp-float var(--sway, 6s) ease-in-out 7.6s infinite alternate;
+  }
+  &[data-kind="print-live"] .sp-scene-end {
+    animation-duration: 9s;
+  }
+  &[data-kind="print-live"] .sp-cap p:nth-child(1) {
+    animation: pp-line-out 0.4s ease 2.3s both;
+  }
+  &[data-kind="print-live"] .sp-cap p:nth-child(2) {
+    animation: sp-cap 2.7s ease 2.6s both;
+  }
+  &[data-kind="print-live"] .sp-cap p:nth-child(3) {
+    animation: sp-cap 2s ease 5.2s both;
+  }
+  &[data-kind="print-live"] .sp-cap p:last-child {
+    animation: sp-cap-in 0.8s ease 7.1s both;
+  }
+}
+.pp-cap {
+  --at: 2.5s;
+  --sway: 5.2s;
+}
+.pp-medal {
+  --at: 3.9s;
+  --sway: 6.4s;
+}
+.pp-cards {
+  --at: 5.2s;
+  --sway: 5.8s;
+}
+.pp-bag {
+  --at: 6.5s;
+  --sway: 7s;
+}
+.pp-box {
+  --at: 6.8s;
+  --sway: 5.4s;
+}
+.pp-mug {
+  --at: 7.1s;
+  --sway: 6.2s;
+}
+@keyframes pp-down {
+  from {
+    transform: translateY(-46%);
+  }
+}
+@keyframes pp-down-in {
+  from {
+    transform: translateY(46%);
+  }
+}
+@keyframes pp-lift {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-46%) rotate(-4deg);
+  }
+}
+@keyframes pp-shine {
+  0% {
+    opacity: 0;
+    transform: translateX(-70%);
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70%);
+  }
+}
+@keyframes pp-back {
+  from {
+    transform: var(--near);
+  }
+}
+@keyframes pp-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16%) scale(0.72);
+  }
+}
+@keyframes pp-across {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes pp-across-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes pp-use {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes pp-stitch {
+  from {
+    transform: translateY(-16%);
+  }
+}
+@keyframes pp-flicker {
+  from {
+    opacity: 0.55;
+    transform: scale(0.75);
+  }
+}
+@keyframes pp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes pp-line-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pp-float {
+  to {
+    transform: translateY(-2.4%) rotate(0.8deg);
+  }
+}

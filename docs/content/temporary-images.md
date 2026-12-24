@@ -130,6 +130,18 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | Its opening scene: the empty waterside, the artwork's picture on the press screen and the phones, the posts | `ir-quay`, `ir-news-wide`, `ir-news-tall`, `ir-post-creators`, `ir-post-table` | Made from the stills above | **Yes** |
 | Its opening scene: the cover | `ir-cloth.webp` | Drawn in code | No, unless a photographed one is wanted |
 
+## Print & Gifts page, new build (Phase 7, D320)
+
+| Slot | File | Source | To replace |
+|---|---|---|---|
+| Hero: the atelier, the shirt, the cap, the medal, the cards, the squeegee, the bag, the box, the mug | `public/images/ai/pt-{atelier,shirt,cap-brown,medal,cards,squeegee,bag,box,mug}.webp` | Google Flow stills and cut-outs, mood imagery | **Yes** |
+| The logo on the pieces | `pt-logo-{dark,stitched,engraved,foil}.webp` | The brand's own logo files, treated for each technique | No |
+| Services stage: the six workshops | `pt-{printing,stand,packaging,gifts,order,merch}.webp` | Flow stills, mood imagery | **Yes** |
+| Its opening scene: the plain gifts and the bow | `pt-{cap,jersey,bottle,notebook,tote,bow}.webp` | Flow cut-outs | **Yes** |
+| On the table: the roll-up, the flag, the cards, the proof, the stand model, the sign | `pt-{rollup,flag,cards-printed,proof,stand-model,sign}.webp` | Drawn in code | No |
+| "Our work": the horse box, the heritage set and its bag, three caps, the bottle | `public/images/work/print/{set-box,gift-set,gift-bag,cap-horses,cap-patch,cap-plate,bottle-horses}.webp` | The client's Drive, design pictures of pieces the owner confirmed were produced (OQ 63) | **Yes**, with photos of the pieces |
+| "Our work": the awards box | `public/images/work/print/awards-box.webp` | Company profile, p. 24 | No, but the client's permission is needed (OQ 17) |
+
 ## Where the generation log lives
 
 - Prompts, the grade and the inspection notes: [image-prompts.md](image-prompts.md).

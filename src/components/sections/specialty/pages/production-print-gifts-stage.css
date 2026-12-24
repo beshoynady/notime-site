@@ -1,0 +1,506 @@
+/*
+ * Print & Gifts' services stage, "the table" (specialty-layouts.md), in the shared .stg-fit box:
+ * - Phones and tablets: the picture at full width, the chosen group in the middle of the table and
+ *   the row of small pieces along its front; the service's name under the picture.
+ * - A wide box: the chosen group stands in the row, in its own place, which opens for it.
+ * - A wider one still: the service's name and points beside the picture.
+ * `.pg-pic` is a size container of its own, so what stands in it is placed in the picture's cqw/cqh.
+ * `--side` is the column beside it and `--foot` the row under it; in it, `--tab` is the table's
+ * height, `--foot-at` where the pieces stand, `--mini` a small piece's height, `--gw` the group's
+ * width and `--gh` its height.
+ */
+/* The stage's box by name: the picture inside it is a container too. */
+.stg-fit:has(> .pg) {
+  container-name: pg;
+}
+.pg {
+  --side: 0px;
+  --foot: 118px;
+  position: relative;
+  height: 100%;
+  color: var(--color-espresso);
+}
+
+/* ---------- pause or replay, and the request ---------- */
+.pg-ctl {
+  position: absolute;
+  z-index: 8;
+  top: 10px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pg-ctl .stg-scene-btn {
+  position: static;
+}
+.pg-ctl .vid-toggle,
+.pg-ctl .stg-replay {
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--color-espresso);
+  font-size: 0;
+}
+/* the phone's bottom bar has the request below 1024px */
+.pg-ctl .pg-request {
+  display: none;
+}
+@media (min-width: 1024px) {
+  /* both at the end of the heading's row, off the picture */
+  .pg-ctl {
+    top: auto;
+    bottom: calc(100% + 8px);
+    inset-inline-end: 0;
+  }
+  .pg-ctl .pg-request {
+    display: inline-flex;
+  }
+  .sp-one .sp-sv-head:has(+ .stg-fit .pg) {
+    padding-inline-end: 350px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .sp-one.sp-stage .sp-sv-head:has(+ .stg-fit .pg) .sp-h2 {
+    font-size: 24px;
+  }
+}
+
+/* ---------- the picture: the workshop, then the table ---------- */
+.pg-pic {
+  --tab: 146px;
+  --foot-at: 100px;
+  --mini: 46px;
+  --gh: min(100cqh - var(--foot-at) - 16px, 84cqw);
+  --gw: calc(var(--gh) * 1.12);
+  container-type: size;
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: calc(100cqw - var(--side));
+  height: calc(100cqh - var(--foot));
+  overflow: hidden;
+  border-radius: 14px;
+  touch-action: pan-y;
+}
+/* The anchors stay on the page while their pictures are not, so a link to one still lands on the stage. */
+.pg-service {
+  position: absolute;
+  inset: 0;
+}
+.pg-service:not([data-on], [data-prev]) > * {
+  display: none;
+}
+.pg-photo {
+  position: absolute;
+  inset: 0 0 calc(var(--tab) - 14px);
+  background-size: cover;
+}
+.pg-service[data-on] .pg-photo {
+  z-index: 1;
+}
+/* the gift in the photo steps back behind the real set in front of it */
+#gifts .pg-photo img {
+  filter: blur(4px) brightness(0.82);
+  scale: 1.03;
+}
+.pg-table {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  height: var(--tab);
+  border-top: 3px solid #fffaf0;
+  background: linear-gradient(#eedcba, #f6ead2 34%, #f1e1c3 86%, #dcc294);
+  box-shadow: 0 -10px 22px -8px rgb(20 10 5 / 0.5);
+}
+
+/* ---------- the chosen group ---------- */
+.pg-group {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--foot-at);
+  left: 50%;
+  width: var(--gw);
+  height: var(--gh);
+  translate: -50% 0;
+}
+.pg-piece {
+  position: absolute;
+  left: calc(var(--left) * 1%);
+  bottom: calc(var(--foot) * var(--gw) / 100);
+  width: calc(var(--width) * 1%);
+  transform-origin: 50% 100%;
+}
+/* what a piece throws on the table */
+.pg-piece::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -5% -3%;
+  height: min(16%, 26px);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(30 16 8 / 0.55), rgb(30 16 8 / 0.2) 60%, transparent);
+}
+.pg-piece img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pg-piece .pg-print {
+  position: absolute;
+  top: 27%;
+  left: 27%;
+  width: 46%;
+  mix-blend-mode: multiply;
+}
+/* real work's label, a small card standing on the table */
+.pg-ours {
+  position: absolute;
+  z-index: 1;
+  bottom: -4px;
+  left: 2px;
+  border-radius: 4px;
+  background: var(--color-ivory);
+  box-shadow: 0 2px 5px -1px rgb(20 10 5 / 0.45);
+}
+.pg-framed {
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 47%;
+  margin: 0;
+  padding: 5px;
+  border-radius: 6px;
+  background: #fffdf8;
+  box-shadow: 0 12px 24px -8px rgb(20 10 5 / 0.7);
+}
+.pg-framed img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.pg-framed .pg-ours {
+  bottom: 11px;
+  left: 11px;
+}
+.pg-approved {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 14px 7px 9px;
+  border-radius: 999px;
+  background: var(--color-espresso);
+  box-shadow: 0 8px 18px -5px rgb(20 10 5 / 0.7);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ivory);
+}
+.pg-approved::before {
+  content: "";
+  width: 11px;
+  height: 6px;
+  margin: -3px 3px 0;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  rotate: -45deg;
+}
+
+/* ---------- the row of small pieces, with their names ---------- */
+.pg-row {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 0;
+}
+.pg-row .stg-thumbs {
+  gap: 2px;
+  padding: 0 calc(50cqw - 54px) 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* a piece on its way in or out fades at the edge, so no name is cut */
+  mask-image: linear-gradient(to right, transparent, #000 40px calc(100% - 40px), transparent);
+}
+.pg-row .stg-thumb {
+  flex: 0 0 108px;
+  align-content: end;
+  justify-items: center;
+  gap: 5px;
+  padding: 2px 2px 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 12px;
+  box-shadow: none;
+  color: var(--color-espresso);
+}
+.pg-row .stg-thumb[aria-selected="true"] {
+  translate: none;
+  background: none;
+  box-shadow: none;
+}
+.pg-row .stg-thumb::after {
+  display: none;
+}
+.pg-row .stg-thumb-pic {
+  width: auto;
+  max-width: 100%;
+  height: var(--mini);
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+}
+.pg-row .stg-thumb-name {
+  display: grid;
+  align-content: center;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  text-align: center;
+  line-height: 1.2;
+}
+.pg-row [aria-selected="true"] .stg-thumb-name {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+/* the ring goes round the name, which nothing covers */
+.pg-row .stg-thumb:focus-visible {
+  outline: none;
+}
+.pg-row .stg-thumb:focus-visible .stg-thumb-name {
+  outline: 2px solid var(--color-espresso);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .pg-row .stg-thumb:not([aria-selected="true"]):hover {
+    translate: none;
+  }
+  .pg-row .stg-thumb:not([aria-selected="true"]):hover .stg-thumb-pic {
+    transform: translateY(-4px) scale(1.06);
+  }
+}
+
+/* ---------- the service's name, line and points ---------- */
+.pg-side {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--foot) - 10px);
+}
+.pg-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+}
+/* sized so the longest name keeps one line on a phone */
+.pg-panel h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pg-panel p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-cocoa);
+}
+.pg-points {
+  display: none;
+}
+.pg-panel .stg-more-body {
+  position: absolute;
+  z-index: 7;
+  bottom: calc(100% + 4px);
+  inset-inline: 0;
+  padding: 4px 18px 16px;
+  border-radius: 14px;
+  background: var(--color-ivory);
+  box-shadow: 0 24px 50px -18px rgb(46 32 23 / 0.5);
+}
+/* a very narrow phone: some lines take four rows */
+@container pg (max-width: 330px) {
+  .pg {
+    --foot: 134px;
+  }
+}
+
+/* ---------- a tablet: all six pieces in sight ---------- */
+@container pg (min-width: 640px) {
+  .pg {
+    --foot: 96px;
+  }
+  .pg-pic {
+    --tab: 200px;
+    --foot-at: 136px;
+    --mini: 76px;
+    --gh: min(100cqh - var(--foot-at) - 20px, 66cqw);
+  }
+  .pg-row .stg-thumbs {
+    padding: 0 10px 10px;
+    mask-image: none;
+  }
+  .pg-row .stg-thumb {
+    flex: 1 1 0;
+    font-size: 13px;
+  }
+  .pg-panel h3 {
+    font-size: 24px;
+    letter-spacing: normal;
+  }
+  .pg-panel p {
+    font-size: 16px;
+  }
+  .pg-panel .stg-more-body {
+    inset-inline: auto 0;
+    width: 420px;
+  }
+}
+
+/* ---------- a wide box: the group stands in the row ---------- */
+@container pg (min-width: 860px) {
+  .pg-pic {
+    --tab: clamp(104px, 26cqh, 190px);
+    --foot-at: clamp(46px, 11cqh, 66px);
+    --mini: clamp(54px, 17cqh, 116px);
+    --gh: min(100cqh - var(--foot-at) - 16px, 41cqw);
+    --slot: calc(var(--gw) + 8px);
+    /* one small piece's place, beside the group's */
+    --one: calc((100cqw - 20px - var(--slot)) / 5);
+  }
+  /* The group's place depends on its service only: after the small ones before it. */
+  .pg-group {
+    left: auto;
+    inset-inline-start: calc(10px + var(--n) * var(--one) + (var(--slot) - var(--gw)) / 2);
+    translate: none;
+  }
+  .pg-row .stg-thumbs {
+    gap: 0;
+    padding: 0 10px 8px;
+  }
+  .pg-row .stg-thumb {
+    flex: 0 0 var(--one);
+    font-size: 13px;
+    transition: translate 0.6s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .pg-row .stg-thumb-name {
+    min-height: 34px;
+    padding-inline: 6px;
+  }
+  /* The pieces after the chosen one make room for it; its name stands in the middle of its place. */
+  .pg-row .stg-thumb[aria-selected="true"] {
+    z-index: 1;
+    translate: calc(var(--dir) * (var(--slot) - var(--one)) / 2) 0;
+  }
+  .pg-row .stg-thumb[aria-selected="true"] ~ .stg-thumb {
+    translate: calc(var(--dir) * (var(--slot) - var(--one))) 0;
+  }
+  .pg-row [aria-selected="true"] .stg-thumb-pic {
+    visibility: hidden;
+  }
+  .pg-row [aria-selected="true"] .stg-thumb-name {
+    min-height: 28px;
+    margin-block: 3px;
+    padding-inline: 16px;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- a wider box: the name beside the picture ---------- */
+@container pg (min-width: 1100px) {
+  .pg {
+    --foot: 0px;
+    --side: clamp(258px, 23cqw, 320px);
+  }
+  .pg-side {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    display: grid;
+    align-content: center;
+    width: calc(var(--side) - 26px);
+    height: 100%;
+  }
+  .pg-panel:not([hidden]) {
+    display: block;
+  }
+  .pg-panel h3 {
+    font-size: clamp(22px, 5cqh, 32px);
+    line-height: 1.25;
+  }
+  .pg-panel p {
+    margin: 8px 0 14px;
+    font-size: clamp(15px, 2.6cqh, 17px);
+  }
+  /* over the name, above its button, so the button can close it */
+  .pg-panel .stg-more {
+    position: relative;
+  }
+  .pg-panel .stg-more-body {
+    bottom: calc(100% + 6px);
+    inset-inline: 0 auto;
+    width: 330px;
+  }
+}
+/* tall enough for the points as well */
+@container pg (min-width: 1100px) and (min-height: 480px) {
+  .pg-panel .stg-more {
+    display: none;
+  }
+  .pg-points {
+    display: grid;
+    margin: clamp(8px, 2.6cqh, 22px) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(13px, 2.4cqh, 16px);
+    line-height: 1.4;
+  }
+  .pg-points li {
+    padding-block: clamp(4px, 1.4cqh, 11px);
+    border-top: 1px solid rgb(99 71 49 / 0.25);
+  }
+}
+
+/* from 1024px a #service link lands with the section's heading in view, under the floating header */
+@media (min-width: 1024px) {
+  .pg .pg-service {
+    scroll-margin-top: 54px;
+  }
+}
+
+/* The workshop changes, then the pieces come forward one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .pg-service[data-on] .pg-photo {
+    animation: pg-in 0.6s ease-out both;
+  }
+  .pg-piece {
+    animation: pg-forward 0.75s cubic-bezier(0.16, 1, 0.3, 1) calc(0.12s + var(--n) * 0.1s) both;
+  }
+  .pg-group :is(.pg-framed, .pg-approved, .pg-ours) {
+    animation: pg-forward 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-row .stg-thumb {
+    transition: none;
+  }
+}
+@keyframes pg-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pg-forward {
+  from {
+    opacity: 0;
+    transform: translateY(6%) scale(0.72);
+  }
+}
