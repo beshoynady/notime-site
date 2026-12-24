@@ -24,11 +24,19 @@
       },
       "project": {
         "title": "About the project",
+        "deadline": "Does your project have a fixed date?",
+        "deadlineHint": "The event day, or the latest delivery date.",
+        "deadlines": {
+          "fixed": "Yes, a fixed date",
+          "flexible": "The date is flexible",
+          "undecided": "Not decided yet"
+        },
+        "date": "Date",
         "start": "When do you want to start?",
         "starts": {
+          "now": "Right away",
           "month": "Within a month",
           "quarter": "In 1 to 3 months",
-          "later": "In more than 3 months",
           "undecided": "Not decided yet"
         },
         "place": "Where will it take place?",
@@ -50,7 +58,8 @@
       "send": "Send on WhatsApp",
       "errors": {
         "needsRequired": "Choose at least one service.",
-        "startRequired": "Choose when you'd like to start.",
+        "dateRequired": "Choose the date.",
+        "datePast": "Choose today or a later date.",
         "nameRequired": "Please add your name.",
         "whatsappRequired": "Please add a WhatsApp number we can reach.",
         "whatsappInvalid": "Check the number: it should have 8 to 15 digits.",
@@ -74,6 +83,7 @@
         "separator": ", ",
         "rows": {
           "needs": "Services",
+          "deadline": "Date",
           "start": "Start",
           "place": "Place",
           "details": "Details",

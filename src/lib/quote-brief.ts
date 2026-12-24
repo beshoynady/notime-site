@@ -4,19 +4,27 @@
  * messages files and are passed in, so this module holds no copy of its own.
  */
 import { listSpecialties, type SpecialtySlug } from "@/content/specialties";
+import type { Locale } from "./locale";
 import { buildMessage, normalizeDigits, sourceLine } from "./whatsapp";
 
 /** The seven tiles, in the canvas order: the six specialties, then the whole project. */
 export const NEEDS = [...listSpecialties().map((s) => s.slug), "whole"] as readonly (SpecialtySlug | "whole")[];
 export type Need = SpecialtySlug | "whole";
 
-/** The start choices, in the canvas order. */
-export const START_CHOICES = ["month", "quarter", "later", "undecided"] as const;
+/** Whether the project has a fixed day (an event, a delivery date), in the order the step shows them. */
+export const DEADLINE_CHOICES = ["fixed", "flexible", "undecided"] as const;
+export type DeadlineChoice = (typeof DEADLINE_CHOICES)[number];
+
+/** The start choices, soonest first (owner, 2026-12-23). */
+export const START_CHOICES = ["now", "month", "quarter", "undecided"] as const;
 export type StartChoice = (typeof START_CHOICES)[number];
 
 /** Everything the visitor fills in, across the three steps. */
 export interface Brief {
   needs: Need[];
+  deadline: DeadlineChoice | "";
+  /** The fixed day as the date field writes it (YYYY-MM-DD); used only while `deadline` is "fixed". */
+  date: string;
   start: StartChoice | "";
   place: string;
   details: string;
@@ -26,8 +34,27 @@ export interface Brief {
   email: string;
 }
 
-/** A fresh brief, with the prototype's default start choice already checked. */
-export const emptyBrief = (): Brief => ({ needs: [], start: "month", place: "", details: "", name: "", company: "", whatsapp: "", email: "" });
+/** A fresh brief with nothing chosen, so no one sends a choice they never made. */
+export const emptyBrief = (): Brief => ({ needs: [], deadline: "", date: "", start: "", place: "", details: "", name: "", company: "", whatsapp: "", email: "" });
+
+/** Today in the visitor's own time zone, written as the date field writes it (YYYY-MM-DD). */
+export function localToday(now = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+
+/** One date format per language, made once: Gregorian, with Latin digits, read as a UTC day. */
+const DAY_FORMAT = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" } as const;
+const DATE_FORMATS: Record<Locale, Intl.DateTimeFormat> = {
+  en: new Intl.DateTimeFormat("en-GB", DAY_FORMAT),
+  ar: new Intl.DateTimeFormat("ar-u-ca-gregory-nu-latn", DAY_FORMAT),
+};
+
+/** A YYYY-MM-DD day in the page's language: "15 March 2027", «15 مارس 2027». */
+export function formatDate(iso: string, locale: Locale): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return DATE_FORMATS[locale].format(Date.UTC(year, month - 1, day));
+}
 
 /** Service anchors that were renamed, old → new, so a link already shared still preselects its tile. */
 const RENAMED_ANCHORS: ReadonlyMap<string, string> = new Map([["print-store", "print-ordering"]]);
@@ -57,23 +84,26 @@ export function quoteHref(need: Need): string {
 }
 
 /** The fields a step can block on, and the message key of each error (`contactPage.errors`). */
-export type BriefField = "needs" | "start" | "name" | "whatsapp" | "email";
-export type BriefError = "needsRequired" | "startRequired" | "nameRequired" | "whatsappRequired" | "whatsappInvalid" | "emailInvalid";
+export type BriefField = "needs" | "date" | "name" | "whatsapp" | "email";
+export type BriefError = "needsRequired" | "dateRequired" | "datePast" | "nameRequired" | "whatsappRequired" | "whatsappInvalid" | "emailInvalid";
 export type BriefErrors = Partial<Record<BriefField, BriefError>>;
 
 /** Sets one field of the brief (the step components' change handler). */
 export type UpdateBrief = <K extends keyof Brief>(field: K, value: Brief[K]) => void;
 
 /** The fields each step checks, in the order they appear on screen. */
-const STEP_FIELDS: readonly (readonly BriefField[])[] = [["needs"], ["start"], ["name", "whatsapp", "email"]];
+const STEP_FIELDS: readonly (readonly BriefField[])[] = [["needs"], ["date"], ["name", "whatsapp", "email"]];
 
-/** The error a field has right now, or null when it is fine. */
-function fieldError(field: BriefField, brief: Brief): BriefError | null {
+/** The error a field has right now, or null when it is fine; `today` is YYYY-MM-DD. */
+function fieldError(field: BriefField, brief: Brief, today: string): BriefError | null {
   switch (field) {
     case "needs":
       return brief.needs.length ? null : "needsRequired";
-    case "start":
-      return brief.start ? null : "startRequired";
+    case "date":
+      // Only a fixed deadline asks for its day, which can't be in the past (ISO days sort as text).
+      if (brief.deadline !== "fixed") return null;
+      if (!brief.date) return "dateRequired";
+      return brief.date < today ? "datePast" : null;
     case "name":
       return brief.name.trim() ? null : "nameRequired";
     case "whatsapp": {
@@ -89,12 +119,15 @@ function fieldError(field: BriefField, brief: Brief): BriefError | null {
   }
 }
 
-/** One error key per field that blocks the step (0–2), or the whole brief when no step is given. */
-export function validateBrief(brief: Brief, step?: number): BriefErrors {
+/**
+ * One error key per field that blocks the step (0–2), or the whole brief when no step is given.
+ * `today` (YYYY-MM-DD) is the visitor's own day unless a test sets it.
+ */
+export function validateBrief(brief: Brief, step?: number, today = localToday()): BriefErrors {
   const fields = step === undefined ? STEP_FIELDS.flat() : (STEP_FIELDS[step] ?? []);
   const errors: BriefErrors = {};
   for (const field of fields) {
-    const error = fieldError(field, brief);
+    const error = fieldError(field, brief, today);
     if (error) errors[field] = error;
   }
   return errors;
@@ -102,6 +135,8 @@ export function validateBrief(brief: Brief, step?: number): BriefErrors {
 
 /** The words a message needs (`contactPage.message` in the messages files). */
 export interface QuoteLabels {
+  /** The page's language, for the date. */
+  locale: Locale;
   /** "Hello NO TIME, I’d like to request a quote." */
   hi: string;
   /** Between two services: ", " or "، ". */
@@ -110,10 +145,11 @@ export interface QuoteLabels {
   source: string;
   rows: Record<QuoteRowKey, string>;
   needs: Record<Need, string>;
+  deadlines: Record<DeadlineChoice, string>;
   starts: Record<StartChoice, string>;
 }
 
-export type QuoteRowKey = "needs" | "start" | "place" | "details" | "name" | "company" | "email";
+export type QuoteRowKey = "needs" | "deadline" | "start" | "place" | "details" | "name" | "company" | "email";
 
 /** One "label: value" row of the message; `required` rows show a blank bar in the preview while empty. */
 export interface QuoteRow {
@@ -131,7 +167,8 @@ export function quoteRows(brief: Brief, labels: QuoteLabels): QuoteRow[] {
   const needs = NEEDS.filter((need) => brief.needs.includes(need)).map((need) => labels.needs[need]);
   const values: [QuoteRowKey, string, boolean][] = [
     ["needs", needs.join(labels.separator), true],
-    ["start", brief.start ? labels.starts[brief.start] : "", true],
+    ["deadline", deadlineValue(brief, labels), false],
+    ["start", brief.start ? labels.starts[brief.start] : "", false],
     ["place", brief.place, false],
     ["details", brief.details, false],
     ["name", brief.name, true],
@@ -141,11 +178,23 @@ export function quoteRows(brief: Brief, labels: QuoteLabels): QuoteRow[] {
   return values.map(([key, value, required]) => ({ key, label: labels.rows[key], value: value.trim(), required }));
 }
 
+/** The deadline row: a fixed day written out once it is given, else the choice, else nothing. */
+function deadlineValue({ deadline, date }: Brief, labels: QuoteLabels): string {
+  if (deadline === "fixed" && date) return formatDate(date, labels.locale);
+  return deadline ? labels.deadlines[deadline] : "";
+}
+
 /** The channel line that closes the message, or null when the visit shows no channel (D222.6). */
 export const channelLine = (labels: QuoteLabels, channel?: string | null): string | null => (channel ? sourceLine(labels.source, channel) : null);
 
-/** The brief as one WhatsApp message: exactly what the live preview shows, without its blank bars. */
-export function buildQuoteMessage(brief: Brief, labels: QuoteLabels, channel?: string | null): string {
-  const rows = quoteRows(brief, labels).map((row): [string, string] => [row.label, row.value]);
-  return buildMessage(labels.hi, rows, channelLine(labels, channel));
+/** The message from rows already built, so a render that also shows them builds them once. */
+export function messageFromRows(rows: QuoteRow[], labels: QuoteLabels, channel?: string | null): string {
+  return buildMessage(
+    labels.hi,
+    rows.map((row): [string, string] => [row.label, row.value]),
+    channelLine(labels, channel),
+  );
 }
+
+/** The brief as one WhatsApp message: exactly what the live preview shows, without its blank bars. */
+export const buildQuoteMessage = (brief: Brief, labels: QuoteLabels, channel?: string | null): string => messageFromRows(quoteRows(brief, labels), labels, channel);

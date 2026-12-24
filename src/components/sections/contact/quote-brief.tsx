@@ -14,12 +14,11 @@ import { contact } from "@/config/contact";
 import { listSpecialties } from "@/content/specialties";
 import type { Locale } from "@/lib/locale";
 import {
-  buildQuoteMessage,
   channelLine,
   emptyBrief,
+  messageFromRows,
   parseNeed,
   quoteRows,
-  START_CHOICES,
   validateBrief,
   type Brief,
   type BriefField,
@@ -41,10 +40,10 @@ import { MessagePreview } from "./message-preview";
 const LAST_STEP = 2;
 
 /** The form control each step opens on (its `name`). */
-const STEP_FIRST: readonly BriefField[] = ["needs", "start", "name"];
+const STEP_FIRST: readonly (keyof Brief)[] = ["needs", "deadline", "name"];
 
 /** What takes the focus after a render: a form control by name, or the sent state's heading. */
-type FocusTarget = { name: BriefField | "sent" };
+type FocusTarget = { name: keyof Brief | "sent" };
 
 /** The message words for this locale, read once from the messages files and the specialty data. */
 function useQuoteLabels(): QuoteLabels {
@@ -58,7 +57,9 @@ function useQuoteLabels(): QuoteLabels {
       source: sheet.raw("source") as string,
       rows: t.raw("message.rows"),
       needs: { ...Object.fromEntries(listSpecialties().map((s) => [s.slug, s.name[locale]])), whole: t("services.whole") } as QuoteLabels["needs"],
-      starts: Object.fromEntries(START_CHOICES.map((choice) => [choice, t(`project.starts.${choice}`)])) as QuoteLabels["starts"],
+      deadlines: t.raw("project.deadlines"),
+      starts: t.raw("project.starts"),
+      locale,
     }),
     [t, sheet, locale],
   );
@@ -89,7 +90,8 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
   const sentTitle = useRef<HTMLHeadingElement>(null);
 
   // The form is inert once sent, so the message on screen is always the one that was sent.
-  const message = buildQuoteMessage(brief, labels, channel);
+  const rows = quoteRows(brief, labels);
+  const message = messageFromRows(rows, labels, channel);
   const href = waHref(contact.whatsapp, message);
 
   // A `?need=` link preselects its tile; the URL is only known in the browser.
@@ -108,7 +110,13 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
   /** Changes one field and clears its error, as the prototype does while typing. */
   const update: UpdateBrief = (field, value) => {
     setBrief((current) => ({ ...current, [field]: value }));
-    setErrors((current) => (current[field as BriefField] ? { ...current, [field]: undefined } : current));
+    // Keeps only the shown errors that still hold, less the edited field's own (the date's goes
+    // when the deadline is no longer a fixed date).
+    const holding = validateBrief({ ...brief, [field]: value });
+    setErrors((current) => {
+      const kept = Object.entries(current).filter(([key, error]) => error && key !== field && holding[key as BriefField]);
+      return kept.length === Object.keys(current).length ? current : Object.fromEntries(kept);
+    });
     setEdited(true);
   };
 
@@ -160,7 +168,7 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
         </form>
         <div className="q-ok">{sent && <BriefSent message={message} href={href} titleRef={sentTitle} onAgain={startAgain} />}</div>
       </div>
-      <MessagePreview hi={labels.hi} rows={quoteRows(brief, labels)} closing={channelLine(labels, channel)} glow={edited}>
+      <MessagePreview hi={labels.hi} rows={rows} closing={channelLine(labels, channel)} glow={edited}>
         {direct}
       </MessagePreview>
     </div>

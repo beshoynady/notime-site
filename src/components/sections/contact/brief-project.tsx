@@ -1,33 +1,98 @@
 "use client";
 
 /**
- * Step 2: when the project starts (native radios styled as the prototype's pills, D222.2; arrow
- * keys move between them), then where and what, both optional.
+ * Step 2: whether the project has a fixed day (with its date when it has one), when it starts,
+ * then where and what. All of it is optional except the date once "a fixed date" is chosen
+ * (owner, 2026-12-23). The choices are native radios styled as the prototype's pills (D222.2);
+ * arrow keys move between them.
  */
 import { useTranslations } from "next-intl";
-import { errorId, FieldError, FormField } from "@/components/ui/form-field";
-import { START_CHOICES } from "@/lib/quote-brief";
+import { FormField } from "@/components/ui/form-field";
+import { DEADLINE_CHOICES, localToday, START_CHOICES } from "@/lib/quote-brief";
 import { BriefStep, useErrorText, type StepProps } from "./brief-step";
 
-const START_ERROR_ID = errorId("q-start");
+/**
+ * One question answered with pills, marked optional: a fieldset whose legend is the question, with
+ * an optional line under it. `labels` names each choice; `choices` gives their order.
+ */
+function PillChoice<C extends string>({
+  name,
+  question,
+  hint,
+  choices,
+  labels,
+  value,
+  onChange,
+}: {
+  name: string;
+  question: string;
+  hint?: string;
+  choices: readonly C[];
+  labels: Record<C, string>;
+  value: C | "";
+  onChange: (choice: C) => void;
+}) {
+  const t = useTranslations("contactPage.brief");
+  const hintId = `q-${name}-hint`;
+  return (
+    <fieldset className="q-pills" aria-describedby={hint ? hintId : undefined}>
+      <legend className="fld-label">
+        {question} <em>{t("optional")}</em>
+      </legend>
+      {hint && (
+        <p id={hintId} className="q-h q-sub">
+          {hint}
+        </p>
+      )}
+      <div className="q-when">
+        {choices.map((choice) => (
+          <label key={choice} className="q-ch">
+            <input type="radio" name={name} value={choice} className="sr-only" checked={value === choice} onChange={() => onChange(choice)} />
+            {labels[choice]}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
 
 export function BriefProject({ step, current, brief, errors, onChange }: StepProps) {
   const t = useTranslations("contactPage.brief");
-  const error = useErrorText(errors)("start");
+  const dateError = useErrorText(errors)("date");
   return (
     <BriefStep step={step} current={current} title={t("project.title")}>
-      <fieldset className="q-start" aria-describedby={error ? START_ERROR_ID : undefined}>
-        <legend className="fld-label">{t("project.start")}</legend>
-        <div className="q-when">
-          {START_CHOICES.map((choice) => (
-            <label key={choice} className="q-ch">
-              <input type="radio" name="start" value={choice} className="sr-only" checked={brief.start === choice} onChange={() => onChange("start", choice)} />
-              {t(`project.starts.${choice}`)}
-            </label>
-          ))}
+      <PillChoice
+        name="deadline"
+        question={t("project.deadline")}
+        hint={t("project.deadlineHint")}
+        choices={DEADLINE_CHOICES}
+        labels={t.raw("project.deadlines")}
+        value={brief.deadline}
+        onChange={(choice) => onChange("deadline", choice)}
+      />
+      {brief.deadline === "fixed" && (
+        <div className="q-date">
+          <FormField
+            id="q-date"
+            name="date"
+            type="date"
+            label={t("project.date")}
+            min={localToday()}
+            required
+            error={dateError}
+            value={brief.date}
+            onChange={(e) => onChange("date", e.target.value)}
+          />
         </div>
-        <FieldError id={START_ERROR_ID}>{error}</FieldError>
-      </fieldset>
+      )}
+      <PillChoice
+        name="start"
+        question={t("project.start")}
+        choices={START_CHOICES}
+        labels={t.raw("project.starts")}
+        value={brief.start}
+        onChange={(choice) => onChange("start", choice)}
+      />
       <FormField
         id="q-place"
         name="place"

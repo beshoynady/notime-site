@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildQuoteMessage, emptyBrief, NEEDS, parseNeed, quoteHref, quoteRows, validateBrief, type Brief, type QuoteLabels } from "./quote-brief";
+import { buildQuoteMessage, emptyBrief, formatDate, localToday, NEEDS, parseNeed, quoteHref, quoteRows, validateBrief, type Brief, type QuoteLabels } from "./quote-brief";
+
+/** The day the date tests run on, so they don't depend on the real clock. */
+const TODAY = "2027-03-10";
 
 const labels: QuoteLabels = {
+  locale: "en",
   hi: "Hello NO TIME, I’d like to request a quote.",
   separator: ", ",
   source: "I found you through {channel}.",
-  rows: { needs: "Services", start: "Start", place: "Place", details: "Details", name: "Name", company: "Company", email: "Email" },
+  rows: { needs: "Services", deadline: "Date", start: "Start", place: "Place", details: "Details", name: "Name", company: "Company", email: "Email" },
   needs: {
     "events-hospitality": "Events & Hospitality",
     "marketing-brand": "Marketing & Social Media",
@@ -15,12 +19,15 @@ const labels: QuoteLabels = {
     "production-print-gifts": "Print & Gifts",
     whole: "The whole project",
   },
-  starts: { month: "Within a month", quarter: "In 1 to 3 months", later: "In more than 3 months", undecided: "Not decided yet" },
+  deadlines: { fixed: "Yes, a fixed date", flexible: "The date is flexible", undecided: "Not decided yet" },
+  starts: { now: "Right away", month: "Within a month", quarter: "In 1 to 3 months", undecided: "Not decided yet" },
 };
 
 const filled: Brief = {
   ...emptyBrief(),
   needs: ["events-hospitality", "whole"],
+  deadline: "fixed",
+  date: "2027-03-15",
   start: "quarter",
   place: " Riyadh ",
   details: "A launch for 300 guests.",
@@ -85,13 +92,30 @@ describe("validateBrief", () => {
     expect(validateBrief({ ...emptyBrief(), needs: ["whole"] }, 0)).toEqual({});
   });
 
-  it("step 2 needs a start choice; place and details are optional", () => {
-    expect(validateBrief({ ...emptyBrief(), start: "" }, 1)).toEqual({ start: "startRequired" });
-    expect(validateBrief({ ...emptyBrief(), start: "later" }, 1)).toEqual({});
+  it("step 2 is all optional: the deadline, the start, the place and the details", () => {
+    expect(validateBrief(emptyBrief(), 1, TODAY)).toEqual({});
+    expect(validateBrief({ ...emptyBrief(), deadline: "flexible", start: "now" }, 1, TODAY)).toEqual({});
   });
 
-  it("starts with the prototype's default choice, so step 2 passes as it opens", () => {
-    expect(emptyBrief().start).toBe("month");
+  it("starts with no deadline and no start chosen, so nobody sends a choice they never made", () => {
+    expect(emptyBrief()).toMatchObject({ deadline: "", date: "", start: "" });
+  });
+
+  it("a fixed date needs the date", () => {
+    expect(validateBrief({ ...emptyBrief(), deadline: "fixed" }, 1, TODAY)).toEqual({ date: "dateRequired" });
+  });
+
+  it("the date is today or later", () => {
+    const fixed = { ...emptyBrief(), deadline: "fixed" as const };
+    expect(validateBrief({ ...fixed, date: "2027-03-09" }, 1, TODAY)).toEqual({ date: "datePast" });
+    expect(validateBrief({ ...fixed, date: TODAY }, 1, TODAY)).toEqual({});
+    expect(validateBrief({ ...fixed, date: "2028-01-01" }, 1, TODAY)).toEqual({});
+  });
+
+  it("another choice drops the date and its error", () => {
+    for (const deadline of ["flexible", "undecided", ""] as const) {
+      expect(validateBrief({ ...emptyBrief(), deadline, date: "2020-01-01" }, 1, TODAY)).toEqual({});
+    }
   });
 
   it("step 3 needs a name and a WhatsApp number, one error per field", () => {
@@ -121,13 +145,13 @@ describe("validateBrief", () => {
   });
 
   it("without a step, checks the whole brief", () => {
-    expect(validateBrief({ ...emptyBrief(), start: "" })).toEqual({
+    expect(validateBrief({ ...emptyBrief(), deadline: "fixed" }, undefined, TODAY)).toEqual({
       needs: "needsRequired",
-      start: "startRequired",
+      date: "dateRequired",
       name: "nameRequired",
       whatsapp: "whatsappRequired",
     });
-    expect(validateBrief(filled)).toEqual({});
+    expect(validateBrief(filled, undefined, TODAY)).toEqual({});
   });
 });
 
@@ -135,7 +159,8 @@ describe("quoteRows", () => {
   it("lists every row in the prototype's order, empty ones included, with the required ones marked", () => {
     expect(quoteRows(emptyBrief(), labels)).toEqual([
       { key: "needs", label: "Services", value: "", required: true },
-      { key: "start", label: "Start", value: "Within a month", required: true },
+      { key: "deadline", label: "Date", value: "", required: false },
+      { key: "start", label: "Start", value: "", required: false },
       { key: "place", label: "Place", value: "", required: false },
       { key: "details", label: "Details", value: "", required: false },
       { key: "name", label: "Name", value: "", required: true },
@@ -148,6 +173,26 @@ describe("quoteRows", () => {
     const rows = quoteRows({ ...emptyBrief(), needs: ["whole", "pr-influencers"] }, labels);
     expect(rows[0].value).toBe("PR & Influencers, The whole project");
   });
+
+  it("writes a fixed date in the page's language, and the choice until a date is given", () => {
+    const deadline = (brief: Partial<Brief>, l = labels) => quoteRows({ ...emptyBrief(), ...brief }, l)[1].value;
+    expect(deadline({ deadline: "fixed", date: "2027-03-15" })).toBe("15 March 2027");
+    expect(deadline({ deadline: "fixed", date: "2027-03-15" }, { ...labels, locale: "ar" })).toBe("15 مارس 2027");
+    expect(deadline({ deadline: "fixed" })).toBe("Yes, a fixed date");
+    expect(deadline({ deadline: "flexible", date: "2027-03-15" })).toBe("The date is flexible");
+  });
+});
+
+describe("formatDate and localToday", () => {
+  it("writes a day with Latin digits and the Gregorian month, in both languages", () => {
+    expect(formatDate("2027-01-05", "en")).toBe("5 January 2027");
+    expect(formatDate("2027-12-31", "ar")).toBe("31 ديسمبر 2027");
+  });
+
+  it("gives today in the visitor's own time zone, as the date field writes it", () => {
+    expect(localToday(new Date(2027, 2, 9, 23, 59))).toBe("2027-03-09");
+    expect(localToday(new Date(2027, 0, 1, 0, 0))).toBe("2027-01-01");
+  });
 });
 
 describe("buildQuoteMessage (D221.1, D222.6)", () => {
@@ -157,6 +202,7 @@ describe("buildQuoteMessage (D221.1, D222.6)", () => {
         "Hello NO TIME, I’d like to request a quote.",
         "",
         "Services: Events & Hospitality, The whole project",
+        "Date: 15 March 2027",
         "Start: In 1 to 3 months",
         "Place: Riyadh",
         "Details: A launch for 300 guests.",
@@ -170,9 +216,15 @@ describe("buildQuoteMessage (D221.1, D222.6)", () => {
     expect(buildQuoteMessage(filled, labels)).not.toContain("123 4567");
   });
 
+  it("leaves out the date when the deadline changed from a fixed date to another choice", () => {
+    expect(buildQuoteMessage({ ...filled, deadline: "flexible" }, labels)).toContain("Date: The date is flexible");
+    expect(buildQuoteMessage({ ...filled, deadline: "flexible" }, labels)).not.toContain("March");
+    expect(buildQuoteMessage({ ...filled, deadline: "" }, labels)).not.toContain("Date:");
+  });
+
   it("ends with the channel line when the visit shows one", () => {
     expect(buildQuoteMessage({ ...emptyBrief(), name: "Sara" }, labels, "Instagram")).toBe(
-      "Hello NO TIME, I’d like to request a quote.\n\nStart: Within a month\nName: Sara\n\nI found you through Instagram.",
+      "Hello NO TIME, I’d like to request a quote.\n\nName: Sara\n\nI found you through Instagram.",
     );
   });
 
@@ -185,9 +237,10 @@ describe("buildQuoteMessage (D221.1, D222.6)", () => {
       rows: { ...labels.rows, needs: "الخدمات", start: "البداية", name: "الاسم" },
       needs: { ...labels.needs, whole: "المشروع كاملًا", "pr-influencers": "العلاقات العامة والمؤثرون" },
       starts: { ...labels.starts, month: "خلال شهر" },
+      locale: "ar",
     };
-    expect(buildQuoteMessage({ ...emptyBrief(), needs: ["pr-influencers", "whole"], name: "سارة" }, ar, "إنستغرام")).toBe(
-      "مرحبًا NO TIME، أودّ طلب عرض سعر.\n\nالخدمات: العلاقات العامة والمؤثرون، المشروع كاملًا\nالبداية: خلال شهر\nالاسم: سارة\n\nوصلتكم من إنستغرام.",
+    expect(buildQuoteMessage({ ...emptyBrief(), needs: ["pr-influencers", "whole"], deadline: "fixed", date: "2027-03-15", start: "month", name: "سارة" }, ar, "إنستغرام")).toBe(
+      "مرحبًا NO TIME، أودّ طلب عرض سعر.\n\nالخدمات: العلاقات العامة والمؤثرون، المشروع كاملًا\nDate: 15 مارس 2027\nالبداية: خلال شهر\nالاسم: سارة\n\nوصلتكم من إنستغرام.",
     );
   });
 });

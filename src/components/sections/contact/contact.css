@@ -299,13 +299,12 @@
 .q-tile:last-child {
   grid-column: 1 / -1;
 }
-.q-tiles + .fld-error,
-.q-when + .fld-error {
+.q-tiles + .fld-error {
   margin-top: 12px;
 }
 
-/* the start choice: native radios as pills */
-.q-start {
+/* a question answered with pills (the deadline, the start): native radios */
+.q-pills {
   display: grid;
   gap: 8px;
   min-width: 0;
@@ -313,7 +312,7 @@
   padding: 0;
   border: 0;
 }
-.q-start legend {
+.q-pills legend {
   margin-bottom: 8px;
   padding: 0;
 }
@@ -345,6 +344,18 @@
 .q-ch:has(:focus-visible) {
   outline: 2px solid var(--color-cocoa);
   outline-offset: 3px;
+}
+/* the line under the deadline question, and its date field once "a fixed date" is chosen */
+.q-sub {
+  margin: -4px 0 4px;
+}
+.q-date .fld {
+  margin-top: 14px;
+}
+.q-date .fld-input {
+  width: 100%;
+  max-width: 260px;
+  min-height: 44px;
 }
 
 /* the details */
