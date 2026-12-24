@@ -13,10 +13,24 @@
 .specialty {
   --pi-paper: #fbf6ec;
 }
-/* Text drawn in a frame is --pi-text: 12px or more on desktop; its small parts differ by colour, not size. */
+/* Text drawn in a frame is --pi-text: 11px or more on phones, 12px on desktop; its small parts differ
+   by colour, not size. A phone's frame shows only its main lines, so that size fits (what the
+   extra lines say is in the service's text beside the frame). */
 .pi-v {
-  --pi-text: max(9px, 2.4cqw);
+  --pi-text: max(11px, 2.4cqw);
   isolation: isolate;
+}
+@media (max-width: 1023.98px) {
+  .pi-more,
+  .pi-sheet li:nth-child(3) {
+    display: none;
+  }
+  /* The chips and the shortlist sit in layers set back in depth, which draws them a little
+     smaller: half a pixel more keeps them at 11px as seen. */
+  .pi-chips span,
+  .pi-shortlist {
+    font-size: max(1em, 11.5px);
+  }
 }
 @media (min-width: 1024px) {
   .pi-v {
@@ -143,7 +157,7 @@
   border-radius: 999px;
   background: rgb(13 8 5 / 0.6);
   color: #fff;
-  font-size: max(9px, 12cqh);
+  font-size: max(11px, 12cqh);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   direction: ltr;
@@ -489,7 +503,7 @@
   border-radius: 999px;
   background: var(--color-espresso);
   color: var(--color-ivory);
-  font-size: 0.9em;
+  font-size: max(0.9em, 11px);
 }
 .pi-mic {
   position: absolute;
@@ -906,6 +920,19 @@
   background: var(--color-espresso);
   color: var(--color-ivory);
   opacity: 1;
+}
+/* On phones each post's status goes under its name, so "Awaiting approval" fits the card. */
+@media (max-width: 1023.98px) {
+  .pi-calendar li {
+    grid-template-columns: auto 1fr;
+    gap: 0.2em 0.7em;
+  }
+  .pi-cal-shot {
+    grid-row: span 2;
+  }
+  .pi-status span {
+    justify-self: start;
+  }
 }
 .pi-phone {
   position: absolute;
