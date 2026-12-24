@@ -167,8 +167,11 @@
 }
 
 /* ---------- phones ---------- */
-.hm-sh {
-  padding-bottom: 96px;
+/* Phones only: on desktop the section's padding is the spare height around its board (D308). */
+@media (max-width: 1023.98px) {
+  .hm-sh {
+    padding-bottom: 96px;
+  }
 }
 .hm-sh .hm-lead {
   color: rgb(46 32 23 / 0.8);

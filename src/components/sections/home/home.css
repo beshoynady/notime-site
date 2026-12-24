@@ -230,6 +230,9 @@
   margin-top: 26px;
 }
 .hm-bt {
+  /* A caption over a photo has its own ground (D308): Espresso under all its text, fading out over
+     the 32px above it, so the words read on any photo, however busy or bright. */
+  --cap-ground: linear-gradient(to top, rgb(46 32 23 / 0.88) calc(100% - 32px), rgb(46 32 23 / 0));
   position: relative;
   margin: 0;
 }
@@ -268,9 +271,11 @@
 .hm-bt-big figcaption {
   position: absolute;
   z-index: 2;
-  inset-inline: 18px;
-  bottom: 16px;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 32px 18px 16px;
   color: var(--color-ivory);
+  background: var(--cap-ground);
 }
 .hm-bt-big figcaption b {
   margin: 0;
@@ -367,6 +372,13 @@
 }
 
 /* ---------- reels ---------- */
+/* The section's spare height as a plain length: registered, it is worked out on the section (against
+   the page's board) and passed down as pixels, so the reels' row, a size container, reads it right. */
+@property --reels-spare {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 .hm-reel {
   flex: 0 0 208px;
   margin: 0;
@@ -885,9 +897,11 @@
   .hm-bt figcaption {
     position: absolute;
     z-index: 2;
-    inset-inline: 22px;
-    bottom: 18px;
+    inset-inline: 0;
+    bottom: 0;
+    padding: 32px 22px 18px;
     color: var(--color-ivory);
+    background: var(--cap-ground);
   }
   .hm-bt figcaption b {
     margin: 0;
@@ -1009,22 +1023,33 @@
     font-size: calc(15 * var(--t));
   }
 
-  /* reels */
+  /* reels: the heading, then the row of reels filling the rest of the screen (D308). The row is a
+     size container, and a reel (height v) is as tall as it allows: the board's 466px at most, four
+     reels and their gaps across its width, and its height. Under a reel: 12px, then a caption of at
+     least 70px that grows by 0.7px for every pixel the reel is narrower than 200px (narrower reels
+     wrap their captions); with the even reels' 6% lift the row holds the larger of 1.06v + 82px and
+     0.6665v + 222px. Inside the row only its own font size and --vid-h (in its cqw/cqh) size
+     things: the board units would read the row's width as the page's. */
+  .hm-reels {
+    --room: calc(260 * var(--g)); /* extra room for the larger type below 1248px */
+    --h: calc(900 * var(--u) + var(--room));
+    /* The row may use the spare height under the board on a taller screen (see --sink). */
+    padding-bottom: 0;
+    --reels-spare: var(--spare);
+  }
+  .hm-reels .hm-board {
+    display: flex;
+    flex-direction: column;
+    /* The heading stays below the floating header's capsule (96px from the screen's top). */
+    padding: max(calc(130 * var(--u)), 96px - var(--spare)) calc(96 * var(--uw)) calc(22 * var(--u));
+  }
   .hm-reels-head {
-    position: absolute;
+    position: relative;
     z-index: 2;
-    top: calc(130 * var(--u));
-    inset-inline: calc(96 * var(--uw));
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: calc(60 * var(--u));
-  }
-  .hm-reels {
-    --room: calc(260 * var(--g)); /* extra room for the larger type below 1248px */
-    --h: calc(900 * var(--u) + var(--room));
-    /* A reel gives up the room its larger captions need on a short screen (none at 1440), keeping its shape. */
-    --reel-h: calc(466 * var(--u) - 220 * (var(--t) - var(--g) - var(--u)));
   }
   .hm-reels .hm-h2 {
     max-width: calc(560 * var(--tw));
@@ -1034,26 +1059,41 @@
     font-size: calc(17 * var(--t));
   }
   .hm-reels-row {
-    position: absolute;
+    --vid-h: min(466px, (100cqh - 82px) / 1.06, (100cqh - 222px) / 0.6665, 100cqw * 466 / 1246);
+    /* The spare height under the board that the reels give back, as far as their row has slack: so
+       reels that reach their full size sit where the board puts them, and smaller ones use it. */
+    --reel-w: calc(var(--vid-h) * 262 / 466);
+    /* What the row needs for reels of that height (the larger of the two terms above). */
+    --row-need: max(var(--vid-h) * 1.06 + 82px, var(--vid-h) * 0.6665 + 222px);
+    --sink: max(0px, min(var(--reels-spare), 100cqh - var(--row-need)));
+    position: relative;
     z-index: 2;
-    top: calc(330 * var(--u) + var(--room));
-    /* The board's 1248 row, scaled and in the middle, so its gaps shrink with the reels. */
-    inset-inline: max(calc(96 * var(--uw)), (100% - 1248 * var(--u)) / 2);
-    gap: 28px;
-    justify-content: space-between;
-    margin: 0;
+    flex: 1 1 0;
+    min-height: 0;
+    container-type: size;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0;
+    margin: 16px 0 0;
     padding: 0;
     overflow: visible;
+    font-size: calc(15 * var(--t));
   }
   .hm-reel {
+    --lift: 0px;
     flex: none;
-    width: calc(var(--reel-h) * 262 / 466);
+    width: var(--reel-w);
+    margin-bottom: calc(var(--sink) + var(--lift));
   }
+  .hm-reel + .hm-reel {
+    margin-inline-start: calc(var(--vid-h) * 66 / 466);
+  }
+  /* The even reels stand 28 board pixels higher than the odd ones. */
   .hm-reel:nth-child(even) {
-    margin-top: calc(-28 * var(--u));
+    --lift: calc(var(--vid-h) * 28 / 466);
   }
   .hm-vid {
-    height: var(--reel-h);
+    height: var(--vid-h);
   }
   .hm-vid[data-badge]::after {
     inset-block-end: 14px;
@@ -1068,13 +1108,34 @@
   }
   .hm-reel figcaption {
     margin-top: 12px;
-    min-height: 70px;
-    font-size: 14px;
+    min-height: calc(70px + max(0px, 200px - var(--reel-w)) * 0.7);
     line-height: 1.5;
   }
   .hm-reel figcaption b {
     font-weight: 600;
-    font-size: calc(15 * var(--t));
+    font-size: 1em;
+  }
+  /* A low, wide window: the heading stands beside the row, so the reels can use the full height. */
+  @media (min-aspect-ratio: 2/1) {
+    .hm-reels .hm-board {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      column-gap: calc(48 * var(--uw));
+      align-items: center;
+    }
+    .hm-reels-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .hm-reels .hm-h2,
+    .hm-reels .hm-lead {
+      max-width: none;
+    }
+    .hm-reels-row {
+      align-self: stretch;
+      margin: 0;
+    }
   }
 
   /* film */
