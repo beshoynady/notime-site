@@ -4,6 +4,8 @@
  * Everything on a specialty page that scroll drives (GSAP + ScrollTrigger; nothing under reduced
  * motion, which keeps the final state):
  * - on desktop, sections marked `data-reveal` reveal once well in view, as on Home and About;
+ * - at every width, "the way": its steps wait, then arrive one after another once the line is well
+ *   in view (D314);
  * - at every width, the services story (D209): it marks the story `data-pin`, which holds the
  *   frames (CSS sticky), then tracks the current service as the texts cross the reading line:
  *   that text is `is-on` (the others dim), the frames before it are `is-past` (they step back),
@@ -129,6 +131,22 @@ function trackStory(story: HTMLElement, line: number, framesCount: boolean): () 
   };
 }
 
+/** How far up the screen the line of "the way" comes before its steps start (a share of the height). */
+const STEPS_LINE = 0.7;
+
+/**
+ * Holds the steps of "the way" back, then lets them arrive in turn, once, when their line is well in
+ * view (specialty.css plays it). A visitor who is already there when the script starts keeps the
+ * steps they are reading. Returns a cleanup that shows them all.
+ */
+function playSteps(line: HTMLElement): () => void {
+  if (line.getBoundingClientRect().top > window.innerHeight * STEPS_LINE) {
+    line.dataset.steps = "wait";
+    ScrollTrigger.create({ trigger: line, start: `top ${STEPS_LINE * 100}%`, once: true, onEnter: () => (line.dataset.steps = "play") });
+  }
+  return () => delete line.dataset.steps;
+}
+
 export function SpecialtyMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -138,6 +156,8 @@ export function SpecialtyMotion({ children }: { children: ReactNode }) {
       if (!el || prefersReducedMotion()) return;
       // The shared story, on a page that has it (a page with its own stage layout has none).
       const story = el.querySelector<HTMLElement>("[data-story]");
+      const line = el.querySelector<HTMLElement>("[data-way]");
+      const showSteps = line && playSteps(line);
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
@@ -159,6 +179,7 @@ export function SpecialtyMotion({ children }: { children: ReactNode }) {
       const wakeLoops = parts.flatMap((part) => (part ? [pauseLoopsOffscreen(part)] : []));
 
       return () => {
+        showSteps?.();
         wakeLoops.forEach((wake) => wake());
         mm.revert();
       };

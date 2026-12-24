@@ -271,18 +271,24 @@
   padding-inline-start: 34px;
   list-style: none;
 }
-.sp-way-line::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 9px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background: var(--color-espresso);
-}
 .sp-way-line li {
   position: relative;
   padding: 0 0 26px;
+}
+/* The line, in one piece per step: from its stop to the next one (the last runs on to the end). */
+.sp-way-line li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -25px;
+  top: 8px;
+  width: 2px;
+  height: 100%;
+  background: var(--color-espresso);
+  transform-origin: top;
+}
+.sp-way-line li:last-child::before {
+  height: auto;
+  bottom: 8px;
 }
 .sp-way-line i {
   position: absolute;
@@ -305,6 +311,49 @@
   font-size: 16px;
   line-height: 1.7;
   color: var(--color-cocoa);
+}
+/* The steps arrive one after another (D314): SpecialtyMotion marks the line `wait`, then `play` once
+   it is well in view. Each step takes an equal share of 2.4s, so the last text is there within 3s
+   whatever their number. `--at` is when a stop fills; the line leaves it a little later and
+   reaches the next stop as that one fills. */
+.sp-way-line[data-steps] li {
+  --share: calc(2.4s / var(--steps));
+  --at: calc(var(--i) * var(--share));
+}
+.sp-way-line[data-steps] li::before {
+  transform: scaleY(0);
+}
+.sp-way-line[data-steps] i {
+  background: var(--color-champagne);
+}
+.sp-way-line[data-steps] i::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: var(--color-espresso);
+  transform: scale(0);
+}
+.sp-way-line[data-steps] :is(h3, p) {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.sp-way-line[data-steps="play"] :is(h3, p) {
+  opacity: 1;
+  transform: none;
+}
+.sp-way-line[data-steps="play"] li::before {
+  transform: none;
+  transition: transform calc(var(--share) * 0.65) cubic-bezier(0.65, 0, 0.35, 1) calc(var(--at) + var(--share) * 0.35);
+}
+.sp-way-line[data-steps="play"] i::after {
+  transform: none;
+  transition: transform 0.25s ease-out var(--at);
+}
+.sp-way-line[data-steps="play"] :is(h3, p) {
+  transition:
+    opacity 0.4s ease calc(var(--at) + 0.1s),
+    transform 0.5s var(--ease-out) calc(var(--at) + 0.1s);
 }
 
 /* ---------- the services story ---------- */
@@ -645,19 +694,26 @@
     margin-top: calc(64 * var(--u));
     padding: 0;
   }
-  .sp-way-line::before {
-    inset-inline: 0;
-    top: calc(31 * var(--u));
-    bottom: auto;
-    width: auto;
+  .sp-way-line li {
+    padding: calc(66 * var(--u)) 0 0;
+  }
+  .sp-way-line li::before {
+    inset-inline-start: 0;
+    top: calc(22 * var(--u) + 9px); /* the middle of the 20px stops, at any board scale */
+    width: calc(100% + 28 * var(--u));
     height: 2px;
     transform-origin: left;
   }
-  [dir="rtl"] .sp-way-line::before {
+  .sp-way-line li:last-child::before {
+    bottom: auto;
+    width: 100%;
+    height: 2px;
+  }
+  [dir="rtl"] .sp-way-line li::before {
     transform-origin: right;
   }
-  .sp-way-line li {
-    padding: calc(66 * var(--u)) 0 0;
+  .sp-way-line[data-steps="wait"] li::before {
+    transform: scaleX(0);
   }
   .sp-way-line i {
     top: calc(22 * var(--u));
@@ -832,21 +888,6 @@
   .specialty[data-motion] [data-reveal].is-in .rv {
     opacity: 1;
     transform: none;
-  }
-  /* the way's line draws across, then each stop fills in turn */
-  .specialty[data-motion] .sp-way-line::before {
-    transform: scaleX(0);
-    transition: transform 2.2s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .specialty[data-motion] .sp-way.is-in .sp-way-line::before {
-    transform: none;
-  }
-  .specialty[data-motion] .sp-way-line i {
-    background: var(--color-champagne);
-    transition: background-color 0.5s ease calc(0.6s + var(--i) * 0.45s);
-  }
-  .specialty[data-motion] .sp-way.is-in .sp-way-line i {
-    background: var(--color-espresso);
   }
 }
 
