@@ -1,6 +1,6 @@
 # Privacy Policy: draft (EN + AR)
 
-**Live text:** the site renders this policy from `src/content/legal.ts`; this file is the review draft. Change both together.
+**This draft describes the old site.** The live text is in `src/messages/<locale>/legal.json` (D321); change it there.
 
 Status: **draft, not legal advice.** Written with the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021, "PDPL") in mind; **no lawyer for now: the owner gives the pages a final read before launch** (D89, CONTENT_CHECKLIST #24). The notes for a reviewer stay in this file, never on the public page. Facts checked against the site on 2026-11-09, host updated 2026-11-10 (D89): the processors in use, no analytics yet, no database for form submissions, one cookie (`NEXT_LOCALE`).
 

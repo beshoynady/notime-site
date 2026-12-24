@@ -1,6 +1,6 @@
 # Cookie Policy: draft (EN + AR)
 
-**Live text:** the site renders this policy from `src/content/legal.ts`; this file is the review draft. Change both together.
+**This draft describes the old site.** The live text is in `src/messages/<locale>/legal.json` (D321); change it there.
 
 Status: **draft, not legal advice. No lawyer for now: the owner gives it a final read before launch** (D89, CONTENT_CHECKLIST #24). Checked against the production build on 2026-11-09: the site sets one cookie, `NEXT_LOCALE` (first party, `Path=/`, `SameSite=Lax`, no expiry, so it ends with the browser session), and one `sessionStorage` key, `nt-intro`. No analytics or advertising cookies. **This page must be updated before any new cookie or tracker ships.** Analytics at launch is cookieless only (D88, D89: Cloudflare Web Analytics, a JavaScript beacon that sets no cookies; no GA4, no consent banner). Setting `legal.analytics` switches the "What we use" line to: "We use only what the site needs to work, and no analytics, advertising or social media cookies. Our visit statistics ({analytics}) use no cookies at all."
 

@@ -1,6 +1,6 @@
 # Terms of Use: draft (EN + AR)
 
-**Live text:** the site renders this policy from `src/content/legal.ts`; this file is the review draft. Change both together.
+**This draft describes the old site.** The live text is in `src/messages/<locale>/legal.json` (D321); change it there.
 
 Status: **draft, not legal advice. No lawyer for now: the owner gives it a final read before launch** (D89, CONTENT_CHECKLIST #24). Defaults: Arabic prevails, Dubai courts. Config values as in the privacy draft (`legalName`, `address`, `dataRequestContact`): a line that needs one stays hidden until it's set (D78).
 
