@@ -1,8 +1,6 @@
 /**
  * A specialty page (the template D209 describes, built on Events first): the hero and its film,
- * "the way", the services (the shared pinned story, or the page's own stage layout), the questions
- * and the close. Every section reads
- * the specialty's data (`specialties.ts` and `specialty-pages/`) and its copy (the messages'
+ * "the way", the services (the page's own stage), the questions and the close. Every section reads the specialty's data (`specialties.ts` and `specialty-pages/`) and its copy (the messages'
  * `specialtyPages.<slug>`). Each built page has its own small route, which hands in the kinds only
  * it draws (`PageKinds`), so a page never downloads another page's frames; any other slug has no
  * route and is a 404. The pages are static.
@@ -13,14 +11,13 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { getSpecialty, type SpecialtySlug } from "@/content/specialties";
 import { LivingGround } from "@/components/ui/living-ground";
 import { getSpecialtyCopy, getSpecialtyPage, stageItems } from "@/content/specialty-pages";
-import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locale";
 import { quoteHref } from "@/lib/quote-brief";
 import { SpecialtyClose } from "./close";
 import { SpecialtyFaq } from "./faq";
 import type { PageKinds } from "./frame-parts";
 import { SpecialtyHero } from "./hero";
-import { ServicesSection, ServicesStory } from "./services-story";
+import { ServicesSection } from "./services-section";
 import { SpecialtyMotion } from "./specialty-motion";
 import { SpecialtyWay } from "./way";
 
@@ -39,7 +36,7 @@ export async function specialtyMetadata(slug: SpecialtySlug, locale: string): Pr
 }
 
 /** The page itself, from its data and copy, with the kinds its own module draws. */
-export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: SpecialtySlug; locale: string; kinds?: PageKinds }) {
+export async function SpecialtyPageView({ slug, locale, kinds }: { slug: SpecialtySlug; locale: string; kinds: PageKinds }) {
   const specialty = getSpecialty(slug);
   const page = getSpecialtyPage(slug);
   if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
@@ -60,23 +57,19 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
         locale={lang}
       />
       <SpecialtyWay way={copy.way} ground={ground} />
-      {Services ? (
-        <ServicesSection title={copy.services.title} lead={copy.services.lead} className={cn("sp-stage", kinds.oneScreen && "sp-one")}>
-          <Services
-            items={stageItems(specialty, page.stories, copy.services, lang)}
-            visuals={Object.fromEntries(
-              page.stories.flatMap(({ anchor, visual }) =>
-                visual && Visual ? [[anchor, <Visual key={anchor} visual={visual} screen={copy.services.stories[anchor].screen ?? {}} />]] : [],
-              ),
-            )}
-            words={copy.services.scene ?? {}}
-            request={{ href: quoteHref(slug), label: copy.hero.quote }}
-            labels={{ services: t("services"), details: t("details"), ourWork: t("ourWork"), replay: t("replay") }}
-          />
-        </ServicesSection>
-      ) : (
-        <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
-      )}
+      <ServicesSection title={copy.services.title} lead={copy.services.lead} oneScreen={kinds.oneScreen}>
+        <Services
+          items={stageItems(specialty, page.stories, copy.services, lang)}
+          visuals={Object.fromEntries(
+            page.stories.flatMap(({ anchor, visual }) =>
+              visual && Visual ? [[anchor, <Visual key={anchor} visual={visual} screen={copy.services.stories[anchor].screen ?? {}} />]] : [],
+            ),
+          )}
+          words={copy.services.scene ?? {}}
+          request={{ href: quoteHref(slug), label: copy.hero.quote }}
+          labels={{ services: t("services"), details: t("details"), ourWork: t("ourWork"), replay: t("replay") }}
+        />
+      </ServicesSection>
       <SpecialtyFaq faq={copy.faq} />
       <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />
     </SpecialtyMotion>

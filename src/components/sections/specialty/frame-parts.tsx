@@ -17,8 +17,8 @@ export interface PageKinds {
   Visual?: ComponentType<{ visual: FrameVisual; screen: Record<string, string> }>;
   /** Draws the hero's scene for a drawn film, with its words. */
   Scene?: ComponentType<{ film: FilmData; words: Record<string, string> }>;
-  /** The page's own services layout (`specialty-layouts.md`), in place of the shared story. */
-  Services?: ComponentType<StageProps>;
+  /** The page's own services layout (`specialty-layouts.md`). */
+  Services: ComponentType<StageProps>;
   /** The heading and the stage share one screen from 1024px (`.sp-one`), the stage in a `.stg-fit` box. */
   oneScreen?: boolean;
 }

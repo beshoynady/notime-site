@@ -33,6 +33,7 @@ const PAGES = [
   "/services/software-digital",
   "/services/creative-production",
   "/services/pr-influencers",
+  "/services/production-print-gifts",
 ];
 const SIZES = ["1280x600", "1366x641", "1440x900", "1536x730", "1920x950", "2560x1300", "1024x768", "768x1024", "390x664", "360x560"];
 

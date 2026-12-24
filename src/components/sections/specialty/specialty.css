@@ -11,12 +11,6 @@
   --k: 1px;
   /* 1 in English, −1 in Arabic: the photo stack and the light sweep move the reading way. */
   --dir: 1;
-  /* The frames' champagne mat, around the picture. */
-  --fp: 12px;
-  /* Taupe text darkened just enough for AA on ivory (4.5:1, D262). */
-  --sp-taupe: #82644a;
-  /* An out-of-focus service's text: Espresso at 65%, the lightest that keeps AA (4.6:1, D262). */
-  --sp-dim: #746659;
   line-height: normal;
   overflow-x: clip;
 }
@@ -356,183 +350,16 @@
     transform 0.5s var(--ease-out) calc(var(--at) + 0.1s);
 }
 
-/* ---------- the services story ---------- */
-.sp-sv,
-.sp-stage {
-  background: var(--color-ivory);
-}
+/* ---------- the services ---------- */
 /* A page's own services stage (specialty-layouts.md): the heading, then the stage on a screen of its
    own (the page's module sizes the stage). */
 .sp-stage {
   padding: 56px 0 40px;
+  background: var(--color-ivory);
 }
 .sp-stage .sp-sv-head {
   display: grid;
   gap: 10px;
-}
-.sp-story {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: 28px;
-  margin-top: 40px;
-}
-.sp-story[data-pin] {
-  row-gap: 0;
-}
-.sp-row {
-  display: contents;
-}
-/* Phones: each frame above its text (the frame is order 2i, its text 2i + 1). */
-.sp-tx,
-.sp-frame {
-  order: var(--o);
-}
-.sp-rail {
-  display: none;
-}
-.sp-tx {
-  position: relative;
-  padding-top: 24px;
-}
-.sp-num {
-  display: block;
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  color: var(--sp-taupe);
-}
-:lang(ar) .sp-num {
-  letter-spacing: 0;
-}
-.sp-tx h3 {
-  margin: 10px 0 0;
-  font-size: 27px;
-  line-height: 1.25;
-  font-weight: 700;
-}
-:lang(ar) .sp-tx h3 {
-  font-size: 26px;
-}
-.sp-pr {
-  margin: 16px 0 0;
-  max-width: 46ch;
-  font-size: 16px;
-  line-height: 1.75;
-  color: rgb(46 32 23 / 0.82);
-}
-.sp-tx ul {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.sp-tx li {
-  position: relative;
-  padding: 11px 0;
-  padding-inline-start: 22px;
-  border-top: 1px solid rgb(99 71 49 / 0.16);
-  font-size: 15px;
-  line-height: 1.5;
-}
-.sp-tx li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 19px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-taupe);
-}
-.sp-frame {
-  position: relative;
-  margin-top: 56px;
-  padding: var(--fp);
-  border-radius: 22px;
-  background: var(--color-champagne);
-  box-shadow: 0 40px 80px -48px rgb(46 32 23 / 0.55);
-  transform-origin: 50% 0;
-  transition:
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.7s ease;
-}
-
-/* Phones, holding: each frame stays at the top while its text passes under it, and steps back
-   when the next one slides up over it. A strip of ground above the frame hides the text that
-   has passed. */
-.sp-story[data-pin] .sp-frame {
-  position: sticky;
-  top: 10px;
-  z-index: 2;
-}
-.sp-story[data-pin] .sp-frame::before {
-  content: "";
-  position: absolute;
-  inset-inline: calc(-1 * var(--pad));
-  bottom: 100%;
-  height: 12px;
-  background: var(--color-ivory);
-}
-.sp-story[data-pin] .sp-tx {
-  padding-bottom: 40vh;
-  /* A menu link lands with the text just under its frame. */
-  scroll-margin-top: 350px;
-}
-.sp-story[data-pin] .sp-row:last-child .sp-tx {
-  padding-bottom: 24px;
-}
-.sp-story[data-pin] .sp-frame.is-past {
-  transform: scale(0.95);
-  filter: brightness(0.8);
-}
-
-/* ---------- the pictures in the frames ---------- */
-.sp-v {
-  position: relative;
-  height: 300px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--color-cocoa) 30%, var(--color-espresso));
-}
-.sp-v figure {
-  margin: 0;
-}
-.sp-v figcaption {
-  position: absolute;
-  bottom: 14px;
-  inset-inline-start: 14px;
-  z-index: 1;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgb(245 233 211 / 0.92);
-  color: var(--color-espresso);
-  font-size: var(--text-min);
-}
-/* The loops' pause button, in the picture's top end corner. */
-.sp-frame > .sp-v-btn {
-  top: calc(var(--fp) + 12px);
-  inset-inline-end: calc(var(--fp) + 12px);
-}
-/* A label pill on a frame's picture ("Our work" on real films), in its top end corner; the frame's
-   pause button then takes the start corner. */
-.sp-ex {
-  position: absolute;
-  z-index: 3;
-  top: calc(12 * var(--k));
-  inset-inline-end: calc(14 * var(--k));
-  padding: calc(3 * var(--k)) calc(10 * var(--k));
-  border-radius: 999px;
-  background: var(--color-ivory);
-  color: var(--color-cocoa);
-  font-size: max(12px, calc(12 * var(--k)));
-  font-style: normal;
-}
-.sp-frame:has(> .sp-v > .sp-ex) > .sp-v-btn {
-  inset-inline: calc(var(--fp) + 12px) auto;
-}
-/* How far from the picture's top start corner a drawn card starts, to stay clear of that button
-   (12px in, 44px with its band). */
-.specialty {
-  --sp-btn-clear: 60px;
 }
 /* A drawn scene's timer: unseen, it ends the scene when its 8s animation does (data-scene-end, hero-film). */
 .sp-scene-end {
@@ -579,7 +406,6 @@
 @media (min-width: 1024px) {
   .specialty {
     --k: var(--u);
-    --fp: calc(40 * var(--u));
   }
   .sp-box {
     max-width: calc(1344 * var(--uw));
@@ -755,134 +581,6 @@
     font-size: calc(17 * var(--t));
   }
 
-  /* the story: texts beside a rail on the start side, the frames on the end side */
-  .sp-story {
-    grid-template-columns: minmax(0, 1fr) calc(600 * var(--u));
-    column-gap: calc(88 * var(--u));
-    margin-top: calc(84 * var(--u));
-    padding-inline-start: calc(56 * var(--u));
-  }
-  .sp-tx,
-  .sp-frame {
-    order: 0;
-  }
-  .sp-rail {
-    display: block;
-    position: absolute;
-    inset-inline-start: calc(9 * var(--u));
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: rgb(46 32 23 / 0.14);
-  }
-  .sp-rail b {
-    position: absolute;
-    inset: 0;
-    background: var(--color-taupe);
-    transform-origin: top;
-  }
-  .sp-tx {
-    grid-column: 1;
-    align-self: center;
-    padding-block: calc(56 * var(--u));
-  }
-  /* the rail's stop for this service: filled when it is current (always, without the story motion) */
-  .sp-tx::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: calc(-56 * var(--u));
-    top: calc(60 * var(--u));
-    width: 20px;
-    height: 20px;
-    border: 2px solid var(--color-espresso);
-    border-radius: 50%;
-    background: var(--color-espresso);
-    transition: background-color 0.4s ease;
-  }
-  .sp-num {
-    font-size: calc(15 * var(--t));
-  }
-  .sp-tx h3 {
-    margin-top: calc(10 * var(--u));
-    font-size: calc(36 * var(--t));
-  }
-  :lang(ar) .sp-tx h3 {
-    font-size: calc(34 * var(--t));
-  }
-  .sp-pr {
-    margin-top: calc(16 * var(--u));
-    font-size: calc(19 * var(--t));
-  }
-  .sp-tx ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 calc(28 * var(--u));
-    margin-top: calc(28 * var(--u));
-  }
-  .sp-tx li {
-    padding-block: calc(13 * var(--u));
-    font-size: calc(16 * var(--t));
-  }
-  .sp-tx li::before {
-    top: calc(21 * var(--u));
-  }
-  .sp-frame {
-    grid-column: 2;
-    align-self: center;
-    height: calc(520 * var(--u));
-    margin-top: 0;
-    border-radius: calc(28 * var(--u));
-    box-shadow: 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-48 * var(--u)) rgb(46 32 23 / 0.55);
-  }
-
-  /* Desktop, holding: the frame holds still in the middle of the screen while its text passes;
-     the next one slides up over it and the one beneath steps back. The current text is in focus. */
-  .sp-story[data-pin] .sp-frame {
-    top: calc(50vh - 236 * var(--u));
-    align-self: start;
-    margin-top: calc(50vh - 300 * var(--u));
-  }
-  .sp-story[data-pin] .sp-frame::before {
-    display: none;
-  }
-  .sp-story[data-pin] .sp-row:last-child .sp-frame {
-    margin-bottom: calc(50vh - 300 * var(--u));
-  }
-  .sp-story[data-pin] .sp-tx {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: max(calc(620 * var(--u)), 82vh);
-    padding-bottom: calc(56 * var(--u));
-    scroll-margin-top: 0;
-  }
-  .sp-story[data-pin] .sp-row:last-child .sp-tx {
-    padding-bottom: calc(56 * var(--u));
-  }
-  .sp-story[data-pin] .sp-tx::before {
-    top: 50%;
-    margin-top: calc(-34 * var(--u));
-    background: var(--color-ivory);
-  }
-  .sp-story[data-pin] .sp-tx.is-on::before {
-    background: var(--color-espresso);
-  }
-  .sp-story[data-pin] .sp-tx :is(h3, .sp-pr, li) {
-    transition: color 0.5s ease;
-  }
-  .sp-story[data-pin] .sp-tx:not(.is-on) :is(h3, .sp-pr, li) {
-    color: var(--sp-dim);
-  }
-  .sp-story[data-pin] .sp-frame.is-past {
-    transform: scale(0.93) translateY(calc(-18 * var(--u)));
-    filter: brightness(0.82) saturate(0.8);
-  }
-
-  /* the pictures at board size */
-  .sp-v {
-    height: calc(440 * var(--u));
-    border-radius: calc(22 * var(--u));
-  }
   /* FAQ beside its heading */
   .sp-faq .sp-box {
     grid-template-columns: calc(420 * var(--u)) 1fr;
@@ -921,7 +619,7 @@
 }
 
 /* Reduced motion: every part at rest in its final state (the loops rest, the film shows its poster
-   and last line, the story is not held). */
+   and last line). */
 @media (prefers-reduced-motion: reduce) {
   .specialty *,
   .specialty *::before,

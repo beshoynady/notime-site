@@ -1,8 +1,6 @@
 /**
  * What each specialty page shows, beyond the name and services in `specialties.ts`: the hero
- * film's media, and per service the picture in its frame (the shared story) or its stage (the
- * page's own layout). One template renders
- * every page from this structure and the page's copy, so a new page is data and copy only.
+ * film's media, and per service the picture on the page's stage. One template renders every page from this structure and the page's copy, so a new page is data and copy only.
  * The copy (meta, hero, "the way", each service's promise, points and pictures' descriptions, the
  * questions and the close) is in `src/messages/<locale>/specialties/<slug>.json`, under
  * `specialtyPages.<slug>`, in the `SpecialtyCopy` shape below. Each page's structure is its own
@@ -19,8 +17,8 @@ import { printGifts } from "./production-print-gifts";
 import { softwareDigital } from "./software-digital";
 
 /**
- * The picture inside a service's frame in the shared services story. Each kind is one way of
- * showing the work, drawn by its page's module in `pages/`.
+ * A service's picture where its page draws it in code, in place of a scene's photo (its module in
+ * `pages/` draws it).
  *
  * Websites & Apps' drawn screens (D316), drawn large in the services stage's window and on the phone in
  * front of it, illustrative, with no label; their photos are mood imagery:
@@ -93,7 +91,7 @@ export interface ServiceStage {
   work?: string;
 }
 
-/** One service: a frame in the shared pinned story, or a stage in the page's own layout. */
+/** One service on its page's stage: a picture the page draws (`visual`), or a scene's photo (`stage`). */
 interface ServiceStory {
   /** Matches the service's `anchor` in `specialties.ts` (the section id the menus link to) and its key in the copy. */
   anchor: string;
@@ -170,8 +168,6 @@ export interface GroundObject {
 
 export interface SpecialtyPage {
   slug: SpecialtySlug;
-  /** Number the services 01, 02… in Arabic, as only the Events board does; the others keep I, II… */
-  arabicDigits?: true;
   film: FilmData;
   stories: ServiceStory[];
   /** A living ground behind the hero and "the way" (D295), in place of the still contour lines. */

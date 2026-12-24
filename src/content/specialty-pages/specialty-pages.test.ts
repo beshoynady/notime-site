@@ -49,10 +49,10 @@ describe("specialty pages", () => {
     }
   });
 
-  it("gives every service either a frame (the shared story) or a stage (the page's own layout), never both", () => {
+  it("gives every service either a drawn picture or a scene's photo, never both", () => {
     for (const page of pages) {
       for (const story of page.stories) expect([story.visual, story.stage].filter(Boolean)).toHaveLength(1);
-      // A page uses one layout for all its services.
+      // A page shows all its services the same way.
       expect(new Set(page.stories.map((story) => (story.stage ? "stage" : "frame"))).size).toBe(1);
     }
   });

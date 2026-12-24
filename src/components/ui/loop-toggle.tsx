@@ -6,7 +6,7 @@
  * SMIL alike, until it is clicked again (it marks the section `data-paused`; globals.css and
  * syncSvgLoops do the rest). It looks like the video button (D228). Under reduced motion the loops
  * already rest, so it is hidden. The caller places it with `className` in a quiet corner, on the
- * end side. `describedBy` names what it stops, where several such buttons share one label.
+ * end side.
  */
 import { useTranslations } from "next-intl";
 import { useState, type MouseEvent } from "react";
@@ -14,7 +14,7 @@ import { syncSvgLoops } from "@/components/motion/loops";
 import { PauseButton } from "@/components/ui/pause-button";
 import { cn } from "@/lib/cn";
 
-export function LoopToggle({ className, describedBy }: { className?: string; describedBy?: string }) {
+export function LoopToggle({ className }: { className?: string }) {
   const t = useTranslations("loops");
   const [paused, setPaused] = useState(false);
 
@@ -28,7 +28,5 @@ export function LoopToggle({ className, describedBy }: { className?: string; des
     setPaused(next);
   };
 
-  return (
-    <PauseButton playing={!paused} label={paused ? t("play") : t("pause")} onClick={toggle} aria-describedby={describedBy} className={cn("motion-reduce:hidden", className)} />
-  );
+  return <PauseButton playing={!paused} label={paused ? t("play") : t("pause")} onClick={toggle} className={cn("motion-reduce:hidden", className)} />;
 }
