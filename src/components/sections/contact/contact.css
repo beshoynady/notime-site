@@ -121,7 +121,6 @@
 /* the progress */
 .q-steps {
   display: grid;
-  /* minmax(0, …) lets a long step name wrap at 320px instead of running out of the card. */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin: 0;
@@ -172,12 +171,24 @@
 }
 .q-steps span {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
-/* Below the 390 board there is no room for the connecting lines. */
-@media (max-width: 359.98px) {
+/* On phones each column is as wide as its name, so no word breaks; there is no room for the lines. */
+@media (max-width: 559.98px) {
+  .q-steps {
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    padding-inline: 0;
+  }
   .q-steps li::after {
     display: none;
+  }
+}
+/* On the smallest phones the name goes under its number. */
+@media (max-width: 374.98px) {
+  .q-steps li {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 .q-card[data-sent] .q-steps {
