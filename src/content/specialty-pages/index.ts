@@ -20,60 +20,149 @@ import { softwareDigital } from "./software-digital";
  * A service's picture where its page draws it in code, in place of a scene's photo (its module in
  * `pages/` draws it).
  *
- * Websites & Apps' drawn screens (D316), drawn large in the services stage's window and on the phone in
- * front of it, illustrative, with no label; their photos are mood imagery:
- * - `site`: one example site, turning between its Arabic and English pages;
- * - `app`: an example events app, its feed scrolling and a seat booked, over a photo of an event (`src`);
- * - `dashboard`: an example orders dashboard, filling in, with three team roles;
- * - `shop`: an example store, where a product is picked, added to the cart and ordered;
- * - `ux`: the sketched screens on a desk (`src`), and the finished app screen they become;
- * - `workshop`: three sticky notes on a whiteboard (`src`).
+ * Websites & Apps' drawn screens (D316, D325), drawn large in the services stage's window and on the
+ * phone in front of it, illustrative, with no label; their photos are mood imagery:
+ * - `site`: a restaurant's whole website, turning between its Arabic and English pages;
+ * - `app`: a trips app on three phones: its icon, its home page and a trip's details;
+ * - `dashboard`: a catering company's orders, stock and branches;
+ * - `shop`: a sports shop with its basket, prices and order buttons;
+ * - `ux`: a clinic's old booking page and what is wrong with it;
+ * - `assistant`: a desert camp's website, where an assistant answers a visitor.
  */
 export type FrameVisual =
-  | { kind: "site"; photo: string }
-  | { kind: "app"; src: string; feed: string[]; detail: string }
-  | { kind: "dashboard"; rows: { done: boolean }[] }
+  | { kind: "site"; photo: string; dishes: [string, string, string] }
+  | { kind: "app"; photo: string }
+  | { kind: "dashboard" }
   | { kind: "shop"; products: [string, string, string, string] }
-  | { kind: "ux"; src: string; feed: string[] }
-  | { kind: "workshop"; src: string };
-
-/** The example app's words, shared by its feed in the apps and UX frames: five events and four tabs. */
-export const APP_KEYS = ["title", "event1", "time1", "event2", "time2", "event3", "time3", "event4", "time4", "event5", "time5", "home", "bookings", "tickets", "account"] as const;
+  | { kind: "ux" }
+  | { kind: "assistant"; photo: string };
 
 /**
  * The words each drawn kind needs in its story's `screen` copy. They type the drawing's words
  * (`ScreenWords`), and the tests check every page's copy has them.
  */
 export const SCREEN_KEYS = {
-  // The site's words are the hero scene's, in both languages (it shows both pages).
-  site: ["alt"],
-  app: [...APP_KEYS, "seats", "book", "alt"],
+  site: ["brand", "home", "menu", "events", "branches", "book", "title", "line", "dish1", "dish1Text", "dish2", "dish2Text", "dish3", "dish3Text", "alt"],
+  app: [
+    "brand",
+    "camera",
+    "messages",
+    "calendar",
+    "files",
+    "maps",
+    "search",
+    "desert",
+    "sea",
+    "cities",
+    "trip",
+    "tripLine",
+    "book",
+    "home",
+    "bookings",
+    "account",
+    "details",
+    "from",
+    "days",
+    "who",
+    "transfer",
+    "choose",
+    "alt",
+  ],
   dashboard: [
-    "overview",
+    "brand",
+    "home",
     "orders",
     "branches",
+    "stock",
+    "team",
     "reports",
     "today",
-    "progress",
-    "prep",
-    "week",
-    "days",
+    "search",
+    "role",
+    "number",
+    "order",
     "branch",
+    "owner",
+    "time",
     "status",
+    "order1",
+    "order2",
+    "order3",
+    "order4",
+    "order5",
+    "owner1",
+    "owner2",
+    "owner3",
+    "owner4",
+    "owner5",
     "branch1",
     "branch2",
     "branch3",
+    "prep",
+    "way",
+    "new",
     "done",
+    "stockAlert",
+    "stockText",
+    "branchStatus",
+    "open",
     "busy",
-    "admin",
-    "editor",
-    "viewer",
+    "byBranch",
+    "bar1",
+    "bar2",
+    "bar3",
+    "phoneTitle",
+    "add",
     "alt",
   ],
-  shop: ["product1", "product2", "product3", "product4", "name", "detail", "qty", "add", "placed", "alt"],
-  // The finished screen is the app's feed, in the apps story's words.
-  ux: ["alt"],
-  workshop: ["review", "reviewText", "pilot", "pilotText", "team", "teamText", "alt"],
+  shop: [
+    "brand",
+    "shoes",
+    "clothes",
+    "accessories",
+    "latest",
+    "search",
+    "season",
+    "all",
+    "product1",
+    "product2",
+    "product3",
+    "product4",
+    "price1",
+    "price2",
+    "price3",
+    "price4",
+    "add",
+    "added",
+    "size",
+    "alt",
+  ],
+  ux: [
+    "heading",
+    "find1",
+    "find1Text",
+    "find2",
+    "find2Text",
+    "find3",
+    "find3Text",
+    "find4",
+    "find4Text",
+    "oldNav",
+    "oldIntro",
+    "field1",
+    "field2",
+    "field3",
+    "field4",
+    "field5",
+    "field6",
+    "field7",
+    "field8",
+    "send",
+    "clear",
+    "error",
+    "alt",
+  ],
+  assistant: ["brand", "nav1", "nav2", "nav3", "nav4", "title", "see", "bot", "botLine", "chat1", "chat2", "chat3", "chat4", "write", "alt"],
 } as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
 
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
@@ -217,6 +306,28 @@ export function stageItems(specialty: Specialty, stories: SpecialtyPage["stories
   });
 }
 
+/** One service's own section: its full explanation, and its scene's steps and description. */
+export interface ServiceDetail {
+  title: string;
+  what: string;
+  /** What the client receives. */
+  gets: string[];
+  /** Who it suits. */
+  who: string;
+  /** The scene's steps, as their buttons name them. */
+  steps: string[];
+  /** What happens in the scene, for those who can't see it. */
+  alt: string;
+  /** The words only this section's scene writes. */
+  words: Record<string, string>;
+}
+
+/** The copy of a page's service sections: the headings they share, and each service's own by its anchor. */
+export interface ServiceDetails {
+  labels: { gets: string; who: string; request: string };
+  sections: Record<string, ServiceDetail>;
+}
+
 /** A page's copy in one language: `specialtyPages.<slug>` in the messages. */
 export interface SpecialtyCopy {
   meta: { title: string; description: string };
@@ -238,6 +349,8 @@ export interface SpecialtyCopy {
     stories: Record<string, StoryCopy>;
     /** The words the stage's opening scene writes, by key, with `alt` telling what happens in it. */
     scene?: Record<string, string>;
+    /** The services' own sections under the stage, where the page has them (Websites & Apps, D325). */
+    details?: ServiceDetails;
   };
   faq: { title: string; items: { question: string; answer: string }[] };
   close: { title: string; lead: string };

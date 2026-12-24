@@ -1,0 +1,199 @@
+/*
+ * The restaurant's website (software-digital-site.tsx): its bar, its photo with the title's card, and
+ * its three kinds of dish, sized in the stage's units. The camp's website on the AI service's window
+ * wears the same frame.
+ */
+.sws-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  font-size: max(11px, 13 * var(--s));
+}
+.sws-page:lang(en) {
+  font-family: var(--font-latin);
+}
+.sws-page:lang(ar) {
+  font-family: var(--font-arabic);
+}
+.sws-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(22 * var(--s));
+  height: calc(52 * var(--s));
+  padding-inline: calc(24 * var(--s));
+  white-space: nowrap;
+}
+.sws-nav .sws-brand {
+  font-size: calc(18 * var(--s));
+}
+.sws-nav > .sws-ic {
+  display: none;
+}
+.sws-langs {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-inline-start: auto;
+}
+.sws-langs b {
+  padding: 0.2em 0.8em;
+  border-radius: 99px;
+  color: var(--p);
+  font-weight: 600;
+}
+.sws-langs [data-on] {
+  background: var(--p);
+  color: #fff;
+}
+.sws-page .sws-photo {
+  flex: 1;
+}
+/* The photo's food is on its right: it is mirrored in Arabic, so it stands beside the title's card in both. */
+[dir="rtl"] > .sws-photo .sws-food img,
+[dir="rtl"] .sws-phone .sws-food img {
+  scale: -1 1;
+}
+.sws-title {
+  position: absolute;
+  top: calc(26 * var(--s));
+  inset-inline-start: calc(24 * var(--s));
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--s));
+  box-sizing: border-box;
+  width: calc(320 * var(--s));
+  padding: calc(18 * var(--s)) calc(20 * var(--s));
+  border-radius: calc(14 * var(--s));
+  background: #fff;
+}
+.sws-title :is(strong, p) {
+  flex: 1 0 100%;
+}
+.sws-title strong {
+  font-size: calc(24 * var(--s));
+  font-weight: 800;
+  line-height: 1.35;
+}
+.sws-title p {
+  color: var(--mute);
+  line-height: 1.6;
+}
+.sws-dishes {
+  display: flex;
+  flex: none;
+  gap: calc(18 * var(--s));
+  padding: calc(18 * var(--s)) calc(24 * var(--s));
+}
+.sws-dishes figure {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.8em;
+  min-width: 0;
+}
+.sws-dishes .sw-shot {
+  flex: none;
+  width: calc(72 * var(--s));
+  aspect-ratio: 1;
+  border-radius: calc(10 * var(--s));
+}
+.sws-dishes figcaption {
+  display: grid;
+  gap: 0.1em;
+  line-height: 1.4;
+}
+.sws-dishes strong {
+  font-size: 1.1em;
+}
+.sws-dishes small {
+  font-size: max(11px, 0.92em);
+  color: var(--mute);
+}
+/* on a phone the site shows one dish */
+.sws-phone .sws-dishes {
+  padding: 0;
+}
+.sws-phone .sws-dishes figure:not(:first-child) {
+  display: none;
+}
+.sws-phone .sws-dishes .sw-shot {
+  width: 3.2em;
+}
+/* The phone stands over the page's end; the page in the other language reads the other way, so there it
+   stands over its start. */
+.sws-site .sws-page:not([data-main]) {
+  opacity: 0;
+}
+@container (min-width: 640px) {
+  .sws-site .sws-page[data-main] .sws-dishes {
+    padding-inline-end: var(--clear);
+  }
+  .sws-site .sws-page:not([data-main]) .sws-dishes {
+    padding-inline-start: var(--clear);
+  }
+  .sws-site .sws-page:not([data-main]) .sws-title {
+    inset-inline-start: calc(var(--clear) + 4 * var(--s));
+  }
+}
+/* a taller window than the drawing's: a larger title */
+@container (min-width: 900px) and (max-aspect-ratio: 12 / 5) {
+  .sws-title {
+    width: calc(400 * var(--s));
+    padding: calc(24 * var(--s)) calc(26 * var(--s));
+  }
+  .sws-title strong {
+    font-size: calc(30 * var(--s));
+  }
+}
+/* a narrow window: the bar keeps its logo, languages and button, and two dishes fit */
+@container (max-width: 899.98px) {
+  .sws-nav > span:not(.sws-langs, .sws-basket),
+  .sws-page .sws-dishes figure:last-child {
+    display: none;
+  }
+}
+/* in a low window the phone reaches the site's bar, which stays clear of it */
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .sws-title {
+    top: calc(12 * var(--s));
+  }
+  .sws-site .sws-page[data-main] .sws-nav {
+    padding-inline-end: var(--clear);
+  }
+  .sws-site .sws-page:not([data-main]) .sws-nav {
+    padding-inline-start: var(--clear);
+  }
+}
+/* on phones the site is the phone's; the window joins it only in the scene */
+@container (max-width: 639.98px) {
+  .sws-site .sws-win {
+    opacity: 0;
+  }
+  .sws-nav .sws-langs,
+  .sws-title p,
+  .sws-page .sws-dishes {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="done"] .sws-site .sws-page:not([data-main]) {
+    animation: sws-turn 14s ease-in-out 4s infinite;
+  }
+}
+@keyframes sws-turn {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  13%,
+  50% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}

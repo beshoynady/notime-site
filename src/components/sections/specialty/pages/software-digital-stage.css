@@ -20,6 +20,7 @@
   --clear: 0px;
   --dir: 1;
   position: relative;
+  isolation: isolate; /* its shadows stay under the section that follows */
   display: grid;
   grid-template: 52px minmax(0, 1fr) var(--foot) / minmax(0, 1fr);
   height: 100%;

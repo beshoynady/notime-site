@@ -77,7 +77,7 @@ const specialties: Specialty[] = [
       s("systems", "Custom systems", "أنظمة مخصّصة"),
       s("e-commerce", "E-commerce", "المتاجر الإلكترونية"),
       s("ux", "UI/UX design", "تصميم الواجهات وتجربة المستخدم"),
-      s("ai-consulting", "AI consulting", "استشارات الذكاء الاصطناعي"),
+      s("ai-consulting", "AI solutions", "حلول الذكاء الاصطناعي"),
     ],
   },
   {

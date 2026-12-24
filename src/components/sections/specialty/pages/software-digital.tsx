@@ -7,7 +7,7 @@ import "./software-digital.css";
 import type { FilmData, ScreenWords } from "@/content/specialty-pages";
 import { nth, type PageKinds } from "../frame-parts";
 import { Cam, Shot } from "./software-digital-parts";
-import { AppScreens, DashboardScreens, ShopScreens, UxScreens, WorkshopScreen } from "./software-digital-screens";
+import { AppScreens, AssistantScreens, DashboardScreens, ShopScreens, UxScreens } from "./software-digital-screens";
 import { BrowserServices } from "./software-digital-services";
 import { SiteScreens, type SiteWords } from "./software-digital-site";
 
@@ -93,8 +93,8 @@ export const kinds: PageKinds = {
         return <ShopScreens visual={visual} words={screen as ScreenWords<"shop">} />;
       case "ux":
         return <UxScreens visual={visual} words={screen as ScreenWords<"ux">} />;
-      case "workshop":
-        return <WorkshopScreen visual={visual} words={screen as ScreenWords<"workshop">} />;
+      case "assistant":
+        return <AssistantScreens visual={visual} words={screen as ScreenWords<"assistant">} />;
       default:
         return null;
     }

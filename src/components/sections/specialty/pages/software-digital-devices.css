@@ -9,6 +9,51 @@
   inset: 0;
   text-align: start;
 }
+/* The invented clients' own colours: their product's (--p), its light tint (--pl), text (--ink),
+   quiet text (--mute) and lines (--line). */
+[data-client] {
+  --ink: #17251d;
+  --mute: #4b5a51;
+  --line: #d6dedb;
+  color: var(--ink);
+}
+[data-client="restaurant"] {
+  --p: #1f4d3a;
+  --pl: #eef4ef;
+}
+[data-client="trips"] {
+  --p: #0f4c81;
+  --pl: #e8f0f7;
+  --ink: #1c1c1e;
+  --mute: #4a5866;
+}
+[data-client="catering"] {
+  --p: #24506b;
+  --pl: #eef2f5;
+  --ink: #16242e;
+  --mute: #44545f;
+  --line: #d3dbe1;
+}
+[data-client="sports"] {
+  --p: #c2410c;
+  --pl: #f1f2f3;
+  --ink: #17191c;
+  --mute: #4a4e55;
+  --line: #dddfe2;
+}
+[data-client="clinic"] {
+  --p: #0b6b66;
+  --pl: #e3f1ef;
+  --ink: #1b2b29;
+  --mute: #3d4f4c;
+}
+[data-client="camp"] {
+  --p: #3b3486;
+  --pl: #ecebf7;
+  --ink: #1d1b33;
+  --mute: #45425e;
+  --line: #cfcce6;
+}
 .sws :is(figure, p) {
   margin: 0;
 }
@@ -20,7 +65,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 20px;
-  background: var(--color-champagne);
+  background: #fff;
 }
 .sws-photo {
   position: relative;
@@ -49,7 +94,7 @@
   height: var(--mh);
   padding: calc(var(--mw) * 0.035);
   border-radius: calc(var(--mw) * 0.15);
-  background: var(--color-espresso);
+  background: #1c1c1e;
   box-shadow:
     0 calc(var(--mw) * 0.16) calc(var(--mw) * 0.3) calc(var(--mw) * -0.1) rgb(46 32 23 / 0.65),
     0 calc(var(--mw) * 0.02) calc(var(--mw) * 0.05) rgb(46 32 23 / 0.3);
@@ -61,13 +106,13 @@
   height: 100%;
   overflow: hidden;
   border-radius: calc(var(--mw) * 0.12);
-  background: var(--color-ivory);
+  background: #fff;
   font-size: max(12px, var(--mw) * 0.068);
   line-height: 1.35;
 }
 .sws-phone small {
   font-size: max(11px, 0.88em);
-  color: var(--color-cocoa);
+  color: var(--mute);
 }
 /* the one in front: in the middle on phones, over the window's bottom end corner beyond */
 .sws-front {
@@ -89,75 +134,114 @@
   }
 }
 .sws-phone .sws-photo {
-  flex: 0 0 43%;
-}
-:is(.sws-apps, .sws-shop) .sws-photo {
-  flex-basis: 54%;
+  flex: 0 0 31%;
 }
 .sws-pad {
-  display: grid;
+  display: flex;
   flex: 1;
-  align-content: start;
+  flex-direction: column;
   gap: 0.6em;
   min-height: 0;
-  padding: 0.9em;
+  padding: 0.7em 0.9em 0.9em;
 }
 .sws-big {
-  font-size: 1.3em;
+  font-size: 1.2em;
   font-weight: 700;
-  line-height: 1.25;
-}
-.sws-row {
-  padding: 0.45em 0.8em;
-  border-radius: 0.7em;
-  background: var(--color-champagne);
+  line-height: 1.35;
 }
 .sws-cta {
-  align-self: end;
-  padding: 0.6em 0.5em;
-  border-radius: 99px;
-  background: var(--color-espresso);
-  color: var(--color-ivory);
-  font-weight: 600;
+  padding: 0.65em 0.9em;
+  border-radius: 0.65em;
+  background: var(--p);
+  color: #fff;
+  font-weight: 700;
   text-align: center;
+  white-space: nowrap;
+}
+.sws-soft {
+  background: var(--pl);
+  color: var(--p);
 }
 /* the button at the foot of the phone's screen */
-.sws-photo + .sws-pad {
-  grid-auto-rows: min-content;
-  grid-template-rows: repeat(3, auto) 1fr;
+.sws-pad > .sws-cta:last-child {
+  margin-top: auto;
 }
-.sws-shop .sws-photo + .sws-pad {
-  grid-template-rows: repeat(2, auto) 1fr;
+.sws-ic {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir="rtl"] .sws-ic[data-icon="back"] {
+  scale: -1 1;
+}
+.sws-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--p);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.sws-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95em 0.95em 0.6em;
+  color: var(--p);
+}
+.sws-bar .sws-brand {
+  font-size: 1.05em;
+}
+.sws-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+.sws-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.8em;
+  border-radius: 0.7em;
+  background: var(--pl);
+  color: var(--mute);
+  white-space: nowrap;
 }
 /* a finger's tap on that button */
 .sws-tap {
   position: absolute;
-  bottom: 1.07em;
+  bottom: 0.7em;
   left: 74%;
   width: 2.2em;
   height: 2.2em;
   margin-left: -1.1em;
-  border: 2px solid var(--color-ivory);
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: rgb(187 154 121 / 0.75);
+  background: rgb(20 20 20 / 0.45);
   opacity: 0;
 }
 .sws-tabs {
-  position: absolute;
-  inset: auto 0 0;
   display: flex;
-  justify-content: space-between;
-  gap: 0.3em;
-  padding: 0.75em 0.6em;
-  border-top: 1px solid rgb(46 32 23 / 0.14);
-  background: var(--color-ivory);
+  flex: none;
+  justify-content: space-around;
+  padding: 0.6em 0.3em 0.8em;
+  border-top: 1px solid var(--line);
+}
+.sws-tabs small {
+  display: grid;
+  justify-items: center;
+  gap: 0.15em;
 }
 .sws-tabs [data-on] {
   font-weight: 700;
-  color: var(--color-espresso);
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-  text-decoration-thickness: 2px;
+  color: var(--p);
 }
 
 /* ---------- the change of service ---------- */
@@ -172,6 +256,12 @@
   }
   .swb-service[data-prev] .sws-front {
     animation: sws-out 0.3s ease-in both;
+  }
+}
+/* without motion, the service that leaves takes its phone with it at once */
+@media (prefers-reduced-motion: reduce) {
+  .swb-service[data-prev] {
+    display: none;
   }
 }
 @keyframes sws-in {

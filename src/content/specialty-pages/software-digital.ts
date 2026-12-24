@@ -10,11 +10,15 @@ const SITE = { photo: stock("e1"), cards: [stock("e2"), stock("m1"), stock("g2")
 /** A mood picture in natural colours: the services stage draws its screens large, so their pictures are too. */
 const mood = (name: string) => `/images/ai/${name}.webp`;
 
-/** The example app's five events, shared by the apps and UX screens. */
-const FEED = ["ev-launch", "ev-exhibition", "ir-12-food", "ev-majlis", "ev-award"].map(mood);
+/** The example restaurant's pictures: its home page's photo, its three kinds of dish, and the photo its team changes to. */
+export const RESTAURANT = {
+  photo: mood("pv-03-food"),
+  dishes: [mood("ir-12-food"), mood("ir-food"), mood("pv-frame-drink")] as [string, string, string],
+  edited: mood("ev-majlis"),
+};
 
 /** The photos the opening scene's design is offered: the first is on the page, and the second (the site's own) replaces it. */
-export const PHOTO_CHOICES = [mood("ev-wedding"), mood("ev-majlis"), mood("ev-stage")];
+export const PHOTO_CHOICES = [mood("ir-12-food"), RESTAURANT.photo, mood("ir-food")];
 
 export const softwareDigital: SpecialtyPage = {
   slug: "software-digital",
@@ -26,23 +30,11 @@ export const softwareDigital: SpecialtyPage = {
     ...SITE,
   },
   stories: [
-    { anchor: "websites", visual: { kind: "site", photo: mood("ev-majlis") } },
-    { anchor: "apps", visual: { kind: "app", src: mood("ev-launch"), feed: FEED, detail: mood("ev-exhibition") } },
-    {
-      anchor: "systems",
-      visual: {
-        kind: "dashboard",
-        rows: [{ done: true }, { done: false }, { done: true }],
-      },
-    },
-    {
-      anchor: "e-commerce",
-      visual: {
-        kind: "shop",
-        products: [mood("sw-product-notebook"), mood("sw-product-bottle"), mood("sw-product-giftbox"), mood("sw-product-bag")],
-      },
-    },
-    { anchor: "ux", visual: { kind: "ux", src: "/images/ai/sw-06-sketch.webp", feed: FEED } },
-    { anchor: "ai-consulting", visual: { kind: "workshop", src: "/images/ai/sw-07-workshop.webp" } },
+    { anchor: "websites", visual: { kind: "site", photo: RESTAURANT.photo, dishes: RESTAURANT.dishes } },
+    { anchor: "apps", visual: { kind: "app", photo: mood("ir-desert") } },
+    { anchor: "systems", visual: { kind: "dashboard" } },
+    { anchor: "e-commerce", visual: { kind: "shop", products: [mood("mk-shoe"), mood("pt-shirt"), mood("pt-cap"), mood("pt-bottle")] } },
+    { anchor: "ux", visual: { kind: "ux" } },
+    { anchor: "ai-consulting", visual: { kind: "assistant", photo: mood("ev-majlis") } },
   ],
 };

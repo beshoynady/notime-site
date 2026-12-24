@@ -5,21 +5,23 @@
  * are the six services, with a phone standing in front of it; the tab changes what both show. The
  * screens are drawn on the server (`visuals`). It opens with a scene on those same screens
  * (`useStageScene`): a design is changed and approved, becomes the site, the app and the dashboard,
- * and one order shows on all three; then the window is left on the websites service. Each service's
- * box carries its menu anchor, so the mega menu's links land here with that service in the window.
+ * and one order shows on all three; then the window is left on the websites service. A service
+ * with a section of its own under the stage (`sections`) carries its menu anchor there, and its Details
+ * button goes to it; until it has one, its box here carries the anchor and opens its points.
  */
 import "./software-digital-stage.css";
 import "./software-digital-devices.css";
+import "./software-digital-site.css";
 import "./software-digital-screens.css";
 import "./software-digital-scene.css";
 import "./software-digital-order.css";
-import { ButtonLink } from "@/components/ui/button-link";
+import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { DetailsToggle } from "@/components/ui/details-toggle";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
 import { SceneButton, useStageScene } from "@/components/ui/stage-scene";
 import type { StageProps } from "../frame-parts";
 
-export function BrowserServices({ items, visuals, words, request, labels }: StageProps) {
+export function BrowserServices({ items, visuals, words, sections, request, labels }: StageProps) {
   const { current, previous, seen, select } = useServiceStage(items);
   const { state, finish, replay, stageProps } = useStageScene<HTMLDivElement>();
 
@@ -48,7 +50,7 @@ export function BrowserServices({ items, visuals, words, request, labels }: Stag
           {items.map(({ anchor }, i) => (
             <div
               key={anchor}
-              id={anchor}
+              id={sections.includes(anchor) ? undefined : anchor}
               className="swb-service"
               data-on={i === current || undefined}
               data-prev={i === previous || undefined}
@@ -67,13 +69,19 @@ export function BrowserServices({ items, visuals, words, request, labels }: Stag
                 <h3>{item.title}</h3>
                 <p>{item.promise}</p>
               </div>
-              <DetailsToggle label={labels.details}>
-                <ul>
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </DetailsToggle>
+              {sections.includes(item.anchor) ? (
+                <a href={`#${item.anchor}`} className={buttonClass("outline", "sm", "swb-details")}>
+                  {labels.details}
+                </a>
+              ) : (
+                <DetailsToggle label={labels.details}>
+                  <ul>
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </DetailsToggle>
+              )}
             </div>
           ))}
           <ButtonLink href={request.href} className="swb-request">

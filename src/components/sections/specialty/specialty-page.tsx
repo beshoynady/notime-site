@@ -1,6 +1,6 @@
 /**
  * A specialty page (the template D209 describes, built on Events first): the hero and its film,
- * "the way", the services (the page's own stage), the questions and the close. Every section reads the specialty's data (`specialties.ts` and `specialty-pages/`) and its copy (the messages'
+ * "the way", the services (the page's own stage, then a section per service where it has them), the questions and the close. Every section reads the specialty's data (`specialties.ts` and `specialty-pages/`) and its copy (the messages'
  * `specialtyPages.<slug>`). Each built page has its own small route, which hands in the kinds only
  * it draws (`PageKinds`), so a page never downloads another page's frames; any other slug has no
  * route and is a 404. The pages are static.
@@ -43,7 +43,8 @@ export async function SpecialtyPageView({ slug, locale, kinds }: { slug: Special
   if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
   const lang = locale as Locale;
   const copy = await copyFor(slug, lang);
-  const { Scene, Services, Visual } = kinds;
+  const { Details, Scene, Services, Visual } = kinds;
+  const { details } = copy.services;
   const ground = page.ground && <LivingGround objects={page.ground} />;
   const t = await getTranslations({ locale: lang, namespace: "specialtyPage" });
 
@@ -67,10 +68,12 @@ export async function SpecialtyPageView({ slug, locale, kinds }: { slug: Special
             ),
           )}
           words={copy.services.scene ?? {}}
+          sections={Object.keys(details?.sections ?? {})}
           request={{ href: quoteHref(slug), label: copy.hero.quote }}
           labels={{ services: t("services"), details: t("details"), ourWork: t("ourWork"), replay: t("replay") }}
         />
       </ServicesSection>
+      {Details && details && <Details details={details} requestHref={quoteHref(slug)} />}
       <SpecialtyFaq faq={copy.faq} />
       <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />
     </SpecialtyMotion>
