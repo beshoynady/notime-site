@@ -35,6 +35,10 @@
       "services": {
         "title": "Pick the occasion. We prepare everything in it.",
         "lead": "Pick one or bring us the whole event. Either way, the décor, the hospitality and the technical crew work to one plan.",
+        "scene": {
+          "date": "Event date",
+          "alt": "A day is chosen on a calendar beside an empty hall. As the days pass, the stage, the flowers and the tables are set and the lights come on. On the day, the guests walk in."
+        },
         "stories": {
           "conferences": {
             "promise": "Programme, venue, speakers and the running of the day, planned as one.",

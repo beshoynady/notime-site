@@ -1,0 +1,428 @@
+/*
+ * The opening scene of Events & Hospitality's stage, 12.8s (events-hospitality-opening.tsx). At rest
+ * every part is the scene's first frame (data-scene="wait"); the animations run under
+ * data-scene="play". The hall's layers all have the photo's own frame and crop, so nothing moves when
+ * the scene melts into the stage's picture under it.
+ *
+ *  0.0  the calendar, in the service card's place, beside the empty hall in half light
+ *  0.3  the hand goes to a day and presses it (1.35)
+ *  2.0  from 1024px, the calendar settles to its size
+ *  2.8  the days start to pass, one each third of a second     3.0  the stage goes up
+ *  4.4  the flowers, arch after arch     6.0  the tables, the middle one, then the sides
+ *  7.7  the lights come on
+ *  9.0  the chosen day comes             9.2  the guests walk in from both sides
+ * 11.2  the hall melts into the photo of the evening, everyone seated
+ * 11.9  the calendar gives its place to the celebrations card
+ * 12.8  the end
+ */
+
+/* ---------- the stage under the scene ---------- */
+/* The picture keeps still, as large as the scene ends, until the camera starts to move in. */
+.ev-stage:not([data-scene="done"]) .ev-pic {
+  animation: none;
+}
+.ev-stage:not([data-scene="done"]) :is(.ev-card, .ev-work) {
+  opacity: 0;
+}
+.ev-stage[data-scene="play"] .ev-card {
+  animation: evo-in 0.5s ease-out 12.2s both;
+}
+/* The request and the scene's button, in the picture's free corner (phones have the bottom bar's request). */
+.ev-actions {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  inset-inline-start: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ev-actions .stg-scene-btn {
+  position: static;
+}
+.ev-request {
+  display: none;
+}
+/* on phones only the replay's icon, clear of the real photo in the other corner */
+@media (max-width: 1023.98px) {
+  .ev-actions .stg-replay {
+    justify-content: center;
+    gap: 0;
+    width: 44px;
+    padding: 0;
+    font-size: 0;
+  }
+}
+
+/* ---------- the hall ---------- */
+.evo {
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --walk: cubic-bezier(0.3, 0.4, 0.4, 1);
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+.evo-hall {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+}
+.evo-frame,
+.evo-part,
+.evo-dim {
+  position: absolute;
+  inset: 0;
+}
+.evo-frame {
+  transform: scale(1.05);
+}
+.evo-part {
+  opacity: 0;
+}
+/* half light, until the lights come on */
+.evo-dim {
+  background: rgb(26 15 9 / 0.3);
+}
+[data-scene="play"] .evo-hall {
+  animation: evo-out 1.1s ease-in-out 11.2s forwards;
+}
+[data-scene="play"] .evo-frame {
+  animation: evo-settle 11.2s cubic-bezier(0.3, 0, 0.4, 1) forwards;
+}
+[data-scene="play"] .evo-dim {
+  animation: evo-out 1.1s ease-out 7.7s forwards;
+}
+@keyframes evo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes evo-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes evo-settle {
+  to {
+    transform: none;
+  }
+}
+
+/* the stage goes up from its floor */
+[data-scene="play"] .evo-stage {
+  animation:
+    evo-in 0.5s ease-out 3s forwards,
+    evo-raise 1.4s var(--settle) 3.1s backwards;
+}
+@keyframes evo-raise {
+  from {
+    clip-path: inset(53% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+/* the flowers: the arches at the sides, then the middle one with the sofa's */
+.evo-flowers-left {
+  clip-path: inset(0 61% 35% 0);
+  transform-origin: 33% 30%;
+}
+.evo-flowers-right {
+  clip-path: inset(0 0 35% 62%);
+  transform-origin: 68% 30%;
+}
+.evo-flowers-middle {
+  clip-path: inset(0 37% 35% 37%);
+  transform-origin: 50% 40%;
+}
+[data-scene="play"] .evo-flowers-left {
+  animation: evo-bloom 0.9s var(--settle) 4.4s forwards;
+}
+[data-scene="play"] .evo-flowers-right {
+  animation: evo-bloom 0.9s var(--settle) 4.7s forwards;
+}
+[data-scene="play"] .evo-flowers-middle {
+  animation: evo-bloom 1s var(--settle) 5.1s forwards;
+}
+@keyframes evo-bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* the tables are set down */
+[data-scene="play"] .evo-table-centre {
+  animation: evo-place 0.9s var(--settle) 6s forwards;
+}
+[data-scene="play"] .evo-tables-right {
+  animation: evo-place 0.9s var(--settle) 6.4s forwards;
+}
+[data-scene="play"] .evo-tables-left {
+  animation: evo-place 0.9s var(--settle) 6.7s forwards;
+}
+@keyframes evo-place {
+  from {
+    opacity: 0;
+    transform: translateY(-5%);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* the lights: the photo's own chandeliers and ceiling */
+.evo-lights {
+  mask-image: linear-gradient(#000 12%, transparent 22%);
+}
+[data-scene="play"] .evo-lights {
+  animation: evo-in 0.8s ease-out 7.7s forwards;
+}
+/* the guests walk to where they stand in the photo */
+.evo-guests-left {
+  --from: -15%;
+}
+.evo-guests-right {
+  --from: 15%;
+}
+.evo-guests-middle {
+  --from: -9%;
+}
+[data-scene="play"] .evo-guests-left {
+  animation: evo-walk 1.8s var(--walk) 9.2s forwards;
+}
+[data-scene="play"] .evo-guests-right {
+  animation: evo-walk 1.8s var(--walk) 9.35s forwards;
+}
+[data-scene="play"] .evo-guests-middle {
+  animation: evo-walk 1.6s var(--walk) 9.6s forwards;
+}
+[data-scene="play"] [class*="evo-guests"] img {
+  animation: evo-step 0.45s ease-in-out 9.2s 4;
+}
+@keyframes evo-walk {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes evo-step {
+  50% {
+    transform: translateY(-0.5%);
+  }
+}
+
+/* ---------- the calendar: the service card's place and ground ---------- */
+.evo-calendar {
+  --row: clamp(22px, 3.2svh, 34px);
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 118px;
+  max-width: 440px;
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  background: rgb(245 233 211 / 0.96);
+  box-shadow: 0 18px 40px -20px rgb(46 32 23 / 0.6);
+  font-size: 13px;
+  color: var(--color-espresso);
+}
+.evo-month {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--color-cocoa);
+}
+.evo-month b {
+  font-size: 17px;
+  color: var(--color-espresso);
+}
+.evo-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.evo-weekday,
+.evo-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--row);
+  isolation: isolate;
+}
+.evo-weekday {
+  font-size: 12px;
+  color: var(--color-cocoa);
+}
+.evo-day {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.evo-day i {
+  position: absolute;
+  z-index: -1;
+  inset: 1px 0;
+  font-style: normal;
+}
+/* a day that has passed: a band that grows from one to the next */
+.evo-passed {
+  background: #dcbf8d;
+  opacity: 0;
+}
+[data-scene="play"] .evo-passed {
+  animation: evo-in 0.3s ease-out calc(2.8s + var(--n) * 0.34s) forwards;
+}
+.evo-day .evo-today {
+  inset: 1px 50%;
+  width: calc(var(--row) - 2px);
+  margin-inline: calc((var(--row) - 2px) / -2);
+  border: 1.5px solid var(--color-cocoa);
+  border-radius: 50%;
+}
+.evo-day .evo-chosen {
+  z-index: 1;
+  inset: 0 50%;
+  display: grid;
+  place-items: center;
+  width: calc(var(--row) + 4px);
+  height: calc(var(--row) + 4px);
+  margin: -2px calc((var(--row) + 4px) / -2);
+  border-radius: 10px;
+  background: var(--color-espresso);
+  font-weight: 700;
+  color: var(--color-ivory);
+  opacity: 0;
+}
+[data-scene="play"] .evo-chosen {
+  animation:
+    evo-choose 0.45s var(--settle) 1.45s forwards,
+    evo-arrive 0.7s ease-in-out 9s;
+}
+.evo-day .evo-ripple {
+  inset: 0 50%;
+  width: var(--row);
+  height: var(--row);
+  margin-inline: calc(var(--row) / -2);
+  border: 2px solid var(--color-espresso);
+  border-radius: 50%;
+  opacity: 0;
+}
+[data-scene="play"] .evo-ripple {
+  animation:
+    evo-ring 0.8s ease-out 1.45s,
+    evo-ring 0.9s ease-out 9.1s;
+}
+@keyframes evo-choose {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes evo-arrive {
+  50% {
+    transform: scale(1.3);
+  }
+}
+@keyframes evo-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+/* the hand, its fingertip on the day's number */
+.evo-hand {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 10px);
+  top: 55%;
+  width: 30px;
+  height: 30px;
+  fill: var(--color-ivory);
+  stroke: var(--color-espresso);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transform: translate(52px, 26px);
+}
+[data-scene="play"] .evo-hand {
+  animation:
+    evo-reach 1.05s cubic-bezier(0.5, 0, 0.2, 1) 0.3s forwards,
+    evo-press 0.3s ease-in-out 1.35s,
+    evo-out 0.3s ease-out 2.1s forwards;
+}
+@keyframes evo-reach {
+  to {
+    transform: none;
+  }
+}
+@keyframes evo-press {
+  from,
+  to {
+    transform: none;
+  }
+  50% {
+    transform: scale(0.82);
+  }
+}
+[data-scene="play"] .evo-calendar {
+  animation: evo-out 0.4s ease-in 11.9s forwards;
+}
+.evo-end {
+  position: absolute;
+  opacity: 0;
+}
+[data-scene="play"] .evo-end {
+  animation: evo-out 12.8s linear;
+}
+
+@media (min-width: 1024px) {
+  .ev-actions {
+    top: 20px;
+    inset-inline-start: 20px;
+  }
+  .ev-request {
+    display: inline-flex;
+  }
+  /* larger while the day is chosen, then the card's own size */
+  .evo-calendar {
+    --row: clamp(24px, 4.4svh, 36px);
+    inset-inline: 20px auto;
+    bottom: 20px;
+    width: min(330px, 34%);
+    transform: scale(1.16);
+    transform-origin: 0 100%;
+    font-size: 14px;
+  }
+  [dir="rtl"] .evo-calendar {
+    transform-origin: 100% 100%;
+  }
+  [data-scene="play"] .evo-calendar {
+    animation:
+      evo-settle 0.8s cubic-bezier(0.65, 0, 0.2, 1) 2s forwards,
+      evo-out 0.4s ease-in 11.9s forwards;
+  }
+}

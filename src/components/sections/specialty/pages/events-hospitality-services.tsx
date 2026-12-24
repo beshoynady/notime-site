@@ -9,14 +9,21 @@
  * mega menu's links land on the stage with that service on it. The template draws the section and
  * its heading around it. Each scene shows its tiny blurred copy until it loads (and, on phones, under
  * the card, where the sharp picture melts into it, so the subject stays above the card); the real
- * photo's frame and label wait for the photo.
+ * photo's frame and label wait for the photo. It opens with a scene (`events-hospitality-opening.tsx`)
+ * that ends as the celebrations service.
  */
+import "./events-hospitality-opening.css";
+import { useLocale } from "next-intl";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type AnimationEvent } from "react";
+import { ButtonLink } from "@/components/ui/button-link";
 import { DetailsToggle } from "@/components/ui/details-toggle";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
+import { SceneButton, useStageScene } from "@/components/ui/stage-scene";
 import { Tag } from "@/components/ui/tag";
+import type { Locale } from "@/lib/locale";
 import type { StageProps } from "../frame-parts";
+import { CELEBRATED, Opening } from "./events-hospitality-opening";
 
 /** The scene fills the stage: nearly the screen's width on desktop, the column on phones. */
 const SCENE_SIZES = "(min-width: 1024px) 94vw, 100vw";
@@ -24,15 +31,33 @@ const SCENE_SIZES = "(min-width: 1024px) 94vw, 100vw";
 /** The "Our work" photo: about a fifth of the stage on desktop, a third of the phone's. */
 const WORK_SIZES = "(min-width: 1024px) 320px, 36vw";
 
-export function EventsServices({ items, labels }: StageProps) {
-  const { current, previous, seen, select } = useServiceStage(items);
-  const swipe = useSwipe(items.length, current, select);
+export function EventsServices({ items, words, request, labels }: StageProps) {
+  const locale = useLocale() as Locale;
+  const { current: chosen, previous, seen, select } = useServiceStage(items);
+  const { state, finish, replay, stageProps } = useStageScene<HTMLDivElement>();
+  const opening = state !== "done";
+  /** The service the scene ends as: it is on the stage, under the scene, while the scene plays. */
+  const celebrated = items.findIndex((item) => item.anchor === CELEBRATED);
+  const current = opening ? celebrated : chosen;
+
+  /** Puts a service on the stage; choosing one during the scene ends it and opens from the service under it. */
+  const choose = (index: number) => {
+    if (opening) select(celebrated, false);
+    finish();
+    select(index);
+  };
+  const swipe = useSwipe(items.length, current, choose);
   const [workShown, setWorkShown] = useState<ReadonlySet<string>>(() => new Set());
 
+  /** The scene's end chooses the service it ends as. */
+  const onAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.hasAttribute("data-scene-end")) select(celebrated, false);
+    stageProps.onAnimationEnd(event);
+  };
+
   return (
-    // data-loop: the slow push-in pauses while the stage is off screen.
-    <div className="ev-fit" data-loop>
-      <div className="ev-stage" data-fit-box>
+    <div className="ev-fit">
+      <div className="ev-stage" data-fit-box {...stageProps} onAnimationEnd={onAnimationEnd}>
         <div className="ev-pics" {...swipe}>
           {items.map((item, i) => (
             <div
@@ -45,7 +70,7 @@ export function EventsServices({ items, labels }: StageProps) {
               data-enter={(i === current && previous !== null) || undefined}
               aria-hidden={i !== current}
             >
-              {item.scene && seen.has(i) && (
+              {item.scene && (seen.has(i) || i === current) && (
                 <>
                   <div className="ev-shot">
                     <Image src={item.scene.src} alt={item.scene.alt} fill sizes={SCENE_SIZES} fetchPriority={i === current ? "high" : undefined} className="ev-pic" />
@@ -69,8 +94,9 @@ export function EventsServices({ items, labels }: StageProps) {
               )}
             </div>
           ))}
+          {opening && <Opening words={words} locale={locale} photo={items[celebrated].scene?.src} sizes={SCENE_SIZES} />}
           {items.map((item, i) => (
-            <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} className="ev-card">
+            <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} inert={opening} className="ev-card">
               <h3>{item.title}</h3>
               <p>{item.promise}</p>
               <DetailsToggle label={labels.details}>
@@ -82,8 +108,14 @@ export function EventsServices({ items, labels }: StageProps) {
               </DetailsToggle>
             </div>
           ))}
+          <div className="ev-actions">
+            <ButtonLink href={request.href} size="sm" className="ev-request">
+              {request.label}
+            </ButtonLink>
+            <SceneButton state={state} onReplay={replay} label={labels.replay} />
+          </div>
         </div>
-        <StageThumbs items={items} current={current} onSelect={select} label={labels.services} className="ev-thumbs" />
+        <StageThumbs items={items} current={current} onSelect={choose} label={labels.services} className="ev-thumbs" />
       </div>
     </div>
   );
