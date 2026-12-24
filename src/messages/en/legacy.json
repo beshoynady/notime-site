@@ -460,13 +460,6 @@
       "phase": "Phase 1 · Design foundations"
     }
   },
-  "notFound": {
-    "title": "This page doesn't exist.",
-    "back": "Back to home",
-    "body": "The link may be out of date, or the address mistyped. Start from what we do, or go back home.",
-    "metaTitle": "Page not found",
-    "services": "See our services"
-  },
   "scenes": {
     "draft": {
       "s1": "TODO: shot 1 line",
@@ -499,16 +492,6 @@
       "s2": "Lines become a layout.",
       "s3": "The layout becomes a working product.",
       "s4": "From idea to a live product."
-    }
-  },
-  "legal": {
-    "eyebrow": "Legal",
-    "updated": "Last updated:",
-    "contents": "On this page",
-    "description": {
-      "privacy": "What personal data NO TIME Creative House collects through this website, why, who processes it, and your rights.",
-      "terms": "The terms that apply when you use the NO TIME Creative House website.",
-      "cookies": "The cookies and similar storage this website uses, and your choices."
     }
   },
   "credits": {

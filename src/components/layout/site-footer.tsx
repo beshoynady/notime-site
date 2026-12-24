@@ -111,7 +111,6 @@ export function SiteFooter() {
           {t("rights", { year: site.copyrightYear })}
         </span>
         <span className="flex items-center gap-[18px] lg:gap-[22px]">
-          {/* TODO: replace placeholder: the legal pages come in a later phase. */}
           <Link href="/privacy" className="inline-flex min-h-11 items-center lg:min-h-0">
             {t("privacy")}
           </Link>
