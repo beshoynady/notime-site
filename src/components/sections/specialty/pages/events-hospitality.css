@@ -1,109 +1,210 @@
-/* The frame pictures only Events & Hospitality shows (loaded with its frames, so no other page downloads them). */
-
-/* beams: a dimmed photo under sweeping stage lights, with a level meter and its caption label */
-.sp-v-beams img {
-  filter: brightness(0.62) saturate(0.8);
+/*
+ * Events & Hospitality's services stage, "the scene" (specialty-layouts.md, D311). Under the
+ * heading (the template's .sp-stage), the stage is a screen of its own: the picture fills the screen under the header, as if you stood in
+ * the hall. Phones (the lead's phones.jpg): the picture as tall as the screen between the header and
+ * the bottom bar, the name card and the thumbnails over its foot. From 1024px (ev.jpg): 16:9 up to
+ * 2.4:1 on a short screen (never a strip), the card at the start and the thumbnails at the end.
+ */
+.ev-fit {
+  margin-top: 22px;
 }
-.sp-v-beams::after {
-  content: "";
+.ev-stage {
+  position: relative;
+}
+/* The screen between where a #service link lands (the page's 88px scroll padding, under the 69px
+   header) and the bottom bar (84px), less an 8px gap. */
+.ev-pics {
+  position: relative;
+  overflow: hidden;
+  height: calc(100svh - 88px - 84px - 8px);
+  min-height: 360px;
+  border-radius: 20px;
+  background: var(--color-champagne);
+  touch-action: pan-y;
+}
+.ev-scene {
   position: absolute;
   inset: 0;
-  background: radial-gradient(90% 60% at 50% 10%, rgb(234 212 171 / 0.18), transparent 70%);
-  mix-blend-mode: screen;
-  pointer-events: none;
+  visibility: hidden;
 }
-.sp-beam {
-  position: absolute;
-  top: calc(-30 * var(--k));
-  width: 130px;
-  height: calc(620 * var(--k));
-  margin-left: calc(-230 * var(--k));
-  background: conic-gradient(from 162deg at 50% 0, transparent 0deg, rgb(245 233 211 / 0.4) 10deg, rgb(255 246 228 / 0.9) 18deg, rgb(245 233 211 / 0.4) 26deg, transparent 36deg);
-  mask: linear-gradient(to bottom, #000 30%, rgb(0 0 0 / 0.25) 100%);
-  mix-blend-mode: screen;
-  transform-origin: 50% 0;
-  filter: blur(3px);
+.ev-scene[data-on],
+.ev-scene[data-prev] {
+  visibility: visible;
 }
-.sp-beam::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: calc(22 * var(--k));
-  width: calc(34 * var(--k));
-  height: calc(34 * var(--k));
-  margin-left: calc(-17 * var(--k));
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff8ea, rgb(245 233 211 / 0.7) 35%, transparent 70%);
+.ev-scene[data-on] {
+  z-index: 2;
 }
-/* The lights sit where the board puts them, in both languages (they are not a direction). */
-.sp-beam:nth-of-type(1) {
-  left: 16%;
-  animation: sp-beam 6s ease-in-out infinite alternate;
-}
-.sp-beam:nth-of-type(2) {
-  left: 110px;
-  animation: sp-beam 5s ease-in-out -2s infinite alternate-reverse;
-}
-.sp-beam:nth-of-type(3) {
-  left: 210px;
-  animation: sp-beam 7s ease-in-out -4s infinite alternate;
-}
-@keyframes sp-beam {
-  from {
-    transform: rotate(-22deg);
-  }
-  to {
-    transform: rotate(22deg);
-  }
-}
-.sp-meter {
-  position: absolute;
-  bottom: calc(20 * var(--k));
-  inset-inline-end: calc(20 * var(--k));
-  display: flex;
-  align-items: end;
-  gap: calc(4 * var(--k));
-  height: calc(44 * var(--k));
-  padding: calc(8 * var(--k)) calc(10 * var(--k));
-  border-radius: calc(12 * var(--k));
-  background: rgb(46 32 23 / 0.6);
-}
-.sp-meter span {
-  width: calc(5 * var(--k));
-  height: 100%;
-  border-radius: 2px;
-  background: var(--color-champagne);
-  transform-origin: bottom;
-  animation: sp-meter 1s ease-in-out infinite alternate;
-}
-@keyframes sp-meter {
-  from {
-    transform: scaleY(0.15);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-.sp-v-tag {
-  position: absolute;
+.ev-scene[data-prev] {
   z-index: 1;
-  border-radius: 999px;
-  background: rgb(245 233 211 / 0.92);
+}
+.ev-pic {
+  object-fit: cover;
+}
+
+/* a real photo of the service, smaller, in the top end corner */
+.ev-work {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 36%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--color-ivory);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px -20px rgb(46 32 23 / 0.6);
+}
+.ev-work figcaption {
+  position: absolute;
+  bottom: 6px;
+  inset-inline-start: 6px;
+}
+
+/* the service's name card, on its own solid ground, above the thumbnails */
+.ev-card {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 12px;
+  bottom: 64px;
+  max-height: calc(100% - 88px);
+  overflow: auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgb(245 233 211 / 0.96);
   color: var(--color-espresso);
-  font-size: var(--text-min);
-  top: 18px;
-  inset-inline-start: 18px;
-  padding: 7px 14px;
+}
+.ev-card h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.ev-card > p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-cocoa);
+}
+.ev-card .stg-more {
+  margin-top: 10px;
+}
+
+/* the thumbnails: pictures only (each button keeps its service's name, which the card shows), in a
+   row along the picture's foot that scrolls sideways */
+.ev-thumbs {
+  position: absolute;
+  z-index: 4;
+  inset-inline: 12px;
+  bottom: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ev-thumbs .stg-thumb {
+  flex: 0 0 72px;
+  padding: 4px;
+  scroll-snap-align: start;
+}
+.ev-thumbs .stg-thumb-name {
+  display: none;
+}
+
+/* the change: the new scene opens from the middle like a stage curtain; the camera moves in slowly */
+@media (prefers-reduced-motion: no-preference) {
+  .ev-scene[data-enter] {
+    animation: ev-curtain 0.9s var(--ease-out) both;
+  }
+  .ev-scene:is([data-on], [data-prev]) .ev-pic {
+    animation: ev-push 18s ease-out both;
+  }
+}
+@keyframes ev-curtain {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}
+@keyframes ev-push {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.07;
+  }
 }
 
 @media (min-width: 1024px) {
-  .sp-beam {
-    width: calc(460 * var(--u));
+  /* A screen of its own under the floating header (96px) with a 24px foot; the stage takes as much
+     of it as 16:9 to 2.4:1 allows. */
+  .ev-fit {
+    display: grid;
+    place-items: center;
+    height: calc(100svh - 96px - 24px);
+    min-height: 320px;
+    margin-top: calc(22 * var(--u));
+    container-type: size;
   }
-  .sp-beam:nth-of-type(2) {
-    left: 50%;
+  .ev-stage {
+    width: min(100cqw, 100cqh * 2.4);
+    height: min(100cqh, 100cqw * 9 / 16);
+    container-type: inline-size;
   }
-  .sp-beam:nth-of-type(3) {
-    left: 84%;
+  .ev-pics {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    min-height: 0;
+    border-radius: 22px;
+  }
+  /* a #service link lands with the stage 96px down, under the floating header (88px scroll padding) */
+  .ev-scene {
+    scroll-margin-top: 8px;
+  }
+  .ev-work {
+    top: 20px;
+    inset-inline-end: 20px;
+    width: 22%;
+  }
+  /* a smaller stage (a short or narrow window): a smaller card, thumbnails without their names */
+  .ev-card {
+    inset-inline: 20px auto;
+    bottom: 20px;
+    width: min(360px, 42%);
+    max-height: calc(100% - 40px);
+    padding: 14px 18px;
+  }
+  .ev-thumbs {
+    inset-inline: auto 20px;
+    bottom: 20px;
+    width: calc(58% - 56px);
+    overflow: visible;
+  }
+  .ev-thumbs .stg-thumb {
+    flex: 1 1 0;
+  }
+
+  /* a full stage: the card at board size, and the names under the thumbnails */
+  @container (min-width: 1100px) {
+    .ev-card {
+      width: min(420px, 36%);
+      padding: 20px 24px;
+    }
+    .ev-card h3 {
+      font-size: 26px;
+    }
+    .ev-card > p {
+      font-size: 15px;
+    }
+    .ev-thumbs {
+      width: calc(64% - 56px);
+    }
+    .ev-thumbs .stg-thumb {
+      padding: 5px 5px 7px;
+    }
+    .ev-thumbs .stg-thumb-name {
+      display: block;
+    }
   }
 }

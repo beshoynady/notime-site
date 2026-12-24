@@ -56,9 +56,8 @@ The rows below are the files the new build uses. The older tables further down d
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Hero film | `public/video/ai/ev-01-hall.webm`, poster `public/images/ai/ev-01-hall.webp` | Google Flow clip (D202), mood imagery, no tag | **Yes** (Rand's footage of a hall being set) |
-| Conferences frame | `public/video/ai/ev-02-conference.webm`, poster `public/images/ai/ev-02-conference.webp`; inset `work/uae-pro-league/uae-pro-league-2` | Flow clip (mood) · real profile photo | **Yes** for the clip · No |
-| Launches frame | `public/images/ai/ev-03-launch.webp` | Flow still (mood) | **Yes** (a real NO TIME launch) |
-| Exhibitions, galas, hospitality, stage frames | `work/egyptair-pavilion`, `smith-gulf`, `sandoz`, `private-celebrations`, `catering`, `heritage` | Real profile photos, no client named | No |
+| Services stage, the six scenes (D311) | `public/images/ai/ev-award`, `ev-exhibition`, `ev-launch`, `ev-wedding`, `ev-majlis`, `ev-stage` (.webp) | Google Flow stills (D202), mood imagery, no tag | **Yes** (Rand's photos of each occasion) |
+| Services stage, "Our work" in the corner | `work/uae-pro-league-2`, `egyptair-pavilion-1`, `private-celebrations-3` and `-8`, `heritage-3` | Real profile photos, no client named | No |
 
 ## Marketing & Social Media page, new build (Phase 6)
 

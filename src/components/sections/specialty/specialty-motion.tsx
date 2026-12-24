@@ -135,30 +135,31 @@ export function SpecialtyMotion({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const el = root.current;
-      const story = el?.querySelector<HTMLElement>("[data-story]");
-      if (!el || !story || prefersReducedMotion()) return;
+      if (!el || prefersReducedMotion()) return;
+      // The shared story, on a page that has it (a page with its own stage layout has none).
+      const story = el.querySelector<HTMLElement>("[data-story]");
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
         const stopBoardMotion = startBoardMotion(el);
-        const stopStory = trackStory(story, 0.55, false);
+        const stopStory = story ? trackStory(story, 0.55, false) : undefined;
         return () => {
-          stopStory();
+          stopStory?.();
           stopBoardMotion();
         };
       });
-      mm.add("(max-width: 1023.98px)", () => trackStory(story, 0.62, true));
+      if (story) mm.add("(max-width: 1023.98px)", () => trackStory(story, 0.62, true));
 
       // Holding the story changes its height, so a page opened at a #service lands there again.
       // (Native, as the browser's own landing: Lenis is not ready this early on a fresh load.)
       hashTarget()?.scrollIntoView();
 
-      // Only the hero's loops: the story rests its own frames as they are held.
-      const hero = el.querySelector<HTMLElement>(".sp-hero");
-      const wakeHero = hero ? pauseLoopsOffscreen(hero) : undefined;
+      // The hero's loops, and a stage's (the story rests its own frames as they are held).
+      const parts = [el.querySelector<HTMLElement>(".sp-hero"), story ? null : el.querySelector<HTMLElement>(".sp-stage")];
+      const wakeLoops = parts.flatMap((part) => (part ? [pauseLoopsOffscreen(part)] : []));
 
       return () => {
-        wakeHero?.();
+        wakeLoops.forEach((wake) => wake());
         mm.revert();
       };
     },

@@ -16,7 +16,7 @@ import type { Locale } from "@/lib/locale";
 import { quoteHref } from "@/lib/quote-brief";
 import { revealStep } from "@/lib/reveal";
 import { HeroFilm } from "./hero-film";
-import { SERVICES_ID } from "./services-story";
+import { SERVICES_ID } from "./frame-parts";
 
 interface HeroProps {
   specialty: Specialty;

@@ -33,24 +33,20 @@
         ]
       },
       "services": {
-        "title": "Everything the occasion needs, in six services.",
+        "title": "Pick the occasion. We prepare everything in it.",
         "lead": "Pick one or bring us the whole event. Either way, the décor, the hospitality and the technical crew work to one plan.",
         "stories": {
           "conferences": {
             "promise": "Programme, venue, speakers and the running of the day, planned as one.",
             "points": ["Programme and running order", "Venue and room layout", "Speaker and guest care", "Event branding on site", "Ceremonies and award nights"],
-            "captions": {
-              "awardNight": "Award night for a football league"
-            }
+            "scene": "An award on a lit stage, a guest receiving a trophy before a large screen.",
+            "work": "Award night for a football league"
           },
           "exhibitions": {
             "promise": "Stands designed, built and staffed to draw people in.",
             "points": ["Stand concept and design", "Fabrication and installation", "Mall and exhibition stands", "Staffing on the stand", "On-site PR management"],
-            "captions": {
-              "airshow": "A pavilion at the Dubai Airshow",
-              "screens": "A stand with light and screens",
-              "display": "A stand with a lit display"
-            }
+            "scene": "A busy exhibition stand with a bright screen, plants and visitors talking.",
+            "work": "A pavilion at the Dubai Airshow"
           },
           "launches": {
             "promise": "Launches and brand activations in malls, venues and exhibitions, including technology and robotics experiences.",
@@ -60,7 +56,8 @@
               "Technology and robotics experiences",
               "Sponsor activations",
               "Branded environments"
-            ]
+            ],
+            "scene": "A red car revealed under a lifting silver cover, with confetti and phones raised."
           },
           "celebrations": {
             "promise": "Galas, weddings, baby receptions and intimate gatherings: theming, décor, florals, keepsakes and the full day.",
@@ -71,7 +68,9 @@
               "Giveaways and keepsakes",
               "Photobooths and guest moments",
               "Full on-day production"
-            ]
+            ],
+            "scene": "A ballroom wedding stage of white and pink flowers, with guests gathered before it.",
+            "work": "A private celebration we prepared"
           },
           "hospitality": {
             "promise": "Private and corporate catering, signature desserts and beverages, majlis setups, desert tents and Arabic coffee service.",
@@ -83,14 +82,14 @@
               "Buffet and table styling",
               "Private service and boardroom hospitality"
             ],
-            "note": "Photos from occasions we delivered"
+            "scene": "Arabic coffee poured for guests in a desert majlis at dusk.",
+            "work": "A heritage majlis we set up"
           },
           "stage": {
             "promise": "Stage, sound, light and screens, rigged and run by one crew.",
             "points": ["Stage design", "Rigging", "Live sound", "Lighting", "Screens", "Technical setup, run by one crew"],
-            "captions": {
-              "rigging": "Rigging a hall before the lights"
-            }
+            "scene": "A concert stage with screens and light beams, the sound desk in front of the crowd.",
+            "work": "Rigging a hall before the lights"
           }
         }
       },

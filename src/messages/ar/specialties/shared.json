@@ -2,6 +2,8 @@
   "specialtyPage": {
     "crumbsLabel": "مسار التصفح",
     "services": "الخدمات",
-    "replay": "أعيدوا المشهد"
+    "replay": "أعيدوا المشهد",
+    "details": "التفاصيل",
+    "ourWork": "من عملنا"
   }
 }

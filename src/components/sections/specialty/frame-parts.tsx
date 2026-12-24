@@ -1,7 +1,10 @@
-/** The pieces every frame picture shares, the general kinds and each page's own kinds alike. */
+/**
+ * What the template and each page's own module share: the kinds a page hands in (`PageKinds`), the
+ * services section's id, a services stage's props, and the pieces every frame picture uses.
+ */
 import Image from "next/image";
 import type { ComponentType, CSSProperties } from "react";
-import type { Blur, CaptionedPhoto, FilmData, FrameVisual, SCREEN_KEYS, ScreenWords } from "@/content/specialty-pages";
+import type { Blur, FilmData, FrameVisual, SCREEN_KEYS, ScreenWords, StageItem } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 
 /**
@@ -14,6 +17,17 @@ export interface PageKinds {
   Visual?: ComponentType<{ visual: FrameVisual; screen: Record<string, string> }>;
   /** Draws the hero's scene for a drawn film, with its words. */
   Scene?: ComponentType<{ film: FilmData; words: Record<string, string> }>;
+  /** The page's own services layout (`specialty-layouts.md`), in place of the shared story. */
+  Services?: ComponentType<StageProps>;
+}
+
+/** The id of the services section (the hero's "See the six services" button jumps to it). */
+export const SERVICES_ID = "services";
+
+/** What a page's own services stage receives (the template draws the section and its heading). */
+export interface StageProps {
+  items: StageItem[];
+  labels: { services: string; details: string; ourWork: string };
 }
 
 /** A kind's data from `FrameVisual`. */
@@ -30,16 +44,6 @@ export const FILM_SIZES = "(min-width: 1024px) 830px, 100vw";
 
 /** The photo sizes a frame asks for: the 520px picture on desktop, the phone column below. */
 export const FRAME_SIZES = "(min-width: 1024px) 520px, (min-width: 768px) 616px, 92vw";
-
-/** A captioned photo filling its box, with the caption as a pill in the corner. */
-export function Captioned({ photo, sizes = FRAME_SIZES, className, style }: { photo: CaptionedPhoto; sizes?: string; className?: string; style?: CSSProperties }) {
-  return (
-    <figure className={className} style={style}>
-      <Image src={photo.src} alt={photo.caption} fill sizes={sizes} className="object-cover" />
-      <figcaption aria-hidden="true">{photo.caption}</figcaption>
-    </figure>
-  );
-}
 
 /**
  * A picture filling its box; `eager` for a hero's, which is on screen at once (its title stays the

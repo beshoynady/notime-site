@@ -2,6 +2,8 @@
   "specialtyPage": {
     "crumbsLabel": "Breadcrumb",
     "services": "Services",
-    "replay": "Play the scene again"
+    "replay": "Play the scene again",
+    "details": "Details",
+    "ourWork": "Our work"
   }
 }

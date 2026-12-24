@@ -1,0 +1,77 @@
+/*
+ * A services stage's shared parts (specialty-layouts.md): the thumbnails and the Details toggle.
+ * Each page places and sizes them in its own CSS. The thumbnails sit on their own Ivory ground,
+ * so their names read over any photo; the current one is Espresso.
+ */
+.stg-thumbs {
+  display: flex;
+  gap: 8px;
+}
+.stg-thumb {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 5px 5px 7px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(245 233 211 / 0.94);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-espresso);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out,
+    translate 0.3s ease-out;
+}
+.stg-thumb-pic {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.stg-thumb[aria-selected="true"] {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+@media (hover: hover) {
+  .stg-thumb:not([aria-selected="true"]):hover {
+    translate: 0 -3px;
+  }
+}
+
+/* the Details toggle: the site's small outline button (buttonClass), with a + that turns to − */
+.stg-more summary {
+  list-style: none;
+}
+.stg-more summary::-webkit-details-marker {
+  display: none;
+}
+.stg-more summary::after {
+  content: "+";
+  font-size: 18px;
+  line-height: 1;
+}
+.stg-more[open] summary::after {
+  content: "−";
+}
+.stg-more-body ul {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-inline-start: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stg-thumb {
+    transition: none;
+  }
+}

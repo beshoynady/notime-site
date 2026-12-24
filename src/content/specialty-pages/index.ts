@@ -1,14 +1,16 @@
 /**
  * What each specialty page shows, beyond the name and services in `specialties.ts`: the hero
- * film's media, and one story per service with the picture in its frame. One template renders
+ * film's media, and per service the picture in its frame (the shared story) or its stage (the
+ * page's own layout). One template renders
  * every page from this structure and the page's copy, so a new page is data and copy only.
- * The copy (meta, hero, "the way", each service's promise, points, captions and note, the
+ * The copy (meta, hero, "the way", each service's promise, points and pictures' descriptions, the
  * questions and the close) is in `src/messages/<locale>/specialties/<slug>.json`, under
  * `specialtyPages.<slug>`, in the `SpecialtyCopy` shape below. Each page's structure is its own
  * file in this folder (`<slug>.ts`); this file holds the shapes and the getters. CMS-ready: plain
  * fields, read through the getters below.
  */
-import type { SpecialtySlug } from "../specialties";
+import type { Locale } from "@/lib/locale";
+import type { Specialty, SpecialtySlug } from "../specialties";
 import { eventsHospitality } from "./events-hospitality";
 import { marketingBrand } from "./marketing-brand";
 import { creativeProduction } from "./creative-production";
@@ -16,23 +18,8 @@ import { prInfluencers } from "./pr-influencers";
 import { softwareDigital } from "./software-digital";
 
 /**
- * A photo with a short caption on it (also its alt text). In the data `caption` is its key in the
- * story's `captions`; `captionVisual` swaps the key for the text before the frame draws it.
- */
-export interface CaptionedPhoto {
-  src: string;
-  caption: string;
-}
-
-/**
- * The picture inside a service's frame. Each kind is one way of showing the work, drawn by
- * `frame-visuals.tsx`:
- * - `video-inset`: a looping video with a captioned photo pinned to its corner;
- * - `stack`: photos that take turns at the front of a stack;
- * - `push-in`: one still with a slow push-in and a passing light;
- * - `crossfade`: one large photo crossfading through `main`, beside two small ones;
- * - `reel`: a strip of photos that scrolls by on its own;
- * - `beams`: a dimmed photo under sweeping stage lights and a level meter, with its caption.
+ * The picture inside a service's frame in the shared services story. Each kind is one way of
+ * showing the work, drawn by its page's module in `pages/`.
  *
  * Marketing & Social Media's drawn pictures, each a card drawn in code over a slow push-in on
  * `src`, their words in the story's `screen` (keys in `SCREEN_KEYS`):
@@ -71,12 +58,6 @@ export interface CaptionedPhoto {
  *   drawn in its SVG), the next campaign's notes in front.
  */
 export type FrameVisual =
-  | { kind: "video-inset"; video: string; poster: string; inset: CaptionedPhoto }
-  | { kind: "stack"; photos: CaptionedPhoto[] }
-  | { kind: "push-in"; src: string }
-  | { kind: "crossfade"; main: string[]; side: [string, string] }
-  | { kind: "reel"; photos: string[] }
-  | { kind: "beams"; photo: CaptionedPhoto }
   | { kind: "brand-board"; src: string; swatches: string[]; fonts: [string, string] }
   | { kind: "social-fan"; posts: [string, string]; video: string; poster: string }
   | { kind: "search"; src: string; sites: [string, string, string]; yours: string }
@@ -166,11 +147,22 @@ export const SCREEN_KEYS = {
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
 export type ScreenWords<K extends keyof typeof SCREEN_KEYS> = Record<(typeof SCREEN_KEYS)[K][number], string>;
 
-/** One service in the pinned story. */
+/**
+ * A service's stage on a page with its own services layout (`specialty-layouts.md`): the scene
+ * (mood imagery, `ai/`) and, where NO TIME has one, a real photo of that service shown smaller
+ * beside it as "Our work" (`work/`). The copy describes both (`scene` and `work`).
+ */
+export interface ServiceStage {
+  scene: string;
+  work?: string;
+}
+
+/** One service: a frame in the shared pinned story, or a stage in the page's own layout. */
 interface ServiceStory {
   /** Matches the service's `anchor` in `specialties.ts` (the section id the menus link to) and its key in the copy. */
   anchor: string;
-  visual: FrameVisual;
+  visual?: FrameVisual;
+  stage?: ServiceStage;
 }
 
 /**
@@ -248,12 +240,39 @@ export interface SpecialtyPage {
 export interface StoryCopy {
   promise: string;
   points: string[];
-  /** The captions of the frame's photos, by the keys the photos give. */
-  captions?: Record<string, string>;
-  /** A quiet line under the points (on Events: the hospitality photos are real occasions). */
-  note?: string;
   /** The words inside a drawn picture, by key (`SCREEN_KEYS` lists them per kind), with `alt` describing it. */
   screen?: Record<string, string>;
+  /** What a staged service's scene shows (its alt text). */
+  scene?: string;
+  /** What its real "Our work" photo shows (its alt text). */
+  work?: string;
+}
+
+/** A picture with its description, as the stage shows it. */
+export interface StagePicture {
+  src: string;
+  alt: string;
+}
+
+/** One staged service in the page's language: what the stage, its card and its thumbnail show. */
+export interface StageItem {
+  anchor: string;
+  title: string;
+  promise: string;
+  points: string[];
+  scene: StagePicture;
+  work?: StagePicture;
+}
+
+/** The staged services of a page, in the menu's order, with their copy in the page's language. */
+export function stageItems(specialty: Specialty, stories: SpecialtyPage["stories"], copy: SpecialtyCopy["services"], locale: Locale): StageItem[] {
+  return stories.flatMap(({ anchor, stage }) => {
+    if (!stage) return [];
+    const text = copy.stories[anchor];
+    const title = specialty.services.find((s) => s.anchor === anchor)?.title[locale] ?? anchor;
+    const work = stage.work ? { src: stage.work, alt: text.work ?? "" } : undefined;
+    return [{ anchor, title, promise: text.promise, points: text.points, scene: { src: stage.scene, alt: text.scene ?? "" }, work }];
+  });
 }
 
 /** A page's copy in one language: `specialtyPages.<slug>` in the messages. */
@@ -295,19 +314,4 @@ export function getSpecialtyPage(slug: string): SpecialtyPage | undefined {
  */
 export function getSpecialtyCopy(messages: Record<string, unknown>, slug: string): SpecialtyCopy {
   return (messages.specialtyPages as Record<string, SpecialtyCopy>)[slug];
-}
-
-/** A frame's picture with its photos' caption keys swapped for the story's captions in the page's language. */
-export function captionVisual(visual: FrameVisual, captions: StoryCopy["captions"] = {}): FrameVisual {
-  const caption = (photo: CaptionedPhoto) => ({ ...photo, caption: captions[photo.caption] });
-  switch (visual.kind) {
-    case "video-inset":
-      return { ...visual, inset: caption(visual.inset) };
-    case "stack":
-      return { ...visual, photos: visual.photos.map(caption) };
-    case "beams":
-      return { ...visual, photo: caption(visual.photo) };
-    default:
-      return visual;
-  }
 }

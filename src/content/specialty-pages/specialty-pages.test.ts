@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import ar from "@/messages/ar";
 import en from "@/messages/en";
 import { getSpecialty } from "../specialties";
-import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages, SCENE_KEYS, SCREEN_KEYS } from ".";
+import { getSpecialtyCopy, getSpecialtyPage, listSpecialtyPages, SCENE_KEYS, SCREEN_KEYS, stageItems } from ".";
 
 /** Every string a value holds, walked through its nested fields, with its path. */
 function strings(value: unknown, at = ""): [string, string][] {
@@ -49,19 +49,30 @@ describe("specialty pages", () => {
     }
   });
 
-  it("has copy in both languages for every built page: each story, and each photo's caption", () => {
+  it("gives every service either a frame (the shared story) or a stage (the page's own layout), never both", () => {
+    for (const page of pages) {
+      for (const story of page.stories) expect([story.visual, story.stage].filter(Boolean)).toHaveLength(1);
+      // A page uses one layout for all its services.
+      expect(new Set(page.stories.map((story) => (story.stage ? "stage" : "frame"))).size).toBe(1);
+    }
+  });
+
+  it('stages a scene from mood imagery, with "Our work" only on a real photo (specialty-layouts.md)', () => {
+    for (const page of pages) {
+      for (const { stage } of page.stories) {
+        if (!stage) continue;
+        expect(stage.scene).toMatch(/^\/images\/ai\//);
+        if (stage.work) expect(stage.work).toMatch(/^\/images\/work\//);
+      }
+    }
+  });
+
+  it("has copy in both languages for every built page: each story", () => {
     // The messages test checks the texts themselves, and that both languages have the same keys.
     for (const messages of [en, ar]) expect(keysOf(messages.specialtyPages as object)).toEqual(pages.map((p) => p.slug).sort());
     for (const page of pages) {
       for (const copy of [en, ar].map((messages) => getSpecialtyCopy(messages, page.slug))) {
         expect(keysOf(copy.services.stories)).toEqual(page.stories.map((s) => s.anchor).sort());
-        for (const story of page.stories) {
-          const keys = strings(story.visual)
-            .filter(([at]) => /(^|\.)caption$/.test(at))
-            .map(([, key]) => key)
-            .sort();
-          expect(keysOf(copy.services.stories[story.anchor].captions)).toEqual(keys);
-        }
       }
     }
   });
@@ -71,7 +82,7 @@ describe("specialty pages", () => {
       for (const copy of [en, ar].map((messages) => getSpecialtyCopy(messages, page.slug))) {
         expect(keysOf(copy.hero.scene)).toEqual(wordsFor(SCENE_KEYS, page.film.kind));
         for (const story of page.stories) {
-          expect(keysOf(copy.services.stories[story.anchor].screen)).toEqual(wordsFor(SCREEN_KEYS, story.visual.kind));
+          expect(keysOf(copy.services.stories[story.anchor].screen)).toEqual(wordsFor(SCREEN_KEYS, story.visual?.kind ?? ""));
         }
       }
     }
@@ -92,7 +103,7 @@ describe("specialty pages", () => {
     const drawnExamples = ["calendar", "site", "app", "shop", "ux", "code-screen"];
     for (const page of pages) {
       const stock = (value: { kind: string }) => (drawnExamples.includes(value.kind) ? mediaPaths(value).filter((p) => p.startsWith(`/images/stock/${page.slug}/`)) : []);
-      for (const value of [page.film, ...page.stories.map((s) => s.visual)]) {
+      for (const value of [page.film, ...page.stories.map((s) => s.visual ?? { kind: "stage", ...s.stage })]) {
         expect(mediaPaths(value).filter((p) => !allowed.test(p) && !stock(value).includes(p))).toEqual([]);
       }
     }
@@ -107,8 +118,41 @@ describe("specialty pages", () => {
   });
 
   it("shows only NO TIME's real films under Visual Production's \"Our work\" (no AI picture, D106)", () => {
-    const reels = listSpecialtyPages().flatMap((p) => p.stories.map((s) => s.visual).filter((v) => v.kind === "showreel"));
+    const reels = listSpecialtyPages().flatMap((p) => p.stories.map((s) => s.visual).filter((v) => v?.kind === "showreel"));
     expect(reels).toHaveLength(1);
     for (const path of mediaPaths(reels)) expect(path).toMatch(/^\/(video\/[a-z-]+\.webm|images\/work\/[a-z-]+\.webp)$/);
+  });
+
+  it("describes every staged scene and real photo in both languages, and nothing else", () => {
+    for (const page of pages) {
+      for (const copy of [en, ar].map((messages) => getSpecialtyCopy(messages, page.slug))) {
+        for (const { anchor, stage } of page.stories) {
+          expect(Boolean(copy.services.stories[anchor].scene)).toBe(Boolean(stage));
+          expect(Boolean(copy.services.stories[anchor].work)).toBe(Boolean(stage?.work));
+        }
+      }
+    }
+  });
+});
+
+describe("stageItems", () => {
+  const page = getSpecialtyPage("events-hospitality")!;
+  const specialty = getSpecialty("events-hospitality")!;
+  const copy = getSpecialtyCopy(en, "events-hospitality");
+
+  it("gives each staged service its name, line, points, scene and real photo, in the menu's order", () => {
+    const items = stageItems(specialty, page.stories, copy.services, "en");
+    expect(items.map((item) => item.anchor)).toEqual(specialty.services.map((s) => s.anchor));
+    const conferences = items[0];
+    expect(conferences.title).toBe(specialty.services[0].title.en);
+    expect(conferences.promise).toBe(copy.services.stories.conferences.promise);
+    expect(conferences.points).toEqual(copy.services.stories.conferences.points);
+    expect(conferences.scene).toEqual({ src: page.stories[0].stage!.scene, alt: copy.services.stories.conferences.scene });
+    expect(conferences.work).toEqual({ src: page.stories[0].stage!.work, alt: copy.services.stories.conferences.work });
+  });
+
+  it("writes each item in the page's language", () => {
+    const items = stageItems(specialty, page.stories, getSpecialtyCopy(ar, "events-hospitality").services, "ar");
+    expect(items[0].title).toBe(specialty.services[0].title.ar);
   });
 });

@@ -1,6 +1,7 @@
 /**
  * A specialty page (the template D209 describes, built on Events first): the hero and its film,
- * "the way", the services as one pinned story, the questions and the close. Every section reads
+ * "the way", the services (the shared pinned story, or the page's own stage layout), the questions
+ * and the close. Every section reads
  * the specialty's data (`specialties.ts` and `specialty-pages/`) and its copy (the messages'
  * `specialtyPages.<slug>`). Each built page has its own small route, which hands in the kinds only
  * it draws (`PageKinds`), so a page never downloads another page's frames; any other slug has no
@@ -8,16 +9,16 @@
  */
 import "./specialty.css";
 import type { Metadata } from "next";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { getSpecialty, type SpecialtySlug } from "@/content/specialties";
 import { LivingGround } from "@/components/ui/living-ground";
-import { getSpecialtyCopy, getSpecialtyPage } from "@/content/specialty-pages";
+import { getSpecialtyCopy, getSpecialtyPage, stageItems } from "@/content/specialty-pages";
 import type { Locale } from "@/lib/locale";
 import { SpecialtyClose } from "./close";
 import { SpecialtyFaq } from "./faq";
 import type { PageKinds } from "./frame-parts";
 import { SpecialtyHero } from "./hero";
-import { ServicesStory } from "./services-story";
+import { ServicesSection, ServicesStory } from "./services-story";
 import { SpecialtyMotion } from "./specialty-motion";
 import { SpecialtyWay } from "./way";
 
@@ -42,8 +43,9 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
   if (!specialty || !page) throw new Error(`The specialty page "${slug}" has a route but no data.`);
   const lang = locale as Locale;
   const copy = await copyFor(slug, lang);
-  const { Scene } = kinds;
+  const { Scene, Services } = kinds;
   const ground = page.ground && <LivingGround objects={page.ground} />;
+  const t = await getTranslations({ locale: lang, namespace: "specialtyPage" });
 
   return (
     <SpecialtyMotion>
@@ -56,7 +58,13 @@ export async function SpecialtyPageView({ slug, locale, kinds = {} }: { slug: Sp
         locale={lang}
       />
       <SpecialtyWay way={copy.way} ground={ground} />
-      <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
+      {Services ? (
+        <ServicesSection title={copy.services.title} lead={copy.services.lead} className="sp-stage">
+          <Services items={stageItems(specialty, page.stories, copy.services, lang)} labels={{ services: t("services"), details: t("details"), ourWork: t("ourWork") }} />
+        </ServicesSection>
+      ) : (
+        <ServicesStory specialty={specialty} stories={page.stories} arabicDigits={page.arabicDigits} copy={copy.services} locale={lang} PageVisual={kinds.Visual} />
+      )}
       <SpecialtyFaq faq={copy.faq} />
       <SpecialtyClose slug={specialty.slug} close={copy.close} quote={copy.hero.quote} />
     </SpecialtyMotion>
