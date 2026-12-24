@@ -35,6 +35,8 @@ const useRtl = () => localeDir(useLocale() as Locale) === "rtl";
  */
 export function useServiceStage(items: readonly StageItem[]) {
   const count = items.length;
+  // As text: a refresh of the page's data brings a new `items` list, which must not count as an arrival.
+  const anchors = items.map((item) => item.anchor).join(" ");
   const [stage, setStage] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null });
   // None before the page runs, so a menu link's own service loads first (each scene shows its blur).
   const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set());
@@ -57,7 +59,7 @@ export function useServiceStage(items: readonly StageItem[]) {
   // On arrival (the next frame), the service the URL's #anchor names, or the first, whose next
   // picture may then load; later, any service a link names.
   useEffect(() => {
-    const named = () => items.findIndex((item) => item.anchor === hashTarget()?.id);
+    const named = () => anchors.split(" ").indexOf(hashTarget()?.id ?? "");
     const arrival = requestAnimationFrame(() => select(Math.max(named(), 0), false));
     const onHash = () => {
       const index = named();
@@ -68,7 +70,7 @@ export function useServiceStage(items: readonly StageItem[]) {
       cancelAnimationFrame(arrival);
       window.removeEventListener("hashchange", onHash);
     };
-  }, [items, select]);
+  }, [anchors, select]);
 
   return { ...stage, seen, select };
 }
