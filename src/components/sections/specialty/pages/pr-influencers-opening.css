@@ -55,7 +55,14 @@
 }
 .pst[data-scene="play"] .pst-bars.stg-thumbs .stg-thumb[aria-selected="true"]::after {
   opacity: 1;
-  transition: transform 2s linear;
+  /* an animation, not a transition, so the pause button holds it too */
+  transition: opacity 0.3s;
+  animation: pst-fill 2s linear both;
+}
+@keyframes pst-fill {
+  from {
+    transform: scaleX(0);
+  }
 }
 
 /* ---------- the pictures, turning like the stories ---------- */
