@@ -80,6 +80,8 @@
 .mega-panel {
   /* The open panel's wash runs from the reading start towards the picture. */
   --wash-to: left;
+  /* Where the open panel's text ends, from its start edge; the wash and the picture follow it. */
+  --text-end: 380px;
   position: relative;
   flex: 1 1 0;
   min-width: 0;
@@ -90,6 +92,7 @@
   opacity: 0;
   transition:
     flex-grow 0.8s var(--ease-out),
+    background-color 0.6s ease,
     transform 0.9s var(--ease-out) calc(var(--i) * 65ms + 140ms),
     opacity 0.6s ease calc(var(--i) * 65ms + 140ms);
 }
@@ -97,8 +100,11 @@
   transform: none;
   opacity: 1;
 }
+/* The open panel grows as far as the closed names allow (their words stay whole), and its ground
+   takes the pictures' own tone, so the picture melts into it on every side (D307). */
 .mega-panel[data-active] {
-  flex-grow: 5.6;
+  flex-grow: 7;
+  background: color-mix(in srgb, var(--color-champagne) 55%, var(--color-taupe));
 }
 /* The cocoa line that draws across the top of the open panel, from the reading start. */
 .mega-panel::before {
@@ -131,11 +137,18 @@
   background: linear-gradient(to top, rgb(245 233 211 / 0.96) 0, rgb(245 233 211 / 0.82) 22%, rgb(245 233 211 / 0) 44%);
   pointer-events: none;
 }
+/* The open panel's wash covers its text and fades out under the picture's empty ground. */
 .mega-panel[data-active]::after {
-  background: linear-gradient(to var(--wash-to), var(--color-ivory) 52%, rgb(245 233 211 / 0.85) 58%, rgb(245 233 211 / 0) 66%);
+  background: linear-gradient(
+    to var(--wash-to),
+    var(--color-ivory) calc(var(--text-end) - 50px),
+    rgb(245 233 211 / 0.85) calc(var(--text-end) - 10px),
+    rgb(245 233 211 / 0) calc(var(--text-end) + 40px)
+  );
 }
 /* The picture's box: the whole panel when closed (its subject in the middle); when open, the picture
-   whole on the end side, as tall as the row and at most 46% of the panel, so the text has room (D304). */
+   whole on the end side, in all the room the text leaves (from 60px before the text ends, so only its
+   empty ground runs under the wash), and at most as tall as the row (D307). */
 .mega-pic {
   position: absolute;
   inset: 0;
@@ -143,11 +156,13 @@
 .mega-panel[data-active] .mega-pic {
   inset: 50% auto auto;
   inset-inline-end: 0;
-  width: min(46%, var(--row) * 1200 / 896);
-  aspect-ratio: 1200 / 896;
+  width: min(var(--row) * 1000 / 747, 100% - var(--text-end) + 60px);
+  aspect-ratio: 1000 / 747;
   translate: 0 -50%;
-  /* Its top and bottom edges fade into the panel, so a picture shorter than the row shows no seam. */
-  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  /* Its edges fade into the panel on every side (most on the start side, under the wash), so a
+     picture shorter than the row shows no seam. */
+  mask-image: linear-gradient(to var(--wash-to), transparent, #000 22%, #000 94%, transparent), linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
 }
 .mega-photo {
   transform: scale(1.14);
@@ -168,9 +183,9 @@
 .mega-name {
   position: absolute;
   z-index: 2;
-  inset-inline: 10px;
+  inset-inline: 7px;
   bottom: 16px;
-  font-size: clamp(13px, 1.13vw, 15.5px);
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.4;
   transition:
@@ -188,7 +203,8 @@
   z-index: 2;
   inset-inline-start: var(--pad);
   bottom: 14px;
-  width: calc(60% - var(--pad));
+  /* The text keeps its width as the panel grows, so the picture gets the new room. */
+  width: min(calc(60% - var(--pad)), calc(var(--text-end) - var(--pad)));
   opacity: 0;
   transform: translateY(14px);
   pointer-events: none;
