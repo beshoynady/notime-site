@@ -121,14 +121,13 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Hero, back: the launch on a terrace in Dubai | `public/images/ai/ir-08-unveiling.webp` | Flow still | **Yes** |
-| Hero, front: two hands filming with a phone | `public/images/ai/ir-09-hands.webp` | Flow still on green, keyed again in this build a pixel tighter, despilled | **Yes** |
+| Hero, front, and the services' opening scene: two hands filming with a phone | `public/images/ai/ir-09-hands.webp` | Flow still on green, keyed again in this build a pixel tighter, despilled | **Yes** |
 | Hero and the living ground: the heart, comment, star, megaphone, microphone and camera | `public/images/ai/ir-10-{heart,comment,star,megaphone,microphone,camera}.webp` | Flow still on green, cut into objects | **Yes** |
-| Hero's post cards, the board's pictures, the styles, the brief, the calendar, the phone | `ir-12-food.webp`, `ir-13-desert.webp`, `ir-14-unboxing.webp` | Flow stills | **Yes** |
-| Report's screen: the posts' squares | `ir-12-food-thumb.webp`, `ir-13-desert-thumb.webp`, `ir-14-unboxing-thumb.webp` | 240px squares of the three above | **Yes** |
-| PR frame: the press conference | `ir-11-press.webp` | Flow still | **Yes** |
-| Campaign planning frame: the planning wall, blurred | `ir-03-plan.webp` | Flow still | **Yes** |
-| Coordination frame: the desk by the window, blurred | `ir-06-coord.webp` | Flow still | **Yes** |
-| Report frame: the meeting room (its screen drawn in code) | `ir-07-report.webp` | Flow still | **Yes** |
+| Hero's post cards | `ir-12-food.webp`, `ir-13-desert.webp`, `ir-14-unboxing.webp` | Flow stills | **Yes** |
+| Services stage: reporting, the meeting room (its screen drawn in code) | `ir-07-report.webp` | Flow still | **Yes** |
+| Services stage, "the stories" (D318): the press conference, the unveiling, the creators, the desert, the table | `ir-press`, `ir-unveiling`, `ir-creators-event`, `ir-desert`, `ir-food` | Flow stills in natural colours, mood imagery | **Yes** |
+| Its opening scene: the empty waterside, the artwork's picture on the press screen and the phones, the posts | `ir-quay`, `ir-news-wide`, `ir-news-tall`, `ir-post-creators`, `ir-post-table` | Made from the stills above | **Yes** |
+| Its opening scene: the cover | `ir-cloth.webp` | Drawn in code | No, unless a photographed one is wanted |
 
 ## Where the generation log lives
 

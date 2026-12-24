@@ -1,0 +1,521 @@
+/*
+ * The opening scene of PR & Influencers' stories, 13s (pr-influencers-opening.tsx). At rest every part
+ * is the scene's first frame (data-scene="wait"); the animations run under data-scene="play". The
+ * photos are placed by the framings' variables (--w-, --l-, --t- and a shot's name; --x- and --y- are
+ * where the news lands in it), and turn into each other as the stories do.
+ *
+ *  0.0  the waterside, a cover over the artwork, a phone raised in front of it
+ *  0.2  the cover is lifted, the artwork shines (off by 1.5)
+ *  1.6  the phone takes the picture, which comes out of it as a post
+ *  2.1  the stories turn to the press; the post lands on the screen there at 3.0, camera flashes
+ *  4.2  on to the creators: from 5.0 it shows on one phone after another, a heart over each
+ *  7.0  and to the phone over the table (7.7)       8.0  which passes it on to more people
+ *  9.2  back to the empty waterside; the camera draws back from 9.8
+ *  9.9  people arrive from every side, then the fireworks
+ * 12.0  the picture settles as the campaign planning story, whose panel fades in from 12.3
+ * 13.0  the end
+ */
+.pst:not([data-scene="done"]) .pst-deck {
+  opacity: 0;
+}
+.pst[data-scene="play"] .pst-deck {
+  animation: pst-in 0.5s ease-out 12.3s both;
+}
+.pst-scene {
+  --move: cubic-bezier(0.65, 0, 0.2, 1);
+  --soft: cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  z-index: 2;
+  inset: var(--top) 0 auto;
+  height: var(--h);
+  overflow: hidden;
+  border-radius: var(--round);
+}
+@keyframes pst-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pst-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- the names: only the one whose picture shows has a bar, filling as it plays ---------- */
+.pst[data-scene="play"] .pst-bars.stg-thumbs .stg-thumb::after {
+  background: var(--color-espresso);
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0s 0.3s;
+}
+.pst[data-scene="play"] .pst-bars.stg-thumbs .stg-thumb[aria-selected="true"]::after {
+  opacity: 1;
+  transition: transform 2s linear;
+}
+
+/* ---------- the pictures, turning like the stories ---------- */
+.pst-shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--round);
+}
+/* the night sky, until the photo is drawn */
+.pst-shot-wide {
+  background: #17152c;
+}
+.pst-shot:not(.pst-shot-wide) {
+  opacity: 0;
+}
+.pst-frame {
+  position: absolute;
+  aspect-ratio: 1376 / 768;
+  transform-origin: 0 0;
+}
+.pst-shot-wide .pst-frame {
+  transform: translate(calc(var(--l-near) - var(--l-wide)), calc(var(--t-near) - var(--t-wide))) scale(1.4);
+}
+[data-scene="play"] .pst-shot-wide {
+  animation:
+    pst-leave 0.8s var(--move) 2.1s both,
+    pst-enter 0.8s var(--move) 9.2s forwards;
+}
+[data-scene="play"] .pst-shot-press {
+  animation:
+    pst-enter 0.8s var(--move) 2.1s both,
+    pst-leave 0.8s var(--move) 4.2s forwards;
+}
+[data-scene="play"] .pst-shot-creators {
+  animation:
+    pst-enter 0.8s var(--move) 4.2s both,
+    pst-leave 0.8s var(--move) 7s forwards;
+}
+[data-scene="play"] .pst-shot-table {
+  animation:
+    pst-enter 0.8s var(--move) 7s both,
+    pst-leave 0.8s var(--move) 9.2s forwards;
+}
+@keyframes pst-enter {
+  from {
+    opacity: 1;
+    transform: translateX(calc(var(--dir) * 102%));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pst-leave {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--dir) * -102%));
+  }
+}
+
+/* ---------- the unveiling ---------- */
+.pst-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(6 7 16 / 0.5);
+}
+/* the light of the artwork as the cover leaves it */
+.pst-glow {
+  position: absolute;
+  left: 30%;
+  top: 22%;
+  width: 51%;
+  aspect-ratio: 1.5;
+  background: radial-gradient(closest-side, rgb(255 236 250 / 0.75), rgb(190 130 255 / 0.35) 45%, transparent);
+  opacity: 0;
+}
+.pst-cloth {
+  position: absolute;
+  left: 42%;
+  top: 40.6%;
+  width: 27%;
+  transform-origin: 50% 0;
+}
+.pst-cloth img {
+  width: 100%;
+  height: auto;
+}
+[data-scene="play"] .pst-dim {
+  animation: pst-out 0.7s ease-out 0.7s forwards;
+}
+[data-scene="play"] .pst-glow {
+  animation: pst-flare 1.2s ease-out 0.7s;
+}
+[data-scene="play"] .pst-cloth {
+  animation: pst-lift 1.3s cubic-bezier(0.6, 0, 0.5, 1) 0.2s forwards;
+}
+@keyframes pst-flare {
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+/* Pulled up by its middle: it gathers, then leaves over the top. */
+@keyframes pst-lift {
+  30% {
+    transform: translateY(-14%) scale(0.86, 1.08);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-260%) scale(0.42, 1.3) rotate(5deg);
+  }
+}
+
+/* ---------- the phone that films it ---------- */
+/* It stands on the scene's bottom edge: beside the artwork, or under it on an upright screen. */
+.pst-scene {
+  --hands: min(36cqw, var(--h) * 0.95);
+  --hands-l: calc(98cqw - var(--hands));
+  --x-hands: calc(var(--hands-l) + var(--hands) * 0.538);
+  --y-hands: calc(var(--h) - var(--hands) * 0.536);
+}
+[dir="rtl"] .pst-scene {
+  --hands-l: 2cqw;
+}
+@container (max-width: 700px) {
+  .pst-scene,
+  [dir="rtl"] .pst-scene {
+    --hands: 78cqw;
+    --hands-l: 9cqw;
+  }
+}
+.pst-hands {
+  position: absolute;
+  left: var(--hands-l);
+  bottom: 0;
+  width: var(--hands);
+  aspect-ratio: 847 / 558;
+}
+/* daylight hands, toned to the night and the violet light of the stage */
+.pst-hands > img {
+  filter: brightness(0.62) saturate(1.25) hue-rotate(-18deg);
+}
+/* on the phone's screen (placed in pr-influencers.css) */
+.pst-viewfinder .pst-cloth {
+  left: 27%;
+  top: 34%;
+  width: 46%;
+}
+.pst-shutter {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+[data-scene="play"] .pst-shutter {
+  animation: pst-flash 0.4s ease-out 1.6s;
+}
+/* It leaves with its picture, so its box is as wide. */
+.pst-filming {
+  position: absolute;
+  inset: 0;
+}
+[data-scene="play"] .pst-filming {
+  animation: pst-leave 0.8s var(--move) 2.1s forwards;
+}
+
+/* ---------- the post on its way ---------- */
+.pst-post {
+  --edge: calc(var(--size) * 0.045);
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  padding: var(--edge);
+  border-radius: calc(var(--size) * 0.12);
+  background: var(--color-ivory);
+  box-shadow: 0 14px 30px -6px rgb(13 8 5 / 0.6);
+  opacity: 0;
+}
+.pst-post-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc(var(--size) * 0.085);
+}
+.pst-post-signs {
+  display: block;
+  width: 46%;
+  margin-block: var(--edge) calc(var(--size) * 0.01);
+  margin-inline: calc(var(--size) * 0.02) auto;
+}
+.pst-heart {
+  fill: #d92f45;
+}
+.pst-bubble {
+  fill: none;
+  stroke: var(--color-espresso);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.pst-news {
+  --size: clamp(104px, min(31cqh, 32cqw), 176px);
+}
+[data-scene="play"] .pst-news {
+  animation: pst-travel 13s linear;
+}
+/* Out of the phone; then each leg comes out of one picture's screen, crosses with the turn, and goes into the next. */
+@keyframes pst-travel {
+  0%,
+  13.1% {
+    opacity: 0;
+    transform: translate(var(--x-hands), var(--y-hands)) scale(0.45);
+    animation-timing-function: var(--soft);
+  }
+  14% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 1;
+    transform: translate(var(--x-hands), calc(var(--y-hands) - var(--size) * 0.45)) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  23.1% {
+    opacity: 1;
+    transform: translate(var(--x-press), var(--y-press)) scale(1);
+    animation-timing-function: ease-in;
+  }
+  25%,
+  30.8% {
+    opacity: 0;
+    transform: translate(var(--x-press), var(--y-press)) scale(1.5);
+    animation-timing-function: ease-out;
+  }
+  32.7% {
+    opacity: 1;
+    transform: translate(var(--x-press), var(--y-press)) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  38.5% {
+    opacity: 1;
+    transform: translate(var(--x-creators), var(--y-creators)) scale(0.8);
+    animation-timing-function: ease-in;
+  }
+  40%,
+  52.3% {
+    opacity: 0;
+    transform: translate(var(--x-creators), var(--y-creators)) scale(0.4);
+    animation-timing-function: ease-out;
+  }
+  54.2% {
+    opacity: 1;
+    transform: translate(var(--x-creators), var(--y-creators)) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(var(--x-table), var(--y-table)) scale(0.9);
+    animation-timing-function: ease-in;
+  }
+  61.5%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--x-table), var(--y-table)) scale(0.7);
+  }
+}
+/* A screen shows the news as it lands: the wall and the held phone at once, the creators' one by one. */
+.pst-scene .pst-screen {
+  opacity: 0;
+}
+[data-scene="play"] .pst-shot-press .pst-screen {
+  animation: pst-in 0.35s ease-out 3s forwards;
+}
+[data-scene="play"] .pst-shot-creators .pst-screen {
+  animation: pst-in 0.3s ease-out calc(5s + var(--n) * 0.2s) forwards;
+}
+[data-scene="play"] .pst-shot-table .pst-screen {
+  animation: pst-in 0.35s ease-out 7.7s forwards;
+}
+/* a heart over each creator's phone, as the post reaches it */
+.pst-like {
+  position: absolute;
+  width: 2.6%;
+  translate: -50% -50%;
+  overflow: visible;
+  opacity: 0;
+}
+.pst-like .pst-heart {
+  stroke: var(--color-ivory);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+[data-scene="play"] .pst-like {
+  animation: pst-like 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(5.25s + var(--n) * 0.2s) forwards;
+}
+@keyframes pst-like {
+  from {
+    opacity: 0;
+    transform: translateY(70%) scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* a camera flash: a small soft point of light, never the whole picture (WCAG 2.3.1) */
+.pst-flash {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #fff, rgb(255 250 235 / 0.65) 26%, transparent);
+  opacity: 0;
+}
+[data-scene="play"] .pst-flash {
+  animation: pst-flash 0.45s ease-out calc(3.15s + var(--n) * 0.22s);
+}
+@keyframes pst-flash {
+  20% {
+    opacity: 1;
+  }
+}
+/* From the held phone the post spreads to more people. */
+.pst-share {
+  --size: clamp(72px, min(22cqh, 20cqw), 124px);
+}
+.pst-share-0 {
+  --to-x: 14cqw;
+  --to-y: calc(var(--h) * 0.24);
+}
+.pst-share-1 {
+  --to-x: 86cqw;
+  --to-y: calc(var(--h) * 0.2);
+}
+.pst-share-2 {
+  --to-x: 72cqw;
+  --to-y: calc(var(--h) * 0.52);
+}
+.pst-share-3 {
+  --to-x: 20cqw;
+  --to-y: calc(var(--h) * 0.74);
+}
+.pst-share-4 {
+  --to-x: 86cqw;
+  --to-y: calc(var(--h) * 0.8);
+}
+[data-scene="play"] .pst-share {
+  animation: pst-share 1.2s var(--soft) calc(8s + var(--n) * 0.05s);
+}
+@keyframes pst-share {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x-table), var(--y-table)) scale(0.4);
+  }
+  18% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+    transform: translate(var(--to-x), var(--to-y));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--to-x), var(--to-y));
+  }
+}
+
+/* ---------- the place fills ---------- */
+/* Each arrival is the full photo, seen through a soft opening over its part. */
+.pst-arrive {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.pst-arrive-left {
+  --at: 9.9s;
+  --from: translate(-3%, 3%);
+  mask-image: radial-gradient(38% 46% at 6% 92%, #000 72%, transparent);
+}
+.pst-arrive-right {
+  --at: 10.15s;
+  --from: translate(3%, 3%);
+  mask-image: radial-gradient(38% 40% at 95% 96%, #000 72%, transparent);
+}
+.pst-arrive-middle {
+  --at: 10.4s;
+  --from: translate(0, 5%);
+  mask-image: radial-gradient(46% 34% at 50% 100%, #000 74%, transparent);
+}
+.pst-arrive-sky {
+  --at: 10.75s;
+  --from: scale(0.8);
+  transform-origin: 67% 45%;
+  mask-image: radial-gradient(26% 40% at 68% 28%, #000 65%, transparent);
+}
+.pst-arrive-all {
+  --at: 11.1s;
+  --from: none;
+}
+[data-scene="play"] .pst-arrive {
+  animation: pst-arrive 0.9s var(--soft) var(--at) forwards;
+}
+@keyframes pst-arrive {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- the camera draws back, and the picture settles as its story ---------- */
+[data-scene="play"] .pst-shot-wide .pst-frame {
+  animation:
+    pst-back 1.7s cubic-bezier(0.45, 0, 0.2, 1) 9.8s forwards,
+    pst-settle 0.9s var(--move) 12s forwards;
+}
+[data-scene="play"] .pst-scene {
+  animation: pst-close 0.9s var(--move) 12s forwards;
+}
+@keyframes pst-back {
+  to {
+    transform: none;
+  }
+}
+@keyframes pst-settle {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate(calc(var(--photo-l) + var(--cover-l) - var(--l-wide)), calc(var(--cover-t) - var(--t-wide))) scale(tan(atan2(var(--cover-w), var(--w-wide))));
+  }
+}
+@keyframes pst-close {
+  from {
+    clip-path: inset(0 round var(--round));
+  }
+  to {
+    clip-path: inset(0 calc(100cqw - var(--photo-l) - var(--wf)) calc(var(--h) - var(--hf)) var(--photo-l) round var(--round));
+  }
+}
+.pst-end {
+  position: absolute;
+}
+[data-scene="play"] .pst-end {
+  animation: pst-out 13s linear;
+}

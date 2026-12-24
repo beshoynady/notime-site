@@ -37,107 +37,48 @@
         ]
       },
       "services": {
-        "title": "Everything a campaign needs, in six services.",
-        "lead": "Start with media relations, or hand us the whole campaign. Either way, one team follows it from the brief to the report.",
+        "title": "PR & influencer services",
+        "lead": "Start with media relations, or hand us the whole campaign.",
+        "scene": {
+          "report": "Campaign report",
+          "alt": "A cover is lifted from a glowing artwork on a waterside stage while someone films it on a phone. Their post then appears at a press conference, on creators’ phones and on a phone in a restaurant, and the place fills with people."
+        },
         "stories": {
           "pr": {
+            "short": "Public relations",
             "promise": "Press, media relations and announcements, handled with care.",
             "points": ["Press releases and announcements", "Media relations", "On-site PR at exhibitions and events", "Media coverage after the event"],
-            "screen": {
-              "label": "Press release",
-              "release": "For immediate release",
-              "headline": "Your brand launches its new collection in Dubai",
-              "place": "Dubai, United Arab Emirates",
-              "body": "Your brand today announced its new collection at a private evening in Dubai, with partners and regional media.",
-              "availability": "The collection is in stores and online from next week.",
-              "contact": "Media enquiries: the PR team",
-              "alt": "An example: a press conference with microphones and cameras, and in front of it a press release announcing a brand’s new collection in Dubai."
-            }
+            "scene": "A press conference with its cameras and photographers, and the glowing artwork on a screen behind the speakers."
           },
           "campaign-planning": {
+            "short": "Campaign planning",
             "promise": "A campaign with a clear goal, audience, platforms and schedule, set before anyone is contacted.",
             "points": ["The campaign goal and audience", "The platforms", "The schedule and phases"],
-            "screen": {
-              "goal": "Goal",
-              "goalText": "Introduce the new collection",
-              "audience": "Audience",
-              "audienceText": "Women 25 to 34, UAE and KSA",
-              "platforms": "Platforms",
-              "instagram": "Instagram",
-              "tiktok": "TikTok",
-              "snapchat": "Snapchat",
-              "youtube": "YouTube",
-              "plan": "Plan",
-              "match": "Match",
-              "brief": "Brief",
-              "publish": "Publish",
-              "report": "Report",
-              "alt": "An example: a campaign board with its goal, its audience, four platforms and five phases filling in along a timeline."
-            }
+            "scene": "A large crowd films a glowing artwork on a waterside stage, with fireworks over the city."
           },
           "matching": {
+            "short": "Influencers",
             "promise": "Influencers chosen by their audience, their style and their fit with your brand.",
             "points": ["A review of audience and content", "Fit with your values and tone", "A shortlist for your approval"],
-            "screen": {
-              "food": "Food",
-              "travel": "Travel",
-              "gifts": "Gifts",
-              "audience": "Target audience",
-              "audienceText": "Women 25 to 34",
-              "style": "Content style",
-              "styleText": "Calm and refined",
-              "values": "Brand values",
-              "valuesText": "Quality, hospitality",
-              "platform": "Platform",
-              "platformText": "Instagram",
-              "shortlist": "Shortlist ready for your approval",
-              "alt": "An example: three styles of content, food, travel and gifts, checked against the brand’s criteria; the one that fits comes forward for a shortlist."
-            }
+            "scene": "Creators seen from behind at an event, the same glowing artwork on their phones’ screens."
           },
           "briefs": {
+            "short": "Briefs",
             "promise": "A brief that sets the messages, the tone, and what to say and what to avoid.",
             "points": ["Key messages", "Content and tone direction", "Content review before posting"],
-            "screen": {
-              "title": "Campaign brief",
-              "messages": "Key messages",
-              "message1": "We present the new scent as a gift for occasions.",
-              "message2": "We shoot in daylight, with no loud effects.",
-              "message3": "We give the launch date and the store link.",
-              "say": "Say",
-              "say1": "A scent that stays after the evening",
-              "say2": "Made to be gifted",
-              "say3": "In stores from next week",
-              "avoid": "Avoid",
-              "avoid1": "Comparisons with other brands",
-              "avoid2": "Promises about price",
-              "avoid3": "Overstated claims",
-              "alt": "An example: a perfume being filmed in front of a ring light, and a campaign brief on a clipboard with its key messages and what to say and avoid."
-            }
+            "scene": "A creator seen from behind on a sand dune, filming hot-air balloons with her phone."
           },
           "coordination": {
+            "short": "Coordination",
             "promise": "Dates, deliveries and posting handled for you, with each post followed until it’s live.",
             "points": ["The posting schedule", "Liaison with the influencers", "Tracking each post"],
-            "screen": {
-              "post": "Post",
-              "awaiting": "Awaiting approval",
-              "approved": "Approved",
-              "live": "Live",
-              "alt": "An example: a posting calendar of four posts, each moving from awaiting approval to approved to live, and a phone showing the post that just went live."
-            }
+            "scene": "Two hands hold a phone over a table of food, a post of the same glowing artwork on its screen."
           },
           "reporting": {
+            "short": "Reporting",
             "promise": "A report on what went live, how the audience responded, and what we suggest next.",
             "points": ["What went live, and when", "Audience response", "Recommendations for the next campaign"],
-            "screen": {
-              "title": "Campaign report",
-              "reach": "Reach",
-              "saves": "Saves",
-              "clicks": "Clicks",
-              "next": "Next campaign",
-              "next1": "Start three weeks before launch.",
-              "next2": "Add TikTok to the platforms.",
-              "alt": "An example: a campaign report on a meeting room’s screen, with reach, saves and clicks, a rising line and the posts, and notes for the next campaign."
-            }
+            "scene": "A meeting room, with the campaign report on its screen: a rising line and the campaign’s posts."
           }
         }
       },

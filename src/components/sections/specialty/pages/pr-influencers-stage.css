@@ -1,0 +1,433 @@
+/*
+ * PR & Influencers' services stage, "the stories" (specialty-layouts.md), in the shared .stg-fit box,
+ * which is its size container. The names on their progress bars are on top; under them the front
+ * story: its photo and its panel (name, line, Details), one card, with the neighbours behind it.
+ * - Phones and upright boxes: the panel stands under the photo.
+ * - A wide, low box (a laptop's low window): the panel stands beside the photo, at the start side.
+ * `--top` is the bars' row and `--h` the stage's height under it; `--wf` and `--hf` are the front
+ * photo's box, `--panel` the panel's width beside it (0 when it is under) and `--foot` its height
+ * under it. `--start` is the card's distance from the stage's start side, `--photo-l` the photo's from
+ * the left, and `--side` the room on each side of the card, where the neighbours show.
+ */
+.sp-stage:has(.pst) {
+  overflow-x: clip;
+}
+.pst {
+  --gutter: 20px;
+  --round: 20px;
+  --top: 56px;
+  --h: calc(100cqh - var(--top));
+  --panel: 0px;
+  --foot: 190px;
+  --wf: calc(100cqw - 44px);
+  --hf: calc(var(--h) - var(--foot));
+  --start: calc((100cqw - var(--panel) - var(--wf)) / 2);
+  --photo-l: calc(var(--start) + var(--panel));
+  --side: calc(var(--start) + var(--gutter));
+  position: relative;
+  height: 100%;
+  color: var(--color-espresso);
+}
+[dir="rtl"] .pst {
+  --photo-l: var(--start);
+}
+.pst p {
+  margin: 0;
+}
+
+/* ---------- the names, each on its bar ---------- */
+.pst-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 46px;
+}
+.pst-bars.stg-thumbs {
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pst .pst-bars .stg-thumb {
+  flex: 1 0 auto;
+  align-content: center;
+  height: 46px;
+  min-width: 48px;
+  padding: 8px 4px 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--color-cocoa);
+  font-size: 13px;
+  white-space: nowrap;
+}
+/* the bar, and what fills it */
+.pst .pst-bars.stg-thumbs .stg-thumb::before,
+.pst .pst-bars.stg-thumbs .stg-thumb::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: auto;
+  inset-inline: 0;
+  width: auto;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-champagne);
+  translate: none;
+}
+.pst .pst-bars.stg-thumbs .stg-thumb::after {
+  background: var(--color-taupe);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1);
+}
+[dir="rtl"] .pst .pst-bars.stg-thumbs .stg-thumb::after {
+  transform-origin: right;
+}
+.pst .pst-bars .stg-thumb[aria-selected="true"] {
+  background: none;
+  box-shadow: none;
+  translate: none;
+}
+/* a name that runs past an edge the row still scrolls to fades there */
+.pst-bars[data-more-left] {
+  --fade-l: 32px;
+}
+.pst-bars[data-more-right] {
+  --fade-r: 32px;
+}
+.pst-bars:is([data-more-left], [data-more-right]) {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+}
+/* on the finished stage the stories before the chosen one are full; the chosen one's bar is dark */
+.pst[data-scene="done"] .pst-bars.stg-thumbs .stg-thumb:has(~ [aria-selected="true"])::after {
+  transform: none;
+}
+.pst:not([data-scene="wait"]) .pst-bars.stg-thumbs .stg-thumb[aria-selected="true"] {
+  color: var(--color-espresso);
+  font-weight: 800;
+}
+.pst:not([data-scene="wait"]) .pst-bars.stg-thumbs .stg-thumb[aria-selected="true"]::after {
+  background: var(--color-espresso);
+  transform: none;
+}
+.pst .stg-thumb:focus-visible {
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  .pst .stg-thumb:not([aria-selected="true"]):hover {
+    translate: none;
+    color: var(--color-espresso);
+  }
+}
+/* the phone's bottom bar has the request below 1024px */
+.pst-request {
+  display: none;
+}
+.pst-btn {
+  bottom: 8px;
+  inset-inline-end: calc(var(--start) + 12px);
+}
+.pst:not([data-scene="done"]) .pst-btn {
+  inset-inline-end: 12px;
+}
+.pst :is(.vid-toggle, .stg-replay) {
+  justify-content: center;
+  gap: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--color-espresso);
+  font-size: 0;
+}
+
+/* ---------- the stories ---------- */
+.pst-deck {
+  position: absolute;
+  z-index: 0;
+  inset: var(--top) 0 auto;
+  height: var(--h);
+  touch-action: pan-y;
+}
+/* The slot keeps the menu's anchor in one place while its story turns. */
+.pst-slot {
+  position: absolute;
+  inset: 0;
+  scroll-margin-top: var(--top);
+  pointer-events: none;
+}
+.pst-story {
+  --s: 1;
+  --out: 0px;
+  /* From the front photo's middle to a neighbour's, on the end side; the panel adds to the other side. */
+  --away: calc(var(--wf) / 2 + var(--out) - var(--s) * var(--wf) / 2);
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: var(--photo-l);
+  width: var(--wf);
+  height: var(--hf);
+  overflow: hidden;
+  border-radius: var(--round);
+  background: var(--color-champagne);
+  box-shadow: 0 18px 34px -18px rgb(46 32 23 / 0.55);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform 0.8s cubic-bezier(0.65, 0, 0.2, 1),
+    opacity 0.4s ease-out;
+}
+.pst-story[data-place="0"] {
+  z-index: 6;
+  cursor: auto;
+}
+.pst-story:is([data-place="1"], [data-place="-1"]) {
+  --s: 0.84;
+  --out: calc(var(--side) * 0.62);
+  z-index: 4;
+}
+.pst-story:is([data-place="2"], [data-place="-2"]) {
+  --s: 0.68;
+  --out: calc(var(--side) * 1.06);
+  z-index: 3;
+}
+.pst-story:is([data-place="1"], [data-place="2"]) {
+  transform: translateX(calc(var(--dir) * var(--away))) scale(var(--s));
+}
+.pst-story:is([data-place="-1"], [data-place="-2"]) {
+  transform: translateX(calc(var(--dir) * -1 * (var(--away) + var(--panel)))) scale(var(--s));
+}
+/* the sixth waits behind the front one */
+.pst-story[data-place="3"] {
+  transform: scale(0.6);
+  opacity: 0;
+}
+/* The 16:9 photo, large enough to cover its box, cut around its focus. The opening's last picture
+   settles into the same place. */
+.pst-photo,
+.pst-shot-wide .pst-frame {
+  --cover-w: max(var(--wf), var(--hf) * 1.7917);
+  --cover-l: clamp(var(--wf) - var(--cover-w), var(--wf) / 2 - var(--fx) * var(--cover-w), 0px);
+  --cover-t: clamp(var(--hf) - var(--cover-w) / 1.7917, var(--hf) / 2 - var(--fy) * var(--cover-w) / 1.7917, 0px);
+}
+.pst-photo {
+  position: absolute;
+  left: var(--cover-l);
+  top: var(--cover-t);
+  width: var(--cover-w);
+  aspect-ratio: 1376 / 768;
+}
+.pst-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pst-report-title {
+  fill: var(--color-espresso);
+  font-size: 21px;
+  font-weight: 700;
+}
+.pst-report-area {
+  fill: color-mix(in srgb, var(--color-taupe) 35%, transparent);
+}
+.pst-report-line {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- the panel: the front card's paper, a little under its photo ---------- */
+.pst-panel {
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  inset-inline-start: var(--start);
+  width: var(--wf);
+  height: calc(var(--foot) + var(--round));
+  padding: calc(var(--round) + 10px) 16px 8px;
+  border-radius: 0 0 var(--round) var(--round);
+  background: var(--pi-paper);
+  box-shadow: 0 18px 34px -18px rgb(46 32 23 / 0.45);
+}
+.pst-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+/* the points open over the photo */
+.pst-panel:has([open]) {
+  z-index: 7;
+}
+.pst-panel h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.pst-panel > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-cocoa);
+}
+.pst-panel .stg-more {
+  margin-top: auto;
+}
+.pst-panel .stg-more-body {
+  position: absolute;
+  bottom: calc(100% - var(--round) + 8px);
+  inset-inline: 10px;
+  padding: 4px 16px 14px;
+  border-radius: 14px;
+  background: var(--pi-paper);
+  box-shadow: 0 20px 44px -14px rgb(46 32 23 / 0.6);
+}
+/* no bullets are drawn, so the points need no room for them */
+.pst-panel .stg-more-body ul {
+  padding-inline-start: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pst-panel:not([hidden]) > * {
+    animation: pst-say 0.5s ease-out 0.15s both;
+  }
+}
+@keyframes pst-say {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- from 640px: the panel is a row under the photo ---------- */
+@container (min-width: 640px) {
+  .pst {
+    --foot: 136px;
+    --wf: min(84cqw, (var(--h) - var(--foot)) * 1.5);
+  }
+  /* over the photo's top corner: the panel's end has Details */
+  .pst-btn {
+    top: calc(var(--top) + 12px);
+    bottom: auto;
+  }
+  .pst-panel {
+    padding: calc(var(--round) + 14px) 22px 14px;
+  }
+  .pst-panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: 20px;
+  }
+  .pst-panel .stg-more {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    margin: 0;
+  }
+  .pst-panel h3 {
+    font-size: 20px;
+  }
+  .pst-panel .stg-more-body {
+    inset-inline: auto 14px;
+    width: min(400px, 90%);
+  }
+}
+
+/* ---------- from 1024px: the request beside the names, the buttons in the heading's row ---------- */
+@media (min-width: 1024px) {
+  .pst {
+    --gutter: 48px;
+    --top: 60px;
+    /* The stage goes a little into the section's own space under it. */
+    --h: calc(100cqh - var(--top) + 14px);
+    --wf: min(58cqw, (var(--h) - var(--foot)) * 1.5);
+  }
+  .pst .pst-bars .stg-thumb {
+    font-size: 14px;
+  }
+  .pst-request {
+    display: inline-flex;
+    flex: none;
+  }
+  /* A #service link lands with the section at the top of the screen: its heading, its gap and the bars. */
+  .pst-slot {
+    scroll-margin-top: calc(68px + clamp(12px, 2.4svh, 22px) + 1.22 * clamp(24px, 4.2svh, 36px));
+  }
+  .pst-btn {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+  .pst[data-scene] .pst-btn {
+    inset-inline-end: 0;
+  }
+  .pst-panel h3 {
+    font-size: 24px;
+  }
+  .pst-panel > p {
+    font-size: 15px;
+  }
+}
+
+/* a small laptop: room for all six names, and for the longest title in the panel */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .pst-top {
+    gap: 16px;
+  }
+  .pst .pst-bars .stg-thumb {
+    font-size: 13px;
+  }
+  .pst-panel h3 {
+    font-size: 19px;
+  }
+  .pst-panel > p {
+    font-size: 14px;
+  }
+}
+
+/* ---------- a wide, low box: the panel beside the photo ---------- */
+@container (min-width: 900px) and (min-aspect-ratio: 12 / 5) {
+  .pst {
+    --panel: 280px;
+    --foot: 0px;
+    --wf: min(var(--h) * 1.7917, 62cqw);
+  }
+  .pst-panel {
+    width: calc(var(--panel) + var(--round));
+    height: var(--h);
+    padding: 22px;
+    padding-inline-end: calc(var(--round) + 18px);
+    border-radius: var(--round) 0 0 var(--round);
+  }
+  [dir="rtl"] .pst-panel {
+    border-radius: 0 var(--round) var(--round) 0;
+  }
+  .pst-panel:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .pst-panel h3 {
+    font-size: 22px;
+  }
+  .pst-panel .stg-more {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+  .pst-panel .stg-more-body {
+    bottom: 14px;
+    inset-inline: calc(100% - 4px) auto;
+    width: 300px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pst-story,
+  .pst .pst-bars.stg-thumbs .stg-thumb::after {
+    transition: none;
+  }
+}

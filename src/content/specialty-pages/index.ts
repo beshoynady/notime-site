@@ -29,15 +29,6 @@ import { softwareDigital } from "./software-digital";
  * - `shop`: an example store, where a product is picked, added to the cart and ordered;
  * - `ux`: the sketched screens on a desk (`src`), and the finished app screen they become;
  * - `workshop`: three sticky notes on a whiteboard (`src`).
- *
- * PR & Influencers' layered pictures (D178, D295), illustrative, the words the board's:
- * - `press`: a press conference behind, a press release landing in front, the microphone closest;
- * - `plan-board`: a campaign board, its goal, audience and platforms, five phases filling in along a timeline;
- * - `styles`: three styles of content (food, travel, gifts), checked against the brand; the one that fits comes forward;
- * - `brief`: a perfume being filmed behind, the written brief on its clipboard in front;
- * - `posting`: a posting calendar whose four posts go from awaiting approval to live, a phone showing the last;
- * - `report`: a meeting room's screen filled with the report (`thumbs` are the posts' small squares,
- *   drawn in its SVG), the next campaign's notes in front.
  */
 export type FrameVisual =
   | { kind: "site"; photo: string }
@@ -45,13 +36,7 @@ export type FrameVisual =
   | { kind: "dashboard"; rows: { done: boolean }[] }
   | { kind: "shop"; products: [string, string, string, string] }
   | { kind: "ux"; src: string; feed: string[] }
-  | { kind: "workshop"; src: string }
-  | { kind: "press"; src: string; mic: string }
-  | { kind: "plan-board"; src: string; shots: [string, string] }
-  | { kind: "styles"; styles: [string, string, string] }
-  | { kind: "brief"; src: string }
-  | { kind: "posting"; src: string; posts: [string, string, string, string] }
-  | { kind: "report"; src: string; thumbs: [string, string, string] };
+  | { kind: "workshop"; src: string };
 
 /** The example app's words, shared by its feed in the apps and UX frames: five events and four tabs. */
 export const APP_KEYS = ["title", "event1", "time1", "event2", "time2", "event3", "time3", "event4", "time4", "event5", "time5", "home", "bookings", "tickets", "account"] as const;
@@ -90,12 +75,6 @@ export const SCREEN_KEYS = {
   // The finished screen is the app's feed, in the apps story's words.
   ux: ["alt"],
   workshop: ["review", "reviewText", "pilot", "pilotText", "team", "teamText", "alt"],
-  press: ["label", "release", "headline", "place", "body", "availability", "contact", "alt"],
-  "plan-board": ["goal", "goalText", "audience", "audienceText", "platforms", "instagram", "tiktok", "snapchat", "youtube", "plan", "match", "brief", "publish", "report", "alt"],
-  styles: ["food", "travel", "gifts", "audience", "audienceText", "style", "styleText", "values", "valuesText", "platform", "platformText", "shortlist", "alt"],
-  brief: ["title", "messages", "message1", "message2", "message3", "say", "say1", "say2", "say3", "avoid", "avoid1", "avoid2", "avoid3", "alt"],
-  posting: ["post", "awaiting", "approved", "live", "alt"],
-  report: ["title", "reach", "saves", "clicks", "next", "next1", "next2", "alt"],
 } as const satisfies Partial<Record<FrameVisual["kind"], readonly string[]>>;
 
 /** A drawn screen's words, by the keys `SCREEN_KEYS` lists for its kind. */
