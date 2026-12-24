@@ -1,38 +1,130 @@
 /*
- * The eight-market map (D219, D242). A 760×460 sheet tilted back in 3D: a faint 5° grid, the land
- * as dots (the market countries darker), dashed arcs from Dubai, and pins whose labels stand
+ * The markets section (D306): Home's layout, shared with About. Phones: the heading and lead, then
+ * the map edge to edge. From 1024px: one screen high (the 900px board, its box in the middle of a
+ * taller screen), the text column beside the map.
+ */
+.km-sec {
+  --pad: max(24px, calc((100cqw - 640px) / 2));
+  position: relative;
+  padding: 64px var(--pad) 24px;
+  overflow: hidden;
+  scroll-margin-top: 68px;
+  background: var(--color-champagne);
+}
+.km-sec[data-ground="ivory"] {
+  background: var(--color-ivory);
+  --km-ground: linear-gradient(var(--color-champagne), color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe)));
+}
+.km-h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.km-lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-cocoa);
+}
+/* The map runs edge to edge on phones; its pause button stays in the gutter. */
+.km-sec .km-map {
+  margin: 6px calc(-1 * var(--pad)) 0;
+}
+.km-sec .km-loop-btn {
+  inset-inline-end: var(--pad);
+}
+@media (min-width: 1024px) {
+  .km-sec {
+    --h: calc(900 * var(--u));
+    --spare: max(0px, (100svh - var(--h)) / 2);
+    min-height: calc(var(--h) + 2 * var(--spare));
+    padding: var(--spare) 48px;
+    overflow: visible;
+    display: grid;
+    align-items: center;
+  }
+  /* The text column is narrower than the board's 400px, so the map can fill its side (D306). */
+  .km-sec-in {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1248px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: calc(340 * var(--tw)) 1fr;
+    gap: calc(40 * var(--u));
+    align-items: center;
+  }
+  .km-h2 {
+    font-size: calc(46 * var(--t));
+    line-height: 1.22;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  :lang(en) .km-h2 {
+    letter-spacing: -0.008em;
+  }
+  .km-lead {
+    margin-top: 20px;
+    font-size: calc(18 * var(--t));
+    line-height: 1.8;
+    max-width: 36ch;
+  }
+  .km-sec .km-map {
+    margin: 0;
+  }
+  .km-sec .km-loop-btn {
+    inset-inline-end: 0;
+  }
+}
+
+/*
+ * The eight-market map (D219, D242, D306). A 760×460 sheet tilted back in 3D: a faint 5° grid, the
+ * land as dots (the market countries darker), dashed arcs from Dubai, and pins whose labels stand
  * upright on stems, facing the viewer.
  *
- * --m is one drawing pixel of the sheet, already multiplied by its scale: 0.9 board pixels on
- * desktop, 0.46px on phones. A page sets --m and the height for its layout, and --km-ground for
- * the sheet's colour on its section. Labels are 15 drawing pixels on desktop and 11px on phones,
- * whatever the sheet's scale, so they stay readable.
- * --km-tilt is the sheet's tilt (a little flatter on phones, where the labels are bigger); MapReveal
- * adds --km-lean with the scroll, and the labels follow both.
+ * The map is a size container, and --m (one drawing pixel of the sheet) fits the tilted sheet with
+ * its labels into it: about 880 by 440 drawing pixels from 1024px, 850 by 400 on phones, where the
+ * sheet is flatter and runs nearly edge to edge. The labels have a floor (12px on phones, 13px from
+ * 1024px), so a low window never makes them unreadable. --km-ground is the sheet's colour.
+ * --km-tilt is the sheet's tilt: 52° on a wide screen, flatter where the labels are large against
+ * the sheet (46° at 1024–1239px, 28° on phones), so they fit on it. MapReveal adds --km-lean with
+ * the scroll, and the labels follow both.
  */
 .km-map {
-  --m: 0.46px;
-  --label-size: 11px;
+  --m: min(100cqw / 850, 100cqh / 400);
+  --label-size: max(12px, calc(15 * var(--m)));
   --label-pad: 0.41em 0.73em;
-  --km-tilt: 46deg;
+  --km-tilt: 28deg;
   --km-lean: 0deg;
   --km-turn: calc(var(--km-tilt) + var(--km-lean));
   position: relative;
-  height: 300px;
+  container-type: size;
+  height: clamp(320px, 70vw, 480px);
   perspective: 1300px;
 }
 @media (min-width: 1024px) {
   .km-map {
-    --m: calc(0.9 * var(--u, 1px));
-    --label-size: calc(15 * var(--m));
+    --m: min(100cqw / 880, 100cqh / 440);
+    --label-size: max(13px, calc(15 * var(--m)));
     --label-pad: 0.47em 0.8em;
-    --km-tilt: 52deg;
-    height: calc(620 * var(--u, 1px));
+    --km-tilt: 46deg;
+    /* As tall as the section leaves under the header. */
+    height: min(calc(700 * var(--u)), var(--screen) - 24px);
   }
 }
+@media (min-width: 1240px) {
+  .km-map {
+    --km-tilt: 52deg;
+  }
+}
+/* Below 1024px the sheet runs nearly edge to edge, and its turned near corner grows more in
+   perspective than the far one, so it sits 20 drawing pixels left of the middle to stay whole. */
 .km-plane {
   position: absolute;
-  left: 50%;
+  left: calc(50% - 20 * var(--m));
   top: 50%;
   width: calc(760 * var(--m));
   height: calc(460 * var(--m));
@@ -44,6 +136,11 @@
   box-shadow:
     inset 0 0 0 1px rgb(99 71 49 / 0.14),
     0 calc(60 * var(--m)) calc(80 * var(--m)) calc(-40 * var(--m)) rgb(46 32 23 / 0.45);
+}
+@media (min-width: 1024px) {
+  .km-plane {
+    left: 50%;
+  }
 }
 .km-plane svg {
   position: absolute;
@@ -120,14 +217,15 @@
   border: 2px solid var(--color-cocoa);
 }
 
-/* The flag stands upright over its pin (it undoes the sheet's turn and tilt): a stem rising --lift
-   and leaning --dx (drawing pixels at the desktop label size, scaled with the label so neighbours
-   stay clear), with the label on top, to the stem's side. */
+/* The flag stands upright over its pin (it undoes the sheet's turn and tilt): a stem rising
+   --km-lift and leaning --km-dx (drawing pixels of the sheet, so a placement holds at any size),
+   with the label on top, to the stem's --km-side (-1 left, 0 centred, 1 right; the label then
+   reaches 14 drawing pixels past the stem). The -p values are the phone placement, below 1024px. */
 .km-flag {
-  --s: calc(var(--label-size) / 15);
-  --rise: calc(var(--lift) * var(--s));
-  --lean: calc(var(--dx) * var(--s));
-  --lx: -50%;
+  --rise: calc(var(--km-lift-p) * var(--m));
+  --lean: calc(var(--km-dx-p) * var(--m));
+  --side: var(--km-side-p);
+  --lx: calc(-50% + var(--side) * (50% - 14 * var(--m)));
   position: absolute;
   left: 0;
   bottom: 0;
@@ -135,6 +233,13 @@
   height: 0;
   transform-origin: 0 100%;
   transform: rotateZ(10deg) rotateX(calc(-1 * var(--km-turn)));
+}
+@media (min-width: 1024px) {
+  .km-flag {
+    --rise: calc(var(--km-lift) * var(--m));
+    --lean: calc(var(--km-dx) * var(--m));
+    --side: var(--km-side);
+  }
 }
 .km-flag::before {
   content: "";
@@ -160,12 +265,6 @@
   font-weight: 600;
   line-height: 1.5;
   box-shadow: 0 8px 18px -10px rgb(46 32 23 / 0.5);
-}
-.km-flag[data-side="left"] {
-  --lx: calc(-100% + 14 * var(--m));
-}
-.km-flag[data-side="right"] {
-  --lx: calc(-14 * var(--m));
 }
 .km-pin.hq .km-label {
   background: var(--color-espresso);

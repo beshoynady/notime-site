@@ -9,9 +9,8 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "@/components/motion/gsap";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
-import { cn } from "@/lib/cn";
 
-export function MapReveal({ className, children }: { className?: string; children: ReactNode }) {
+export function MapReveal({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
 
   // "pre" hides the land, arcs and pins; "on" lets the CSS play them.
@@ -25,7 +24,7 @@ export function MapReveal({ className, children }: { className?: string; childre
   });
 
   return (
-    <div ref={root} className={cn("km-map", className)}>
+    <div ref={root} className="km-map">
       {children}
     </div>
   );

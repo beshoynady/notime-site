@@ -1,26 +1,11 @@
 /**
- * The eight markets on About: the shared markets map (D219) beside About's own heading and lead.
- * The map is the same component as on Home; about.css only sets its size and its champagne sheet.
+ * About's markets section (D219, D306): the shared markets section, in Home's layout, on an Ivory
+ * ground, with About's words.
  */
 import { useTranslations } from "next-intl";
-import { MarketsMap } from "@/components/sections/markets-map/markets-map";
-import { revealStep } from "@/lib/reveal";
+import { MarketsSection } from "@/components/sections/markets-map/markets-section";
 
 export function AboutMarkets() {
   const t = useTranslations("aboutPage.markets");
-  return (
-    <section className="ab-sec ab-mk" data-reveal data-loop aria-labelledby="markets-title">
-      <div className="ab-box ab-mk-in">
-        <div>
-          <h2 id="markets-title" className="ab-h2 rv">
-            {t("title")}
-          </h2>
-          <p className="ab-lead rv" style={revealStep(1)}>
-            {t("lead")}
-          </p>
-        </div>
-        <MarketsMap />
-      </div>
-    </section>
-  );
+  return <MarketsSection title={t("title")} lead={t("lead")} ground="ivory" />;
 }

@@ -586,19 +586,6 @@
   color: var(--color-cocoa);
 }
 
-/* ---------- markets: the shared map, at the About board's size, on a champagne plane ---------- */
-.ab-mk {
-  background: var(--color-ivory);
-}
-.ab-mk-in {
-  display: grid;
-}
-.ab-mk .km-map {
-  --m: 0.5px;
-  --km-ground: linear-gradient(var(--color-champagne), color-mix(in srgb, var(--color-champagne) 80%, var(--color-taupe)));
-  height: 330px;
-}
-
 /* ---------- close ---------- */
 .ab-close {
   position: relative;
@@ -642,12 +629,15 @@
   /* The sections drawn one screen high fill a taller screen, their content in the middle. */
   .ab-story,
   .ab-ring,
-  .ab-mk,
   .ab-proc,
   .ab-prin {
     display: grid;
     align-content: center;
     min-height: 100svh;
+  }
+  /* In the grid its box would shrink to its text (39px narrower each side than the board). */
+  .ab-prin > .ab-box {
+    width: 100%;
   }
   /* The text sections drawn shorter than the screen keep their heading below the capsule. */
   .ab-proc,
@@ -896,33 +886,6 @@
   }
   .ab-prin-l p {
     font-size: calc(17 * var(--t));
-  }
-
-  /* markets */
-  .ab-mk-in {
-    grid-template-columns: calc(440 * var(--t)) 1fr;
-    gap: calc(40 * var(--u));
-    align-items: center;
-  }
-  /* Below 1240px the sheet would run under the text beside it: the text goes above the map. */
-  @media (max-width: 1239.98px) {
-    /* Text and map stacked keep to one screen with less room above and below. */
-    .ab-mk {
-      padding-block: calc(80 * var(--u));
-    }
-    .ab-mk-in {
-      grid-template-columns: 1fr;
-    }
-    .ab-mk-in > div:first-child {
-      max-width: calc(440 * var(--tw));
-    }
-    .ab-mk .km-map {
-      height: calc(440 * var(--u));
-    }
-  }
-  .ab-mk .km-map {
-    --m: var(--u);
-    height: calc(560 * var(--u));
   }
 
   /* close */

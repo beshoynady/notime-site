@@ -7,8 +7,10 @@
  *     at any scroll position, under the header where it shows and above the phone bottom bar
  *     (and, as a note, each one seen whole only while the header is away);
  *   - each section taller than the screen (the first one counts the header above it), and each one
- *     shorter than the screen, for the report to explain.
- * It exits with 1 when a picture fails, so later pages can run it too.
+ *     shorter than the screen, for the report to explain;
+ *   - each drawing marked `data-fit-clear` (the markets map's sheet) that meets a heading or a
+ *     paragraph of its section (D306).
+ * It exits with 1 when a picture fails or a drawing meets text, so later pages can run it too.
  *
  *   npm run build && npm start            (or npm run dev)
  *   node scripts/check-fit.mjs [--base=http://localhost:3000] [--pages=/,/about] [--locales=en,ar]
@@ -198,12 +200,25 @@ async function measureInPage() {
   }
   window.scrollTo(0, 0);
 
+  // Drawings that must leave the text beside them clear, checked where the page rests at the top.
+  const meets = [];
+  for (const el of document.querySelectorAll("main [data-fit-clear]")) {
+    const r = el.getBoundingClientRect();
+    const section = el.closest("section") ?? document.querySelector("main");
+    for (const text of section.querySelectorAll("h1, h2, h3, p")) {
+      if (el.contains(text)) continue;
+      const t = text.getBoundingClientRect();
+      if (t.width && r.left < t.right - 1 && t.left < r.right - 1 && r.top < t.bottom - 1 && t.top < r.bottom - 1)
+        meets.push(`${describe(el)} meets "${text.textContent.trim().slice(0, 30)}"`);
+    }
+  }
   const unique = (list) => [...new Map(list.map((p) => [describe(p.el), { what: describe(p.el), height: p.height }])).values()];
   const sections = [...document.querySelectorAll("main section")].filter((s) => !s.parentElement.closest("main section"));
   return {
     vh,
     room,
     pictures: unique(pictures.filter((p) => !p.seen && p.height < Infinity)),
+    meets,
     // Seen whole only while the header is away: taller than the room under the header.
     notes: unique(pictures.filter((p) => p.seen && !p.underHeader && p.height > room)),
     sections: sections.map((s, i) => {
@@ -225,6 +240,7 @@ async function main() {
 
   const results = [];
   let failed = 0;
+  let crowded = 0;
   for (const [width, height] of opts.sizes) {
     const phone = width < 1024;
     await page("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: phone });
@@ -241,10 +257,12 @@ async function main() {
         const tall = m.sections.filter((s) => s.height > m.vh + 1);
         const short = m.sections.filter((s) => s.height < m.vh - 1);
         failed += m.pictures.length;
+        crowded += m.meets.length;
         results.push({ size: `${width}x${height}`, locale, path, ...m, tall, short });
         if (opts.json) continue;
         const where = `${width}x${height} ${locale} ${path}`;
-        if (!m.pictures.length && !tall.length) console.log(`ok    ${where}`);
+        if (!m.pictures.length && !tall.length && !m.meets.length) console.log(`ok    ${where}`);
+        for (const text of m.meets) console.log(`MEETS ${where}: ${text}`);
         for (const p of m.pictures) console.log(`PIC   ${where}: ${p.what} is ${p.height}px, room ${m.room}px`);
         for (const s of tall) console.log(`TALL  ${where}: section ${s.what} is ${s.height}px, screen ${m.vh}px`);
         for (const p of m.notes) console.log(`note  ${where}: ${p.what} is ${p.height}px, whole only while the header is away`);
@@ -252,14 +270,17 @@ async function main() {
     }
   }
   if (opts.json) console.log(JSON.stringify(results, null, 1));
-  else console.log(failed ? `\n${failed} picture(s) can't be seen whole.` : "\nEvery picture can be seen whole.");
+  else {
+    console.log(failed ? `\n${failed} picture(s) can't be seen whole.` : "\nEvery picture can be seen whole.");
+    if (crowded) console.log(`${crowded} drawing(s) meet text beside them.`);
+  }
 
   const exited = new Promise((resolve) => chrome.once("exit", resolve));
   await cdp.send("Browser.close").catch(() => chrome.kill());
   cdp.close();
   await exited;
   rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
-  process.exitCode = failed ? 1 : 0;
+  process.exitCode = failed || crowded ? 1 : 0;
 }
 
 main().catch((error) => {

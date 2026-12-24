@@ -21,8 +21,10 @@ import { MapReveal } from "./map-reveal";
 /** The sheet's drawing size; pins and arcs use these coordinates. */
 const W = 760;
 const H = 460;
+/** A label's side as the CSS reads it (`--km-side`): left of its stem, centred, or right. */
+const SIDE = { left: -1, center: 0, right: 1 } as const;
 
-export function MarketsMap({ className }: { className?: string }) {
+export function MarketsMap() {
   const locale = useLocale() as Locale;
   const hq = headquarters();
   const markets = listMarkets();
@@ -30,8 +32,8 @@ export function MarketsMap({ className }: { className?: string }) {
   const origin = { "--km-ox": `${(hq.x / W) * 100}%`, "--km-oy": `${(hq.y / H) * 100}%` } as CSSProperties;
 
   return (
-    <MapReveal className={className}>
-      <div className="km-plane" dir="ltr" style={origin} aria-hidden="true">
+    <MapReveal>
+      <div className="km-plane" dir="ltr" style={origin} aria-hidden="true" data-fit-clear>
         <svg className="km-land" viewBox={`0 0 ${W} ${H}`}>
           {graticule.meridians.map((x) => (
             <line key={`x${x}`} x1={x} y1={0} x2={x} y2={H} />
@@ -58,17 +60,28 @@ export function MarketsMap({ className }: { className?: string }) {
             );
           })}
         </svg>
-        {markets.map((m) => (
-          <div
-            key={m.slug}
-            className={m.hq ? "km-pin hq" : "km-pin"}
-            style={{ left: `${(m.x / W) * 100}%`, top: `${(m.y / H) * 100}%`, "--i": m.order, "--lift": m.label.lift, "--dx": m.label.dx } as CSSProperties}
-          >
-            <span className="km-flag" data-side={m.label.side}>
-              <span className="km-label">{m.name[locale]}</span>
-            </span>
-          </div>
-        ))}
+        {markets.map((m) => {
+          // Both placements; the CSS takes the phone one (-p) below 1024px.
+          const { lift, dx, side, phone } = m.label;
+          const style = {
+            left: `${(m.x / W) * 100}%`,
+            top: `${(m.y / H) * 100}%`,
+            "--i": m.order,
+            "--km-lift": lift,
+            "--km-dx": dx,
+            "--km-side": SIDE[side],
+            "--km-lift-p": phone.lift,
+            "--km-dx-p": phone.dx,
+            "--km-side-p": SIDE[phone.side],
+          } as CSSProperties;
+          return (
+            <div key={m.slug} className={m.hq ? "km-pin hq" : "km-pin"} style={style}>
+              <span className="km-flag">
+                <span className="km-label">{m.name[locale]}</span>
+              </span>
+            </div>
+          );
+        })}
       </div>
       <LoopToggle className="km-loop-btn end-0 bottom-0" />
     </MapReveal>
