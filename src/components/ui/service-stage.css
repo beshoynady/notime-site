@@ -1,20 +1,23 @@
 /*
  * A services stage's shared parts (specialty-layouts.md): the thumbnails and the Details toggle.
  * Each page places and sizes them in its own CSS. The thumbnails sit on their own Ivory ground,
- * so their names read over any photo; the current one is Espresso.
+ * so their names read over any photo. The current one is Espresso, lifted, with a double rim
+ * (Ivory, then Espresso: it stands out on a dark or a light scene) and a bar under its name, so
+ * it shows by its shape as well as its colour.
  */
 .stg-thumbs {
   display: flex;
   gap: 8px;
 }
 .stg-thumb {
+  position: relative;
   display: grid;
   align-content: start;
   gap: 6px;
   flex: 1 1 0;
   min-width: 0;
   min-height: 44px;
-  padding: 5px 5px 7px;
+  padding: 5px 5px 10px;
   border: 0;
   border-radius: 14px;
   background: rgb(245 233 211 / 0.94);
@@ -40,6 +43,24 @@
 .stg-thumb[aria-selected="true"] {
   background: var(--color-espresso);
   color: var(--color-ivory);
+  box-shadow:
+    0 0 0 2px var(--color-ivory),
+    0 0 0 4px var(--color-espresso);
+  translate: 0 -4px;
+}
+.stg-thumb[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  inset-inline-start: 50%;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  translate: -50% 0;
+}
+[dir="rtl"] .stg-thumb[aria-selected="true"]::after {
+  translate: 50% 0;
 }
 @media (hover: hover) {
   .stg-thumb:not([aria-selected="true"]):hover {

@@ -11,6 +11,7 @@ import { useLocale } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { StageItem } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
+import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { hashTarget } from "@/lib/hash-target";
 import { localeDir, type Locale } from "@/lib/locale";
 
@@ -29,17 +30,18 @@ const useRtl = () => localeDir(useLocale() as Locale) === "rtl";
 /**
  * The stage's state: the current service, the one it is leaving (for the change animation), and
  * the services whose pictures may load (those chosen so far and the one after the current one). A
- * menu link to a service's #anchor puts that service on the stage, on arrival and on a later hash
- * change; the anchors are the ids of the page's scenes.
+ * menu link to a service's #anchor puts that service on the stage, on arrival (at once, with no
+ * change animation) and on a later hash change; the anchors are the ids of the page's scenes.
  */
 export function useServiceStage(items: readonly StageItem[]) {
   const count = items.length;
   const [stage, setStage] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null });
-  const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set([0]));
+  // None before the page runs, so a menu link's own service loads first (each scene shows its blur).
+  const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set());
 
   const select = useCallback(
-    (index: number) => {
-      setStage((was) => (was.current === index ? was : { current: index, previous: was.current }));
+    (index: number, animate = true) => {
+      setStage((was) => (was.current === index ? was : { current: index, previous: animate ? was.current : null }));
       setSeen((was) => new Set([...was, index, wrap(index, 1, count)]));
     },
     [count],
@@ -56,7 +58,7 @@ export function useServiceStage(items: readonly StageItem[]) {
   // picture may then load; later, any service a link names.
   useEffect(() => {
     const named = () => items.findIndex((item) => item.anchor === hashTarget()?.id);
-    const arrival = requestAnimationFrame(() => select(Math.max(named(), 0)));
+    const arrival = requestAnimationFrame(() => select(Math.max(named(), 0), false));
     const onHash = () => {
       const index = named();
       if (index >= 0) select(index);
@@ -103,9 +105,10 @@ function keyTarget(key: string, current: number, count: number, rtl: boolean): n
 
 /**
  * The services as thumbnails: the tabs pattern, one real button per service with its picture and
- * name. The arrow keys, Home and End move between them and choose as they go; each controls the
- * service's card (`<anchor>-panel`). The button carries the service's name, so a page's CSS may
- * hide the visible one (`.stg-thumb-name`) on a small stage.
+ * short name (the button reads the full one, which contains it). The arrow keys, Home and End move
+ * between them and choose as they go; each controls the service's card (`<anchor>-panel`). Where
+ * the row scrolls sideways (phones), it brings the current one into view after every change,
+ * scrolling only the row.
  */
 export function StageThumbs({
   items,
@@ -121,7 +124,18 @@ export function StageThumbs({
   className?: string;
 }) {
   const rtl = useRtl();
+  const row = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // Centre the current thumbnail in the row when the row scrolls (never the page).
+  useEffect(() => {
+    const strip = row.current;
+    const button = buttons.current[current];
+    if (!strip || !button || strip.scrollWidth <= strip.clientWidth) return;
+    const box = strip.getBoundingClientRect();
+    const at = button.getBoundingClientRect();
+    strip.scrollBy({ left: at.left + at.width / 2 - (box.left + box.width / 2), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, [current]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const next = keyTarget(event.key, current, items.length, rtl);
@@ -132,7 +146,7 @@ export function StageThumbs({
   };
 
   return (
-    <div role="tablist" aria-label={label} className={cn("stg-thumbs", className)} onKeyDown={onKeyDown}>
+    <div ref={row} role="tablist" aria-label={label} className={cn("stg-thumbs", className)} onKeyDown={onKeyDown}>
       {items.map((item, i) => (
         <button
           key={item.anchor}
@@ -151,7 +165,7 @@ export function StageThumbs({
         >
           <Image src={item.scene.src} alt="" width={160} height={90} sizes="(min-width: 1024px) 128px, 64px" className="stg-thumb-pic" />
           <span className="stg-thumb-name" aria-hidden="true">
-            {item.title}
+            {item.short}
           </span>
         </button>
       ))}

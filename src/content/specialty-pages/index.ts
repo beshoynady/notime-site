@@ -154,6 +154,8 @@ export type ScreenWords<K extends keyof typeof SCREEN_KEYS> = Record<(typeof SCR
  */
 export interface ServiceStage {
   scene: string;
+  /** The scene's tiny blurred copy, shown until it loads (and under the card on phones). */
+  blur: Blur;
   work?: string;
 }
 
@@ -242,6 +244,8 @@ export interface StoryCopy {
   points: string[];
   /** The words inside a drawn picture, by key (`SCREEN_KEYS` lists them per kind), with `alt` describing it. */
   screen?: Record<string, string>;
+  /** A staged service's short name, on its thumbnail (words from its full name, which the button reads). */
+  short?: string;
   /** What a staged service's scene shows (its alt text). */
   scene?: string;
   /** What its real "Our work" photo shows (its alt text). */
@@ -258,9 +262,10 @@ export interface StagePicture {
 export interface StageItem {
   anchor: string;
   title: string;
+  short: string;
   promise: string;
   points: string[];
-  scene: StagePicture;
+  scene: StagePicture & { blur: Blur };
   work?: StagePicture;
 }
 
@@ -271,7 +276,7 @@ export function stageItems(specialty: Specialty, stories: SpecialtyPage["stories
     const text = copy.stories[anchor];
     const title = specialty.services.find((s) => s.anchor === anchor)?.title[locale] ?? anchor;
     const work = stage.work ? { src: stage.work, alt: text.work ?? "" } : undefined;
-    return [{ anchor, title, promise: text.promise, points: text.points, scene: { src: stage.scene, alt: text.scene ?? "" }, work }];
+    return [{ anchor, title, short: text.short ?? title, promise: text.promise, points: text.points, scene: { src: stage.scene, alt: text.scene ?? "", blur: stage.blur }, work }];
   });
 }
 

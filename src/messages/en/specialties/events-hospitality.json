@@ -39,12 +39,14 @@
           "conferences": {
             "promise": "Programme, venue, speakers and the running of the day, planned as one.",
             "points": ["Programme and running order", "Venue and room layout", "Speaker and guest care", "Event branding on site", "Ceremonies and award nights"],
+            "short": "Conferences",
             "scene": "An award on a lit stage, a guest receiving a trophy before a large screen.",
             "work": "Award night for a football league"
           },
           "exhibitions": {
             "promise": "Stands designed, built and staffed to draw people in.",
             "points": ["Stand concept and design", "Fabrication and installation", "Mall and exhibition stands", "Staffing on the stand", "On-site PR management"],
+            "short": "Exhibitions",
             "scene": "A busy exhibition stand with a bright screen, plants and visitors talking.",
             "work": "A pavilion at the Dubai Airshow"
           },
@@ -57,6 +59,7 @@
               "Sponsor activations",
               "Branded environments"
             ],
+            "short": "Launches",
             "scene": "A red car revealed under a lifting silver cover, with confetti and phones raised."
           },
           "celebrations": {
@@ -69,6 +72,7 @@
               "Photobooths and guest moments",
               "Full on-day production"
             ],
+            "short": "Galas",
             "scene": "A ballroom wedding stage of white and pink flowers, with guests gathered before it.",
             "work": "A private celebration we prepared"
           },
@@ -82,12 +86,14 @@
               "Buffet and table styling",
               "Private service and boardroom hospitality"
             ],
+            "short": "Hospitality",
             "scene": "Arabic coffee poured for guests in a desert majlis at dusk.",
             "work": "A heritage majlis we set up"
           },
           "stage": {
             "promise": "Stage, sound, light and screens, rigged and run by one crew.",
             "points": ["Stage design", "Rigging", "Live sound", "Lighting", "Screens", "Technical setup, run by one crew"],
+            "short": "Stage",
             "scene": "A concert stage with screens and light beams, the sound desk in front of the crowd.",
             "work": "Rigging a hall before the lights"
           }

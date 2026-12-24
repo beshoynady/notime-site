@@ -3,13 +3,13 @@
  * messages). Each stage is a Flow scene of the occasion (mood imagery, D202, in its natural
  * colours) with, where NO TIME has one, a real photo of its own work beside it.
  */
-import type { SpecialtyPage } from ".";
+import type { Blur, SpecialtyPage } from ".";
 
 /** A real photo from NO TIME's own work, in its project folder. */
 const work = (project: string, n: number) => `/images/work/${project}/${project}-${n}.webp`;
 
-/** A Flow scene of a service. */
-const scene = (name: string) => `/images/ai/ev-${name}.webp`;
+/** A Flow scene of a service, with its tiny blurred copy (24px webp), shown until it loads. */
+const scene = (name: string, blur: Blur) => ({ scene: `/images/ai/ev-${name}.webp`, blur });
 
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
@@ -17,11 +17,64 @@ export const eventsHospitality: SpecialtyPage = {
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.
   film: { kind: "video", video: "/video/ai/ev-01-hall.webm", poster: "/images/ai/ev-01-hall.webp" },
   stories: [
-    { anchor: "conferences", stage: { scene: scene("award"), work: work("uae-pro-league", 2) } },
-    { anchor: "exhibitions", stage: { scene: scene("exhibition"), work: work("egyptair-pavilion", 1) } },
-    { anchor: "launches", stage: { scene: scene("launch") } },
-    { anchor: "celebrations", stage: { scene: scene("wedding"), work: work("private-celebrations", 3) } },
-    { anchor: "hospitality", stage: { scene: scene("majlis"), work: work("heritage", 3) } },
-    { anchor: "stage", stage: { scene: scene("stage"), work: work("private-celebrations", 8) } },
+    {
+      anchor: "conferences",
+      stage: {
+        ...scene(
+          "award",
+          "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAAAwBACdASoYAA0APtFUo0uoJKMhsAgBABoJbACdEyAAOrdlmcFSOQ1H/AAA/vWt94NF1f/9jmoOgmk0SHLG/WoFLEoa+F4HOuBVqT3ui1q1pJI1gv9ib0JVXVHRn+D4gulXk0L+aa3rfwYs7HReEe51zlp4zyOOEYIunByRGGBPGVX9OrgdTP7ir6xlbvq3raKc8fSQJ5Y3G2PouAAAAA==",
+        ),
+        work: work("uae-pro-league", 2),
+      },
+    },
+    {
+      anchor: "exhibitions",
+      stage: {
+        ...scene(
+          "exhibition",
+          "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABQBACdASoYAA0APtFUo0uoJKMhsAgBABoJZQDE2Yu4m2x1qhRwJVKDZSm0AP7p3LCRJ1RFi6z5B1Ny5ZYG010rcoVfvhh9tiN2HqPBCZtjwwavwP6TWs1zL0UgHvCq/EJljPpiheQD1clCM8k3x+A1V2l/ewZ5i2T/6weLx2I5+69Z9z2HNNl/I4OSQf5LKZCk8oxnDTR0mrFP6IJqMHtnzSAo+/QBPLGcdQAA",
+        ),
+        work: work("egyptair-pavilion", 1),
+      },
+    },
+    {
+      anchor: "launches",
+      stage: {
+        ...scene(
+          "launch",
+          "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAABQBACdASoYAA0APtFWo0uoJKMhsAgBABoJQBOgMYYZrtrzUfbmHjfrv8jQAP7qTQsRNblfoQ3DyW/s/He0vwTvGW8cvF7PR9A9Q5tjlSD6MvT9SGehAuIBWQpddJrvax8A5X/fvpW7cXESaDRLB9dTbTDwh+BJkjpZxNlq6uH6aJ0Tfh6yPxvDQbAA+vM08UhaDeh+Au8z2SBUm+ZPP/N9SCutbXZxi7E11J5BWqAAAA==",
+        ),
+      },
+    },
+    {
+      anchor: "celebrations",
+      stage: {
+        ...scene(
+          "wedding",
+          "data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAACQBACdASoYAA0APtFUpEuoJKOhsAgBABoJagCdMoAlmRi67hxhstg9p8rMsgAA/bOiKH/mXLnlBdBNYqCfhgLLMX+LOM6Sn4wYvlqAWTUQXjPLJ8X2WujiUhs56wpC/cqzjULGOU08wI8mr2DyQYsR4ML1QqVgaW3ez7a8YoTh7oGLkliYfHmCBkoIU6KLREgnnJ/0Wh20UltWxvumn69bFLS+BfyK1FJMul3na3Ya5aQTnraEHK3WgEN0qSRDJohnlH+Kw+UxqAAA",
+        ),
+        work: work("private-celebrations", 3),
+      },
+    },
+    {
+      anchor: "hospitality",
+      stage: {
+        ...scene(
+          "majlis",
+          "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAACQBACdASoYAA0APtFUo0uoJKMhsAgBABoJZgCdMoGvji2Im+sc+9td3Hc/lzAA/s4BIXn0WdmgQf0ZQdbFatagTHjH9NEoDtzcMc5vhX/PzDcdmrR0ntdZ+UHnbYHldllOyCRsClQvVTDYxWM+vflmKdenO6TIQXsvuSAl7K9tOsHFfEFJ9ly+ZK512eHTT7ufnbht7E4CaqyUnlQGk5rZ8J/YkucfK1btL5fvK5PqeUgE91wRAuMdh8egAAAA",
+        ),
+        work: work("heritage", 3),
+      },
+    },
+    {
+      anchor: "stage",
+      stage: {
+        ...scene(
+          "stage",
+          "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAABwBACdASoYAA0APtFUo0uoJKMhsAgBABoJYgCdH8AgvhExDiuTYVDQFHafgAD+8xylwbEtNSnZTNZYVtnzXFjo5dWs8nr5ccM6BzGM4LuxlNgQm0Ww6r+kk2icGPmc8qOeB9qG3VNo5vYV3G2byfen1sP2sP2FlwF9fOTUVU8JRB/9Rhqjei6+4NSUNCVslWGZ+hBD0riFAqlsTSDdwflGILdX7IIh2gAAAA==",
+        ),
+        work: work("private-celebrations", 8),
+      },
+    },
   ],
 };

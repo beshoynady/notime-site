@@ -643,20 +643,20 @@
    the page is after the preview, where phones show them; from 1024px they stand above it. */
 .q-reach {
   margin-top: 26px;
+  container-type: inline-size;
 }
 .q-reach-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  container-type: inline-size;
 }
 .q-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   min-height: 52px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   border: 1px solid rgb(46 32 23 / 0.45);
   border-radius: 999px;
   background: transparent;
@@ -698,26 +698,33 @@
   min-width: 0;
   font-size: var(--text-min);
 }
-/* In a narrow pair (phones, 1024px) the logo stands above its words, so the address keeps its
-   «@notimehub.com» whole inside the button; below 340px the four take one column each. */
-@container (max-width: 360px) {
+/* The address stays on one line (147px). From a 412px pair, side by side with its logo; in a 362
+   to 412px pair (1280 to 1366px windows, where the preview needs the height) the email shows its
+   address alone, the logo left out (the button still says "Email"); in a narrower pair (phones) each
+   logo stands above its words; below 342px the four take one column each, back in a row. */
+@container (362px <= width < 412px) {
+  .q-btn[href^="mailto:"] svg {
+    display: none;
+  }
+}
+@container (width < 362px) {
   .q-btn {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     gap: 6px;
-    padding: 10px 12px;
+    padding: 10px;
     border-radius: 20px;
   }
 }
-@media (max-width: 339.98px) {
+@container (width < 342px) {
   .q-reach-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .q-reach-grid .q-btn {
+  .q-btn {
     flex-direction: row;
     align-items: center;
-    padding: 6px 16px;
+    padding: 6px 14px;
     border-radius: 999px;
   }
 }

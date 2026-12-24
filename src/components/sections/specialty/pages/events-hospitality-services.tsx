@@ -7,9 +7,12 @@
  * curtain, then the camera moves in slowly. A real photo of that service, where NO TIME has one,
  * stands smaller in the corner as "Our work". Each scene carries its service's menu anchor, so the
  * mega menu's links land on the stage with that service on it. The template draws the section and
- * its heading around it.
+ * its heading around it. Each scene shows its tiny blurred copy until it loads (and, on phones, under
+ * the card, where the sharp picture melts into it, so the subject stays above the card); the real
+ * photo's frame and label wait for the photo.
  */
 import Image from "next/image";
+import { useState } from "react";
 import { DetailsToggle } from "@/components/ui/details-toggle";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
 import { Tag } from "@/components/ui/tag";
@@ -24,6 +27,7 @@ const WORK_SIZES = "(min-width: 1024px) 320px, 36vw";
 export function EventsServices({ items, labels }: StageProps) {
   const { current, previous, seen, select } = useServiceStage(items);
   const swipe = useSwipe(items.length, current, select);
+  const [workShown, setWorkShown] = useState<ReadonlySet<string>>(() => new Set());
 
   return (
     // data-loop: the slow push-in pauses while the stage is off screen.
@@ -35,6 +39,7 @@ export function EventsServices({ items, labels }: StageProps) {
               key={item.anchor}
               id={item.anchor}
               className="ev-scene"
+              style={{ backgroundImage: `url("${item.scene.blur}")` }}
               data-on={i === current || undefined}
               data-prev={i === previous || undefined}
               data-enter={(i === current && previous !== null) || undefined}
@@ -42,10 +47,19 @@ export function EventsServices({ items, labels }: StageProps) {
             >
               {seen.has(i) && (
                 <>
-                  <Image src={item.scene.src} alt={item.scene.alt} fill sizes={SCENE_SIZES} className="ev-pic" />
+                  <div className="ev-shot">
+                    <Image src={item.scene.src} alt={item.scene.alt} fill sizes={SCENE_SIZES} fetchPriority={i === current ? "high" : undefined} className="ev-pic" />
+                  </div>
                   {item.work && (
-                    <figure className="ev-work">
-                      <Image src={item.work.src} alt={item.work.alt} fill sizes={WORK_SIZES} className="object-cover" />
+                    <figure className="ev-work" data-shown={workShown.has(item.anchor) || undefined}>
+                      <Image
+                        src={item.work.src}
+                        alt={item.work.alt}
+                        fill
+                        sizes={WORK_SIZES}
+                        className="object-cover"
+                        onLoad={() => setWorkShown((was) => new Set([...was, item.anchor]))}
+                      />
                       <figcaption>
                         <Tag className="bg-ivory">{labels.ourWork}</Tag>
                       </figcaption>

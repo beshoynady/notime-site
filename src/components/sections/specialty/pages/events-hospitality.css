@@ -1,9 +1,11 @@
 /*
- * Events & Hospitality's services stage, "the scene" (specialty-layouts.md, D311). Under the
- * heading (the template's .sp-stage), the stage is a screen of its own: the picture fills the screen under the header, as if you stood in
- * the hall. Phones (the lead's phones.jpg): the picture as tall as the screen between the header and
- * the bottom bar, the name card and the thumbnails over its foot. From 1024px (ev.jpg): 16:9 up to
- * 2.4:1 on a short screen (never a strip), the card at the start and the thumbnails at the end.
+ * Events & Hospitality's services stage, "the scene" (specialty-layouts.md, D311, D312). Under the
+ * heading (the template's .sp-stage), the stage is a screen of its own: the picture fills the screen
+ * under the header, as if you stood in the hall. Phones (the lead's phones.jpg): the stage as tall as
+ * the screen between the header and the bottom bar; the sharp picture fills its upper part and melts
+ * into its own blurred copy under the card and the thumbnails, so the subject stays above the card.
+ * From 1024px (ev.jpg): 16:9 up to 2.4:1 on a short screen (never a strip), the card at the start
+ * and the thumbnails at the end. Every thumbnail keeps a visible short name.
  */
 .ev-fit {
   margin-top: 22px;
@@ -22,10 +24,12 @@
   background: var(--color-champagne);
   touch-action: pan-y;
 }
+/* a scene: its blurred copy as the ground until the picture loads */
 .ev-scene {
   position: absolute;
   inset: 0;
   visibility: hidden;
+  background: center / cover no-repeat;
 }
 .ev-scene[data-on],
 .ev-scene[data-prev] {
@@ -37,11 +41,19 @@
 .ev-scene[data-prev] {
   z-index: 1;
 }
+/* The sharp picture: on phones it stops 210px above the foot (the card and thumbnails stand there)
+   and fades into the blurred copy over its last 70px. */
+.ev-shot {
+  position: absolute;
+  inset: 0 0 210px;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+}
 .ev-pic {
   object-fit: cover;
 }
 
-/* a real photo of the service, smaller, in the top end corner */
+/* a real photo of the service, smaller, in the top end corner, shown once it has loaded */
 .ev-work {
   position: absolute;
   top: 12px;
@@ -53,6 +65,11 @@
   border: 3px solid var(--color-ivory);
   border-radius: 12px;
   box-shadow: 0 18px 40px -20px rgb(46 32 23 / 0.6);
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+.ev-work[data-shown] {
+  opacity: 1;
 }
 .ev-work figcaption {
   position: absolute;
@@ -65,8 +82,8 @@
   position: absolute;
   z-index: 3;
   inset-inline: 12px;
-  bottom: 64px;
-  max-height: calc(100% - 88px);
+  bottom: 118px;
+  max-height: calc(100% - 142px);
   overflow: auto;
   padding: 14px 16px;
   border-radius: 16px;
@@ -89,24 +106,23 @@
   margin-top: 10px;
 }
 
-/* the thumbnails: pictures only (each button keeps its service's name, which the card shows), in a
-   row along the picture's foot that scrolls sideways */
+/* The thumbnails along the stage's foot, in a row that scrolls sideways (only the row): its ends
+   fade, so the ones beyond them show there are more. */
 .ev-thumbs {
   position: absolute;
   z-index: 4;
-  inset-inline: 12px;
-  bottom: 12px;
+  inset-inline: 0;
+  bottom: 4px;
+  padding: 10px 12px 8px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 12px;
   scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
 }
 .ev-thumbs .stg-thumb {
-  flex: 0 0 72px;
-  padding: 4px;
-  scroll-snap-align: start;
-}
-.ev-thumbs .stg-thumb-name {
-  display: none;
+  flex: 0 0 96px;
+  padding: 4px 4px 10px;
+  font-size: 12px;
 }
 
 /* the change: the new scene opens from the middle like a stage curtain; the camera moves in slowly */
@@ -162,12 +178,17 @@
   .ev-scene {
     scroll-margin-top: 8px;
   }
+  /* the card stands at the side, so the picture fills the whole stage */
+  .ev-shot {
+    inset: 0;
+    mask-image: none;
+  }
   .ev-work {
     top: 20px;
     inset-inline-end: 20px;
     width: 22%;
   }
-  /* a smaller stage (a short or narrow window): a smaller card, thumbnails without their names */
+  /* a smaller stage (a short or narrow window): a smaller card and thumbnails */
   .ev-card {
     inset-inline: 20px auto;
     bottom: 20px;
@@ -179,13 +200,15 @@
     inset-inline: auto 20px;
     bottom: 20px;
     width: calc(58% - 56px);
+    padding: 0;
     overflow: visible;
+    mask-image: none;
   }
   .ev-thumbs .stg-thumb {
     flex: 1 1 0;
   }
 
-  /* a full stage: the card at board size, and the names under the thumbnails */
+  /* a full stage: the card and thumbnails at board size */
   @container (min-width: 1100px) {
     .ev-card {
       width: min(420px, 36%);
@@ -201,10 +224,8 @@
       width: calc(64% - 56px);
     }
     .ev-thumbs .stg-thumb {
-      padding: 5px 5px 7px;
-    }
-    .ev-thumbs .stg-thumb-name {
-      display: block;
+      padding: 5px 5px 10px;
+      font-size: 13px;
     }
   }
 }

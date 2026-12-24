@@ -147,8 +147,20 @@ describe("stageItems", () => {
     expect(conferences.title).toBe(specialty.services[0].title.en);
     expect(conferences.promise).toBe(copy.services.stories.conferences.promise);
     expect(conferences.points).toEqual(copy.services.stories.conferences.points);
-    expect(conferences.scene).toEqual({ src: page.stories[0].stage!.scene, alt: copy.services.stories.conferences.scene });
+    expect(conferences.scene).toEqual({ src: page.stories[0].stage!.scene, alt: copy.services.stories.conferences.scene, blur: page.stories[0].stage!.blur });
     expect(conferences.work).toEqual({ src: page.stories[0].stage!.work, alt: copy.services.stories.conferences.work });
+  });
+
+  it("gives each thumbnail a short name made of words from its full name (the button's name), in both languages", () => {
+    for (const [messages, locale] of [
+      [en, "en"],
+      [ar, "ar"],
+    ] as const) {
+      for (const item of stageItems(specialty, page.stories, getSpecialtyCopy(messages, "events-hospitality").services, locale)) {
+        expect(item.short.length).toBeLessThan(item.title.length);
+        expect(item.title.toLowerCase()).toContain(item.short.toLowerCase());
+      }
+    }
   });
 
   it("writes each item in the page's language", () => {
