@@ -5,6 +5,7 @@ import "./events-hospitality-board.css";
 import { CelebrationsSection } from "./events-hospitality-celebrations";
 import { ConferencesSection } from "./events-hospitality-conferences";
 import { ExhibitionsSection } from "./events-hospitality-exhibitions";
+import { HospitalitySection } from "./events-hospitality-hospitality";
 import { LaunchesSection } from "./events-hospitality-launches";
 import { RobotsSection } from "./events-hospitality-robots";
 
@@ -19,6 +20,7 @@ export function EventsServiceSections({ details, requestHref }: DetailsProps) {
       <LaunchesSection {...of("launches")} />
       <RobotsSection {...of("robots")} />
       <CelebrationsSection {...of("celebrations")} />
+      <HospitalitySection {...of("hospitality")} />
     </>
   );
 }

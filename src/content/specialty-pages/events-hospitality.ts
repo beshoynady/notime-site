@@ -46,6 +46,16 @@ export const MOODS = [
   },
 ];
 
+/** What the tray brings, all NO TIME's own photos, and which part of each stays in its round plate. */
+export const TRAY = [
+  { photo: work("heritage", 2), focus: "50% 50%" },
+  { photo: work("heritage", 5), focus: "50% 60%" },
+  { photo: work("heritage", 4), focus: "40% 55%" },
+  { photo: work("catering", 4), focus: "40% 50%" },
+  { photo: work("catering", 6), focus: "50% 50%" },
+  { photo: work("catering", 12), focus: "50% 60%" },
+];
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.

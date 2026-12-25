@@ -285,6 +285,36 @@
               "words": {
                 "ours": "Photos from our own work."
               }
+            },
+            "hospitality": {
+              "name": "Hospitality & catering",
+              "title": "Arabic hospitality for every occasion",
+              "what": "Arabic coffee, sweets and majlis seating, served by our own hosts.",
+              "gets": [
+                "A menu you approve",
+                "Setting and serveware",
+                "Hosts in uniform",
+                "Service throughout"
+              ],
+              "who": "Homes, companies and official bodies.",
+              "request": "Get a quote for hospitality",
+              "steps": [
+                "Arabic coffee",
+                "Majlis and tents",
+                "Heritage carts",
+                "Sweets",
+                "Drinks",
+                "Guest service"
+              ],
+              "alt": "A round brass tray turns and brings six kinds of hospitality to the front, one after another.",
+              "words": {
+                "line1": "Served with dates as your guests arrive.",
+                "line2": "Traditional seating, set up at your venue.",
+                "line3": "A serving cart where guests choose what they like.",
+                "line4": "A selection styled to suit the occasion.",
+                "line5": "Cold drinks served from start to finish.",
+                "line6": "Hosts for meetings, private events and formal occasions."
+              }
             }
           }
         }

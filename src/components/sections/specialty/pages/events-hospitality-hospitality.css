@@ -1,0 +1,196 @@
+/*
+ * The Hospitality section (events-hospitality-hospitality.tsx). The tray is drawn in its own unit
+ * (`--k`): its radius is --tray, the plates stand on a circle of --reach round its middle, and the
+ * front one is --plate wide. Its upper half shows; the dish's name stands under the front plate. On
+ * phones the tray is a scene under the words, from 1200px it rises behind them from the section's foot.
+ */
+.hs {
+  background: var(--color-ivory);
+}
+.hs-scene {
+  --k: min(1px, (100svh - 88px - 84px - 12px) / 432);
+  --tray: calc(262 * var(--k));
+  --reach: calc(154 * var(--k));
+  --plate: calc(190 * var(--k));
+  position: relative;
+  overflow: hidden;
+  height: calc(432 * var(--k));
+  margin-inline: -20px;
+}
+.hs-picture {
+  position: absolute;
+  inset: 0;
+}
+.hs-tray {
+  position: absolute;
+  top: calc(8 * var(--k));
+  left: calc(50% - var(--tray));
+  width: calc(2 * var(--tray));
+  height: calc(2 * var(--tray));
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 30%, #f7e6b9, #e2c27c 45%, #cfa75a 78%, #b98d42);
+  box-shadow: 0 26px 60px rgb(46 32 23 / 0.4);
+}
+.hs-tray > svg,
+.hs-place {
+  position: absolute;
+  inset: 0;
+  rotate: calc(var(--step) * -60deg);
+  transition: rotate 1.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.hs-place {
+  rotate: calc((var(--i) - var(--step)) * 60deg);
+}
+.hs-plate {
+  position: absolute;
+  top: calc(50% - var(--reach) - var(--plate) / 2);
+  left: calc(50% - var(--plate) / 2);
+  overflow: hidden;
+  box-sizing: border-box;
+  width: var(--plate);
+  height: var(--plate);
+  border: calc(var(--plate) * 0.04) solid #fffaf0;
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow: 0 16px 30px rgb(46 32 23 / 0.38);
+  rotate: calc((var(--step) - var(--i)) * 60deg);
+  scale: 0.58;
+  transition:
+    rotate 1.8s cubic-bezier(0.45, 0, 0.2, 1),
+    scale 1.8s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.9s ease;
+}
+.hs-plate[data-on] {
+  scale: 1;
+}
+.hs-plate[data-far] {
+  opacity: 0;
+}
+
+/* ---------- the dish's name, over a dot for each ---------- */
+.hs-names {
+  position: absolute;
+  top: calc(296 * var(--k));
+  left: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 300px;
+  text-align: center;
+  translate: -50%;
+}
+.hs-dishes {
+  display: grid;
+  flex: 1 0 100%;
+}
+.hs-dishes p {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.hs-dishes p[data-on] {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.hs-dishes strong {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.hs-names button {
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.hs-names button:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid var(--color-espresso);
+  outline-offset: -4px;
+}
+.hs-names i {
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--color-espresso);
+  border-radius: 50%;
+  background: #fffaf0;
+}
+.hs-names button[aria-pressed="true"] i {
+  background: var(--color-espresso);
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .hs-scene {
+    --k: clamp(1px, (100svh - 560px) / 432, 1.25px);
+    margin-inline: calc(-1 * var(--gutter));
+  }
+}
+
+/* ---------- from 1200px: the tray behind the words ---------- */
+@media (min-width: 1200px) {
+  .hs .ev-board {
+    position: relative;
+    grid-template-columns: calc(266 * var(--f)) 1fr calc(240 * var(--f));
+    grid-template-rows: auto auto 1fr;
+    gap: calc(12 * var(--f)) 0;
+    box-sizing: border-box;
+    padding: calc(34 * var(--f)) calc(48 * var(--f)) calc(22 * var(--f));
+  }
+  .hs .ev-board > :not(.hs-scene) {
+    z-index: 1;
+  }
+  .hs .ev-board > :first-child {
+    grid-area: 1 / 1 / span 3;
+  }
+  .hs-gets {
+    grid-area: 1 / 3;
+  }
+  .hs-who {
+    grid-area: 2 / 3;
+  }
+  .hs-gets .svc-checks {
+    display: grid;
+  }
+  .hs .ev-board > .svc-request {
+    grid-area: 3 / 2;
+    place-self: end center;
+  }
+  .hs-scene {
+    --k: var(--f);
+    --tray: calc(500 * var(--k));
+    --reach: calc(352 * var(--k));
+    --plate: calc(300 * var(--k));
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    height: auto;
+    margin: 0;
+  }
+  .hs-tray {
+    top: calc(58 * var(--k));
+  }
+  .hs-names {
+    top: calc(362 * var(--k));
+    width: calc(400 * var(--k));
+  }
+  .hs-dishes strong {
+    font-size: calc(26 * var(--k));
+  }
+  .hs-dishes p {
+    font-size: max(14.5px, 15.5 * var(--k));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-tray > svg,
+  .hs-place,
+  .hs-plate,
+  .hs-dishes p {
+    transition: none;
+  }
+}
