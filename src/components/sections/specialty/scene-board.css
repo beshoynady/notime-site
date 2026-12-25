@@ -1,5 +1,5 @@
 /*
- * What the scenes of PR & Influencers' sections share. Each scene is drawn in its own pixels: --w and
+ * What the scenes of PR & Influencers' and Marketing's sections share. Each scene is drawn in its own pixels: --w and
  * --h are the drawing's size, and --k one of its pixels on screen, so it is always seen whole. The
  * request is a section's one solid button: the steps are outlined, the current one with a thick line.
  */
@@ -105,6 +105,9 @@
 }
 .pk-youtube {
   background: #e02222;
+}
+.pk-website {
+  background: var(--blue);
 }
 .pk-phone {
   position: relative;

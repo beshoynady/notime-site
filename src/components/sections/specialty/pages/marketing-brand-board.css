@@ -1,0 +1,59 @@
+/* What the scenes of Marketing's sections share: the brand's colours, its mark and its shoe. */
+.mk {
+  --teal: #0f7f7c;
+  --coral: #ef6f58;
+  --brick: #b23c27;
+  --sky: #dcebea;
+  --peach: #f8ddd0;
+}
+.mk-lines path {
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 13;
+  stroke-dasharray: 100;
+}
+.mk-lines path + path {
+  stroke: var(--coral);
+}
+/* on the brand's teal */
+.mk-white .mk-lines path:first-child {
+  stroke: #fff;
+}
+.mk-mark {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+}
+.mk-shoe {
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+.mk-card {
+  background: #fff;
+  box-shadow: 0 10px 24px rgb(46 32 23 / 0.16);
+}
+/* a line, a logo's stroke or a chart's, is drawn from its start */
+@keyframes mk-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@media (min-width: 1200px) {
+  /* the words beside a scene that fills the screen's height, together in the middle */
+  .mk-side {
+    width: 100%;
+    min-height: 100svh;
+    gap: calc(18 * var(--f)) 0;
+    grid-template-rows: 1fr repeat(3, auto) 1fr;
+  }
+  .mk-side > .svc-text:first-child {
+    align-self: end;
+  }
+  .mk-side > .svc-request {
+    align-self: start;
+  }
+  .mk-side .svc-checks {
+    display: grid;
+  }
+}

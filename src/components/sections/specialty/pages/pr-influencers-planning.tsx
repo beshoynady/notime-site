@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { nth } from "../frame-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Platform, type PlatformName } from "./pr-influencers-parts";
+import { Platform, type PlatformName } from "../scene-parts";
 import "./pr-influencers-planning.css";
 
 const PLATFORMS: { name: PlatformName; picked: boolean }[] = [

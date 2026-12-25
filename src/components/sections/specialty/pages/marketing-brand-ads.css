@@ -1,0 +1,457 @@
+/* The Paid media section (marketing-brand-ads.tsx): one ad, its audience, its places and its second version. */
+.pd {
+  --ground: linear-gradient(200deg, #cfe6e3, #f3dfc3);
+  background: #f9efdc;
+}
+.pd-scene {
+  --w: 390;
+  --h: 410;
+}
+.pd-scene .scn-picture {
+  background: var(--ground);
+}
+.pd-scene .pk-art {
+  font-size: max(12px, 14 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pd-scene .pk-art p {
+  margin: 0;
+}
+
+/* ---------- the ad, in any shape: --ad is its text's size ---------- */
+.pd-ad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ad) * 0.3);
+  box-sizing: border-box;
+  height: 100%;
+  padding: calc(8 * var(--k));
+  border-radius: calc(12 * var(--k));
+  background: linear-gradient(140deg, #0c6b69, #0f7f7c);
+  color: #fff;
+  font-size: max(12px, var(--ad));
+  line-height: 1.35;
+  text-align: center;
+}
+.pd-ad .mk-shoe {
+  width: 74%;
+}
+.pd-ad b {
+  display: block;
+  font-weight: 800;
+}
+.pd-ad span {
+  display: inline-block;
+  margin-top: 0.5em;
+  padding: 0.25em 1.2em;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-espresso);
+  font-size: max(12px, var(--ad) * 0.62);
+  font-weight: 700;
+}
+.pd-second {
+  background: linear-gradient(140deg, #ffd766, #f7b733);
+  color: var(--color-espresso);
+}
+.pd-wide {
+  flex-direction: row;
+}
+.pd-wide .mk-shoe {
+  width: 46%;
+}
+
+/* ---------- the audience ---------- */
+.pd-audience {
+  display: grid;
+  grid-template-rows: 1fr repeat(3, auto);
+  justify-items: center;
+  gap: calc(9 * var(--k));
+  padding: calc(14 * var(--k)) calc(25 * var(--k));
+  box-sizing: border-box;
+}
+.pd-audience > .pd-ad {
+  --ad: calc(19 * var(--k));
+  width: calc(210 * var(--k));
+  min-height: 0;
+  box-shadow: 0 16px 32px rgb(15 127 124 / 0.35);
+}
+.pd-audience > .pd-ad .mk-shoe {
+  width: 60%;
+}
+.pd-choice {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--k));
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(7 * var(--k)) calc(14 * var(--k));
+  border-radius: calc(16 * var(--k));
+  color: var(--color-cocoa);
+}
+.pd-choice p {
+  flex: 1;
+}
+.pd-choice b {
+  display: block;
+  color: var(--color-espresso);
+  font-size: calc(16 * var(--k));
+  font-weight: 800;
+}
+.pd-choice i {
+  display: grid;
+  place-content: center;
+  width: calc(36 * var(--k));
+  height: calc(36 * var(--k));
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--brick);
+  font-size: calc(19 * var(--k));
+}
+.pd-choice > .pk-sign {
+  width: calc(20 * var(--k));
+  height: calc(20 * var(--k));
+  color: var(--green);
+}
+
+/* ---------- the places ---------- */
+.pd-places {
+  display: grid;
+  grid-template: 1fr 1fr / 152fr 216fr;
+  gap: calc(14 * var(--k));
+  box-sizing: border-box;
+  padding: calc(16 * var(--k)) calc(14 * var(--k));
+}
+.pd-places > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(7 * var(--k));
+  min-height: 0;
+}
+.pd-places > div:first-child {
+  grid-row: 1 / -1;
+}
+.pd-places > div > :first-child {
+  flex: 1;
+  min-height: 0;
+}
+.pd-places > div > p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-weight: 700;
+}
+.pd-places > div > p .pk-sign {
+  color: var(--blue);
+}
+.pd-places .pk-phone {
+  border-radius: calc(24 * var(--k));
+}
+.pd-places .pd-ad {
+  --ad: calc(17 * var(--k));
+  border-radius: 0;
+}
+.pd-result {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--k));
+  padding: calc(8 * var(--k)) calc(10 * var(--k));
+  border-radius: calc(16 * var(--k));
+  color: var(--color-cocoa);
+}
+.pd-result p {
+  flex: 1;
+}
+.pd-result b {
+  display: block;
+  color: var(--blue);
+  font-size: calc(15 * var(--k));
+  line-height: 1.45;
+}
+.pd-result span {
+  display: none;
+}
+.pd-result .mk-shoe {
+  box-sizing: border-box;
+  width: calc(66 * var(--k));
+  padding: calc(8 * var(--k)) calc(5 * var(--k));
+  border-radius: calc(10 * var(--k));
+  background: var(--teal);
+}
+.pd-video {
+  position: relative;
+}
+.pd-video .pd-ad {
+  border-radius: calc(12 * var(--k));
+}
+.pd-video i {
+  position: absolute;
+  inset-inline-end: calc(12 * var(--k));
+  bottom: calc(20 * var(--k));
+  display: grid;
+  place-content: center;
+  width: calc(30 * var(--k));
+  height: calc(30 * var(--k));
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-espresso);
+  font-size: calc(18 * var(--k));
+}
+.pd-video i .pk-sign {
+  fill: currentColor;
+}
+/* how much of the video has played */
+.pd-video u {
+  position: absolute;
+  inset-inline: calc(12 * var(--k));
+  bottom: calc(9 * var(--k));
+  height: calc(4 * var(--k));
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.45);
+}
+.pd-scene u::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 60%;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: left;
+}
+[dir="rtl"] .pd-scene u::before {
+  transform-origin: right;
+}
+
+/* ---------- the two versions ---------- */
+.pd-compare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(18 * var(--k));
+}
+.pd-compare > div {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(166 * var(--k));
+  padding: calc(9 * var(--k));
+  border-radius: calc(16 * var(--k));
+}
+.pd-compare > div:first-child {
+  box-shadow:
+    0 0 0 4px var(--green),
+    0 18px 34px rgb(46 32 23 / 0.25);
+  scale: 1.05;
+}
+.pd-compare .pk-done {
+  position: absolute;
+  z-index: 1;
+  top: calc(-14 * var(--k));
+  left: 50%;
+  translate: -50%;
+}
+.pd-compare .pd-ad {
+  --ad: calc(16 * var(--k));
+  height: calc(212 * var(--k));
+}
+.pd-compare p:not(.pd-ad p) {
+  margin-top: calc(9 * var(--k));
+}
+.pd-compare u {
+  position: relative;
+  display: block;
+  height: calc(10 * var(--k));
+  margin-top: calc(3 * var(--k));
+  border-radius: 9px;
+  background: #eadfc9;
+}
+.pd-compare u::before {
+  width: 88%;
+  background: var(--teal);
+}
+.pd-compare p:last-child u::before {
+  width: 82%;
+  background: var(--coral);
+}
+.pd-compare > div:last-child u::before {
+  width: 46%;
+}
+.pd-compare > div:last-child p:last-child u::before {
+  width: 30%;
+}
+
+@media (max-width: 767.98px) {
+  .pd-scene .scn-picture {
+    width: auto;
+    margin-inline: -20px;
+  }
+}
+@media (min-width: 768px) {
+  .pd-scene {
+    --w: 876;
+    --h: 470;
+  }
+  .pd-scene .pk-art {
+    font-size: max(12px, 15 * var(--k));
+  }
+  .pd-audience {
+    grid-template: repeat(3, auto) / 370fr 350fr;
+    align-content: space-evenly;
+    column-gap: calc(70 * var(--k));
+    padding: calc(24 * var(--k)) calc(43 * var(--k));
+  }
+  .pd-audience > .pd-ad {
+    --ad: calc(33 * var(--k));
+    grid-row: 1 / -1;
+    width: 100%;
+  }
+  .pd-audience > .pd-ad .mk-shoe {
+    width: 78%;
+  }
+  .pd-choice {
+    gap: calc(14 * var(--k));
+    padding: calc(16 * var(--k)) calc(18 * var(--k));
+  }
+  .pd-choice b {
+    font-size: calc(20 * var(--k));
+  }
+  .pd-choice i {
+    width: calc(48 * var(--k));
+    height: calc(48 * var(--k));
+    font-size: calc(24 * var(--k));
+  }
+  .pd-places {
+    grid-template: 172fr 250fr / 222fr 570fr;
+    gap: calc(14 * var(--k)) calc(36 * var(--k));
+    padding: calc(24 * var(--k)) calc(24 * var(--k)) calc(12 * var(--k));
+  }
+  .pd-places > div > p {
+    font-size: max(12px, 16.5 * var(--k));
+  }
+  .pd-places .pk-phone {
+    border-radius: calc(30 * var(--k));
+  }
+  .pd-places .pd-ad {
+    --ad: calc(23 * var(--k));
+  }
+  .pd-places .pd-wide {
+    --ad: calc(30 * var(--k));
+  }
+  .pd-result {
+    gap: calc(20 * var(--k));
+    padding: calc(10 * var(--k)) calc(24 * var(--k));
+  }
+  .pd-result b {
+    font-size: calc(23 * var(--k));
+  }
+  .pd-result span {
+    display: block;
+  }
+  .pd-result .mk-shoe {
+    width: calc(112 * var(--k));
+    padding: calc(8 * var(--k)) calc(9 * var(--k));
+  }
+  .pd-video {
+    align-self: center;
+    width: calc(440 * var(--k));
+  }
+  .pd-video i {
+    width: calc(44 * var(--k));
+    height: calc(44 * var(--k));
+    font-size: calc(26 * var(--k));
+  }
+  .pd-compare {
+    gap: calc(64 * var(--k));
+  }
+  .pd-compare > div {
+    width: calc(290 * var(--k));
+    padding: calc(12 * var(--k)) calc(14 * var(--k));
+  }
+  .pd-compare .pd-ad {
+    --ad: calc(24 * var(--k));
+    height: calc(264 * var(--k));
+  }
+  .pd-compare p:not(.pd-ad p) {
+    margin-top: calc(7 * var(--k));
+  }
+}
+
+/* ---------- from 1200px: the scene runs to the screen's edges, the words at the end ---------- */
+@media (min-width: 1200px) {
+  .pd-board {
+    grid-template-columns: 1fr calc(490 * var(--f));
+  }
+  .pd-board > * {
+    grid-column: 2;
+    margin-inline: calc(36 * var(--f)) calc(44 * var(--f));
+  }
+  .pd-board > .svc-half {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .pd-board > .svc-half ~ .svc-half {
+    grid-row: 3;
+  }
+  .pd-board > .svc-request {
+    grid-row: 5;
+  }
+  .pd-board h2 {
+    font-size: calc(36 * var(--f));
+  }
+  .pd-scene {
+    grid-area: 1 / 1 / -1;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    margin: 0;
+    background: var(--ground);
+  }
+  .pd-scene .scn-picture {
+    aspect-ratio: auto;
+    background: none;
+  }
+  .pd-scene .scn-steps {
+    margin: 0;
+    padding: 0 calc(40 * var(--f)) calc(24 * var(--f));
+  }
+}
+
+/* ---------- movement: the choices slide in; the ad flies to its places; the better version is marked ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pd-scene[data-opening] .pd-audience > .pd-ad {
+    animation: pk-push 4s ease-out;
+  }
+  .pd-scene[data-opening] .pd-choice {
+    --from: translateX(calc(var(--dir) * -40px));
+    animation: scn-enter 0.6s ease calc(0.3s + var(--n) * 1s) backwards;
+  }
+  .pd-scene[data-step="1"] .pd-places > div {
+    --from: scale(0.7);
+    animation: scn-enter 0.7s ease calc(0.1s + var(--n) * 1s) backwards;
+  }
+  .pd-scene[data-step="1"] .pd-video u::before {
+    animation: pk-grow 3s linear 2.2s backwards;
+  }
+  .pd-scene[data-step="2"] .pd-compare u::before {
+    animation: pk-grow 1s ease 0.2s backwards;
+  }
+  .pd-scene[data-step="2"] .pd-compare p:last-child u::before {
+    animation-delay: 2.8s;
+  }
+  .pd-scene[data-step="2"] .pd-compare > div:first-child {
+    animation: pd-win 0.6s ease 2.2s backwards;
+  }
+  .pd-scene[data-step="2"] .pd-compare .pk-done {
+    --from: scale(1.6);
+    animation: scn-enter 0.4s ease 2.2s backwards;
+  }
+}
+@keyframes pd-win {
+  from {
+    scale: 1;
+    box-shadow: 0 10px 24px rgb(46 32 23 / 0.16);
+  }
+}

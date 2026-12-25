@@ -7,7 +7,9 @@
  */
 import Image from "next/image";
 import type { StageItem } from "@/content/specialty-pages";
+import { STREET } from "@/content/specialty-pages/marketing-brand";
 import { onQuad, type Quad } from "@/lib/perspective";
+import { MarkLines } from "./marketing-brand-parts";
 
 /** The photos' own size in pixels, the space every drawing is made in. */
 export const PHOTO = { w: 1376, h: 768 };
@@ -204,6 +206,31 @@ export function WallPhoto({ item, sizes, rtl, described }: { item: StageItem; si
       <Image src={scene.src} alt={described ? scene.alt : ""} fill sizes={sizes} className="object-cover" />
       <svg className="mw-ink" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">
         <Drawing anchor={anchor} rtl={rtl} />
+      </svg>
+    </div>
+  );
+}
+
+/** The billboard with the brand's logo beside the shoe. */
+const BRAND_BILLBOARD: Surface = { ...BILLBOARD, shoe: { x: 98, y: 106, w: 176 } };
+
+/** Branding's street, with the brand's name on its billboard (`marketing-brand-identity.tsx`). */
+export function BrandStreet({ brand, sizes }: { brand: string; sizes: string }) {
+  const { on, outline, product } = drawOn(BRAND_BILLBOARD);
+  return (
+    <div className="bi-street">
+      <Image src={STREET} alt="" fill sizes={sizes} className="object-cover" />
+      <svg className="mw-ink" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">
+        <path d={outline} fill={TEAL} />
+        {product()}
+        <g transform={on.matrix(270, 100)} fill="#fff" className="bi-sign">
+          <g transform="translate(-36 -72) scale(0.72)">
+            <MarkLines />
+          </g>
+          <text y={42} textAnchor="middle">
+            {brand}
+          </text>
+        </g>
       </svg>
     </div>
   );

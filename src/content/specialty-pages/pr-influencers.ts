@@ -4,7 +4,7 @@
  * creators from behind or only their hands, never a name, a handle, a count or a face as an influencer.
  */
 import type { NewsObject, SpecialtyPage } from ".";
-import { ai } from "./media";
+import { ai, photo } from "./media";
 
 /** The objects the news is made of: three that leave the phone, three that come in from the sides. */
 const objects = Object.fromEntries((["heart", "comment", "star", "megaphone", "microphone", "camera"] as const).map((name) => [name, ai(`ir-10-${name}`)])) as Record<
@@ -75,13 +75,6 @@ export const prInfluencers: SpecialtyPage = {
     { src: ai("ir-10-comment"), start: "3%", top: "86%", width: "6%", depth: 6 },
   ],
 };
-
-/** A picture in a service's section, and which part of it stays in view. */
-export interface CampaignPhoto {
-  src: string;
-  focus: string;
-}
-const photo = (name: string, focus = "50% 50%"): CampaignPhoto => ({ src: ai(name), focus });
 
 /*
  * The services' own sections (D331) tell one campaign, a new perfume's launch. Their pictures are

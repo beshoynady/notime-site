@@ -7,7 +7,7 @@ import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { VIDEO_PHOTOS } from "@/content/specialty-pages/pr-influencers";
 import { nth } from "../frame-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Done, Photo, Sign } from "./pr-influencers-parts";
+import { Done, Photo, Sign } from "../scene-parts";
 import "./pr-influencers-briefs.css";
 
 /** The brief's points: what to mention, each with a check, then what to avoid, with a cross; the notebook names both. */

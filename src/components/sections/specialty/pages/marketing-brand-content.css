@@ -1,0 +1,316 @@
+/* The Content strategy section (marketing-brand-content.tsx): an idea and the pieces that grow from it. */
+.cs {
+  background: #dcebea;
+}
+.cs-scene {
+  --w: 350;
+  --h: 482;
+}
+.cs-idea {
+  position: absolute;
+  top: calc(var(--idea-y) * var(--k));
+  left: calc((var(--w) - var(--idea-w)) / 2 * var(--k));
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--k));
+  box-sizing: border-box;
+  width: calc(var(--idea-w) * var(--k));
+  height: calc(var(--idea-h) * var(--k));
+  padding: 0 calc(24 * var(--k));
+  border-radius: calc(24 * var(--k));
+  background: var(--coral);
+  box-shadow: 0 14px 28px rgb(178 60 39 / 0.3);
+  transform-origin: 50% 0;
+  transition:
+    translate 0.8s ease,
+    scale 0.8s ease;
+  --idea-w: 340;
+  --idea-h: 150;
+  --idea-y: 60;
+}
+.cs-scene:not([data-step="0"]) .cs-idea {
+  translate: 0 calc((4 - var(--idea-y)) * var(--k));
+  scale: 0.64;
+}
+.cs-idea .mk-shoe {
+  width: 40%;
+}
+.cs-idea p {
+  margin: 0;
+  font-size: calc(20 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cs-idea b {
+  display: block;
+  font-size: calc(25 * var(--k));
+  font-weight: 800;
+  line-height: 1.35;
+}
+.cs-message {
+  position: absolute;
+  top: calc((236 + var(--n) * 66) * var(--k));
+  left: calc(55 * var(--k));
+  display: grid;
+  place-content: center;
+  width: calc(240 * var(--k));
+  height: calc(52 * var(--k));
+  margin: 0;
+  border-radius: 99px;
+  font-size: max(14px, 16 * var(--k));
+  font-weight: 700;
+}
+.cs-message,
+.cs-piece,
+.cs-branches {
+  transition: opacity 0.4s ease;
+}
+.cs-scene:not([data-step="0"]) .cs-message,
+.cs-scene[data-step="0"] :is(.cs-piece, .cs-branches),
+.cs-scene:not([data-step="2"]) .cs-words em {
+  opacity: 0;
+}
+.cs-branches {
+  display: none;
+}
+
+/* ---------- a piece ---------- */
+.cs-piece {
+  position: absolute;
+  top: calc((112 + var(--n) * 125) * var(--k));
+  inset-inline: 0;
+  display: flex;
+  height: calc(116 * var(--k));
+  overflow: hidden;
+  border-radius: calc(16 * var(--k));
+}
+/* the stem from the idea, and between the pieces, on phones */
+.cs-scene .pk-art::before {
+  content: "";
+  position: absolute;
+  inset: calc(90 * var(--k)) calc(50% - 2.5px) calc(40 * var(--k));
+  border-radius: 9px;
+  background: var(--teal);
+  transition: opacity 0.4s ease;
+}
+.cs-scene[data-step="0"] .pk-art::before {
+  opacity: 0;
+}
+.cs-picture {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 32%;
+}
+.cs-picture .pk-photo {
+  position: absolute;
+  inset: 0;
+}
+.cs-picture .mk-shoe {
+  justify-self: center;
+  width: 86%;
+}
+.cs-picture i {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: calc(42 * var(--k));
+  height: calc(42 * var(--k));
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.93);
+  font-size: calc(24 * var(--k));
+}
+.cs-picture i .pk-sign {
+  fill: currentColor;
+}
+.cs-tiktok {
+  background: var(--teal);
+}
+.cs-picture b {
+  position: absolute;
+  top: calc(8 * var(--k));
+  inset-inline-end: calc(8 * var(--k));
+  display: grid;
+  place-content: center;
+  width: calc(32 * var(--k));
+  height: calc(32 * var(--k));
+  border-radius: 50% 50% 50% 6px;
+  background: #fff;
+  color: var(--teal);
+  font-size: calc(20 * var(--k));
+  font-weight: 800;
+  line-height: 1;
+}
+.cs-website {
+  background: var(--peach);
+}
+.cs-website .mk-shoe {
+  width: 66%;
+}
+/* the article's lines */
+.cs-picture u {
+  width: 70%;
+  height: calc(16 * var(--k));
+  margin: calc(6 * var(--k)) auto 0;
+  background: repeating-linear-gradient(#d4a796 0 calc(5 * var(--k)), transparent 0 calc(11 * var(--k)));
+}
+.cs-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 0 calc(12 * var(--k));
+}
+.cs-words span {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--color-cocoa);
+  font-size: max(12px, 13.5 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cs-words b {
+  margin-top: 0.2em;
+  font-size: max(13px, 15.5 * var(--k));
+  font-weight: 700;
+  line-height: 1.4;
+}
+.cs-words em {
+  margin-top: 0.3em;
+  padding-top: 0.3em;
+  border-top: 2px solid var(--coral);
+  color: var(--brick);
+  font-size: max(12px, 14 * var(--k));
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (min-width: 768px) {
+  .cs-scene {
+    --w: 1366;
+    --h: 318;
+  }
+  .cs-scene .pk-art::before {
+    display: none;
+  }
+  .cs-idea {
+    --idea-w: 560;
+    --idea-h: 160;
+    --idea-y: 22;
+  }
+  .cs-idea .mk-shoe {
+    width: 32%;
+  }
+  .cs-idea p {
+    font-size: max(18px, 22 * var(--k));
+  }
+  .cs-idea b {
+    font-size: max(20px, 30 * var(--k));
+  }
+  .cs-message {
+    top: calc(222 * var(--k));
+    inset-inline-start: calc((333 + var(--n) * 240) * var(--k));
+    left: auto;
+    width: calc(220 * var(--k));
+    height: max(34px, 56 * var(--k));
+    font-size: max(12px, 16 * var(--k));
+  }
+  .cs-branches {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+  }
+  .cs-piece {
+    top: calc(144 * var(--k));
+    inset-inline: calc((52 + var(--n) * 437) * var(--k)) auto;
+    width: calc(388 * var(--k));
+    height: calc(168 * var(--k));
+  }
+  .cs-picture {
+    width: 36%;
+  }
+  .cs-words {
+    padding-inline: calc(14 * var(--k));
+  }
+  .cs-words span {
+    font-size: max(12px, 14 * var(--k));
+  }
+  .cs-words b {
+    font-size: max(13px, 18 * var(--k));
+  }
+  .cs-words em {
+    font-size: max(12px, 15.5 * var(--k));
+  }
+}
+@media (min-width: 1200px) {
+  .cs-board {
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: calc(8 * var(--f)) calc(20 * var(--f));
+  }
+  .cs-board > .svc-text:first-child {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+  .cs-scene {
+    grid-column: 1 / -1;
+  }
+  .cs-scene .scn-steps {
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: calc(6 * var(--f)) calc(52 * var(--f)) calc(2 * var(--f));
+    padding-bottom: calc(10 * var(--f));
+    border-bottom: 1.5px solid #a9cbc8;
+  }
+  .cs-scene .scn-lines {
+    flex: 1;
+    text-align: start;
+  }
+  .cs-board > .svc-half {
+    grid-column: 1;
+    padding-inline-start: calc(52 * var(--f));
+  }
+  .cs-board > .svc-request {
+    grid-area: 3 / 2 / span 2;
+    align-self: center;
+    margin-inline-end: calc(52 * var(--f));
+  }
+}
+
+/* ---------- movement: the idea lands with its messages; the branches grow; the other language rises ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-scene[data-opening] .cs-idea {
+    --from: translateY(-36px);
+    animation: scn-enter 0.6s ease backwards;
+  }
+  .cs-scene[data-opening] .cs-message {
+    --from: translateY(18px);
+    animation: scn-enter 0.5s ease calc(0.9s + var(--n) * 0.7s) backwards;
+  }
+  .cs-scene[data-step="1"] .cs-branches path {
+    animation: mk-trace 0.8s ease calc(0.3s + var(--n) * 0.8s) backwards;
+  }
+  .cs-scene[data-step="1"] .cs-piece {
+    --from: translateY(-26px);
+    animation: scn-enter 0.6s ease calc(0.7s + var(--n) * 0.8s) backwards;
+  }
+  .cs-scene[data-step="2"] .cs-words em {
+    --from: translateY(12px);
+    animation: scn-enter 0.6s ease calc(0.1s + var(--n) * 0.8s) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs-scene * {
+    transition: none;
+  }
+}

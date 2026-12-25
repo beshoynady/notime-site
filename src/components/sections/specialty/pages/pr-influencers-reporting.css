@@ -13,6 +13,7 @@
   --shares: #b8821a;
 }
 .rp-scene .scn-picture {
+  overflow: hidden; /* the page turns inside the report */
   border-top: 8px solid var(--red);
   background: var(--paper);
   box-shadow: 0 8px 20px rgb(46 32 23 / 0.22);
@@ -301,7 +302,6 @@
     grid-area: 1 / 2 / -1;
   }
   .rp-scene .scn-picture {
-    overflow: hidden;
     border: 0;
     box-shadow: none;
   }

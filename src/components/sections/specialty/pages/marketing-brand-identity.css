@@ -1,0 +1,303 @@
+/* The Branding section (marketing-brand-identity.tsx): a designer's sheet of paper, then the street. */
+.bi {
+  background: var(--color-ivory);
+}
+.bi-scene {
+  --w: 390;
+  --h: 318;
+}
+.bi-table {
+  background: linear-gradient(150deg, #cfe3e0, #e9d9bd);
+}
+.bi-sheet {
+  position: absolute;
+  inset: 6% 5%;
+  overflow: hidden;
+  border-radius: calc(6 * var(--k));
+  background: #fffefa;
+  box-shadow: 0 18px 40px rgb(46 32 23 / 0.25);
+}
+
+/* ---------- the logo on its grid, and the three directions ---------- */
+.bi-logo {
+  --big: 200;
+  --option: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(34 * var(--k));
+}
+.bi-grid {
+  --cell: calc(20 * var(--k));
+  padding: calc(16 * var(--k));
+  border: 1px solid rgb(15 127 124 / 0.3);
+  background:
+    linear-gradient(rgb(15 127 124 / 0.13) 1px, transparent 1px) 0 0 / var(--cell) var(--cell),
+    linear-gradient(90deg, rgb(15 127 124 / 0.13) 1px, transparent 1px) 0 0 / var(--cell) var(--cell);
+}
+.bi-grid .mk-mark {
+  display: block;
+  width: calc(var(--big) * var(--k) - 32 * var(--k));
+  height: auto;
+}
+.bi-options {
+  display: grid;
+  gap: calc(14 * var(--k));
+}
+.bi-options > span {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: calc(var(--option) * 1.08 * var(--k));
+  height: calc(var(--option) * var(--k));
+  border-radius: calc(12 * var(--k));
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #d9c9a6;
+  font-size: calc(var(--option) * 0.45 * var(--k));
+}
+.bi-options > span:first-child {
+  box-shadow: inset 0 0 0 3px var(--green);
+}
+.bi-ink .mk-lines path {
+  stroke: var(--color-espresso);
+  stroke-width: 9;
+}
+.bi-options i {
+  position: absolute;
+  top: calc(-10 * var(--k));
+  inset-inline-end: calc(-10 * var(--k));
+  display: grid;
+  place-content: center;
+  width: calc(30 * var(--k));
+  height: calc(30 * var(--k));
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  font-size: calc(18 * var(--k));
+}
+
+/* ---------- colours, lettering and tone of voice ---------- */
+.bi-look {
+  display: grid;
+  grid-template-rows: 28% 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding-bottom: calc(14 * var(--k));
+}
+.bi-colors {
+  display: grid;
+  grid-template-columns: 3fr 3fr 1.7fr 1.7fr;
+  width: 100%;
+  height: 100%;
+  font-size: max(12px, 12.5 * var(--k));
+  font-weight: 600;
+  line-height: 1.3;
+}
+.bi-colors span {
+  display: flex;
+  align-items: flex-end;
+  padding: calc(8 * var(--k));
+  background: var(--teal);
+  color: #fff;
+}
+.bi-colors span:nth-child(2) {
+  background: var(--coral);
+  color: var(--color-espresso);
+}
+.bi-colors span:nth-child(3) {
+  background: #fff3df;
+  color: var(--color-espresso);
+}
+.bi-colors span:nth-child(4) {
+  background: #1f2a37;
+}
+.bi-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--teal);
+  font-size: calc(46 * var(--k));
+  line-height: 1.3;
+}
+.bi-lockup b {
+  font-weight: 800;
+}
+.bi-voice {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--k));
+  padding-inline: calc(12 * var(--k));
+  color: var(--color-cocoa);
+  font-size: max(12px, 13 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+.bi-voice p {
+  margin: 0;
+}
+.bi-voice :is(b, strong) {
+  display: block;
+  color: var(--color-espresso);
+}
+.bi-voice b {
+  font-size: calc(26 * var(--k));
+  font-weight: 800;
+  white-space: nowrap;
+}
+.bi-voice p:last-child {
+  padding: calc(8 * var(--k)) calc(12 * var(--k));
+  border-radius: calc(14 * var(--k));
+  background: var(--peach);
+}
+.bi-voice strong {
+  font-size: max(13px, 15 * var(--k));
+}
+
+/* ---------- the street: the photo keeps its shape, so the billboard's panel stays on it ---------- */
+.bi-applied {
+  overflow: hidden;
+}
+.bi-street {
+  --pw: max(100cqw, 100cqh * 1376 / 768);
+  position: absolute;
+  top: calc((100cqh - var(--pw) * 768 / 1376) * 0.3);
+  left: clamp(100cqw - var(--pw), 50cqw - var(--pw) * 0.465, 0px);
+  width: var(--pw);
+  aspect-ratio: 1376 / 768;
+}
+.bi-sign text {
+  font-size: 34px;
+  font-weight: 800;
+}
+[dir="ltr"] .bi-sign text {
+  font-size: 29px;
+}
+
+@media (max-width: 767.98px) {
+  .bi-scene .scn-picture {
+    width: auto;
+    margin-inline: -20px;
+  }
+}
+@media (min-width: 768px) {
+  .bi-scene {
+    --w: 896;
+    --h: 607;
+  }
+  .bi-logo {
+    --big: 370;
+    --option: 104;
+    gap: calc(90 * var(--k));
+  }
+  .bi-grid {
+    --cell: calc(24 * var(--k));
+  }
+  .bi-options {
+    gap: calc(20 * var(--k));
+  }
+  .bi-colors {
+    font-size: max(13px, 16 * var(--k));
+  }
+  .bi-colors span {
+    padding: calc(12 * var(--k)) calc(16 * var(--k));
+  }
+  .bi-look {
+    padding-bottom: calc(40 * var(--k));
+  }
+  .bi-lockup {
+    font-size: calc(90 * var(--k));
+  }
+  .bi-voice {
+    gap: calc(50 * var(--k));
+    font-size: max(13px, 17 * var(--k));
+  }
+  .bi-voice b {
+    font-size: calc(56 * var(--k));
+  }
+  .bi-voice p:last-child {
+    padding: calc(16 * var(--k)) calc(24 * var(--k));
+  }
+  .bi-voice strong {
+    margin-top: 0.2em;
+    font-size: calc(24 * var(--k));
+  }
+}
+
+/* ---------- from 1200px: the picture runs to the screen's edges, the words and the steps beside it ---------- */
+@media (min-width: 1200px) {
+  .bi-board {
+    grid-template-columns: calc(470 * var(--f)) 1fr;
+  }
+  .bi-scene {
+    display: contents;
+  }
+  .bi-board > :not(.bi-scene),
+  .bi-scene .scn-steps {
+    grid-column: 1;
+    margin-inline: calc(44 * var(--f)) calc(32 * var(--f));
+  }
+  .bi-scene .scn-steps {
+    grid-row: 2;
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+  .bi-scene .scn-steps button {
+    padding-inline: calc(15 * var(--f));
+  }
+  .bi-scene .scn-lines {
+    text-align: start;
+  }
+  .bi-scene .scn-picture {
+    grid-area: 1 / 2 / -1;
+    aspect-ratio: auto;
+  }
+  .bi-board > .svc-half {
+    grid-row: 3;
+  }
+  .bi-board > .svc-half ~ .svc-half {
+    grid-row: 4;
+  }
+  .bi-board > .svc-request {
+    grid-row: 5;
+  }
+}
+
+/* ---------- movement: the logo is traced and chosen; the colours unroll; the street comes closer ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bi-scene[data-opening] .bi-grid path {
+    animation: mk-trace 1.3s ease-in-out backwards;
+  }
+  .bi-scene[data-opening] .bi-grid path + path {
+    animation-delay: 0.9s;
+  }
+  .bi-scene[data-opening] .bi-options > span {
+    --from: translateY(18px);
+    animation: scn-enter 0.5s ease calc(1.8s + var(--n) * 0.35s) backwards;
+  }
+  .bi-scene[data-opening] .bi-options i {
+    --from: scale(1.8);
+    animation: scn-enter 0.4s ease 3.4s backwards;
+  }
+  .bi-scene[data-step="1"] .bi-colors span {
+    animation: bi-unroll 0.6s ease calc(var(--n) * 0.3s) backwards;
+  }
+  .bi-scene[data-step="1"] :is(.bi-lockup, .bi-voice p) {
+    --from: translateY(18px);
+    animation: scn-enter 0.6s ease 1.4s backwards;
+  }
+  .bi-scene[data-step="1"] .bi-voice p {
+    animation-delay: 2.2s;
+  }
+  .bi-scene[data-step="1"] .bi-voice p:last-child {
+    animation-delay: 3s;
+  }
+  .bi-scene[data-step="2"] .bi-street {
+    animation: pk-push 5s ease-out;
+  }
+}
+@keyframes bi-unroll {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}

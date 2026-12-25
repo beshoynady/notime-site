@@ -1,6 +1,6 @@
 /** Marketing & Social Media's structure: its scene and one stage per service (the copy is in the messages). */
 import type { SpecialtyPage } from ".";
-import { ai } from "./media";
+import { ai, photo } from "./media";
 
 export const marketingBrand: SpecialtyPage = {
   slug: "marketing-brand",
@@ -42,6 +42,13 @@ export const marketingBrand: SpecialtyPage = {
       },
     },
     {
+      anchor: "content-strategy",
+      stage: {
+        scene: ai("mk-planning"),
+        blur: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoYAA0APtFUo0uoJKMhsAgBABoJZQAD4/HEXhj9I2j3XbVMH4Y0AAD+6pv3zKVmDy77kIRsRGbttdG5AYEpuaEKyXkXgPtpu+VY2aQUgZO6zdrVIMzeyis/nDUWYCucqYhaPK3Y71WTymLZyYDosfjfXtIi8AYjwXLZHCV6OcpggiWr/psjXftqLup8a26+GW2DmSXXbu5nBgaHxc7qVVVAAAA=",
+      },
+    },
+    {
       anchor: "social",
       stage: {
         scene: ai("mk-reel"),
@@ -57,13 +64,6 @@ export const marketingBrand: SpecialtyPage = {
       },
     },
     {
-      anchor: "content-strategy",
-      stage: {
-        scene: ai("mk-planning"),
-        blur: "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABwBACdASoYAA0APtFUo0uoJKMhsAgBABoJZQAD4/HEXhj9I2j3XbVMH4Y0AAD+6pv3zKVmDy77kIRsRGbttdG5AYEpuaEKyXkXgPtpu+VY2aQUgZO6zdrVIMzeyis/nDUWYCucqYhaPK3Y71WTymLZyYDosfjfXtIi8AYjwXLZHCV6OcpggiWr/psjXftqLup8a26+GW2DmSXXbu5nBgaHxc7qVVVAAAA=",
-      },
-    },
-    {
       anchor: "paid-media",
       stage: {
         scene: ai("mk-unboxing"),
@@ -71,4 +71,28 @@ export const marketingBrand: SpecialtyPage = {
       },
     },
   ],
+};
+
+/*
+ * The services' own sections (D332) follow one product, the orange shoe, from its identity to its ads.
+ * Their pictures are mood imagery, listed per service, so real photos can replace them one service at
+ * a time.
+ */
+
+/** The product, cut out: every section shows it. */
+export const PRODUCT = ai("mk-shoe");
+
+/** Branding: the street that wears the identity (its billboard's panel is drawn over the photo). */
+export const STREET = ai("mk-brand-street");
+
+/** Content strategy: the short video's first frame. */
+export const VIDEO_FRAME = photo("mk-unboxing", "70% 40%");
+
+/** Social media: the page's photo posts, its cut-out products and the video that plays. */
+export const FEED = {
+  unboxing: photo("mk-unboxing", "72% 40%"),
+  street: photo("mk-brand-street", "55% 50%"),
+  cap: ai("mk-pick-cap"),
+  bottle: ai("mk-pick-bottle"),
+  reel: photo("mk-unboxing", "66% 50%"),
 };

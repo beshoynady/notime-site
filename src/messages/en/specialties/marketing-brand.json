@@ -6,10 +6,10 @@
         "description": "Brand strategy and identity, social media, search and paid media, planned together so the brand speaks with one voice. We publish in Arabic and English, measure what runs, and report on it."
       },
       "hero": {
-        "lead": "Brand strategy and identity, social media, search and paid media, planned together so the brand speaks with one voice. We publish in Arabic and English, measure what runs, and report on it.",
+        "promise": "We make your project known to the people it’s for",
         "quote": "Get a quote for your brand",
-        "browse": "See the five services",
-        "captions": ["It starts with one post.", "People watch it, and share it.", "Then the orders come in.", "And the brand comes alive."],
+        "browse": "Browse our services",
+        "captions": ["We publish your content.", "People watch it and share it.", "Then the orders come in.", "And we show you the results."],
         "scene": {
           "brand": "Your brand",
           "bio": "Gifts and moments worth sharing.",
@@ -18,9 +18,10 @@
           "order": "New order",
           "orderLine": "Gift box, 2 pieces",
           "sales": "Sales",
-          "salesLine": "Climbing this week",
+          "salesLine": "Climbing",
           "orders": "New orders"
-        }
+        },
+        "lead": "We build a marketing plan for your project, product or event, on a timeline we agree with you. We design the identity, publish the content and run the ads, to reach as many of the right people as we can."
       },
       "way": {
         "title": "One plan, from the strategy to the report.",
@@ -35,7 +36,7 @@
           },
           {
             "title": "Content",
-            "text": "A monthly calendar, written and designed in Arabic and English."
+            "text": "A publishing plan that suits your business, written and designed in Arabic and English."
           },
           {
             "title": "Measurement",
@@ -59,16 +60,22 @@
             "points": ["Brand strategy", "Naming", "Logo and visual identity", "Tone of voice", "Brand guidelines"],
             "scene": "A Dubai street with a shoe on the billboard, above a shop, a van and shopping bags in one brand’s pattern."
           },
+          "content-strategy": {
+            "short": "Content strategy",
+            "promise": "What to say, where and when, written down and agreed.",
+            "points": ["Messages and topics per channel", "A publishing plan that suits your business", "Arabic and English content", "Content systems and templates"],
+            "scene": "A man and a woman plan content on a glass wall of pictures and notes, with the shoe’s picture between them."
+          },
           "social": {
             "short": "Social media",
-            "promise": "Planned calendars, content and community, week after week.",
+            "promise": "We run your accounts and publish their content.",
             "points": [
-              "Content strategy and a monthly calendar",
-              "Daily publishing in Arabic and English",
+              "Content strategy and a publishing plan that suits you",
+              "Publishing in Arabic and English",
               "Design, motion and short videos",
               "On-ground coverage",
-              "Community management",
-              "Paid campaigns and growth"
+              "Replies to comments and messages",
+              "Paid campaigns"
             ],
             "scene": "A hand in a café holds a phone showing a post with the same shoe, with hearts rising around it.",
             "work": "An achievement post we designed for a sports federation, published in Arabic and English."
@@ -77,19 +84,179 @@
             "short": "Digital marketing",
             "promise": "Search, site speed and measurement that show what works.",
             "points": ["Search engine optimisation", "Site speed and Core Web Vitals", "Analytics and reporting", "Measurement across search and your site"],
-            "scene": "A man at a café table searches on his laptop, and the shoe is the first result."
-          },
-          "content-strategy": {
-            "short": "Content strategy",
-            "promise": "What to say, where and when, written down and agreed.",
-            "points": ["Messages and topics per channel", "A monthly content calendar", "Arabic and English content", "Content systems and templates"],
-            "scene": "A man and a woman plan content on a glass wall of pictures and notes, with the shoe’s picture between them."
+            "scene": "A man at a café table searches on his laptop, and the shoe is among the results."
           },
           "paid-media": {
             "short": "Paid media",
             "promise": "Google and Meta campaigns, with the channels, budgets and timing behind them matched to the audience.",
             "points": ["Google Ads campaigns", "Meta campaigns on Facebook and Instagram", "Channel and budget planning", "Campaign timing and flighting", "Performance reporting"],
             "scene": "Hands lift an orange shoe out of its box in front of a phone on a ring light."
+          }
+        },
+        "details": {
+          "labels": {
+            "gets": "What’s included",
+            "who": "Who it’s for",
+            "request": "Get a quote for your brand"
+          },
+          "sections": {
+            "branding": {
+              "name": "Branding",
+              "title": "An identity people recognise",
+              "what": "We create the name, the logo, the colours and the tone of voice, and put them in one guide your team can use for everything you publish.",
+              "gets": ["Naming", "Logo, colours and typefaces", "Tone of voice", "Brand guidelines"],
+              "who": "For new businesses, and companies refreshing their identity.",
+              "request": "Get a quote for your identity",
+              "steps": ["The logo", "Colours and type", "In use"],
+              "alt": "A logo is drawn line by line on a sheet of paper and chosen from three directions. The colours, the typeface and the tone of voice fall into place, then the same identity appears on a shop, a van, bags and a billboard in a Dubai street.",
+              "words": {
+                "line1": "We design the logo, and you choose the direction that suits you.",
+                "line2": "We choose the colours, the typeface and the tone of voice.",
+                "line3": "We apply it to your shop, your print and your ads.",
+                "brand": "Your brand",
+                "color1": "Teal",
+                "color2": "Coral",
+                "color3": "Ivory",
+                "color4": "Navy",
+                "letters": "Aa Bb 34",
+                "typeface": "Headline typeface",
+                "voice": "Tone of voice",
+                "tone": "Friendly, clear, down to earth"
+              }
+            },
+            "content-strategy": {
+              "name": "Content strategy",
+              "title": "Know what to post, and where",
+              "what": "We work out the messages and topics your audience cares about and what suits each platform, then write it all into a plan for you to approve.",
+              "gets": ["Messages and topics", "A publishing plan that suits your business", "Arabic and English content", "Templates for your team"],
+              "who": "For companies posting without a plan, or preparing a launch.",
+              "request": "Request a content plan",
+              "steps": ["The idea", "Platforms", "Two languages"],
+              "alt": "One idea, a comfortable shoe for everyday walking, with three messages. It branches into three pieces: a short video for Instagram, a question answered on TikTok and an article on the website, then each piece shows its Arabic title too.",
+              "words": {
+                "line1": "We start with what you want to say.",
+                "line2": "We turn it into content that suits each platform.",
+                "line3": "We write it in Arabic and in English, each in its own voice.",
+                "label": "The idea",
+                "idea": "A comfortable shoe for everyday walks",
+                "message1": "Light on your feet",
+                "message2": "Made for long walks",
+                "message3": "For men and women",
+                "kind1": "Instagram: short video",
+                "kind2": "TikTok: a question answered",
+                "kind3": "Website: article",
+                "title1": "The first step of the morning",
+                "title2": "Is it good for long walks?",
+                "title3": "How to choose a walking shoe",
+                "other1": "أول خطوة في الصباح",
+                "other2": "هل يناسب المشي الطويل؟",
+                "other3": "كيف تختارون حذاء المشي؟",
+                "ask": "?"
+              }
+            },
+            "social": {
+              "name": "Social media",
+              "title": "We run your social media accounts",
+              "what": "We design the posts and short videos, publish them, and answer comments and messages along the lines we agree with you.",
+              "gets": ["Post design and motion graphics", "Short videos", "Publishing in Arabic and English", "Replies to comments and messages", "Coverage of your events"],
+              "who": "For companies that want active accounts but don’t have the time to run them.",
+              "request": "Get a quote for social media",
+              "steps": ["Design", "Publish", "Reply"],
+              "alt": "A large phone with the brand’s page, which fills with posts one after another. One post opens as a short video and hearts rise from it. Then a customer asks, “Do you have it in a 42?” and is answered, “Yes, we do. We’ve sent you the link to order.”",
+              "words": {
+                "line1": "We design the posts and short videos.",
+                "line2": "We publish when your audience is most likely to see it.",
+                "line3": "We answer their questions and comments.",
+                "brand": "Your brand",
+                "bio": "Sports shoes and clothing",
+                "follow": "Follow",
+                "message": "Message",
+                "slogan": "Walk with ease",
+                "like": "Like",
+                "comment": "Comment",
+                "share": "Share",
+                "reel": "The new walking shoe is here",
+                "customer": "Customer",
+                "question": "Do you have it in a 42?",
+                "reply": "Yes, we do. We’ve sent you the link to order.",
+                "thanks": "Thank you, I got the link."
+              }
+            },
+            "digital-marketing": {
+              "name": "Digital marketing",
+              "title": "Be easier to find on search engines",
+              "what": "We improve your website’s content and speed, so people looking for what you sell can find you. Then we measure the results and explain them to you.",
+              "gets": ["Keyword research", "Better, faster pages", "Visits and orders measured", "Clear reports"],
+              "who": "For companies with a website or an online store.",
+              "request": "Request a website review",
+              "steps": ["Search", "The website", "Results"],
+              "alt": "In a browser, someone types “comfortable walking shoes”, and the client’s website is among the results. Then the client’s page is improved: its title, its description, its loading speed and how it works on phones. Then a report, with the line of visits from search rising and the searches that brought orders.",
+              "words": {
+                "line1": "We find out what your customers search for.",
+                "line2": "We improve your pages and how fast they load.",
+                "line3": "We measure visits and orders, and show you what worked.",
+                "tab1": "Search",
+                "tab2": "Your brand’s website",
+                "tab3": "Visits report",
+                "query": "comfortable walking shoes",
+                "from1": "Sports magazine",
+                "result1": "How to choose a walking shoe",
+                "about1": "Tips for finding the right size.",
+                "from2": "Your brand’s website",
+                "result2": "The new walking shoe from Your brand",
+                "about2": "Light and comfortable, in men’s and women’s sizes. Order it from our site.",
+                "from3": "Clothing store",
+                "result3": "Sports shoes",
+                "about3": "A range of sports shoes.",
+                "brand": "Your brand",
+                "headline": "A comfortable shoe for everyday walks",
+                "text": "Light on your feet, in men’s and women’s sizes.",
+                "buy": "Order now",
+                "better": "What we improve on the page",
+                "better1": "A clear page title",
+                "better2": "A description that answers the question",
+                "better3": "Lighter images, faster loading",
+                "better4": "Easy to use on a phone",
+                "visits": "Visits from search",
+                "rising": "Climbing",
+                "queries": "Searches that brought orders",
+                "query2": "light sports shoes",
+                "query3": "shoes for long walks"
+              }
+            },
+            "paid-media": {
+              "name": "Paid media",
+              "title": "Ads that reach the people you want",
+              "what": "We plan your campaigns on Google, Facebook and Instagram, divide the budget you set, and follow how each ad performs.",
+              "gets": ["Google campaigns", "Facebook and Instagram campaigns", "Budget planning", "Ad design", "Performance reports"],
+              "who": "For anyone launching a product or an offer, or looking for more orders.",
+              "request": "Get a quote for your ads",
+              "steps": ["The audience", "The ad", "Follow-up"],
+              "alt": "An ad for the walking shoe, with the audience chosen beside it: Dubai and Abu Dhabi, sports fans, Arabic and English. The same ad then takes the right size on Instagram and Facebook, in Google’s search results and in a video. Then two versions of the ad side by side: the better one gets a larger share of the budget.",
+              "words": {
+                "line1": "We choose the audience and the areas with you.",
+                "line2": "We design the ad to suit each place it appears.",
+                "line3": "We compare the ads and adjust the campaign to the results.",
+                "ad": "The new walking shoe",
+                "ad2": "Walk with ease every day",
+                "buy": "Order now",
+                "area": "Area",
+                "area1": "Dubai and Abu Dhabi",
+                "interest": "Interest",
+                "interest1": "Sports fans",
+                "language": "Ad language",
+                "language1": "Arabic and English",
+                "sponsored": "Sponsored",
+                "result": "The new walking shoe from Your brand",
+                "about": "Light and comfortable. Order it from our site.",
+                "place1": "Instagram and Facebook",
+                "place2": "Google search results",
+                "place3": "Video ad",
+                "best": "Performs best",
+                "response": "Audience response",
+                "budget": "Its share of the budget"
+              }
+            }
           }
         }
       },

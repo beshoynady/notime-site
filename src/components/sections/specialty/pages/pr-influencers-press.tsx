@@ -7,7 +7,7 @@ import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { PRESS_PHOTOS } from "@/content/specialty-pages/pr-influencers";
 import { nth } from "../frame-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Done, Photo } from "./pr-influencers-parts";
+import { Done, Photo } from "../scene-parts";
 import "./pr-influencers-press.css";
 
 export function PressSection({ detail, labels, requestHref }: ServiceSectionProps) {

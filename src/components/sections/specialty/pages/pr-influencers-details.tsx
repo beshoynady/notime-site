@@ -5,7 +5,7 @@
 import type { DetailsProps } from "../frame-parts";
 import type { ServiceSectionProps } from "../service-section";
 import "../service-board.css";
-import "./pr-influencers-board.css";
+import "../scene-board.css";
 import { BriefsSection } from "./pr-influencers-briefs";
 import { CoordinationSection } from "./pr-influencers-coordination";
 import { MatchingSection } from "./pr-influencers-matching";

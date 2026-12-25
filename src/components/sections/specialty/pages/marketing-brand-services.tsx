@@ -5,8 +5,8 @@
  * at once, as five tiles of different sizes, each a photo with its name and line on their own ground.
  * Choosing one grows its picture in place until it fills the wall, with the service's points and the
  * way back beside it. At rest the tiles move quietly, one at a time, until paused. The opening scene
- * (`marketing-brand-opening.tsx`) puts the wall together. Each open service carries its menu anchor,
- * so the mega menu's links open it.
+ * (`marketing-brand-opening.tsx`) puts the wall together. Each service's menu anchor is on its own
+ * section under the wall, and its Details button goes there.
  */
 import "./marketing-brand.css";
 import "./marketing-brand-opening.css";
@@ -24,7 +24,7 @@ import { localeDir, type Locale } from "@/lib/locale";
 import { nth, type StageProps } from "../frame-parts";
 import { Opening } from "./marketing-brand-opening";
 import { WallPhoto } from "./marketing-brand-pictures";
-import { useOpenService, useSceneMeasures } from "./marketing-brand-wall";
+import { panelId, useOpenService, useSceneMeasures } from "./marketing-brand-wall";
 
 /** A large picture: the stage's width on desktop, the photo behind a phone's crop below. */
 const BIG_SIZES = "(min-width: 1024px) 94vw, 640px";
@@ -63,7 +63,7 @@ export function MarketingServices({ items, words, request, labels }: StageProps)
                 }}
                 type="button"
                 aria-expanded={i === open}
-                aria-controls={item.anchor}
+                aria-controls={panelId(item.anchor)}
                 onClick={() => show(i, { grow: true, focus: true })}
                 onKeyDown={(event) => onKeyDown(event, i)}
                 // A visitor who reaches a tile by keyboard mid-scene gets the finished wall.
@@ -98,7 +98,7 @@ export function MarketingServices({ items, words, request, labels }: StageProps)
         </div>
 
         {items.map((item, i) => (
-          <OpenService key={item.anchor} item={item} on={i === open} rtl={rtl} onClose={close} back={words.back} request={request} ourWork={labels.ourWork} swipe={swipe} />
+          <OpenService key={item.anchor} item={item} on={i === open} rtl={rtl} onClose={close} back={words.back} request={request} labels={labels} swipe={swipe} />
         ))}
       </div>
     </div>
@@ -113,7 +113,7 @@ function OpenService({
   onClose,
   back,
   request,
-  ourWork,
+  labels,
   swipe,
 }: {
   item: StageItem;
@@ -122,13 +122,14 @@ function OpenService({
   onClose: () => void;
   back: string;
   request: StageProps["request"];
-  ourWork: string;
+  labels: StageProps["labels"];
   swipe: ReturnType<typeof useSwipe>;
 }) {
-  const titleId = `${item.anchor}-title`;
+  const id = panelId(item.anchor);
+  const titleId = `${id}-title`;
   return (
     <section
-      id={item.anchor}
+      id={id}
       className={`mw-open mw-${item.anchor}`}
       data-on={on || undefined}
       aria-labelledby={titleId}
@@ -141,7 +142,7 @@ function OpenService({
           <figure className="mw-work">
             <Image src={item.work.src} alt={item.work.alt} width={820} height={1025} sizes={WORK_SIZES} />
             <figcaption>
-              <Tag className="bg-ivory">{ourWork}</Tag>
+              <Tag className="bg-ivory">{labels.ourWork}</Tag>
             </figcaption>
           </figure>
         )}
@@ -159,6 +160,9 @@ function OpenService({
             <ArrowIcon size={18} className="mw-back" />
             {back}
           </button>
+          <a href={`#${item.anchor}`} className={buttonClass("outline", "sm")}>
+            {labels.details}
+          </a>
           <ButtonLink href={request.href} size="sm" className="mw-card-ask">
             {request.label}
           </ButtonLink>

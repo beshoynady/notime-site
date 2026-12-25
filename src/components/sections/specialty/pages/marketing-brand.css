@@ -18,8 +18,8 @@
   display: grid;
   gap: var(--gap);
   grid-template:
-    "bra soc" minmax(0, 1fr)
-    "dig con" minmax(0, 1fr)
+    "bra con" minmax(0, 1fr)
+    "soc dig" minmax(0, 1fr)
     "pai pai" minmax(0, 0.86fr) / minmax(0, 1fr) minmax(0, 1fr);
   margin: 0;
   padding: 0;
@@ -514,9 +514,9 @@
     .mw-tiles,
     .mw-act {
       grid-template:
-        "bra soc dig pai" calc((100% - var(--gap)) / 2)
-        "bra soc con pai" minmax(0, 1fr)
-        "bra soc con act" 48px / minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 2.05fr) minmax(0, 1.05fr);
+        "bra con soc pai" calc((100% - var(--gap)) / 2)
+        "bra dig soc pai" minmax(0, 1fr)
+        "bra dig soc act" 48px / minmax(0, 1fr) minmax(0, 2.05fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
     }
     .mw-tile {
       --at-y: 0.34;

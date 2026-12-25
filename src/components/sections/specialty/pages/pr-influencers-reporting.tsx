@@ -7,7 +7,7 @@ import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { POST_PHOTOS } from "@/content/specialty-pages/pr-influencers";
 import { nth } from "../frame-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Photo, Platform, Sign } from "./pr-influencers-parts";
+import { Photo, Platform, Sign } from "../scene-parts";
 import "./pr-influencers-reporting.css";
 
 /** How high each post's likes, comments and shares stand, in percent of the chart. */

@@ -1,11 +1,11 @@
-/** The small pieces the scenes of PR & Influencers' sections share: photos, signs and the platforms' icons. */
+/** The small pieces the services' scenes share (PR & Influencers', Marketing's): photos, signs and the platforms' icons. */
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { CampaignPhoto } from "@/content/specialty-pages/pr-influencers";
+import type { ScenePhoto } from "@/content/specialty-pages/media";
 import { cn } from "@/lib/cn";
 
 /** A photo filling its box, cut around the part that matters. */
-export function Photo({ photo, sizes, className }: { photo: CampaignPhoto; sizes: string; className?: string }) {
+export function Photo({ photo, sizes, className }: { photo: ScenePhoto; sizes: string; className?: string }) {
   return (
     <span className={cn("pk-photo", className)}>
       <Image src={photo.src} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition: photo.focus }} />
@@ -21,6 +21,11 @@ const SIGNS = {
   send: "M21 4L3 11l7 3 3 7z",
   video: "M9 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM10.5 9l4 3-4 3z",
   place: "M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.5 16.5L21 21",
+  person: "M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-5 4-7 8-7s7 2 8 7",
+  home: "M4 11l8-7 8 7v9H4z",
+  plus: "M12 5v14M5 12h14",
+  play: "M8 5l11 7-11 7z",
   evening: "M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z",
 };
 
@@ -43,7 +48,7 @@ export function Done({ children, className }: { children: string; className?: st
   );
 }
 
-export type PlatformName = "instagram" | "tiktok" | "snapchat" | "youtube";
+export type PlatformName = "instagram" | "tiktok" | "snapchat" | "youtube" | "website";
 
 const PLATFORMS: Record<PlatformName, ReactNode> = {
   instagram: (
@@ -64,9 +69,10 @@ const PLATFORMS: Record<PlatformName, ReactNode> = {
     />
   ),
   youtube: <path d="M12.5 10.5l9 5.5-9 5.5z" fill="#fff" />,
+  website: <path d="M16 6.500a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM6.5 16h19M16 6.500c5 5.5 5 13.5 0 19M16 6.500c-5 5.5-5 13.5 0 19" fill="none" stroke="#fff" strokeWidth={2} />,
 };
 
-/** A platform's icon. */
+/** A platform's icon, or a globe for the client's own website. */
 export function Platform({ name }: { name: PlatformName }) {
   return (
     <svg viewBox="0 0 32 32" className={`pk-platform pk-${name}`} aria-hidden="true">

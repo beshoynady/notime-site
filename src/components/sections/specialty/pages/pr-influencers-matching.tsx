@@ -7,7 +7,7 @@ import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { PRINT_PHOTOS } from "@/content/specialty-pages/pr-influencers";
 import { nth } from "../frame-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Photo, Sign } from "./pr-influencers-parts";
+import { Photo, Sign } from "../scene-parts";
 import "./pr-influencers-matching.css";
 
 export function MatchingSection({ detail, labels, requestHref }: ServiceSectionProps) {

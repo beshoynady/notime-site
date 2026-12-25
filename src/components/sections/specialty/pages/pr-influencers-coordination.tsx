@@ -7,7 +7,7 @@ import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { DELIVERY_PHOTOS } from "@/content/specialty-pages/pr-influencers";
 import { nth } from "../frame-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Done, Photo, Platform, Sign } from "./pr-influencers-parts";
+import { Done, Photo, Platform, Sign } from "../scene-parts";
 import "./pr-influencers-coordination.css";
 
 /** The van, facing where the road goes, with the client's logo on its side. */

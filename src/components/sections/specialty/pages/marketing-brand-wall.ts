@@ -4,11 +4,13 @@
  * How Marketing's wall moves: which service is open, and the measures that let a tile's picture
  * grow into a large one (and back) as the same picture, with only a transform and a clip.
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import type { StageItem } from "@/content/specialty-pages";
-import { hashTarget } from "@/lib/hash-target";
 import { PHOTO, shoeIn } from "./marketing-brand-pictures";
+
+/** The id of a service's panel on the wall; the service's own section has its anchor. */
+export const panelId = (anchor: string) => `${anchor}-panel`;
 
 /** How long a tile takes to grow or to go back. */
 const GROW_MS = 620;
@@ -85,7 +87,7 @@ export function useSceneMeasures(wall: RefObject<HTMLElement | null>, on: boolea
  * when there is nothing to move, or under reduced motion.
  */
 function movePanel(wall: HTMLElement | null, anchor: string, direction: "normal" | "reverse") {
-  const panel = document.getElementById(anchor);
+  const panel = document.getElementById(panelId(anchor));
   const photo = panel?.querySelector<HTMLElement>("[data-photo]");
   const tile = wall && photo && asTile(wall, anchor, photo);
   if (!panel || !tile || prefersReducedMotion()) return null;
@@ -98,7 +100,7 @@ function movePanel(wall: HTMLElement | null, anchor: string, direction: "normal"
 /** Lets go of the animations `movePanel` put on a panel. */
 function release(anchor: string) {
   document
-    .getElementById(anchor)
+    .getElementById(panelId(anchor))
     ?.getAnimations({ subtree: true })
     .forEach((animation) => {
       if (!(animation instanceof CSSAnimation)) animation.cancel();
@@ -113,8 +115,8 @@ interface HowToOpen {
 
 /**
  * The open service (its index, or null for the wall), with the ways to change it. Opening grows the
- * service's panel out of its tile and moves the focus to its back button; closing returns both. A
- * menu link to a service's #anchor opens it, on arrival (at once) and later. `onOpen` runs first.
+ * service's panel out of its tile and moves the focus to its back button; closing returns both.
+ * `onOpen` runs first.
  */
 export function useOpenService(wall: RefObject<HTMLElement | null>, items: readonly StageItem[], onOpen: () => void) {
   const [open, setOpen] = useState<number | null>(null);
@@ -147,13 +149,13 @@ export function useOpenService(wall: RefObject<HTMLElement | null>, items: reado
       const { anchor } = items[open];
       // The tile's own sharp picture stands in until the large one loads.
       const small = wall.current?.querySelector<HTMLImageElement>(`[data-tile="${anchor}"] img`)?.currentSrc;
-      const photo = document.getElementById(anchor)?.querySelector<HTMLElement>("[data-photo]");
+      const photo = document.getElementById(panelId(anchor))?.querySelector<HTMLElement>("[data-photo]");
       if (small && photo) photo.style.backgroundImage = `url("${small}")`;
       // Nothing stays on the panel once it is open, so a resize or the next visit starts clean.
       const growing = movePanel(wall.current, anchor, "normal");
       if (growing) growing.onfinish = () => release(anchor);
     }
-    if (focus) document.getElementById(items[open].anchor)?.querySelector<HTMLElement>("[data-back]")?.focus({ preventScroll: true });
+    if (focus) document.getElementById(panelId(items[open].anchor))?.querySelector<HTMLElement>("[data-back]")?.focus({ preventScroll: true });
   }, [open, items, wall]);
 
   /** Shrinks the open service back into its tile, then the wall is what shows. */
@@ -171,20 +173,6 @@ export function useOpenService(wall: RefObject<HTMLElement | null>, items: reado
     closing.current = true;
     shrinking.onfinish = done;
   };
-
-  useEffect(() => {
-    /** Opens the service the URL's #anchor names, if it is one of these. */
-    const openNamed = () => {
-      const index = items.findIndex((item) => item.anchor === hashTarget()?.id);
-      if (index >= 0) show(index, { grow: false, focus: false });
-    };
-    const arrival = requestAnimationFrame(openNamed);
-    window.addEventListener("hashchange", openNamed);
-    return () => {
-      cancelAnimationFrame(arrival);
-      window.removeEventListener("hashchange", openNamed);
-    };
-  }, [items, show]);
 
   return { open, show, close };
 }
