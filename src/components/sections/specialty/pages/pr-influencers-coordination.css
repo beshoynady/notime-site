@@ -110,15 +110,15 @@
   .rd-scene {
     --w: 190;
     --h: 354;
-    --road: min(410px, 100svh - 200px);
+    --road: min(410px, 100svh - 228px);
     display: grid;
-    grid-template-columns: 172fr 178fr;
+    grid-template-columns: 180fr 170fr;
     gap: 12px;
     margin-inline-start: -8px;
   }
   .rd-scene .scn-picture {
     aspect-ratio: auto;
-    height: var(--road);
+    height: calc(var(--road) + 28px);
     max-height: none;
   }
   .rd-stop {
@@ -130,13 +130,14 @@
   }
   .rd-posts {
     top: 72%;
+    padding-inline-start: 30px; /* the van stops beside the platforms, not over them */
   }
   .rd-boxes b,
   .rd-box > span:last-child,
   .rd-box ~ .rd-box,
   .rd-posts .pk-phone,
   .rd-posts li:first-child,
-  .rd-posts li > :is(span, svg) {
+  .rd-posts li > span {
     display: none;
   }
   .rd-box,
@@ -150,8 +151,14 @@
     gap: 4px;
   }
   .rd-posts li {
-    gap: 8px;
-    font-size: 12.5px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .rd-posts .pk-done .pk-sign {
+    display: none;
+  }
+  .rd-posts em > * {
+    padding-inline: 4px;
   }
   .rd-road {
     position: absolute;
@@ -164,7 +171,7 @@
   .rd-van {
     top: 14%;
     inset-inline-start: 0;
-    width: 90px;
+    width: 88px;
     translate: calc(var(--dir) * -6px) -50%;
   }
   .rd-scene[data-step="1"] .rd-van {
@@ -181,6 +188,7 @@
     display: grid;
     gap: 8%;
     margin: 0;
+    padding-top: 28px; /* each card beside its picture, under the example's line */
   }
 }
 

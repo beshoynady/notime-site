@@ -4,19 +4,19 @@
  * PR & Influencers' services stage, "the stories" (`specialty-layouts.md`): one large story in front,
  * its neighbours behind it in depth, and the services' names on progress bars above. Choosing a service
  * (its bar, a neighbour or a swipe) turns the stories like a carousel; nothing moves on by itself. It
- * opens with a scene (`pr-influencers-opening.tsx`) that ends as the campaign planning story. Each
+ * opens with a scene (`pr-influencers-opening.tsx`) that ends as the first story, lit all along. Each
  * service's menu anchor is on its own section under the stage, and its Details button goes there.
  */
 import "./pr-influencers-stage.css";
 import "./pr-influencers-opening.css";
 import { useLocale } from "next-intl";
-import { useEffect, useRef, type AnimationEvent } from "react";
+import { useEffect, useRef } from "react";
 import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
 import { SceneButton, useStageScene } from "@/components/ui/stage-scene";
 import { localeDir, type Locale } from "@/lib/locale";
 import type { StageProps } from "../frame-parts";
-import { Opening, UNVEILED } from "./pr-influencers-opening";
+import { Opening } from "./pr-influencers-opening";
 import { focusOf, StoryPhoto } from "./pr-influencers-pictures";
 
 /** The front story's photo: its box, or the wider photo behind an upright crop. */
@@ -71,29 +71,22 @@ export function StoriesServices({ items, words, request, labels }: StageProps) {
     select(index);
   };
   const swipe = useSwipe(items.length, current, choose);
-  /** Follows the scene: the service whose picture it shows is the current one, up to the story it ends as. */
-  const follow = (anchor: string) =>
-    select(
-      items.findIndex((item) => item.anchor === anchor),
-      false,
-    );
-
-  /** The scene's end chooses the story it ends as itself: a slow frame may have missed the turns before it. */
-  const onAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.target instanceof Element && event.target.hasAttribute("data-scene-end")) follow(UNVEILED);
-    stageProps.onAnimationEnd(event);
+  /** Plays the scene again, on the first story, which it ends as. */
+  const playAgain = () => {
+    select(0, false);
+    replay();
   };
 
   return (
     <div className="stg-fit">
-      <div className="pst" data-fit-box {...stageProps} onAnimationEnd={onAnimationEnd}>
+      <div className="pst" data-fit-box {...stageProps}>
         <div ref={namesRow} className="pst-top">
           <StageThumbs items={names} current={current} onSelect={choose} label={labels.services} className="pst-bars" />
           <ButtonLink href={request.href} size="sm" className="pst-request">
             {request.label}
           </ButtonLink>
         </div>
-        <SceneButton state={state} onReplay={replay} label={labels.replay} className="pst-btn" />
+        <SceneButton state={state} onReplay={playAgain} label={labels.replay} className="pst-btn" />
 
         <div className="pst-deck" inert={scene} {...swipe}>
           {items.map((item, i) => (
@@ -117,7 +110,7 @@ export function StoriesServices({ items, words, request, labels }: StageProps) {
           ))}
         </div>
 
-        {scene && <Opening items={items} words={words} rtl={rtl} onShow={follow} />}
+        {scene && <Opening items={items} words={words} rtl={rtl} />}
       </div>
     </div>
   );

@@ -7,6 +7,7 @@
 import Image from "next/image";
 import { useId, type CSSProperties } from "react";
 import type { StageItem } from "@/content/specialty-pages";
+import { PRESS } from "@/content/specialty-pages/pr-influencers";
 import { onQuad, type Quad } from "@/lib/perspective";
 import { nth } from "../frame-parts";
 
@@ -18,8 +19,8 @@ export const NEWS = { wide: "/images/ai/ir-news-wide.webp", tall: "/images/ai/ir
 
 /** What each photo is about, in its pixels: a box of another shape is cut around this point. */
 const FOCUS: Record<string, [number, number]> = {
-  pr: [690, 330],
-  "campaign-planning": [764, 384],
+  pr: [764, 384],
+  "campaign-planning": [688, 330],
   matching: [830, 400],
   briefs: [915, 400],
   coordination: [640, 310],
@@ -238,11 +239,9 @@ function ReportScreen({ title, rtl }: { title: string; rtl: boolean }) {
   );
 }
 
-/** What is drawn on a service's photo (nothing on the campaign, which has the artwork itself, or the desert). */
+/** What is drawn on a service's photo (nothing on the unveiling, which has the artwork itself, the plan or the desert). */
 function Drawing({ anchor, reportTitle, rtl }: { anchor: string; reportTitle: string; rtl: boolean }) {
   switch (anchor) {
-    case "pr":
-      return <NewsScreen screen={WALL} />;
     case "matching":
       return PHONES.map((phone, i) => <NewsScreen key={i} screen={phone} order={i} />);
     case "coordination":
@@ -252,6 +251,18 @@ function Drawing({ anchor, reportTitle, rtl }: { anchor: string; reportTitle: st
     default:
       return null;
   }
+}
+
+/** The press conference of the opening scene, with the news on the screen behind the speakers. */
+export function PressPhoto({ sizes }: { sizes: string }) {
+  return (
+    <>
+      <Image src={PRESS} alt="" fill sizes={sizes} className="object-cover" />
+      <svg className="pst-ink" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">
+        <NewsScreen screen={WALL} />
+      </svg>
+    </>
+  );
 }
 
 /** A service's photo with the news on its screens, filling its 16:9 box; `described` gives it its alt text. */

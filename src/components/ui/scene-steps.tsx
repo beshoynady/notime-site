@@ -121,20 +121,31 @@ interface SceneStepsProps {
   spots?: string[];
   /** How long the first step stays, where it has more to read. */
   firstMs?: number;
+  /** What the drawing is an example of, in one plain line over it. */
+  example?: string;
   /** The drawing. */
   children: ReactNode;
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, firstMs, children }: SceneStepsProps) {
+export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, firstMs, example, children }: SceneStepsProps) {
   const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(steps.length, { firstMs });
   const written = captions || numbered ? steps : lines;
   return (
     <div className={cn("scn", numbered && "scn-numbered", className)} data-step={step} data-opening={opening}>
-      <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
-        {children}
-        {spots && <SceneRing scene={scene} spot={spots[step]} />}
-      </div>
+      {example ? (
+        <div ref={scene} className="scn-picture">
+          <p className="scn-example">{example}</p>
+          <div className="scn-room" role="img" aria-label={alt}>
+            {children}
+          </div>
+        </div>
+      ) : (
+        <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
+          {children}
+          {spots && <SceneRing scene={scene} spot={spots[step]} />}
+        </div>
+      )}
       <div className="scn-steps">
         {written && (
           // All of them hold the space, so the buttons stay in place.

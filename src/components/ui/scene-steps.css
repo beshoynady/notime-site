@@ -10,6 +10,24 @@
 .scn-picture {
   position: relative;
 }
+/* the line that names the example, and the drawing under it */
+.scn-picture {
+  --example-line: 28px;
+}
+.scn-picture > .scn-example {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  padding-inline: var(--example-inset, 8px);
+  font-size: calc(var(--example-line) / 2);
+  font-weight: 600;
+  line-height: var(--example-line);
+  white-space: nowrap;
+}
+.scn-room {
+  position: absolute;
+  inset: var(--example-line) 0 0;
+}
 /* the first step's opening movement holds its first frame until the scene arrives */
 [data-opening="wait"],
 [data-opening="wait"] *,

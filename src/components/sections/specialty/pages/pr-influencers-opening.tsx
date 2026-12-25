@@ -3,17 +3,17 @@
  * lifted from the client's news, a glowing artwork on the waterside, while a phone raised in front films
  * it. The phone's picture comes out as a post, which travels to the press conference's screen, to the
  * creators' phones and to a phone over a table, and from there to more people; then the empty waterside
- * fills with a crowd, and the picture settles as the campaign planning story. To screen readers it is
+ * fills with a crowd, and the picture settles as the first service's story, whose name is lit all along. To screen readers it is
  * one picture, described by `alt`.
  */
 import Image from "next/image";
-import type { AnimationEvent, CSSProperties, ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { StageItem } from "@/content/specialty-pages";
 import { nth } from "../frame-parts";
-import { focusOf, LIKES_AT, NEWS, NEWS_AT, PHOTO, StoryPhoto } from "./pr-influencers-pictures";
+import { focusOf, LIKES_AT, NEWS, NEWS_AT, PHOTO, PressPhoto, StoryPhoto } from "./pr-influencers-pictures";
 
-/** The service whose story the scene opens and ends as: its photo is the unveiling. */
-export const UNVEILED = "campaign-planning";
+/** The service whose story the scene opens and ends as, the first: its photo is the unveiling. */
+const UNVEILED = "pr";
 
 /** The empty waterside's tiny blurred copy, shown until it loads. */
 const QUAY_BLUR =
@@ -116,11 +116,10 @@ function Post() {
   );
 }
 
-/** One picture of the scene, framed as its shot says; `onShow` is called as it turns into view, and once it has (a busy page can miss the first). */
-function Picture({ shot, onShow, children }: { shot: string; onShow: () => void; children: ReactNode }) {
-  const onTurn = (event: AnimationEvent) => event.animationName === "pst-enter" && onShow();
+/** One picture of the scene, framed as its shot says. */
+function Picture({ shot, children }: { shot: string; children: ReactNode }) {
   return (
-    <div className={`pst-shot pst-shot-${shot}`} onAnimationStart={onTurn} onAnimationEnd={onTurn}>
+    <div className={`pst-shot pst-shot-${shot}`}>
       <div className="pst-frame" style={{ left: `var(--l-${shot})`, top: `var(--t-${shot})`, width: `var(--w-${shot})` }}>
         {children}
       </div>
@@ -128,8 +127,7 @@ function Picture({ shot, onShow, children }: { shot: string; onShow: () => void;
   );
 }
 
-/** `onShow` is called with the service whose picture comes into view, so its name and bar light up above. */
-export function Opening({ items, words, rtl, onShow }: { items: readonly StageItem[]; words: Record<string, string>; rtl: boolean; onShow: (anchor: string) => void }) {
+export function Opening({ items, words, rtl }: { items: readonly StageItem[]; words: Record<string, string>; rtl: boolean }) {
   /** A service's photo with the news on its screens. */
   const photo = (anchor: string) => {
     const item = items.find((one) => one.anchor === anchor);
@@ -138,7 +136,7 @@ export function Opening({ items, words, rtl, onShow }: { items: readonly StageIt
 
   return (
     <div className="pst-scene" role="img" aria-label={words.alt} style={{ ...framings, ...focusOf(UNVEILED) }}>
-      <Picture shot="wide" onShow={() => onShow(UNVEILED)}>
+      <Picture shot="wide">
         <Image src="/images/ai/ir-quay.webp" alt="" fill sizes={SCENE_SIZES} placeholder={QUAY_BLUR} className="object-cover" />
         <i className="pst-dim" />
         <i className="pst-glow" />
@@ -150,13 +148,13 @@ export function Opening({ items, words, rtl, onShow }: { items: readonly StageIt
         ))}
       </Picture>
       <FilmingHands />
-      <Picture shot="press" onShow={() => onShow("pr")}>
-        {photo("pr")}
+      <Picture shot="press">
+        <PressPhoto sizes={SCENE_SIZES} />
         {FLASHES.map((at, i) => (
           <i key={at.left} className="pst-flash" style={{ ...at, ...nth(i) }} />
         ))}
       </Picture>
-      <Picture shot="creators" onShow={() => onShow("matching")}>
+      <Picture shot="creators">
         {photo("matching")}
         {LIKES_AT.map(([x, y], i) => (
           <svg key={x} className="pst-like" viewBox="0 0 24 24" style={{ left: `${(x / PHOTO.w) * 100}%`, top: `${(y / PHOTO.h) * 100}%`, ...nth(i) }}>
@@ -164,9 +162,7 @@ export function Opening({ items, words, rtl, onShow }: { items: readonly StageIt
           </svg>
         ))}
       </Picture>
-      <Picture shot="table" onShow={() => onShow("coordination")}>
-        {photo("coordination")}
-      </Picture>
+      <Picture shot="table">{photo("coordination")}</Picture>
 
       {/* From the phone over the table, the post goes on to more people. */}
       {[0, 1, 2, 3, 4].map((n) => (
@@ -178,7 +174,7 @@ export function Opening({ items, words, rtl, onShow }: { items: readonly StageIt
         <Post />
       </div>
       {/* Times the scene: it ends when this mark's animation does. */}
-      <i className="pst-end" data-scene-end onAnimationStart={() => onShow(UNVEILED)} />
+      <i className="pst-end" data-scene-end />
     </div>
   );
 }

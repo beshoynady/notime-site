@@ -48,7 +48,7 @@ export function Done({ children, className }: { children: string; className?: st
   );
 }
 
-export type PlatformName = "instagram" | "tiktok" | "snapchat" | "youtube" | "website";
+export type PlatformName = "instagram" | "tiktok" | "snapchat" | "youtube" | "x" | "facebook" | "linkedin" | "website";
 
 const PLATFORMS: Record<PlatformName, ReactNode> = {
   instagram: (
@@ -69,6 +69,14 @@ const PLATFORMS: Record<PlatformName, ReactNode> = {
     />
   ),
   youtube: <path d="M12.5 10.5l9 5.5-9 5.5z" fill="#fff" />,
+  x: <path d="M9 9l14 14M23 9L9 23" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" />,
+  facebook: <path d="M17.5 26V16.5h3l.5-3.6h-3.500v-2c0-1.2.5-1.9 1.9-1.900H21V5.800c-.5-.1-1.5-.2-2.6-.2-2.8 0-4.6 1.6-4.6 4.600v2.700h-3v3.600h3V26z" fill="#fff" />,
+  linkedin: (
+    <path
+      d="M9 13h3.200v10.500H9zM10.6 8a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.800zM14.5 13h3v1.500c.6-1 1.7-1.8 3.3-1.8 3 0 3.7 1.9 3.7 4.700v6.100h-3.200v-5.500c0-1.4-.2-2.5-1.7-2.500s-1.9 1.1-1.9 2.500v5.500h-3.200z"
+      fill="#fff"
+    />
+  ),
   website: <path d="M16 6.500a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM6.5 16h19M16 6.500c5 5.5 5 13.5 0 19M16 6.500c-5 5.5-5 13.5 0 19" fill="none" stroke="#fff" strokeWidth={2} />,
 };
 

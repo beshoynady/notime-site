@@ -12,7 +12,7 @@
  *  7.0  and to the phone over the table (7.7)       8.0  which passes it on to more people
  *  9.2  back to the empty waterside; the camera draws back from 9.8
  *  9.9  people arrive from every side, then the fireworks
- * 12.0  the picture settles as the campaign planning story, whose panel fades in from 12.3
+ * 12.0  the picture settles as the first story, whose panel fades in from 12.3
  * 13.0  the end
  */
 .pst:not([data-scene="done"]) .pst-deck {
@@ -42,26 +42,6 @@
 @keyframes pst-out {
   to {
     opacity: 0;
-  }
-}
-
-/* ---------- the names: only the one whose picture shows has a bar, filling as it plays ---------- */
-.pst[data-scene="play"] .pst-bars.stg-thumbs .stg-thumb::after {
-  background: var(--color-espresso);
-  opacity: 0;
-  transition:
-    opacity 0.3s,
-    transform 0s 0.3s;
-}
-.pst[data-scene="play"] .pst-bars.stg-thumbs .stg-thumb[aria-selected="true"]::after {
-  opacity: 1;
-  /* an animation, not a transition, so the pause button holds it too */
-  transition: opacity 0.3s;
-  animation: pst-fill 2s linear both;
-}
-@keyframes pst-fill {
-  from {
-    transform: scaleX(0);
   }
 }
 

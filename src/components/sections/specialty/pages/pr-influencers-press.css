@@ -65,7 +65,7 @@
 .np-sheet p {
   margin: 0;
 }
-.np-product {
+.np-photo {
   position: absolute;
   inset-inline-end: calc(14 * var(--k));
   bottom: calc(10 * var(--k));
@@ -88,7 +88,7 @@
   background: var(--blue);
 }
 
-/* ---------- the press conference: the photo keeps its shape, so the perfume stays on its screen ---------- */
+/* ---------- the press conference: the photo keeps its shape, so the news stays on its screen ---------- */
 .np-event {
   overflow: hidden;
 }
@@ -173,6 +173,7 @@
   .np-scene .scn-picture {
     width: auto;
     margin-inline: -20px;
+    --example-inset: 20px;
   }
   /* in English the buttons take two rows, and a line three */
   [dir="ltr"] .np-scene .scn-picture {
@@ -200,7 +201,7 @@
     height: calc(288 * var(--k));
     line-height: 1.65;
   }
-  .np-product {
+  .np-photo {
     top: calc(22 * var(--k));
     bottom: auto;
     inset-inline-end: calc(34 * var(--k));

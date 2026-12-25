@@ -1,6 +1,6 @@
 /**
  * Campaign planning, in a section of its own: a planning board. The goal, the audience and the message
- * are pinned to it, two platforms are picked, then the campaign is split into phases. There is no date:
+ * are pinned to it, then every platform with the content that suits it, then the campaign is split into phases. There is no date:
  * the same four phases take three different lengths (owner).
  */
 import type { CSSProperties } from "react";
@@ -10,12 +10,7 @@ import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, t
 import { Platform, type PlatformName } from "../scene-parts";
 import "./pr-influencers-planning.css";
 
-const PLATFORMS: { name: PlatformName; picked: boolean }[] = [
-  { name: "instagram", picked: true },
-  { name: "tiktok", picked: true },
-  { name: "snapchat", picked: false },
-  { name: "youtube", picked: false },
-];
+const PLATFORMS: PlatformName[] = ["instagram", "tiktok", "snapchat", "youtube", "x", "facebook", "linkedin"];
 
 /** How much of each campaign its four phases take, in percent. */
 const LENGTHS = [
@@ -42,7 +37,7 @@ export function PlanningSection({ detail, labels, requestHref }: ServiceSectionP
     <ServiceSection anchor="campaign-planning" className="pb">
       <div className="svc-board pk pb-board">
         <ServiceIntro anchor="campaign-planning" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene pb-scene">
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene pb-scene">
           <div className="pk-view pb-notes">
             {notes.map(([name, text], i) => (
               <p key={name} className="pb-note" style={nth(i)}>
@@ -52,11 +47,13 @@ export function PlanningSection({ detail, labels, requestHref }: ServiceSectionP
             ))}
           </div>
           <div className="pk-view pb-platforms">
-            {PLATFORMS.map(({ name, picked }, i) => (
-              <p key={name} data-picked={picked || undefined} style={nth(i)}>
+            {PLATFORMS.map((name, i) => (
+              <p key={name} style={nth(i)}>
                 <Platform name={name} />
-                <strong>{words[name]}</strong>
-                <span>{picked ? words.picked : words.left}</span>
+                <span>
+                  <strong>{words[name]}</strong>
+                  {words[`${name}Suits`]}
+                </span>
               </p>
             ))}
           </div>

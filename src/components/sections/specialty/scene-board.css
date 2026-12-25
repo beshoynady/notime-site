@@ -13,11 +13,13 @@
   --note: #ffe9a8;
 }
 .pk-scene .scn-picture {
-  container-type: size;
   width: 100%;
   aspect-ratio: var(--w) / var(--h);
 }
-.pk-scene .scn-picture > * {
+.pk-scene .scn-room {
+  container-type: size;
+}
+.pk-scene .scn-room > * {
   --k: min(100cqw / var(--w), 100cqh / var(--h));
 }
 /* one step's picture, over the others */
@@ -39,6 +41,15 @@
   width: calc(var(--w) * var(--k));
   height: calc(var(--h) * var(--k));
   margin: auto;
+}
+
+/* ---------- the service's words, clearer than its picture ---------- */
+.pk .svc-name {
+  color: var(--color-espresso);
+  font-weight: 800;
+}
+.pk .svc-text p {
+  color: var(--color-espresso);
 }
 
 /* ---------- the steps ---------- */
@@ -106,6 +117,15 @@
 .pk-youtube {
   background: #e02222;
 }
+.pk-x {
+  background: #111;
+}
+.pk-facebook {
+  background: #1866d6;
+}
+.pk-linkedin {
+  background: #0a66c2;
+}
 .pk-website {
   background: var(--blue);
 }
@@ -172,6 +192,12 @@
   }
 }
 @media (min-width: 1200px) {
+  .pk-scene .scn-picture {
+    --example-line: max(28px, 30 * var(--f));
+  }
+  .pk .svc-name {
+    font-size: max(18px, 18 * var(--f));
+  }
   .pk .scn-lines {
     font-size: max(15px, 16.5 * var(--f));
   }

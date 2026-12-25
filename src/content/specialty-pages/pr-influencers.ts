@@ -29,15 +29,15 @@ export const prInfluencers: SpecialtyPage = {
     {
       anchor: "pr",
       stage: {
-        scene: ai("ir-press"),
-        blur: "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQAwCdASoYAA0APtFUpEuoJKOhsAgBABoJQBOgBDlvxF+uhvI3OxAA/vXSSPs2gmqCpaMDE+HZ1UcqsBus5CB2kyMkQ1scx1bE53jvT+6v2Q3Yzh72hZOqnqHHilX90X+Rjin4IbaEU8hA6we7ZPFuCHUru68ptzaZC7T2AqhnQYDtxnW8tfhx9+860OGj0D/Te4HkO5oV4AAA",
+        scene: ai("ir-unveiling"),
+        blur: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYAA0APtFUo0uoJKMhsAgBABoJQBOgBD4LldVGq196pTswAAD+8QwbLkz+5up4MZp+j40NiS+kffUwWmH8RwRiobl/m2eVRtynSl45UvkasEig3ntT6ceA8iYaLeqyacUAH+lCAWYb6Wv6KmWKvEsZ8oFqaLSkbgAAAA==",
       },
     },
     {
       anchor: "campaign-planning",
       stage: {
-        scene: ai("ir-unveiling"),
-        blur: "data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBACdASoYAA0APtFUo0uoJKMhsAgBABoJQBOgBD4LldVGq196pTswAAD+8QwbLkz+5up4MZp+j40NiS+kffUwWmH8RwRiobl/m2eVRtynSl45UvkasEig3ntT6ceA8iYaLeqyacUAH+lCAWYb6Wv6KmWKvEsZ8oFqaLSkbgAAAA==",
+        scene: ai("ir-03-plan"),
+        blur: "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoYAA0APrVInkmnJCKhMAgA4BaJYwCdMoGv/gPfRRQlCF5zKPLAAP7gvaLQuO+kspYwGEKhIxXy8JoDIYsI9qOS95KaQuuMDyts5txNQ6clhgOhir/EA3i2HaB1Pg1PGmqEBi/Bnu69xElq8hfnVqZlZ+RLcNoGy0KKhWN8Uzl4SONmhp7e9wK2jKlXvywA",
       },
     },
     {
@@ -76,34 +76,38 @@ export const prInfluencers: SpecialtyPage = {
   ],
 };
 
+/** The press conference: in the opening scene, and in the Public relations section. */
+export const PRESS = ai("ir-press");
+
 /*
- * The services' own sections (D331) tell one campaign, a new perfume's launch. Their pictures are
- * mood imagery, listed per service, so real photos can replace them one service at a time.
+ * The services' own sections (D331, D332): each shows another kind of client, named in its scene as an
+ * example. Their pictures are mood imagery, listed per service, so real photos can replace them one
+ * service at a time.
  */
 
-/** Public relations: the release's product photo, the press conference and the three cuttings. */
+/** Public relations, a car showroom's opening: the news's photo, the press conference and the three cuttings. */
 export const PRESS_PHOTOS = {
-  product: photo("pv-02-product"),
+  news: photo("ev-launch-mall", "45% 60%"),
   conference: photo("ir-press"),
-  cuttings: [photo("pv-02-product", "50% 60%"), photo("ir-press", "50% 40%"), photo("pt-box")],
+  cuttings: [photo("ev-launch-mall", "40% 60%"), photo("ir-press", "50% 40%"), photo("ev-launch-mall", "88% 60%")],
 };
 
-/** Choosing influencers: seven prints of content; the first four suit the campaign. */
+/** Choosing influencers, a restaurant's opening: seven prints of content; the first four suit the campaign. */
 export const PRINT_PHOTOS = [
-  photo("pv-02-product", "50% 60%"),
-  photo("ir-14-unboxing", "70% 50%"),
-  photo("ir-desert", "75% 50%"),
+  photo("ir-food", "62% 50%"),
   photo("ev-majlis", "55% 50%"),
-  photo("ir-food"),
+  photo("mk-reel", "50% 50%"),
+  photo("ir-desert", "75% 50%"),
   photo("mk-unboxing", "60% 50%"),
   photo("ev-launch-mall", "42% 50%"),
+  photo("ir-14-unboxing", "70% 50%"),
 ];
 
-/** Briefs: what the draft video opens on, then the final version. */
-export const VIDEO_PHOTOS = { draft: photo("pv-02-product"), final: photo("ir-14-unboxing", "68% 50%") };
+/** Briefs, a sports shoe's launch: what the draft video opens on (a cut-out), then the final version. */
+export const VIDEO_PHOTOS = { draft: photo("mk-shoe"), final: photo("mk-unboxing", "64% 50%") };
 
-/** Coordination: the product's box, its filming and the post. */
+/** Coordination, a perfume's launch: the product's box, its filming and the post. */
 export const DELIVERY_PHOTOS = { box: photo("pt-box"), filming: photo("ir-14-unboxing", "60% 50%"), post: photo("ir-14-unboxing", "70% 50%") };
 
-/** Reports: the campaign's four posts. */
-export const POST_PHOTOS = [photo("pv-02-product", "50% 60%"), photo("ir-14-unboxing", "70% 50%"), photo("ir-desert", "70% 50%"), photo("pt-box")];
+/** Reports, a trade show's campaign: its four posts. */
+export const POST_PHOTOS = [photo("ev-exhibition", "45% 50%"), photo("ir-creators-event", "35% 50%"), photo("ev-award", "50% 60%"), photo("pv-event-film", "60% 50%")];

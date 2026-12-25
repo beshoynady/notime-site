@@ -53,7 +53,14 @@ export function BriefsSection({ detail, labels, requestHref }: ServiceSectionPro
     <ServiceSection anchor="briefs" className="nb">
       <div className="svc-board pk nb-board">
         <ServiceIntro anchor="briefs" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene pk-band nb-scene">
+        <SceneSteps
+          steps={detail.steps}
+          lines={[words.line1, words.line2, words.line3]}
+          alt={detail.alt}
+          example={words.example}
+          firstMs={STEP_MS}
+          className="pk-scene pk-band nb-scene"
+        >
           <div className="pk-art">
             <div className="nb-page">
               <strong>{words.brief}</strong>
@@ -73,19 +80,19 @@ export function BriefsSection({ detail, labels, requestHref }: ServiceSectionPro
             <div className="pk-phone nb-phone">
               <div className="pk-view nb-approval">
                 <strong>{words.screen}</strong>
-                <Photo photo={VIDEO_PHOTOS.draft} sizes="240px" />
+                <Photo photo={VIDEO_PHOTOS.draft} sizes="240px" className="nb-shoe" />
                 <Points words={words} />
                 <b>{words.approve}</b>
               </div>
               <div className="pk-view nb-video">
-                <Photo photo={VIDEO_PHOTOS.draft} sizes="860px" />
+                <Photo photo={VIDEO_PHOTOS.draft} sizes="400px" className="nb-shoe" />
                 <em>{words.draft}</em>
-                <VideoOrder title={words.order} parts={[words.perfume, words.notes, words.box]} box={words.box} />
+                <VideoOrder title={words.order} parts={[words.shoe, words.materials, words.box]} box={words.box} />
               </div>
               <div className="pk-view nb-video nb-final">
                 <Photo photo={VIDEO_PHOTOS.final} sizes="860px" />
                 <Done>{words.approved}</Done>
-                <VideoOrder title={words.order} parts={[words.box, words.perfume, words.notes]} box={words.box} />
+                <VideoOrder title={words.order} parts={[words.box, words.shoe, words.materials]} box={words.box} />
               </div>
             </div>
           </div>

@@ -30,6 +30,9 @@ function Van({ logo }: { logo: string }) {
   );
 }
 
+/** The platform each influencer posts on. */
+const POSTED_ON = ["instagram", "tiktok", "snapchat"] as const;
+
 export function CoordinationSection({ detail, labels, requestHref }: ServiceSectionProps) {
   const { words } = detail;
   const creators = [words.creator1, words.creator2, words.creator3];
@@ -37,7 +40,7 @@ export function CoordinationSection({ detail, labels, requestHref }: ServiceSect
     <ServiceSection anchor="coordination" className="rd">
       <div className="svc-board pk rd-board">
         <ServiceIntro anchor="coordination" detail={detail} className="rd-head" />
-        <SceneSteps steps={detail.steps} notes={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene rd-scene">
+        <SceneSteps steps={detail.steps} notes={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene rd-scene">
           <div className="rd-stop rd-boxes">
             <b>{words.boxes}</b>
             {creators.map((creator, i) => (
@@ -67,7 +70,7 @@ export function CoordinationSection({ detail, labels, requestHref }: ServiceSect
               <li>{words.schedule}</li>
               {creators.map((creator, i) => (
                 <li key={creator} style={nth(i)}>
-                  <Platform name={i === 1 ? "tiktok" : "instagram"} />
+                  <Platform name={POSTED_ON[i]} />
                   <span>{creator}</span>
                   <em>
                     <i>{words.scheduled}</i>

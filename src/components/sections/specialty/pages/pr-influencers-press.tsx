@@ -12,12 +12,12 @@ import "./pr-influencers-press.css";
 
 export function PressSection({ detail, labels, requestHref }: ServiceSectionProps) {
   const { words } = detail;
-  const { product, conference, cuttings } = PRESS_PHOTOS;
+  const { news, conference, cuttings } = PRESS_PHOTOS;
   return (
     <ServiceSection anchor="pr" className="np">
       <div className="svc-board pk np-paper">
         <ServiceIntro anchor="pr" detail={detail} className="np-head" />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene np-scene">
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene np-scene">
           <div className="pk-view np-desk">
             <div className="pk-art">
               <div className="np-sheet">
@@ -32,7 +32,7 @@ export function PressSection({ detail, labels, requestHref }: ServiceSectionProp
                   </p>
                 ))}
               </div>
-              <Photo photo={product} sizes="300px" className="np-product" />
+              <Photo photo={news} sizes="300px" className="np-photo" />
               <div className="np-stamps">
                 <Done>{words.approved}</Done>
                 <Done className="np-sent">{words.sent}</Done>
@@ -42,7 +42,7 @@ export function PressSection({ detail, labels, requestHref }: ServiceSectionProp
           <div className="pk-view np-event">
             <div className="np-hall">
               <Photo photo={conference} sizes="(min-width: 768px) 60vw, 640px" />
-              <Photo photo={product} sizes="200px" className="np-screen" />
+              <Photo photo={news} sizes="200px" className="np-screen" />
             </div>
           </div>
           <div className="pk-view np-desk">

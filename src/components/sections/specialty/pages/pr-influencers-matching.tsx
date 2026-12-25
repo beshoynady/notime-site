@@ -17,7 +17,14 @@ export function MatchingSection({ detail, labels, requestHref }: ServiceSectionP
     <ServiceSection anchor="matching" className="mt">
       <div className="svc-board pk mt-board">
         <ServiceIntro anchor="matching" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene pk-band mt-scene">
+        <SceneSteps
+          steps={detail.steps}
+          lines={[words.line1, words.line2, words.line3]}
+          alt={detail.alt}
+          example={words.example}
+          firstMs={STEP_MS}
+          className="pk-scene pk-band mt-scene"
+        >
           <div className="pk-art">
             {PRINT_PHOTOS.map((photo, i) => (
               <div key={photo.src} className="mt-print" style={nth(i)}>

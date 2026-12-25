@@ -77,7 +77,7 @@ export function ReportingSection({ detail, labels, requestHref }: ServiceSection
     <ServiceSection anchor="reporting" className="rp">
       <div className="svc-board pk svc-beside rp-book">
         <ServiceIntro anchor="reporting" detail={detail} />
-        <SceneSteps steps={steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene rp-scene">
+        <SceneSteps steps={steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene rp-scene">
           {pages.map((page, i) => (
             <div key={steps[i]} className="pk-view rp-page">
               <div className="rp-top">

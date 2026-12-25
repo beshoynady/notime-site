@@ -102,6 +102,7 @@
     content: "";
     grid-area: 3 / 1 / 6;
     margin: 0 -20px;
+    --example-inset: 20px;
     background: var(--paper);
   }
   .mt-board > .svc-half,
