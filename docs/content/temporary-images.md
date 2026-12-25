@@ -93,17 +93,18 @@ The product pages show concept screens drawn in code with the "Preview" label. D
 
 ## Websites & Apps page, new build (Phase 7)
 
-Every interface on this page is drawn in code. The hero's is on the blank screen of a Flow still; the services stage draws its own window and phone (D316).
+Every interface on this page is drawn in code. The hero's laptop is a Flow still, and shows the restaurant's site, the shop, the dashboard and the trips app with the same photos as below (D329); the services stage draws its own window and phone (D316).
 
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Hero scene: the laptop | `public/images/ai/sw-01-laptop.webp` | Google Flow still (D202), mood imagery, no tag | **Yes** |
-| Hero scene: the small photos inside the example site | `public/images/stock/software-digital/{e1,e2,m1,g2}.webp` (prototype `img/px`, 480px) | Stock, only inside the drawn screen (OQ 60) | **Yes** |
 | Services stage, the Websites section and the QR menu's section (the table and the dishes): the restaurant | `public/images/ai/` `pv-03-food`, `ir-12-food`, `ir-food`, `pv-frame-drink`, `ev-majlis` | Flow stills, mood imagery | **Yes** |
 | Services stage and the Apps section: the trips app; the camp's site | `public/images/ai/` `ir-desert`, `ev-majlis` | Flow stills, mood imagery | **Yes** |
 | Services stage and the Online stores section: the example shop's products | `public/images/ai/` `mk-shoe`, `pt-shirt`, `pt-cap`, `pt-bottle` | Flow cut-outs | **Yes** |
 
 Not used since D316: `ai/sw-0{2,3,4,5}-*`, and the other files in `stock/software-digital/`.
+
+Not used since D329: all of `stock/software-digital/`.
 
 Not used since D325: `ai/sw-06-sketch`, `ai/sw-07-workshop` and `ai/sw-product-{notebook,bottle,giftbox,bag}`.
 

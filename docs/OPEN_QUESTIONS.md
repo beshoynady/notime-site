@@ -133,8 +133,10 @@ Items that need an answer from Rand or the user before the related work can be b
 
 71. **How long does website maintenance last?** The Websites section names "maintenance and support after handover" with no length of time (owner, 2026-12-25). The team needs one agreed answer for when a client asks.
 
-72. **Which robot roles does the supplier really offer?** Events' new script names four: welcoming guests, answering questions, presenting and shows. Confirm each with the supplier before the section goes live.
+72. **Which robot roles does the supplier really offer?** Events' new script names four: welcoming guests, answering questions, presenting and shows. Confirm each with the supplier. The section stays visible meanwhile (owner, 2026-12-25); Rand reviews the whole site and says whether to hide it.
 
 73. **"What's included" on Events & Hospitality (D326).** The lists promise deliverables, so the owner confirms each before publishing. **To confirm:** Conferences (the conference programme, hall set-up and seating, the conference's branding on site, guest reception and session management), Exhibitions, Launches, Robots, Celebrations, Hospitality and Stage (`services.details.sections.<anchor>.gets` in the messages). For the robots, also that their team runs them on the day, and in which languages they answer (see 72).
 
 74. **The Conferences break photo.** NO TIME's own catering photo (`work/catering/catering-7`) has green bottles out of focus in the background, which could be read as alcohol. Keep it, or choose another? It stays until the owner answers.
+
+75. **Events & Hospitality on a tablet on its side (1024×768).** Its sections are up to a quarter taller than the screen there (Exhibitions 1.28 screens, Stage 1.23, Launches 1.21). Every picture is still seen whole. Tighten them as on Websites & Apps (D329), or leave them?
