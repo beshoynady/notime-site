@@ -15,6 +15,9 @@
   --hdr: 69px;
   /* The site's fixed quote bar at the bottom of the screen. */
   --quote-bar: 77px;
+  /* The square's side: seen whole between the header and the quote bar, with 12px clear above and
+     below it, even on a short or zoomed screen (D290). */
+  --cw: min(156px, 100svh - var(--hdr) - var(--quote-bar) - 2 * 12px);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -112,7 +115,7 @@
   position: relative;
   flex: 1;
   display: flex;
-  min-height: 320px;
+  min-height: calc(var(--cw) + 8px);
   margin: 20px 0 14px;
 }
 /* The ground and the grains sit at z 0 and 1, the rest above: a negative z-index here would be lost
@@ -130,7 +133,7 @@
   width: 237cqw;
   aspect-ratio: 16 / 9;
   translate: calc(var(--turn) * 50%) -50%;
-  mask-image: linear-gradient(#000 86%, transparent);
+  mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
 }
 .hm-hero[data-mirrored] .hm-photo {
   scale: -1 1;
@@ -169,18 +172,14 @@
   pointer-events: none;
 }
 
-/* The gallery: one thick photo on the end side, tilted a little in 3D. It keeps the phone board's
-   204×379 on any screen under 1024px, in the middle of the stage, rather than stretching with it. */
+/* The gallery: one small thick square on the end side (owner, D339), tilted a little in 3D, in the
+   middle of the stage. The specialty's photo is its ground, and the whole square is its link. */
 .hm-collage {
   position: relative;
   z-index: 2;
   align-self: center;
-  /* Seen whole between the header and the quote bar, with 12px clear above and below it, even on
-     a short or zoomed screen (D290). The two heights are this file's copies until the owner answers
-     on shared tokens (phase7-for-the-owner, 3d). */
-  --cw: min(204px, (100svh - var(--hdr) - var(--quote-bar) - 2 * 12px) * 204 / 379);
   width: var(--cw);
-  aspect-ratio: 204 / 379;
+  aspect-ratio: 1;
   margin-inline-start: auto;
   perspective: 900px;
 }
@@ -300,12 +299,8 @@
     inset 0 0 0 2px rgb(255 240 205 / 0.75),
     inset 0 0 30px rgb(46 32 23 / 0.35);
 }
-/* The big photo's top third holds the name and its link: its shade stays deep down to the link, so
-   both read over the brightest photo (AA, measured at the loop's brightest moment). */
-.hm-lg::after {
-  background: linear-gradient(rgb(46 32 23 / 0.8), rgb(46 32 23 / 0.74) 44%, rgb(46 32 23 / 0) 66%, rgb(46 32 23 / 0) 72%, rgb(46 32 23 / 0.34));
-}
 .hm-fr figcaption {
+  display: none;
   position: absolute;
   z-index: 2;
   right: 10px;
@@ -330,19 +325,42 @@
 .hm-names {
   position: absolute;
   z-index: 2;
-  top: 18px;
-  inset-inline: min(16px, 0.07 * var(--cw));
-  transform: translateZ(24px);
+  inset: 0;
+  transform: translateZ(4px);
 }
 .hm-nm {
   position: absolute;
-  inset-inline: 0;
-  top: 0;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+}
+/* The shade stands behind the words alone, however many lines the name takes, and the photo shows
+   above them; both read over the brightest photo (AA). */
+.hm-big::before {
+  content: "";
+  position: absolute;
+  inset: -40px -14px -60px;
+  z-index: -1;
+  background: linear-gradient(rgb(46 32 23 / 0), rgb(46 32 23 / 0.74) 38px, rgb(46 32 23 / 0.8));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.hm-nm[data-on] .hm-big::before {
+  opacity: 1;
+  transition: opacity 0.7s 0.2s;
 }
 .hm-big {
+  position: relative;
+  align-self: stretch;
   margin: 0;
-  /* 23px on the board's 204px photo, smaller only where the photo is (a short screen). */
-  font-size: clamp(13px, 0.113 * var(--cw), 23px);
+  /* 18px on the full square, smaller only where the square is (a zoomed screen). */
+  font-size: clamp(13px, 0.116 * var(--cw), 18px);
   overflow-wrap: break-word;
   line-height: 1.3;
   font-weight: 700;
@@ -374,11 +392,8 @@
 .hm-more {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: 2px;
-  border-radius: 6px;
-  font-size: 14px;
+  margin-top: 4px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--color-ivory);
   /* A soft Espresso glow behind the words, so they read over a bright photo (AA). */
@@ -388,15 +403,19 @@
   opacity: 0;
   transition: opacity 0.3s;
 }
-.hm-more::before {
+/* The link covers the whole square. */
+.hm-more::after {
   content: "";
-  width: 18px;
-  height: 1.5px;
-  background: var(--color-champagne);
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
 }
 .hm-more:focus-visible {
+  outline: none;
+}
+.hm-more:focus-visible::after {
   outline: 2px solid var(--color-ivory);
-  outline-offset: 2px;
+  outline-offset: -6px;
 }
 .hm-nm[data-on] .hm-more {
   opacity: 1;
@@ -452,6 +471,25 @@
 .hm-hero .hm-pause {
   position: relative;
   flex: none;
+}
+
+/* A short phone: tighter words, so the square and the bar stay whole above the quote bar. */
+@media (width < 64rem) and (height < 680px) {
+  .hm-title,
+  :lang(en) .hm-title {
+    font-size: 31px;
+  }
+  .hm-lead {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .hm-acts {
+    margin-top: 10px;
+  }
+  .hm-stage {
+    margin-block: 8px 0;
+  }
 }
 
 /* ---------- desktop (the 1440 board) ---------- */
@@ -557,6 +595,7 @@
     position: absolute;
     top: calc(var(--y0) + 140 * var(--u));
     inset-inline-end: calc(var(--hx) - 2 * var(--u));
+    aspect-ratio: auto;
     width: calc(722 * var(--k));
     height: calc(640 * var(--k));
     margin: 0;
@@ -665,7 +704,13 @@
   .hm-fr:nth-child(4) {
     top: calc(434 * var(--k));
   }
+  /* The big photo's top third holds the name and its link: its shade stays deep down to the link, so
+     both read over the brightest photo (AA, measured at the loop's brightest moment). */
+  .hm-lg::after {
+    background: linear-gradient(rgb(46 32 23 / 0.8), rgb(46 32 23 / 0.74) 44%, rgb(46 32 23 / 0) 66%, rgb(46 32 23 / 0) 72%, rgb(46 32 23 / 0.34));
+  }
   .hm-fr figcaption {
+    display: block;
     right: calc(16 * var(--k));
     bottom: calc(16 * var(--k));
     max-width: calc(100% - 32 * var(--k));
@@ -677,8 +722,18 @@
   .hm-names {
     top: calc(38 * var(--k));
     inset-inline: calc(34 * var(--k)) auto;
+    bottom: auto;
     width: calc(390 * var(--k));
     transform: translateZ(calc(46 * var(--k)));
+  }
+  .hm-nm {
+    display: block;
+    inset: 0 0 auto;
+    padding: 0;
+    overflow: visible;
+  }
+  .hm-big::before {
+    content: none;
   }
   .hm-big {
     font-size: calc(42 * var(--k));
@@ -686,10 +741,23 @@
   }
   .hm-more {
     gap: 10px;
+    min-height: 44px;
+    margin-top: 2px;
+    border-radius: 6px;
     font-size: max(14px, calc(18 * var(--k)));
   }
   .hm-more::before {
+    content: "";
     width: 28px;
+    height: 1.5px;
+    background: var(--color-champagne);
+  }
+  .hm-more::after {
+    content: none;
+  }
+  .hm-more:focus-visible {
+    outline: 2px solid var(--color-ivory);
+    outline-offset: 2px;
   }
 
   /* The glass bar of the six right at the bottom of the first screen, the pause button at its end,
@@ -759,7 +827,8 @@
     animation: none;
     transform: rotateY(calc(10deg * var(--turn)));
   }
-  .hm-hero :is(.hm-fr, .hm-ph, figcaption, .hm-wd, .hm-more, .hm-canvas) {
+  .hm-hero :is(.hm-fr, .hm-ph, figcaption, .hm-wd, .hm-more, .hm-canvas),
+  .hm-big::before {
     transition: none !important;
   }
   .hm-ph,

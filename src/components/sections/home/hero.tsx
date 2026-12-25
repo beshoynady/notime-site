@@ -23,7 +23,7 @@ export function Hero() {
   }));
 
   return (
-    <HeroShow services={services} explore={t("explore")} indexLabel={t("index")} mirrored={locale !== "ar"}>
+    <HeroShow services={services} explore={t("explore")} exploreOne={t("exploreOne")} indexLabel={t("index")} mirrored={locale !== "ar"}>
       <div className="hm-text">
         <h1 id="hero-title" className="hm-title">
           <span className="hm-ln">

@@ -12,8 +12,8 @@
  *   the page has loaded, in a worker that draws on the two canvases handed to it, so it never holds
  *   up the page; it fades in over the same picture. Without a GPU, or OffscreenCanvas, the picture stays.
  * - Desktop: the bar's links choose a service on hover or focus after 120ms, so a passing mouse
- *   changes nothing, and a click opens the page. Phones: six buttons switch the photo, and the
- *   photo's "Explore the services" is a real link to the service on show.
+ *   changes nothing, and a click opens the page. Phones: six buttons switch the photo of
+ *   the small square, and the whole square is a real link to the specialty on show (D339).
  * - The title types itself once, uncovered letter by letter from the painted words.
  */
 import Image from "next/image";
@@ -173,12 +173,15 @@ function afterLoad(fn: () => void) {
 export function HeroShow({
   services,
   explore,
+  exploreOne,
   indexLabel,
   mirrored,
   children,
 }: {
   services: HeroService[];
+  /** The link on the photo: its words on desktop, and on the phones' small square. */
   explore: string;
+  exploreOne: string;
   indexLabel: string;
   /** English: the layout, the picture and the gallery's tilt are the mirror of the Arabic board. */
   mirrored: boolean;
@@ -427,7 +430,7 @@ export function HeroShow({
                     <figure key={frame.src} className={j === 0 ? "hm-fr hm-lg" : "hm-fr hm-sm"}>
                       <div className="hm-ph">
                         {needed.has(i) && (
-                          <Image src={frame.src} alt="" fill sizes={j === 0 ? "(min-width: 1024px) 26vw, 204px" : "(min-width: 1024px) 13vw, 1px"} className="object-cover" />
+                          <Image src={frame.src} alt="" fill sizes={j === 0 ? "(min-width: 1024px) 26vw, 160px" : "(min-width: 1024px) 13vw, 1px"} className="object-cover" />
                         )}
                       </div>
                       <figcaption>{frame.caption}</figcaption>
@@ -452,7 +455,8 @@ export function HeroShow({
                     ))}
                   </p>
                   <Link href={service.href} className="hm-more">
-                    {explore}
+                    <span className="max-lg:hidden">{explore}</span>
+                    <span className="lg:hidden">{exploreOne}</span>
                     <span className="sr-only">: {service.name}</span>
                   </Link>
                 </div>
