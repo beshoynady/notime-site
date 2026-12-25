@@ -87,6 +87,8 @@ export function quoteHref(need: Need): string {
 /** The fields a step can block on, and the message key of each error (`contactPage.errors`). */
 export type BriefField = "needs" | "date" | "name" | "whatsapp" | "email";
 export type BriefError = "needsRequired" | "dateRequired" | "datePast" | "nameRequired" | "whatsappRequired" | "whatsappInvalid" | "emailInvalid";
+/** How the brief is sent. */
+export type SendWay = "whatsapp" | "email";
 export type BriefErrors = Partial<Record<BriefField, BriefError>>;
 
 /** Sets one field of the brief (the step components' change handler). */
@@ -96,7 +98,7 @@ export type UpdateBrief = <K extends keyof Brief>(field: K, value: Brief[K]) => 
 const STEP_FIELDS: readonly (readonly BriefField[])[] = [["needs"], ["date"], ["name", "whatsapp", "email"]];
 
 /** The error a field has right now, or null when it is fine; `today` is YYYY-MM-DD. */
-function fieldError(field: BriefField, brief: Brief, today: string): BriefError | null {
+function fieldError(field: BriefField, brief: Brief, today: string, way: SendWay): BriefError | null {
   switch (field) {
     case "needs":
       return brief.needs.length ? null : "needsRequired";
@@ -109,7 +111,8 @@ function fieldError(field: BriefField, brief: Brief, today: string): BriefError 
       return brief.name.trim() ? null : "nameRequired";
     case "whatsapp": {
       const number = normalizeDigits(brief.whatsapp).trim();
-      if (!number) return "whatsappRequired";
+      // An email brings the visitor's address with it, so there the number may stay empty.
+      if (!number) return way === "email" ? null : "whatsappRequired";
       // Digits with the usual separators, 8 to 15 digits in all (E.164).
       return /^\+?[\d\s().-]+$/.test(number) && /^\d{8,15}$/.test(number.replace(/\D/g, "")) ? null : "whatsappInvalid";
     }
@@ -122,13 +125,13 @@ function fieldError(field: BriefField, brief: Brief, today: string): BriefError 
 
 /**
  * One error key per field that blocks the step (0–2), or the whole brief when no step is given.
- * `today` (YYYY-MM-DD) is the visitor's own day unless a test sets it.
+ * `today` (YYYY-MM-DD) is the visitor's own day unless a test sets it; `way` is how it is being sent.
  */
-export function validateBrief(brief: Brief, step?: number, today = localToday()): BriefErrors {
+export function validateBrief(brief: Brief, step?: number, today = localToday(), way: SendWay = "whatsapp"): BriefErrors {
   const fields = step === undefined ? STEP_FIELDS.flat() : (STEP_FIELDS[step] ?? []);
   const errors: BriefErrors = {};
   for (const field of fields) {
-    const error = fieldError(field, brief, today);
+    const error = fieldError(field, brief, today, way);
     if (error) errors[field] = error;
   }
   return errors;
@@ -144,13 +147,13 @@ export interface QuoteLabels {
   separator: string;
   /** "I found you through {channel}." */
   source: string;
-  rows: Record<QuoteRowKey, string>;
+  rows: Record<Exclude<QuoteRowKey, "whatsapp">, string>;
   needs: Record<Need, string>;
   deadlines: Record<DeadlineChoice, string>;
   starts: Record<StartChoice, string>;
 }
 
-export type QuoteRowKey = "needs" | "deadline" | "start" | "place" | "details" | "name" | "company" | "email";
+export type QuoteRowKey = "needs" | "deadline" | "start" | "place" | "details" | "name" | "company" | "email" | "whatsapp";
 
 /** One "label: value" row of the message; `required` rows show a blank bar in the preview while empty. */
 export interface QuoteRow {
@@ -162,11 +165,12 @@ export interface QuoteRow {
 
 /**
  * The message rows in the prototype's order, empty ones included, so the live preview and the
- * sent text come from the same list. The visitor's own number is left out: WhatsApp shows it.
+ * sent text come from the same list. The visitor's own number is left out: WhatsApp shows it (an
+ * email doesn't, so `quote-email` adds it).
  */
 export function quoteRows(brief: Brief, labels: QuoteLabels): QuoteRow[] {
   const needs = NEEDS.filter((need) => brief.needs.includes(need)).map((need) => labels.needs[need]);
-  const values: [QuoteRowKey, string, boolean][] = [
+  const values: [keyof QuoteLabels["rows"], string, boolean][] = [
     ["needs", needs.join(labels.separator), true],
     ["deadline", deadlineValue(brief, labels), false],
     ["start", brief.start ? labels.starts[brief.start] : "", false],

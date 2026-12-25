@@ -409,7 +409,8 @@
   background: none;
   color: var(--color-espresso);
 }
-.q-next {
+.q-next,
+.q-mail {
   flex: 1;
   display: inline-flex;
   align-items: center;
@@ -419,7 +420,13 @@
   background: var(--color-espresso);
   color: var(--color-ivory);
 }
-.q-next:hover {
+/* The second way to send: the same size, outlined. */
+.q-nav .q-mail {
+  border: 1.5px solid var(--color-espresso);
+  background: none;
+  color: var(--color-espresso);
+}
+:is(.q-next, .q-mail):hover {
   transform: translateY(-2px);
 }
 
@@ -471,6 +478,14 @@
   font-size: 30px;
   font-weight: 700;
   outline-offset: 6px;
+}
+.q-ok-text a {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 600;
+  color: var(--color-espresso);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .q-ok-text {
   max-width: 36ch;

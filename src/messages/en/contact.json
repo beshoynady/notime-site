@@ -5,7 +5,7 @@
     "hero": {
       "label": "Request a quote",
       "title": "Tell us what you're planning.",
-      "lead": "Three short steps, and your brief reaches us on WhatsApp. We reply within one working day."
+      "lead": "Three short steps, then send your brief on WhatsApp or by email. We reply within one working day."
     },
     "brief": {
       "progressLabel": "Request a quote",
@@ -56,6 +56,19 @@
       "back": "Back",
       "next": "Next",
       "send": "Send on WhatsApp",
+      "byEmail": {
+        "send": "Send by email",
+        "optional": "(optional if you send by email)",
+        "subject": "Quote request",
+        "whatsapp": "WhatsApp number",
+        "paste": "Paste your request here.",
+        "title": "Finish sending in your email app.",
+        "text": "Press send in your email app and it reaches us. We reply within one working day.",
+        "textPaste": "Your request is long, so we copied it. Paste it into the email, then press send. We reply within one working day.",
+        "textCopy": "Your request is long. Copy the message and paste it into the email, then press send. We reply within one working day.",
+        "noApp": "No email app opened? Copy the message and send it to",
+        "whatsappInstead": "Send it on WhatsApp"
+      },
       "errors": {
         "needsRequired": "Choose at least one service.",
         "dateRequired": "Choose the date.",
@@ -75,7 +88,7 @@
       },
       "preview": {
         "label": "Your message, as we’ll receive it",
-        "subtitle": "Your request reaches us here, on WhatsApp",
+        "subtitle": "Send it on WhatsApp or by email",
         "now": "now"
       },
       "message": {

@@ -3,7 +3,8 @@
 /**
  * The three-step quote brief (D211, D222) and the live preview beside it. It holds the brief's
  * state, moves between the steps, checks each step before the next (validateBrief), and on send
- * opens WhatsApp with the message in a new tab (D213: no server, no fetch). While there is no
+ * opens WhatsApp with the message in a new tab, or the visitor's email app with it written (D341;
+ * D213: no server, no fetch). While there is no
  * number (D221) the sent state says so and opens nothing. A `?need=` link preselects its tile,
  * read here on the client so the page stays static.
  */
@@ -24,8 +25,11 @@ import {
   type BriefField,
   type BriefErrors,
   type QuoteLabels,
+  type SendWay,
   type UpdateBrief,
 } from "@/lib/quote-brief";
+import { quoteEmail } from "@/lib/quote-email";
+import { copyText } from "@/lib/copy-text";
 import { revealDelay } from "@/lib/reveal";
 import { waHref } from "@/lib/whatsapp";
 import { BriefDetails } from "./brief-details";
@@ -77,12 +81,16 @@ function focusControl(form: HTMLFormElement | null, name: string) {
 }
 
 export function QuoteBrief({ direct }: { direct: ReactNode }) {
+  const t = useTranslations("contactPage.brief.byEmail");
   const labels = useQuoteLabels();
   const channel = useLeadChannelName();
   const [brief, setBrief] = useState<Brief>(emptyBrief);
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<BriefErrors>({});
-  const [sent, setSent] = useState(false);
+  // How the brief was sent, once it was.
+  const [sent, setSent] = useState<SendWay | null>(null);
+  // A long email's text reached the clipboard, ready to paste.
+  const [copied, setCopied] = useState(false);
   // Values glow in the preview as they change, but not on the first render or a preselect.
   const [edited, setEdited] = useState(false);
   const [focusTarget, setFocusTarget] = useState<FocusTarget | null>(null);
@@ -93,6 +101,7 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
   const rows = quoteRows(brief, labels);
   const message = messageFromRows(rows, labels, channel);
   const href = waHref(contact.whatsapp, message);
+  const email = quoteEmail(contact.email, brief, rows, labels, { subject: t("subject"), whatsapp: t("whatsapp"), paste: t("paste") }, channel);
 
   // A `?need=` link preselects its tile; the URL is only known in the browser.
   useEffect(() => {
@@ -121,8 +130,8 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
   };
 
   /** Shows the errors of a step (or of the whole brief) and focuses the first; true when there are none. */
-  const passes = (stepToCheck?: number) => {
-    const found = validateBrief(brief, stepToCheck);
+  const passes = (stepToCheck?: number, way?: SendWay) => {
+    const found = validateBrief(brief, stepToCheck, undefined, way);
     setErrors(found);
     const first = Object.keys(found)[0] as BriefField | undefined;
     if (first) setFocusTarget({ name: first });
@@ -146,27 +155,42 @@ export function QuoteBrief({ direct }: { direct: ReactNode }) {
     if (!passes()) return;
     // Opened inside the click, so the browser lets the new tab through.
     if (href) window.open(href, "_blank", "noopener");
-    setSent(true);
+    showSent("whatsapp");
+  };
+
+  /** "Send by email": opens the visitor's email app; a request too long for the link is copied first, to paste there. */
+  const sendByEmail = async () => {
+    if (!passes(undefined, "email")) return;
+    if (email.paste) setCopied(await copyText(email.text));
+    location.assign(email.href);
+    showSent("email");
+  };
+
+  /** Shows the sent state, with the focus on its heading. */
+  const showSent = (way: SendWay) => {
+    setSent(way);
     setFocusTarget({ name: "sent" });
   };
 
   /** Back to step 1 with the same answers, as the prototype does. */
   const startAgain = () => {
-    setSent(false);
+    setSent(null);
     goTo(0);
   };
 
   return (
     <div className="q-grid">
-      <div className="q-card ct-rise" data-sent={sent || undefined} style={revealDelay(0.18)}>
+      <div className="q-card ct-rise" data-sent={sent ? "" : undefined} style={revealDelay(0.18)}>
         <BriefProgress step={step} />
-        <form ref={form} className="q-form" noValidate onSubmit={submit} inert={sent}>
+        <form ref={form} className="q-form" noValidate onSubmit={submit} inert={!!sent}>
           <BriefServices step={0} current={step} brief={brief} errors={errors} onChange={update} />
           <BriefProject step={1} current={step} brief={brief} errors={errors} onChange={update} />
           <BriefDetails step={2} current={step} brief={brief} errors={errors} onChange={update} />
-          <BriefNav step={step} lastStep={LAST_STEP} onBack={() => goTo(step - 1)} />
+          <BriefNav step={step} lastStep={LAST_STEP} onBack={() => goTo(step - 1)} onEmail={sendByEmail} />
         </form>
-        <div className="q-ok">{sent && <BriefSent message={message} href={href} titleRef={sentTitle} onAgain={startAgain} />}</div>
+        <div className="q-ok">
+          {sent && <BriefSent message={message} href={href} email={sent === "email" ? email : undefined} emailCopied={copied} titleRef={sentTitle} onAgain={startAgain} />}
+        </div>
       </div>
       {/* The side column: the preview, then the direct ways to reach us (above it from 1024px). */}
       <div className="q-side ct-rise" style={revealDelay(0.27)}>

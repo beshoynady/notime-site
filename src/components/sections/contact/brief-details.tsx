@@ -2,8 +2,8 @@
 
 /**
  * Step 3: name and company side by side on desktop, the WhatsApp number and email (typed left to
- * right in both languages), and the privacy line. Name and number are required; email is
- * checked only when given.
+ * right in both languages), and the privacy line. Name is required, and the number too unless the
+ * brief goes by email (D341), as its label says; email is checked only when given.
  */
 import { useTranslations } from "next-intl";
 import { FormField } from "@/components/ui/form-field";
@@ -40,13 +40,13 @@ export function BriefDetails({ step, current, brief, errors, onChange }: StepPro
         id="q-whatsapp"
         name="whatsapp"
         label={t("details.whatsapp")}
+        optional={t("byEmail.optional")}
         type="tel"
         inputMode="tel"
         autoComplete="tel"
         dir="ltr"
         className="lat"
         placeholder="+971 5X XXX XXXX"
-        required
         value={brief.whatsapp}
         error={error("whatsapp")}
         onChange={(e) => onChange("whatsapp", e.target.value)}
