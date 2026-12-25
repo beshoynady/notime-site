@@ -28,6 +28,9 @@ export const LAUNCH_PHOTOS = [
   { photo: "/images/ai/ev-launch-mall.webp", focus: "62% 50%" },
 ];
 
+/** The robot's four roles, in the order of the section's steps. */
+export const ROBOT_PHOTOS = ["welcome", "talk", "stage", "show"].map((role) => `/images/ai/ev-robot-${role}.webp`);
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.

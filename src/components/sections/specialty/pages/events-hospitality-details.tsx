@@ -5,6 +5,7 @@ import "./events-hospitality-board.css";
 import { ConferencesSection } from "./events-hospitality-conferences";
 import { ExhibitionsSection } from "./events-hospitality-exhibitions";
 import { LaunchesSection } from "./events-hospitality-launches";
+import { RobotsSection } from "./events-hospitality-robots";
 
 /** The sections in the menu's order; the robots follow the launches they belong to. */
 export function EventsServiceSections({ details, requestHref }: DetailsProps) {
@@ -15,6 +16,7 @@ export function EventsServiceSections({ details, requestHref }: DetailsProps) {
       <ConferencesSection {...of("conferences")} />
       <ExhibitionsSection {...of("exhibitions")} />
       <LaunchesSection {...of("launches")} />
+      <RobotsSection {...of("robots")} />
     </>
   );
 }

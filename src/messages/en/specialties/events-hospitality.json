@@ -228,6 +228,39 @@
                 "place": "Dubai",
                 "reply": "RSVP"
               }
+            },
+            "robots": {
+              "name": "Interactive robots",
+              "title": "A robot that greets your guests and answers their questions",
+              "what": "We bring AI-powered humanoid robots to your event. We help you choose the right one, and our team operates it throughout.",
+              "gets": [
+                "Help choosing the right robot",
+                "The information it gives, prepared",
+                "Transport and operation",
+                "One of our team with it throughout"
+              ],
+              "who": "For exhibitions, conferences, openings and launches.",
+              "request": "Get a quote for a robot",
+              "steps": [
+                "Welcoming guests",
+                "Answering questions",
+                "Presenting",
+                "Shows"
+              ],
+              "alt": "A white humanoid robot greets guests, then answers one of their questions, then stands with the host on stage, then three robots perform together.",
+              "words": {
+                "note1": "It greets guests and poses for photos with them.",
+                "note2": "It answers visitors in Arabic or English.",
+                "note3": "It welcomes the audience and joins the host on stage.",
+                "note4": "A group of robots performs a synchronised routine.",
+                "robot": "Robot",
+                "guest": "Guest",
+                "say1": "Hello, and welcome.",
+                "ask2": "Where is the conference hall?",
+                "say2": "On the first floor. The session starts at ten.",
+                "say3": "Welcome to the opening ceremony.",
+                "depends": "What a robot can do depends on the model."
+              }
             }
           }
         }

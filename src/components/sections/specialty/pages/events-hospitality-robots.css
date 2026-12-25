@@ -1,0 +1,182 @@
+/*
+ * The Robots section (events-hospitality-robots.tsx). The pictures have their robot at the left, so
+ * in English, where the words are on that side, they are mirrored. From 1200px the picture reaches
+ * the screen's edge and melts into the words; the four roles are a row under both. Below that the
+ * picture is a band across the screen, and what is said stands at its foot, under the faces.
+ */
+.rb {
+  background: var(--color-ivory);
+}
+.rb .scn-picture {
+  overflow: hidden;
+  height: min(300px, 100svh - 88px - 84px - 130px);
+  margin-inline: -20px;
+}
+.rb-role {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+}
+.rb .scn[data-step="0"] .rb-role:nth-child(1),
+.rb .scn[data-step="1"] .rb-role:nth-child(2),
+.rb .scn[data-step="2"] .rb-role:nth-child(3),
+.rb .scn[data-step="3"] .rb-role:nth-child(4) {
+  opacity: 1;
+}
+.rb-role img {
+  object-position: 4% 50%;
+}
+[dir="ltr"] .rb-role img {
+  scale: -1 1;
+}
+.rb .scn-steps {
+  margin-top: 12px;
+}
+
+/* ---------- what is said ---------- */
+.rb-talk {
+  position: absolute;
+  inset: auto 14px 12px;
+  display: grid;
+  gap: 8px;
+}
+.rb-talk p {
+  justify-self: start;
+  box-sizing: border-box;
+  max-width: 290px;
+  margin: 0;
+  padding: 7px 14px 9px;
+  border-radius: 14px;
+  background: #fffaf0;
+  box-shadow: 0 8px 20px rgb(46 32 23 / 0.28);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.rb-talk small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.rb-talk .rb-robot {
+  justify-self: end;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+
+@media (min-width: 768px) {
+  .rb .scn-picture {
+    height: min(100cqw * 0.42, 100svh - 520px);
+    min-height: 280px;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+  .rb .scn-steps {
+    --off: #fffaf0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .rb .scn-steps button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: start;
+    white-space: normal;
+  }
+  .rb .scn-steps small {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+}
+
+/* ---------- from 1200px: the picture beside the words ---------- */
+@media (min-width: 1200px) {
+  .rb .ev-board {
+    /* from the board to the screen's edge */
+    --edge: calc((100cqw - 1366 * var(--f)) / 2);
+    grid-template-columns: calc(416 * var(--f)) 1fr;
+    grid-template-rows: 1fr repeat(4, auto) 1fr auto;
+    gap: calc(9 * var(--f)) 0;
+    padding-bottom: calc(13 * var(--f));
+    box-sizing: border-box;
+  }
+  .rb .ev-board > :not(.scn) {
+    z-index: 1;
+    grid-column: 1;
+    margin-inline-start: calc(44 * var(--f));
+  }
+  .rb h2 {
+    font-size: calc(27 * var(--f));
+  }
+  [dir="ltr"] .rb .ev-board {
+    grid-template-columns: calc(452 * var(--f)) 1fr;
+  }
+  [dir="ltr"] .rb h2 {
+    font-size: calc(23.5 * var(--f));
+  }
+  .rb .svc-text p {
+    color: var(--color-espresso);
+  }
+  .rb-who h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rb .scn {
+    display: contents;
+  }
+  .rb .scn-picture {
+    grid-area: 1 / 1 / 7 / -1;
+    justify-self: end;
+    width: calc(1010 * var(--f) + var(--edge));
+    height: auto;
+    min-height: calc(500 * var(--f));
+    margin-inline: 0 calc(-1 * var(--edge));
+  }
+  .rb-role img {
+    object-position: 0 50%;
+  }
+  .rb .scn-picture::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(290 * var(--f));
+    background: linear-gradient(calc(var(--dir) * 90deg), var(--color-ivory) 15%, rgb(245 233 211 / 0));
+  }
+  .rb-talk {
+    z-index: 1;
+    inset: calc(34 * var(--f)) auto auto;
+    inset-inline-start: calc(180 * var(--f));
+    width: calc(330 * var(--f));
+  }
+  .rb-role:first-child .rb-talk {
+    inset-inline-start: calc(330 * var(--f));
+    width: calc(210 * var(--f));
+  }
+  .rb .scn-steps {
+    grid-area: 7 / 1 / auto / -1;
+    margin: calc(5 * var(--f)) calc(24 * var(--f)) 0;
+  }
+}
+/* a short laptop screen: the type keeps its size, so the spaces give way */
+@media (min-width: 1200px) and (max-height: 600px) {
+  .rb .ev-board {
+    row-gap: 5px;
+  }
+  .rb .scn-steps button {
+    padding-block: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rb-role {
+    transition: none;
+  }
+}
