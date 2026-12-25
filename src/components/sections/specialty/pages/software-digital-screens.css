@@ -683,6 +683,9 @@
 .sws-ai .sws-title .sws-cta {
   background: #7a2e1d;
 }
+.sws-ai .sws-photo img {
+  object-position: 50% 26%;
+}
 .sws-chat {
   display: flex;
   flex-direction: column;

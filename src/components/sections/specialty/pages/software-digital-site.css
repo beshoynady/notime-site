@@ -39,10 +39,16 @@
   margin-inline-start: auto;
 }
 .sws-langs b {
-  padding: 0.2em 0.8em;
+  height: 2em;
+  padding-inline: 0.8em;
+  line-height: 2em;
   border-radius: 99px;
   color: var(--p);
   font-weight: 600;
+}
+/* the letter ain hangs below its line, so it is set higher to stand whole in the middle */
+.sws-langs b:first-child {
+  line-height: 1.5em;
 }
 .sws-langs [data-on] {
   background: var(--p);

@@ -7,7 +7,7 @@
       },
       "hero": {
         "lead": "Websites, mobile apps, custom systems and online stores, designed and built in Arabic and English. We take each one end to end, from UX and design systems to development, content management and analytics, and build it to load fast.",
-        "quote": "Book a free 30-min intro call",
+        "quote": "Book a free intro call",
         "browse": "See the six services",
         "captions": ["Every platform starts with a cursor.", "Lines become a layout.", "The layout becomes a working product.", "From idea to a live product."],
         "scene": {
@@ -248,7 +248,7 @@
           "labels": {
             "gets": "What you receive",
             "who": "Who it suits",
-            "request": "Request a free intro call"
+            "request": "Book a free intro call"
           },
           "sections": {
             "websites": {

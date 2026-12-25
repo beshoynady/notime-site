@@ -96,6 +96,10 @@
 .ws-photo .sws-food img {
   object-position: 82% 50%;
 }
+/* the man pouring the coffee keeps his whole head, however low the photo is */
+.ws-site:nth-child(3) .ws-photo > .sw-shot img {
+  object-position: 50% 26%;
+}
 .ws-site[dir="rtl"] .sws-food img {
   scale: -1 1;
 }
@@ -214,7 +218,7 @@
     font-size: 12px;
   }
   .ws-site .sws-langs b {
-    padding: 0.1em 0.5em;
+    padding-inline: 0.6em;
   }
   .ws-site .sws-nav > .sws-ic {
     display: block;
