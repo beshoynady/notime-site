@@ -11,7 +11,7 @@ import { RESTAURANT } from "@/content/specialty-pages/software-digital";
 import { localeDir, otherLocale, type Locale } from "@/lib/locale";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-websites.css";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, type ServiceSectionProps } from "./software-digital-details";
 import { copyIn, Shot } from "./software-digital-parts";
 import { Dishes, RestaurantBar } from "./software-digital-site";
 
@@ -86,6 +86,29 @@ async function SiteScene({ edit }: { edit: Record<string, string> }) {
   );
 }
 
+/** The kinds of website, in place of "who it's for"; a web application is shown whole in the systems' section. */
+function SiteKinds({ words }: { words: Record<string, string> }) {
+  return (
+    <div className="svc-text ws-kinds">
+      <h3>{words.kindsTitle}</h3>
+      <ul>
+        <li>
+          <strong>{words.kind1}</strong>
+          <p>{words.kind1Text}</p>
+        </li>
+        <li>
+          <strong>{words.kind2}</strong>
+          <p>{words.kind2Text}</p>
+        </li>
+        <li>
+          <a href="#systems">{words.kind3}</a>
+          <p>{words.kind3Text}</p>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export function WebsitesSection({ detail, labels, requestHref }: ServiceSectionProps) {
   return (
     <ServiceSection anchor="websites" className="ws">
@@ -93,10 +116,9 @@ export function WebsitesSection({ detail, labels, requestHref }: ServiceSectionP
       <SceneSteps steps={detail.steps} alt={detail.alt} className="ws-scene">
         <SiteScene edit={detail.words} />
       </SceneSteps>
-      <ServiceGets detail={detail} labels={labels} className="ws-gets" />
-      <ServiceWho detail={detail} labels={labels} className="ws-who">
-        <RequestButton label={labels.request} href={requestHref} />
-      </ServiceWho>
+      <SiteKinds words={detail.words} />
+      <ServiceGets detail={detail} heading={detail.words.getsTitle} className="ws-gets" />
+      <RequestButton label={labels.request} href={requestHref} />
     </ServiceSection>
   );
 }

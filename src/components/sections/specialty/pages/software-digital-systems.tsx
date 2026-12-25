@@ -6,12 +6,11 @@
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-systems.css";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
-import { LineIcon } from "./software-digital-icons";
-import { Phone, PhoneBar, screenWords } from "./software-digital-parts";
-import { BranchCards, Dashboard, OrdersList, StockAlert } from "./software-digital-screens";
+import { Phone, screenWords } from "./software-digital-parts";
+import { BranchCards, Dashboard, DayCards, OrdersList, PhoneDashHead, StockAlert } from "./software-digital-screens";
 
 /** The dashboard's parts in the order of the notes; the phone draws the same parts. */
-const SPOTS = [".sws-orders, .sws-list", ".sws-alert", ".sws-card:nth-last-child(2)", ".sws-card:last-child"];
+const SPOTS = [".sws-orders, .sws-list", ".sws-alert", ".sws-card", ".sws-compare"];
 
 export async function SystemsSection({ detail, labels, requestHref }: ServiceSectionProps) {
   const screen = await screenWords("systems");
@@ -25,18 +24,16 @@ export async function SystemsSection({ detail, labels, requestHref }: ServiceSec
             <Dashboard words={screen} />
           </div>
           <Phone className="sy-phone">
-            <PhoneBar>
-              <strong>{screen.phoneTitle}</strong>
-              <LineIcon name="bell" />
-            </PhoneBar>
-            <OrdersList words={screen} count={3} />
+            <PhoneDashHead words={screen} />
+            <DayCards words={screen} count={2} />
+            <OrdersList words={screen} count={2} />
             <StockAlert words={screen} />
             <BranchCards words={screen} />
           </Phone>
         </div>
       </SceneSteps>
-      <ServiceGets detail={detail} labels={labels} className="svc-bare sy-gets" />
-      <ServiceWho detail={detail} labels={labels} className="svc-bare sy-who" />
+      <ServiceGets detail={detail} heading={labels.gets} className="svc-bare sy-gets" />
+      <ServiceWho detail={detail} heading={labels.who} className="svc-bare sy-who" />
       <RequestButton label={labels.request} href={requestHref} />
     </ServiceSection>
   );

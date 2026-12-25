@@ -76,7 +76,8 @@ export const SCREEN_KEYS = {
     "stock",
     "team",
     "reports",
-    "today",
+    "system",
+    "user",
     "search",
     "role",
     "number",
@@ -108,11 +109,18 @@ export const SCREEN_KEYS = {
     "open",
     "busy",
     "byBranch",
+    "byStatus",
+    "card1",
+    "card1Now",
+    "card2",
+    "card2Now",
+    "card3",
+    "card3Now",
+    "card4",
+    "card4Now",
     "bar1",
     "bar2",
     "bar3",
-    "phoneTitle",
-    "add",
     "alt",
   ],
   shop: [
@@ -312,8 +320,8 @@ export interface ServiceDetail {
   what: string;
   /** What the client receives. */
   gets: string[];
-  /** Who it suits. */
-  who: string;
+  /** Who it is for; the websites list their kinds instead, in `words`. */
+  who?: string;
   /** The scene's steps, as their buttons name them. */
   steps: string[];
   /** What happens in the scene, for those who can't see it. */

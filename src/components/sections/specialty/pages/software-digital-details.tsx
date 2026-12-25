@@ -55,21 +55,21 @@ function CheckList({ items }: { items: string[] }) {
   );
 }
 
-/** What the client receives, under its heading. */
-export function ServiceGets({ detail, labels, className }: Pick<ServiceSectionProps, "detail" | "labels"> & { className?: string }) {
+/** What the service includes, under its heading. */
+export function ServiceGets({ detail, heading, className }: { detail: ServiceDetail; heading: string; className?: string }) {
   return (
     <div className={cn("svc-text", className)}>
-      <h3>{labels.gets}</h3>
+      <h3>{heading}</h3>
       <CheckList items={detail.gets} />
     </div>
   );
 }
 
-/** Who the service suits, under its heading; `children` follows it. */
-export function ServiceWho({ detail, labels, className, children }: Pick<ServiceSectionProps, "detail" | "labels"> & { className?: string; children?: ReactNode }) {
+/** Who the service is for, under its heading; `children` follows it. */
+export function ServiceWho({ detail, heading, className, children }: { detail: ServiceDetail; heading: string; className?: string; children?: ReactNode }) {
   return (
     <div className={cn("svc-text", className)}>
-      <h3>{labels.who}</h3>
+      <h3>{heading}</h3>
       <p>{detail.who}</p>
       {children}
     </div>

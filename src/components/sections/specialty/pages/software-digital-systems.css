@@ -53,7 +53,10 @@
   margin-inline: auto;
 }
 .sy-phone .sws-phone-in {
-  font-size: max(11px, var(--mw) * 0.056);
+  font-size: max(11px, var(--mw) * 0.053);
+}
+.sy-phone .sws-list {
+  flex: none;
 }
 .sy-phone .sws-list > div {
   gap: 0;
@@ -72,8 +75,15 @@
 .sy-phone .sws-card .sws-between {
   padding-block: 0.12em;
 }
-.sy-phone .sws-bars small {
-  grid-template-rows: 2.6em auto;
+.sy-phone .swd-chart {
+  flex: 1.2;
+  gap: 0.2em;
+  margin: 0 0.7em 0.8em;
+  padding: 0.5em 0.8em;
+  font-size: 0.92em;
+}
+.sy-phone .swd-days {
+  display: none;
 }
 
 /* ---------- from 768px ---------- */
@@ -93,12 +103,6 @@
   }
   .sy .scn-steps {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .sy .sws-orders p {
-    padding-block: 10px;
-  }
-  .sy .sws-bars small {
-    grid-template-rows: 66px auto;
   }
   .sy .sws-win {
     border-radius: 16px;
@@ -125,12 +129,6 @@
 @media (min-width: 960px) {
   .sy .sws-dash {
     --s: min(100cqw / 950, 100cqh / 350);
-  }
-  .sy .sws-orders p {
-    padding-block: min(16 * var(--s), 100cqh / 30 - 4px);
-  }
-  .sy .sws-bars small {
-    grid-template-rows: min(80 * var(--s), 12cqh) auto;
   }
   .sy .scn-picture {
     height: min(100svh - 400px, 100cqw * 0.42);

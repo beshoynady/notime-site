@@ -2,11 +2,12 @@
  * Websites & Apps' services on the stage (`specialty-layouts.md`, "the browser"): what the window and
  * the phone show for each service, each a whole product of an invented client, drawn in code. The
  * websites service, which also plays the opening scene, is in `software-digital-site`. No made-up
- * results: sales and orders are bars with no figures.
+ * results: the charts of sales and orders carry no figures.
  */
 import type { ReactNode } from "react";
 import type { ScreenWords } from "@/content/specialty-pages";
 import { type Drawn, nth } from "../frame-parts";
+import { CHART_COLORS, ChartCard, ShareRing, SignedIn, StatCard, WeekLines } from "./software-digital-charts";
 import { LineIcon, type LineIconName } from "./software-digital-icons";
 import { Brand, Phone, PhoneBar, Screens, Shot, WINDOW_SIZES } from "./software-digital-parts";
 
@@ -183,11 +184,11 @@ export function StatusPill({ status, children }: { status: Status; children: Rea
 }
 
 /** A boxed part of the dashboard, with its heading. */
-function Card({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
+function Card({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="sws-card">
       <strong>{title}</strong>
-      <div className={className}>{children}</div>
+      {children}
     </div>
   );
 }
@@ -204,27 +205,74 @@ export function StockAlert({ words }: { words: ScreenWords<"dashboard"> }) {
   );
 }
 
-/** How each branch is doing now, and their orders side by side. */
+/** How each branch is doing now, and their orders over the week, side by side. */
 export function BranchCards({ words }: { words: ScreenWords<"dashboard"> }) {
   return (
     <>
       <Card title={words.branchStatus}>
         {([1, 2, 3] as const).map((n) => (
           <p key={n} className="sws-between">
-            <span>{words[`branch${n}`]}</span>
+            <span>{words[`bar${n}`]}</span>
             <StatusPill status={n === 3 ? "new" : "done"}>{n === 3 ? words.busy : words.open}</StatusPill>
           </p>
         ))}
       </Card>
-      <Card title={words.byBranch} className="sws-bars">
-        {([1, 2, 3] as const).map((n) => (
-          <small key={n}>
-            <i />
-            {words[`bar${n}`]}
-          </small>
-        ))}
-      </Card>
+      <ChartCard title={words.byBranch} className="sws-compare">
+        <WeekLines
+          series={[
+            { name: words.bar1, color: CHART_COLORS[0], values: [42, 50, 46, 62, 70, 88, 80] },
+            { name: words.bar2, color: CHART_COLORS[1], values: [30, 34, 44, 40, 52, 60, 66] },
+            { name: words.bar3, color: CHART_COLORS[2], values: [18, 26, 22, 30, 28, 44, 38] },
+          ]}
+        />
+      </ChartCard>
     </>
+  );
+}
+
+/** The state of the day, in the cards at the top. */
+export function DayCards({ words, count = 4 }: { words: ScreenWords<"dashboard">; count?: number }) {
+  const cards: [LineIconName, string, string, string][] = [
+    ["truck", words.card1, words.card1Now, CHART_COLORS[0]],
+    ["pin", words.card2, words.card2Now, CHART_COLORS[2]],
+    ["box", words.card3, words.card3Now, "#a85a00"],
+    ["team", words.card4, words.card4Now, "#7547b5"],
+  ];
+  return (
+    <div className="sws-cards">
+      {cards.slice(0, count).map(([icon, label, now, color]) => (
+        <StatCard key={label} icon={icon} label={label} value={now} color={color} />
+      ))}
+    </div>
+  );
+}
+
+/** How many of the orders are at each stage, as a ring. */
+function StatusRing({ words }: { words: ScreenWords<"dashboard"> }) {
+  return (
+    <ChartCard title={words.byStatus}>
+      <ShareRing
+        series={[
+          { name: words.new, color: CHART_COLORS[1], values: [40] },
+          { name: words.prep, color: CHART_COLORS[0], values: [20] },
+          { name: words.way, color: "#b4549c", values: [20] },
+          { name: words.done, color: CHART_COLORS[2], values: [20] },
+        ]}
+      />
+    </ChartCard>
+  );
+}
+
+/** The dashboard's header on a phone: the company, and who is signed in. */
+export function PhoneDashHead({ words }: { words: ScreenWords<"dashboard"> }) {
+  return (
+    <PhoneBar>
+      <span>
+        <strong>{words.brand}</strong>
+        <small>{words.system}</small>
+      </span>
+      <SignedIn name={words.user} role={words.role} />
+    </PhoneBar>
   );
 }
 
@@ -248,7 +296,7 @@ export function OrdersList({ words, count }: { words: ScreenWords<"dashboard">; 
   );
 }
 
-/** The company's whole dashboard: its menu, today's orders, the stock alert and the branches. */
+/** The company's whole dashboard: its menu, the day's cards, today's orders, the stock alert and the charts. */
 export function Dashboard({ words }: { words: ScreenWords<"dashboard"> }) {
   const menu: [LineIconName, string][] = [
     ["home", words.home],
@@ -271,14 +319,15 @@ export function Dashboard({ words }: { words: ScreenWords<"dashboard"> }) {
       </div>
       <div className="sws-main">
         <div className="sws-main-head">
-          <strong>{words.today}</strong>
+          <strong>{words.system}</strong>
           <span className="sws-search">
             <LineIcon name="search" />
             {words.search}
           </span>
           <LineIcon name="bell" />
-          <small>{words.role}</small>
+          <SignedIn name={words.user} role={words.role} />
         </div>
+        <DayCards words={words} />
         <div className="sws-orders">
           <p>
             {[words.number, words.order, words.branch, words.owner, words.time, words.status].map((head) => (
@@ -289,7 +338,7 @@ export function Dashboard({ words }: { words: ScreenWords<"dashboard"> }) {
             <p key={number} style={nth(i)}>
               <span className="lat">{number}</span>
               <strong>{words[`order${(i + 1) as 1 | 2 | 3 | 4 | 5}`]}</strong>
-              <span>{words[`branch${branch}`]}</span>
+              <span>{words[`bar${branch}`]}</span>
               <span>{words[`owner${(i + 1) as 1 | 2 | 3 | 4 | 5}`]}</span>
               <span className="lat">{time}</span>
               <StatusPill status={status}>{words[status]}</StatusPill>
@@ -298,6 +347,7 @@ export function Dashboard({ words }: { words: ScreenWords<"dashboard"> }) {
         </div>
         <StockAlert words={words} />
         <div className="sws-stats">
+          <StatusRing words={words} />
           <BranchCards words={words} />
         </div>
       </div>
@@ -315,12 +365,10 @@ export function DashboardScreens({ words }: Drawn<"dashboard">) {
       window={<Dashboard words={words} />}
       phone={
         <>
-          <PhoneBar>
-            <strong>{words.phoneTitle}</strong>
-            <LineIcon name="bell" />
-          </PhoneBar>
-          <OrdersList words={words} count={4} />
-          <em className="sws-cta sws-foot-cta">{words.add}</em>
+          <PhoneDashHead words={words} />
+          <DayCards words={words} count={2} />
+          <OrdersList words={words} count={3} />
+          <StatusRing words={words} />
         </>
       }
     />

@@ -1,17 +1,16 @@
 /**
  * Apps, in a section of its own (D325): one large phone in the middle with the app's other screens
  * behind it, and the words on both sides. The booking goes from screen to screen: the icon, the trip,
- * the date, the confirmation; then the same booking opens in the desktop version the team uses.
+ * the date, the confirmation.
  */
 import type { ReactNode } from "react";
 import type { ScreenWords } from "@/content/specialty-pages";
-import { TRIPS } from "@/content/specialty-pages/software-digital";
+import { TRIP_PHOTO } from "@/content/specialty-pages/software-digital";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-apps.css";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
-import { LineIcon, type LineIconName } from "./software-digital-icons";
-import { Brand, Confirmed, Phone, screenWords, Shot } from "./software-digital-parts";
-import { AppTabs, HomeScreen, PageBar, StatusPill, TripPage, TripsPage } from "./software-digital-screens";
+import { Confirmed, Phone, screenWords, Shot } from "./software-digital-parts";
+import { AppTabs, HomeScreen, PageBar, TripPage, TripsPage } from "./software-digital-screens";
 
 interface AppWords {
   /** The app's own words, shared with the stage's screens. */
@@ -29,7 +28,7 @@ function DatePage({ words }: { words: Record<string, string> }) {
         <strong>{words.month}</strong>
         <div className="ap-days lat">
           {Array.from({ length: 28 }, (_, i) => (
-            <span key={i} data-on={i === 15 || undefined}>
+            <span key={i} data-on={i === 14 || undefined}>
               {i + 1}
             </span>
           ))}
@@ -59,7 +58,7 @@ function BookedPage({ app, words }: AppWords) {
       <div className="sws-pad">
         <Confirmed title={words.done} />
         <div className="ap-ticket">
-          <Shot src={TRIPS.balloons} sizes="280px" />
+          <Shot src={TRIP_PHOTO} sizes="280px" />
           <strong>{app.trip}</strong>
           <small>{words.when}</small>
           <small>{words.party}</small>
@@ -71,62 +70,17 @@ function BookedPage({ app, words }: AppWords) {
   );
 }
 
-/** The team's desktop version: the week's bookings, the new one on top. */
-function DesktopApp({ app, words }: AppWords) {
-  const menu: [LineIconName, string][] = [
-    ["calendar", words.bookings],
-    ["pin", words.trips],
-    ["team", words.guides],
-    ["chat", words.messages],
-  ];
-  const rows = [TRIPS.balloons, TRIPS.dinner, TRIPS.waterfront, TRIPS.balloons];
-  return (
-    <div className="ap-desktop">
-      <div className="ap-window-bar" dir="ltr">
-        <i />
-        <i />
-        <i />
-        <span>{words.desktop}</span>
-      </div>
-      <div className="ap-menu">
-        <Brand icon="sun" name={app.brand} />
-        {menu.map(([icon, item], i) => (
-          <span key={item} data-on={i === 0 || undefined}>
-            <LineIcon name={icon} />
-            {item}
-          </span>
-        ))}
-      </div>
-      <div className="ap-week">
-        <div className="sws-between">
-          <strong>{words.week}</strong>
-          <em className="sws-cta">{words.add}</em>
-        </div>
-        {rows.map((photo, i) => (
-          <div key={i} className="ap-booking">
-            <Shot src={photo} sizes="80px" />
-            <span>{words[`row${i + 1}`]}</span>
-            <span>{words[`row${i + 1}Time`]}</span>
-            <StatusPill status={i === 0 ? "new" : "done"}>{i === 0 ? words.new : words.confirmed}</StatusPill>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /** Every screen of the story, one over the other; the CSS places each one for the scene's step. */
 function AppScene({ app, words }: AppWords) {
   const screens: [name: string, screen: ReactNode][] = [
-    ["icons", <HomeScreen key="icons" words={app} photo={TRIPS.balloons} />],
-    ["trips", <TripsPage key="trips" words={app} photo={TRIPS.balloons} />],
-    ["trip", <TripPage key="trip" words={app} photo={TRIPS.balloons} />],
+    ["icons", <HomeScreen key="icons" words={app} photo={TRIP_PHOTO} />],
+    ["trips", <TripsPage key="trips" words={app} photo={TRIP_PHOTO} />],
+    ["trip", <TripPage key="trip" words={app} photo={TRIP_PHOTO} />],
     ["date", <DatePage key="date" words={words} />],
     ["booked", <BookedPage key="booked" app={app} words={words} />],
   ];
   return (
     <div className="sws ap-view" data-client="trips">
-      <DesktopApp app={app} words={words} />
       {screens.map(([name, screen]) => (
         <Phone key={name} className={`ap-phone ap-${name}`}>
           {screen}
@@ -145,8 +99,8 @@ export async function AppsSection({ detail, labels, requestHref }: ServiceSectio
         <AppScene app={app} words={detail.words} />
       </SceneSteps>
       <div className="ap-end">
-        <ServiceGets detail={detail} labels={labels} />
-        <ServiceWho detail={detail} labels={labels}>
+        <ServiceGets detail={detail} heading={labels.gets} />
+        <ServiceWho detail={detail} heading={labels.who}>
           <RequestButton label={labels.request} href={requestHref} />
         </ServiceWho>
       </div>

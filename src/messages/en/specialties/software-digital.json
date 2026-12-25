@@ -124,7 +124,6 @@
               "stock": "Stock",
               "team": "Team",
               "reports": "Reports",
-              "today": "Today",
               "search": "Search orders",
               "role": "Operations",
               "number": "No.",
@@ -155,13 +154,22 @@
               "branchStatus": "Branches now",
               "open": "Open",
               "busy": "Busy",
-              "byBranch": "Orders by branch",
+              "byBranch": "Branch orders this week",
               "bar1": "Jumeirah",
               "bar2": "Marina",
               "bar3": "Bay",
-              "phoneTitle": "Today’s orders",
-              "add": "New order",
-              "alt": "A catering company’s dashboard: today’s orders with the person, time and status of each, a stock alert, and how every branch is doing."
+              "alt": "A catering company’s dashboard: cards with the state of the day, today’s orders with the person, time and status of each, a stock alert, how every branch is doing, and coloured charts of the orders.",
+              "system": "Order management",
+              "user": "Khaled Mansour",
+              "card1": "Next delivery",
+              "card1Now": "8:30 am",
+              "card2": "Branches open",
+              "card2Now": "3 of 3",
+              "card3": "Stock",
+              "card3Now": "1 item low",
+              "card4": "On shift",
+              "card4Now": "5 people",
+              "byStatus": "Order status"
             }
           },
           "e-commerce": {
@@ -246,16 +254,22 @@
         },
         "details": {
           "labels": {
-            "gets": "What you receive",
-            "who": "Who it suits",
+            "gets": "What’s included",
+            "who": "Who it’s for",
             "request": "Book a free intro call"
           },
           "sections": {
             "websites": {
               "title": "Websites",
-              "what": "We design and build your website in Arabic and English from day one, each laid out in its own direction. It opens fast on phones and computers, and search engines can find it.",
-              "gets": ["A live website on your own domain", "A panel to update text and photos", "Search engine setup", "Support and maintenance after launch"],
-              "who": "Companies, restaurants, clinics and events that need a new website, or a fresh start for the one they have.",
+              "what": "We design and build your website in Arabic and English. It works on phones and computers, and your team can update it easily.",
+              "gets": [
+                "Designed around your brand and logo",
+                "Easy to use (UI/UX)",
+                "Clean code that is easy to extend",
+                "A dashboard for updating text and photos",
+                "Set up for search engines",
+                "Maintenance and support after handover"
+              ],
               "steps": ["In English", "In Arabic", "Your team edits"],
               "alt": "A restaurant’s website in English, then the same site in Arabic with its layout mirrored, then the restaurant’s team changes the page’s headline and photo and publishes the change.",
               "words": {
@@ -264,20 +278,28 @@
                 "toolTitle": "Headline",
                 "toolPhoto": "Photo",
                 "toolLink": "Link",
-                "publish": "Publish"
+                "publish": "Publish",
+                "getsTitle": "In every website we build",
+                "kindsTitle": "The kinds of website we design",
+                "kind1": "Company and business sites",
+                "kind1Text": "Who you are, what you offer and how to reach you.",
+                "kind2": "Landing pages",
+                "kind2Text": "One page for a campaign, an offer or an event.",
+                "kind3": "Web applications",
+                "kind3Text": "A system in the browser for running a project or a facility: bookings, staff and tasks."
               }
             },
             "apps": {
-              "title": "Mobile and desktop apps",
-              "what": "We design and build your app in Arabic and English for iPhone, Android and the computer, and connect it to your website and systems, so everyone works from the same information.",
-              "gets": ["An app for iPhone and Android", "A desktop version when you need one", "Publishing in the app stores", "A panel for content and bookings"],
-              "who": "Businesses customers come back to often, such as bookings, memberships, delivery and events, and teams that work in the field.",
+              "title": "Mobile apps",
+              "what": "We design and build iPhone and Android apps, so your customers can order or book from their phones.",
+              "gets": ["App design and development", "iPhone and Android versions", "Publishing on the App Store and Google Play", "Updates and support after launch"],
+              "who": "Restaurants, shops, clinics, and travel and service companies.",
               "steps": [
-                "A complete app under your own logo, on iPhone and Android.",
-                "Customers pick a time and confirm the booking in a few clear steps.",
-                "Your team runs the same bookings from the desktop version."
+                "Your app, with your name and logo, on your customer’s phone.",
+                "They choose the service and a time that suits them.",
+                "They confirm the booking, and it’s saved in the app."
               ],
-              "alt": "A trips app on a phone: its icon, home page and a trip’s details, then a date and the number of guests being chosen, then the booking confirmed on the phone and listed in the desktop version the company’s team uses.",
+              "alt": "A trips app on a phone: its icon, home page and a trip’s details, then a date and the number of guests being chosen, then the booking confirmed and saved on the bookings page.",
               "words": {
                 "pickDate": "Choose a date",
                 "month": "January",
@@ -286,47 +308,30 @@
                 "time2": "6:00 am",
                 "next": "Continue",
                 "done": "Booking confirmed",
-                "when": "Fri 16 January, 5:30 am",
+                "when": "Fri 15 January, 5:30 am",
                 "party": "Two guests",
-                "addToCalendar": "Add to calendar",
-                "desktop": "Masar for desktop",
-                "bookings": "Bookings",
-                "trips": "Trips",
-                "guides": "Guides",
-                "messages": "Messages",
-                "week": "This week’s bookings",
-                "add": "Add booking",
-                "row1": "Balloons at sunrise",
-                "row1Time": "Fri, 5:30 am",
-                "row2": "Dinner at the camp",
-                "row2Time": "Fri, 7:00 pm",
-                "row3": "Waterfront show",
-                "row3Time": "Sat, 8:00 pm",
-                "row4": "Balloons at sunrise",
-                "row4Time": "Sat, 6:00 am",
-                "new": "New",
-                "confirmed": "Confirmed"
+                "addToCalendar": "Add to calendar"
               }
             },
             "systems": {
-              "title": "Systems and dashboards",
-              "what": "We study how your team works, then build a system that fits it, in place of scattered spreadsheets and messages, and connect it to the software you already use.",
+              "title": "Management systems & dashboards",
+              "what": "We study how your company works, then design one system for its orders, branches and staff, connected to the software you already use.",
               "gets": ["A dashboard with reports", "Permissions for each employee", "Links to your current systems", "Training for your team"],
-              "who": "Companies with branches, teams or daily orders to follow from one place.",
+              "who": "Companies with several branches, or a long list of orders every day.",
               "steps": ["Every order has an owner and a time", "A warning before stock runs out", "Every branch, right now", "Branches side by side"],
-              "alt": "A catering company’s dashboard, with a ring moving across its parts: today’s orders with their owners and times, then the stock alert, then the state of each branch, then a chart comparing orders by branch.",
+              "alt": "A catering company’s dashboard, with a ring moving across its parts: today’s orders with their owners and times, then the stock alert, then the state of each branch, then a coloured chart comparing the branches’ orders over the week.",
               "words": {
-                "note1": "Nothing gets lost between messages and calls.",
-                "note2": "The team knows early what to reorder.",
-                "note3": "You see where help is needed.",
-                "note4": "A clear report to base a decision on."
+                "note1": "Everyone knows which orders are theirs.",
+                "note2": "The team can see what needs reordering.",
+                "note3": "You know which branch needs a hand.",
+                "note4": "A report that shows how they differ."
               }
             },
             "e-commerce": {
               "title": "Online stores",
-              "what": "We build the whole store: your products, the cart and payment, and a dashboard where you run products and orders through to delivery.",
+              "what": "We design and build your online store, from the product pages and basket to payment and order tracking.",
               "gets": ["A store for phones and computers", "Payment gateway integration", "A dashboard for products and orders", "Confirmation and tracking messages"],
-              "who": "Shops and brands that sell directly to customers, from fashion, sports and phones to gifts and more.",
+              "who": "Shops and brands that sell their products online.",
               "steps": ["The customer picks a product", "They pay and get a confirmation", "You pack it and send it"],
               "alt": "A running shoe travels along one path: from the shelf with its price, to the customer’s phone where it is ordered and confirmed, to the store’s dashboard where the order goes from new, to preparing, to delivered.",
               "words": {

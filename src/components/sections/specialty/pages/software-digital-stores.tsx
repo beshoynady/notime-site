@@ -138,8 +138,8 @@ export async function StoresSection({ detail, labels, requestHref }: ServiceSect
         <StoreScene shop={shop} status={status} words={detail.words} />
       </SceneSteps>
       <div className="st-foot">
-        <ServiceGets detail={detail} labels={labels} className="svc-bare" />
-        <ServiceWho detail={detail} labels={labels} className="svc-bare" />
+        <ServiceGets detail={detail} heading={labels.gets} className="svc-bare" />
+        <ServiceWho detail={detail} heading={labels.who} className="svc-bare" />
         <RequestButton label={labels.request} href={requestHref} />
       </div>
     </ServiceSection>
