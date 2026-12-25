@@ -1,0 +1,223 @@
+/*
+ * The AI section (software-digital-assistant.tsx): a conversation on its own ground. Phones: a chat,
+ * the question at the start side, the answer and its example at the end. From 1200px each question,
+ * its answer and its example share a row.
+ */
+.ai {
+  --violet: #3b3486;
+  background: var(--color-champagne);
+}
+.ai-top {
+  display: grid;
+  gap: 14px;
+}
+.ai-mark {
+  display: grid;
+  place-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--violet);
+  color: #fff;
+  font-size: 24px;
+}
+.ai .svc-request {
+  justify-self: start;
+}
+.ai-talk {
+  display: grid;
+  gap: 26px;
+  margin: 0 -8px;
+  padding: 20px 14px;
+  border-radius: 22px;
+  background: #dbd6ec;
+  color: #1d1b33;
+  list-style: none;
+  font-size: max(15px, 15.5 * var(--t));
+  line-height: 1.6;
+}
+.ai-talk li {
+  display: grid;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+.ai-talk [data-shown] {
+  opacity: 1;
+  transform: none;
+}
+.ai-talk p {
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 18px;
+}
+.ai-talk .ai-question {
+  justify-self: start;
+  max-width: 88%;
+  border-start-start-radius: 4px;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-weight: 600;
+}
+.ai-talk .ai-answer {
+  justify-self: end;
+  max-width: 92%;
+  border-end-end-radius: 4px;
+  background: #ecebf7;
+}
+.ai-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ai-pill,
+.ai-visitor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--violet);
+}
+.ai-visitor {
+  background: var(--violet);
+  color: #fff;
+}
+.ai-done {
+  background: #d3ecdc;
+  color: #12492b;
+}
+.ai-staff {
+  background: #fbe3c4;
+  color: #6b3d00;
+}
+.ai-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.ai-stage .sws-ic {
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--violet);
+  color: #fff;
+}
+.ai-arrow {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir="rtl"] .ai-arrow {
+  scale: -1 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-talk li {
+    transition: none;
+  }
+}
+
+/* ---------- from 768px ---------- */
+@media (min-width: 768px) {
+  .ai {
+    align-content: center;
+    gap: 14px;
+    padding-block: 26px;
+  }
+  .ai-top {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+  }
+  .ai-talk {
+    margin: 0;
+    padding: calc(20 * var(--f)) calc(24 * var(--f));
+  }
+  .ai-talk li {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+  .ai-talk .ai-question {
+    max-width: none;
+  }
+  .ai-talk .ai-answer {
+    grid-area: 1 / 2 / span 2;
+    max-width: none;
+  }
+  .ai-example {
+    justify-content: flex-start;
+  }
+}
+@media (min-width: 1200px) {
+  .ai {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: calc(18 * var(--f)) 32px;
+    padding-block: 20px;
+  }
+  .ai > :not(.ai-gets, .svc-request) {
+    grid-column: 1 / -1;
+  }
+  .ai h2 {
+    font-size: clamp(28px, 30 * var(--f), 40px);
+  }
+  .ai-top p,
+  .ai-who p {
+    font-size: max(14.5px, 15 * var(--f));
+    line-height: 1.65;
+  }
+  /* who it is for follows the explanation, in line with it */
+  .ai-who {
+    order: 0;
+    grid-row: 2;
+    margin-top: calc(-18 * var(--f) - 6px);
+    padding-inline-start: 76px;
+  }
+  .ai-talk {
+    grid-row: 3;
+    gap: calc(14 * var(--f));
+  }
+  .ai-talk li {
+    grid-template-columns: 240fr 360fr 500fr;
+    gap: 18px;
+  }
+  .ai-talk p {
+    padding: calc(10 * var(--f)) 18px;
+    line-height: 1.5;
+  }
+  .ai-talk .ai-question {
+    justify-self: stretch;
+  }
+  .ai-talk .ai-answer {
+    grid-area: auto;
+    justify-self: stretch;
+  }
+  .ai-example {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    white-space: nowrap;
+  }
+  .ai-gets {
+    align-self: center;
+  }
+  .ai-gets .svc-checks {
+    gap: 6px 16px;
+    font-size: max(14px, 14.5 * var(--f));
+  }
+}

@@ -9,12 +9,7 @@
         "lead": "Websites, mobile apps, custom systems and online stores, designed and built in Arabic and English. We take each one end to end, from UX and design systems to development, content management and analytics, and build it to load fast.",
         "quote": "Book a free intro call",
         "browse": "See the six services",
-        "captions": [
-          "Every platform starts with a cursor.",
-          "Lines become a layout.",
-          "The layout becomes a working product.",
-          "From idea to a live product."
-        ],
+        "captions": ["Every platform starts with a cursor.", "Lines become a layout.", "The layout becomes a working product.", "From idea to a live product."],
         "scene": {
           "brand": "Your brand",
           "home": "Home",
@@ -68,11 +63,7 @@
           "websites": {
             "short": "Websites",
             "promise": "Fast, bilingual websites that are easy to keep up to date.",
-            "points": [
-              "Arabic and English, with full right-to-left layouts",
-              "A content system your team runs",
-              "SEO and speed from day one"
-            ],
+            "points": ["Arabic and English, with full right-to-left layouts", "A content system your team runs", "SEO and speed from day one"],
             "screen": {
               "brand": "Beit Al Maida",
               "home": "Home",
@@ -94,11 +85,7 @@
           "apps": {
             "short": "Apps",
             "promise": "iOS and Android apps designed around how people use them.",
-            "points": [
-              "iOS and Android",
-              "Connected to your website",
-              "Arabic and English"
-            ],
+            "points": ["iOS and Android", "Connected to your website", "Arabic and English"],
             "screen": {
               "brand": "Masar",
               "camera": "Camera",
@@ -128,11 +115,7 @@
           "systems": {
             "short": "Systems",
             "promise": "Internal tools and systems built for the way your team works.",
-            "points": [
-              "Admin dashboards and analytics",
-              "Roles and permissions",
-              "Integrations with your tools"
-            ],
+            "points": ["Admin dashboards and analytics", "Roles and permissions", "Integrations with your tools"],
             "screen": {
               "brand": "City Catering",
               "home": "Home",
@@ -192,11 +175,7 @@
           "e-commerce": {
             "short": "E-commerce",
             "promise": "Online stores with clear checkout and simple management.",
-            "points": [
-              "Catalogue management",
-              "Checkout and payment integration",
-              "An orders dashboard"
-            ],
+            "points": ["Catalogue management", "Checkout and payment integration", "An orders dashboard"],
             "screen": {
               "brand": "Khatwa",
               "shoes": "Shoes",
@@ -223,11 +202,7 @@
           "ux": {
             "short": "UI/UX",
             "promise": "Interfaces researched, prototyped and tested before they are built.",
-            "points": [
-              "User research and flows",
-              "Clickable prototypes",
-              "A design system"
-            ],
+            "points": ["User research and flows", "Clickable prototypes", "A design system"],
             "screen": {
               "heading": "What we found on the current booking page",
               "find1": "Too many fields before the date",
@@ -257,11 +232,7 @@
           "ai-consulting": {
             "short": "AI",
             "promise": "Assistants that answer your customers, and systems that take care of repetitive work.",
-            "points": [
-              "A review of where AI fits your work",
-              "A pilot plan",
-              "Getting your team started"
-            ],
+            "points": ["A review of where AI fits your work", "A pilot plan", "Getting your team started"],
             "screen": {
               "brand": "Al Waha Camp",
               "nav1": "Seating",
@@ -299,11 +270,7 @@
                 "Set up for search engines",
                 "Maintenance and support after handover"
               ],
-              "steps": [
-                "In English",
-                "In Arabic",
-                "Your team edits"
-              ],
+              "steps": ["In English", "In Arabic", "Your team edits"],
               "alt": "A restaurant’s website in English, then the same site in Arabic with its layout mirrored, then the restaurant’s team changes the page’s headline and photo and publishes the change.",
               "words": {
                 "title": "Ramadan evenings at your table",
@@ -325,12 +292,7 @@
             "apps": {
               "title": "Mobile apps",
               "what": "We design and build iPhone and Android apps, so your customers can order or book from their phones.",
-              "gets": [
-                "App design and development",
-                "iPhone and Android versions",
-                "Publishing on the App Store and Google Play",
-                "Updates and support after launch"
-              ],
+              "gets": ["App design and development", "iPhone and Android versions", "Publishing on the App Store and Google Play", "Updates and support after launch"],
               "who": "Restaurants, shops, clinics, and travel and service companies.",
               "steps": [
                 "Your app, with your name and logo, on your customer’s phone.",
@@ -354,19 +316,9 @@
             "systems": {
               "title": "Management systems & dashboards",
               "what": "We study how your company works, then design one system for its orders, branches and staff, connected to the software you already use.",
-              "gets": [
-                "A dashboard with reports",
-                "Permissions for each employee",
-                "Links to your current systems",
-                "Training for your team"
-              ],
+              "gets": ["A dashboard with reports", "Permissions for each employee", "Links to your current systems", "Training for your team"],
               "who": "Companies with several branches, or a long list of orders every day.",
-              "steps": [
-                "Every order has an owner and a time",
-                "A warning before stock runs out",
-                "Every branch, right now",
-                "Branches side by side"
-              ],
+              "steps": ["Every order has an owner and a time", "A warning before stock runs out", "Every branch, right now", "Branches side by side"],
               "alt": "A catering company’s dashboard, with a ring moving across its parts: today’s orders with their owners and times, then the stock alert, then the state of each branch, then a coloured chart comparing the branches’ orders over the week.",
               "words": {
                 "note1": "Everyone knows which orders are theirs.",
@@ -378,18 +330,9 @@
             "e-commerce": {
               "title": "Online stores",
               "what": "We design and build your online store, from the product pages and basket to payment and order tracking.",
-              "gets": [
-                "A store for phones and computers",
-                "Payment gateway integration",
-                "A dashboard for products and orders",
-                "Confirmation and tracking messages"
-              ],
+              "gets": ["A store for phones and computers", "Payment gateway integration", "A dashboard for products and orders", "Confirmation and tracking messages"],
               "who": "Shops and brands that sell their products online.",
-              "steps": [
-                "The customer picks a product",
-                "They pay and get a confirmation",
-                "You pack it and send it"
-              ],
+              "steps": ["The customer picks a product", "They pay and get a confirmation", "You pack it and send it"],
               "alt": "A running shoe travels along one path: from the shelf with its price, to the customer’s phone where it is ordered and confirmed, to the store’s dashboard where the order goes from new, to preparing, to delivered.",
               "words": {
                 "waiting": "Your orders arrive here",
@@ -415,18 +358,9 @@
             "desktop-apps": {
               "title": "Desktop applications",
               "what": "Software for your office computers, where staff manage stock, invoices and customer records.",
-              "gets": [
-                "An app for Windows or macOS",
-                "Permissions for each employee",
-                "Printed invoices and reports",
-                "Staff training and technical support"
-              ],
+              "gets": ["An app for Windows or macOS", "Permissions for each employee", "Printed invoices and reports", "Staff training and technical support"],
               "who": "Companies, shops, warehouses and clinics.",
-              "steps": [
-                "Stock",
-                "Invoice",
-                "Print"
-              ],
+              "steps": ["Stock", "Invoice", "Print"],
               "alt": "A building-supplies shop’s program on a computer: an employee checks the stock, then issues an invoice to Khaled Ibrahim, then prints it and the stock quantities are updated.",
               "words": {
                 "note1": "An employee checks what is in stock.",
@@ -468,18 +402,9 @@
             "qr-menu": {
               "title": "QR menu & ordering",
               "what": "Guests scan a code, open the menu and order. The order goes straight to the kitchen, with no app to download.",
-              "gets": [
-                "A QR code for each table",
-                "A menu in Arabic and English",
-                "A board for orders and the kitchen",
-                "Sales and profit reports"
-              ],
+              "gets": ["A QR code for each table", "A menu in Arabic and English", "A board for orders and the kitchen", "Sales and profit reports"],
               "who": "Restaurants and cafés, for table orders or pickup.",
-              "steps": [
-                "Guests scan the code",
-                "They choose and order",
-                "You follow orders and sales"
-              ],
+              "steps": ["Guests scan the code", "They choose and order", "You follow orders and sales"],
               "alt": "On a restaurant table, a guest scans the table’s QR code, the menu opens on their phone, and they choose their dishes and confirm. The order then appears on the restaurant’s dashboard with the others, beside charts of sales and profit.",
               "words": {
                 "scan": "Scan to order",
@@ -548,18 +473,9 @@
             "ux": {
               "title": "UX review & redesign",
               "what": "We review your website or app, find the steps people struggle with, then redesign those screens and test them with you.",
-              "gets": [
-                "A report of the problems, with screenshots",
-                "A plan in order of priority",
-                "New screen designs",
-                "A prototype to try before we build"
-              ],
+              "gets": ["A report of the problems, with screenshots", "A plan in order of priority", "New screen designs", "A prototype to try before we build"],
               "who": "Websites and apps where visitors leave before they finish an order or a booking.",
-              "steps": [
-                "Review",
-                "Suggest",
-                "Redesign"
-              ],
+              "steps": ["Review", "Suggest", "Redesign"],
               "alt": "A clinic’s booking page on a phone, before and after the redesign: an old page with a long form and an unclear button, then a new one that opens with the department, the free times and a clear button to confirm.",
               "words": {
                 "line": "Move the line to compare the old page with the new one",
@@ -587,6 +503,37 @@
                 "time4": "4:30 pm",
                 "message": "We’ll text you to confirm",
                 "confirm": "Confirm visit"
+              }
+            },
+            "ai-consulting": {
+              "title": "AI solutions",
+              "what": "An assistant that answers your customers’ questions, and links between your software that handle repetitive tasks.",
+              "gets": ["Answers from your own information", "Linked to messages, site and calendar", "Handover to a person when needed", "Tuning after launch"],
+              "who": "It suits companies that get a lot of enquiries every day.",
+              "steps": [],
+              "alt": "Questions about the assistant, and their answers",
+              "words": {
+                "q1": "Can it answer visitors on our website?",
+                "a1": "Yes. A chat assistant on your website and app answers from your information and takes bookings.",
+                "q2": "Does it reply on WhatsApp and Instagram?",
+                "a2": "Yes, and it hands the chat to one of your staff when needed.",
+                "q3": "Can it complete a booking?",
+                "a3": "Yes. It books the time, issues the invoice and tells your team.",
+                "q4": "Can it help our own staff?",
+                "a4": "Yes. It answers their questions from company files, and names the source.",
+                "ask": "A table on Thursday evening?",
+                "reply": "Yes, at 7:00 pm. Confirm it?",
+                "from1": "WhatsApp",
+                "from2": "Instagram",
+                "from3": "Website",
+                "answered": "Answered",
+                "toStaff": "To staff",
+                "flow1": "Message",
+                "flow2": "Calendar",
+                "flow3": "Invoice",
+                "flow4": "Team",
+                "policy": "What’s our cancellation policy?",
+                "source": "Cancellation policy"
               }
             }
           }

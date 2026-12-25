@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import type { DetailsProps } from "../frame-parts";
 import { LineIcon } from "./software-digital-icons";
 import { AppsSection } from "./software-digital-apps";
+import { AssistantSection } from "./software-digital-assistant";
 import { DesktopAppsSection } from "./software-digital-desktop";
 import { QrMenuSection } from "./software-digital-menu";
 import { StoresSection } from "./software-digital-stores";
@@ -101,6 +102,7 @@ export function ServiceDetailSections({ details, requestHref }: DetailsProps) {
       <StoresSection detail={sections["e-commerce"]} {...shared} />
       <QrMenuSection detail={sections["qr-menu"]} {...shared} />
       <UxSection detail={sections.ux} {...shared} />
+      <AssistantSection detail={sections["ai-consulting"]} {...shared} />
     </>
   );
 }
