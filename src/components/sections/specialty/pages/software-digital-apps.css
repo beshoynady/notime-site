@@ -211,7 +211,6 @@
   white-space: nowrap;
 }
 .ap-booking .sws-status {
-  font-size: max(11px, 0.94em);
   justify-self: stretch;
   padding-inline: 0.4em;
 }

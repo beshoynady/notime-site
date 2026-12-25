@@ -8,7 +8,7 @@ import type { ScreenWords } from "@/content/specialty-pages";
 import { TRIPS } from "@/content/specialty-pages/software-digital";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-apps.css";
-import { CheckList, RequestButton, ServiceIntro, ServiceSection, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
 import { LineIcon, type LineIconName } from "./software-digital-icons";
 import { Brand, Confirmed, Phone, screenWords, Shot } from "./software-digital-parts";
 import { AppTabs, HomeScreen, PageBar, StatusPill, TripPage, TripsPage } from "./software-digital-screens";
@@ -144,16 +144,11 @@ export async function AppsSection({ detail, labels, requestHref }: ServiceSectio
       <SceneSteps steps={detail.steps} alt={detail.alt} className="ap-scene" captions>
         <AppScene app={app} words={detail.words} />
       </SceneSteps>
-      <div className="svc-text ap-end">
-        <div>
-          <h3>{labels.gets}</h3>
-          <CheckList items={detail.gets} />
-        </div>
-        <div>
-          <h3>{labels.who}</h3>
-          <p>{detail.who}</p>
+      <div className="ap-end">
+        <ServiceGets detail={detail} labels={labels} />
+        <ServiceWho detail={detail} labels={labels}>
           <RequestButton label={labels.request} href={requestHref} />
-        </div>
+        </ServiceWho>
       </div>
     </ServiceSection>
   );

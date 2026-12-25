@@ -307,6 +307,20 @@
                 "new": "New",
                 "confirmed": "Confirmed"
               }
+            },
+            "systems": {
+              "title": "Systems and dashboards",
+              "what": "We study how your team works, then build a system that fits it, in place of scattered spreadsheets and messages, and connect it to the software you already use.",
+              "gets": ["A dashboard with reports", "Permissions for each employee", "Links to your current systems", "Training for your team"],
+              "who": "Companies with branches, teams or daily orders to follow from one place.",
+              "steps": ["Every order has an owner and a time", "A warning before stock runs out", "Every branch, right now", "Branches side by side"],
+              "alt": "A catering company’s dashboard, with a ring moving across its parts: today’s orders with their owners and times, then the stock alert, then the state of each branch, then a chart comparing orders by branch.",
+              "words": {
+                "note1": "Nothing gets lost between messages and calls.",
+                "note2": "The team knows early what to reorder.",
+                "note3": "You see where help is needed.",
+                "note4": "A clear report to base a decision on."
+              }
             }
           }
         }

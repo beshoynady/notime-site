@@ -1,0 +1,202 @@
+/*
+ * The Systems section (software-digital-systems.tsx). Phones: the manager's phone, whole, with the
+ * four notes under it. From 768px: the whole dashboard, sized by its own box (`--s`), with the notes
+ * in a row under it; from 1330px, where the dashboard keeps its width, two notes at each side.
+ */
+.sy {
+  background: var(--color-ivory);
+}
+.sy .scn {
+  --on: #c2410c;
+  --on-text: #fff;
+  --off: var(--color-champagne);
+  display: contents;
+}
+.sy .scn-picture {
+  height: var(--mh);
+  container-type: size;
+}
+.sy .sws-dash {
+  --s: 1px;
+  --out: 0px;
+}
+.sy .svc-request {
+  justify-self: start;
+}
+
+/* ---------- the notes ---------- */
+.sy .scn-steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.sy .scn-steps button {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: start;
+  white-space: normal;
+}
+.sy .scn-steps small {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* ---------- the manager's phone ---------- */
+.sy-phone {
+  margin-inline: auto;
+}
+.sy-phone .sws-phone-in {
+  font-size: max(11px, var(--mw) * 0.056);
+}
+.sy-phone .sws-list > div {
+  gap: 0;
+}
+.sy-phone .sws-alert {
+  margin: 0.6em 0.7em;
+  padding: 0.5em 0.8em;
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+.sy-phone .sws-card {
+  margin: 0 0.7em 0.6em;
+  padding: 0.5em 0.8em;
+  font-size: 0.92em;
+}
+.sy-phone .sws-card .sws-between {
+  padding-block: 0.12em;
+}
+.sy-phone .sws-bars small {
+  grid-template-rows: 2.6em auto;
+}
+
+/* ---------- from 768px ---------- */
+@media (min-width: 768px) {
+  .sy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    gap: 16px 40px;
+  }
+  .sy > *,
+  .sy .scn-picture,
+  .sy .scn-steps {
+    grid-column: 1 / -1;
+  }
+  .sy .scn-picture {
+    height: clamp(480px, 100svh - 524px, 640px);
+  }
+  .sy .scn-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sy .sws-orders p {
+    padding-block: 10px;
+  }
+  .sy .sws-bars small {
+    grid-template-rows: 66px auto;
+  }
+  .sy .sws-win {
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgb(46 32 23 / 0.22);
+  }
+  .sy-phone {
+    display: none;
+  }
+  .sy-who {
+    order: 1;
+  }
+  .sy .sy-gets {
+    grid-column: 1;
+    align-self: center;
+    order: 2;
+  }
+  .sy > .svc-request {
+    grid-column: 2;
+    align-self: center;
+    order: 3;
+  }
+}
+/* a dashboard with its full width */
+@media (min-width: 960px) {
+  .sy .sws-dash {
+    --s: min(100cqw / 950, 100cqh / 350);
+  }
+  .sy .sws-orders p {
+    padding-block: min(16 * var(--s), 100cqh / 30 - 4px);
+  }
+  .sy .sws-bars small {
+    grid-template-rows: min(80 * var(--s), 12cqh) auto;
+  }
+  .sy .scn-picture {
+    height: min(100svh - 400px, 100cqw * 0.42);
+    min-height: 370px;
+  }
+}
+@media (min-width: 1330px) {
+  .sy {
+    --pad: max(28px, (100cqw - 1660px) / 2);
+    grid-template-columns: 168px minmax(0, 1fr) 168px;
+    gap: 12px 16px;
+    padding: 20px var(--pad);
+  }
+  .sy .sy-intro,
+  .sy .scn-steps {
+    display: contents;
+  }
+  .sy h2 {
+    grid-area: 1 / 1 / span 2 / -1;
+    align-self: center;
+    justify-self: start;
+    max-width: 38%;
+  }
+  .sy .sy-intro p,
+  .sy > .sy-who {
+    grid-area: 1 / 1 / auto / -1;
+    align-self: end;
+    justify-self: end;
+    width: 58%;
+    margin: 0;
+  }
+  .sy .sy-intro p,
+  .sy-who p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .sy > .sy-who {
+    grid-row: 2;
+    margin-top: -12px;
+  }
+  .sy .scn-picture {
+    grid-area: 3 / 2 / span 2;
+    height: calc(100svh - 226px);
+    min-height: 320px;
+    max-height: calc((100cqw - 2 * var(--pad) - 368px) * 0.48);
+  }
+  .sy .scn-steps button {
+    grid-area: 3 / 1;
+    align-self: end;
+  }
+  .sy .scn-steps button:nth-child(2) {
+    grid-area: 4 / 1;
+    align-self: start;
+  }
+  .sy .scn-steps button:nth-child(3) {
+    grid-area: 3 / 3;
+  }
+  .sy .scn-steps button:nth-child(4) {
+    grid-area: 4 / 3;
+    align-self: start;
+  }
+  .sy .sy-gets {
+    grid-area: 5 / 1 / auto / -1;
+  }
+  .sy > .svc-request {
+    grid-area: 5 / 1 / auto / -1;
+    justify-self: end;
+  }
+}

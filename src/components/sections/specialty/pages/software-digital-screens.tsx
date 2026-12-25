@@ -192,6 +192,62 @@ function Card({ title, className, children }: { title: string; className?: strin
   );
 }
 
+/** The warning that something is running low. */
+export function StockAlert({ words }: { words: ScreenWords<"dashboard"> }) {
+  return (
+    <p className="sws-alert">
+      <LineIcon name="box" />
+      <span>
+        <strong>{words.stockAlert}</strong> {words.stockText}
+      </span>
+    </p>
+  );
+}
+
+/** How each branch is doing now, and their orders side by side. */
+export function BranchCards({ words }: { words: ScreenWords<"dashboard"> }) {
+  return (
+    <>
+      <Card title={words.branchStatus}>
+        {([1, 2, 3] as const).map((n) => (
+          <p key={n} className="sws-between">
+            <span>{words[`branch${n}`]}</span>
+            <StatusPill status={n === 3 ? "new" : "done"}>{n === 3 ? words.busy : words.open}</StatusPill>
+          </p>
+        ))}
+      </Card>
+      <Card title={words.byBranch} className="sws-bars">
+        {([1, 2, 3] as const).map((n) => (
+          <small key={n}>
+            <i />
+            {words[`bar${n}`]}
+          </small>
+        ))}
+      </Card>
+    </>
+  );
+}
+
+/** Today's first orders, as a phone lists them. */
+export function OrdersList({ words, count }: { words: ScreenWords<"dashboard">; count: number }) {
+  return (
+    <div className="sws-list">
+      {ORDERS.slice(0, count).map(({ number, branch, time, status }, i) => (
+        <div key={number}>
+          <p className="sws-between">
+            <strong>{words[`order${(i + 1) as 1 | 2 | 3 | 4}`]}</strong>
+            <span className="lat">{time}</span>
+          </p>
+          <p className="sws-between">
+            <small>{words[`branch${branch}`]}</small>
+            <StatusPill status={status}>{words[status]}</StatusPill>
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** The company's whole dashboard: its menu, today's orders, the stock alert and the branches. */
 export function Dashboard({ words }: { words: ScreenWords<"dashboard"> }) {
   const menu: [LineIconName, string][] = [
@@ -240,29 +296,9 @@ export function Dashboard({ words }: { words: ScreenWords<"dashboard"> }) {
             </p>
           ))}
         </div>
-        <p className="sws-alert">
-          <LineIcon name="box" />
-          <span>
-            <strong>{words.stockAlert}</strong> {words.stockText}
-          </span>
-        </p>
+        <StockAlert words={words} />
         <div className="sws-stats">
-          <Card title={words.branchStatus}>
-            {([1, 2, 3] as const).map((n) => (
-              <p key={n} className="sws-between">
-                <span>{words[`branch${n}`]}</span>
-                <StatusPill status={n === 3 ? "new" : "done"}>{n === 3 ? words.busy : words.open}</StatusPill>
-              </p>
-            ))}
-          </Card>
-          <Card title={words.byBranch} className="sws-bars">
-            {([1, 2, 3] as const).map((n) => (
-              <small key={n}>
-                <i />
-                {words[`bar${n}`]}
-              </small>
-            ))}
-          </Card>
+          <BranchCards words={words} />
         </div>
       </div>
     </>
@@ -283,20 +319,7 @@ export function DashboardScreens({ words }: Drawn<"dashboard">) {
             <strong>{words.phoneTitle}</strong>
             <LineIcon name="bell" />
           </PhoneBar>
-          <div className="sws-list">
-            {ORDERS.slice(0, 4).map(({ number, branch, time, status }, i) => (
-              <div key={number}>
-                <p className="sws-between">
-                  <strong>{words[`order${(i + 1) as 1 | 2 | 3 | 4}`]}</strong>
-                  <span className="lat">{time}</span>
-                </p>
-                <p className="sws-between">
-                  <small>{words[`branch${branch}`]}</small>
-                  <StatusPill status={status}>{words[status]}</StatusPill>
-                </p>
-              </div>
-            ))}
-          </div>
+          <OrdersList words={words} count={4} />
           <em className="sws-cta sws-foot-cta">{words.add}</em>
         </>
       }

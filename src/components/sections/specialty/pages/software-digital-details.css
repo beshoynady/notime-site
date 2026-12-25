@@ -67,3 +67,19 @@
   height: 1.15em;
   stroke-width: 3;
 }
+
+/* A section that lays its list and its "who" among the drawing's parts leaves their headings to screen readers. */
+@media (min-width: 768px) {
+  .svc-bare h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .svc-bare .svc-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 26px;
+  }
+}

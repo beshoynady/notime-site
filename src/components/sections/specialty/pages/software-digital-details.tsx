@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import type { DetailsProps } from "../frame-parts";
 import { LineIcon } from "./software-digital-icons";
 import { AppsSection } from "./software-digital-apps";
+import { SystemsSection } from "./software-digital-systems";
 import { WebsitesSection } from "./software-digital-websites";
 
 /** What every service's section receives: its own copy, the headings they share, and the request's address. */
@@ -40,7 +41,7 @@ export function ServiceIntro({ anchor, detail, className }: { anchor: string; de
 }
 
 /** What the client receives, as a check list. */
-export function CheckList({ items }: { items: string[] }) {
+function CheckList({ items }: { items: string[] }) {
   return (
     <ul className="svc-checks">
       {items.map((item) => (
@@ -50,6 +51,27 @@ export function CheckList({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** What the client receives, under its heading. */
+export function ServiceGets({ detail, labels, className }: Pick<ServiceSectionProps, "detail" | "labels"> & { className?: string }) {
+  return (
+    <div className={cn("svc-text", className)}>
+      <h3>{labels.gets}</h3>
+      <CheckList items={detail.gets} />
+    </div>
+  );
+}
+
+/** Who the service suits, under its heading; `children` follows it. */
+export function ServiceWho({ detail, labels, className, children }: Pick<ServiceSectionProps, "detail" | "labels"> & { className?: string; children?: ReactNode }) {
+  return (
+    <div className={cn("svc-text", className)}>
+      <h3>{labels.who}</h3>
+      <p>{detail.who}</p>
+      {children}
+    </div>
   );
 }
 
@@ -70,6 +92,7 @@ export function ServiceDetailSections({ details, requestHref }: DetailsProps) {
     <>
       <WebsitesSection detail={sections.websites} {...shared} />
       <AppsSection detail={sections.apps} {...shared} />
+      <SystemsSection detail={sections.systems} {...shared} />
     </>
   );
 }

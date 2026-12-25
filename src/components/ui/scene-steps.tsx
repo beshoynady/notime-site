@@ -11,6 +11,7 @@ import "./scene-steps.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
+import { SceneRing } from "./scene-ring";
 
 /** How much of the scene is on screen when it starts, and below which it waits. */
 const IN_VIEW = 0.6;
@@ -61,17 +62,22 @@ interface SceneStepsProps {
   className?: string;
   /** Steps that are whole sentences: the current one is written, over one dot per step. */
   captions?: boolean;
+  /** A line of text under each step's name. */
+  notes?: string[];
+  /** The part of the drawing each step is about, by its selector; a ring moves between them. */
+  spots?: string[];
   /** The drawing. */
   children: ReactNode;
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, children }: SceneStepsProps) {
+export function SceneSteps({ steps, alt, className, captions = false, notes, spots, children }: SceneStepsProps) {
   const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
   return (
     <div className={cn("scn", className)} data-step={step}>
       <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
         {children}
+        {spots && <SceneRing scene={scene} spot={spots[step]} />}
       </div>
       <div className="scn-steps">
         {captions && (
@@ -87,6 +93,7 @@ export function SceneSteps({ steps, alt, className, captions = false, children }
         {steps.map((label, i) => (
           <button key={label} type="button" aria-pressed={i === step} aria-label={captions ? label : undefined} onClick={() => choose(i)}>
             {captions ? <i /> : label}
+            {notes && <small>{notes[i]}</small>}
           </button>
         ))}
       </div>

@@ -11,7 +11,7 @@ import { RESTAURANT } from "@/content/specialty-pages/software-digital";
 import { localeDir, otherLocale, type Locale } from "@/lib/locale";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-websites.css";
-import { CheckList, RequestButton, ServiceIntro, ServiceSection, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
 import { copyIn, Shot } from "./software-digital-parts";
 import { Dishes, RestaurantBar } from "./software-digital-site";
 
@@ -93,15 +93,10 @@ export function WebsitesSection({ detail, labels, requestHref }: ServiceSectionP
       <SceneSteps steps={detail.steps} alt={detail.alt} className="ws-scene">
         <SiteScene edit={detail.words} />
       </SceneSteps>
-      <div className="svc-text ws-gets">
-        <h3>{labels.gets}</h3>
-        <CheckList items={detail.gets} />
-      </div>
-      <div className="svc-text ws-who">
-        <h3>{labels.who}</h3>
-        <p>{detail.who}</p>
+      <ServiceGets detail={detail} labels={labels} className="ws-gets" />
+      <ServiceWho detail={detail} labels={labels} className="ws-who">
         <RequestButton label={labels.request} href={requestHref} />
-      </div>
+      </ServiceWho>
     </ServiceSection>
   );
 }

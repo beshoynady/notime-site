@@ -85,3 +85,22 @@
 .scn-captions ~ button[aria-pressed="true"] i {
   background: var(--on);
 }
+
+/* ---------- the ring around the part a step is about ---------- */
+.scn-ring {
+  position: absolute;
+  z-index: 3;
+  border-radius: 12px;
+  outline: 4px solid var(--on);
+  outline-offset: 2px;
+  transition:
+    left 0.7s ease,
+    top 0.7s ease,
+    width 0.7s ease,
+    height 0.7s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scn-ring {
+    transition: none;
+  }
+}
