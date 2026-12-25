@@ -190,13 +190,13 @@
 
 /* ---------- from 1200px: the stage beside the words, the desk under both ---------- */
 @media (min-width: 1200px) {
-  .sg .ev-board {
+  .sg .svc-board {
     --edge: calc((100cqw - 1366 * var(--f)) / 2);
     grid-template-columns: calc(518 * var(--f)) 1fr;
     grid-template-rows: 1fr repeat(4, auto) 1fr auto;
     gap: calc(14 * var(--f)) 0;
   }
-  .sg .ev-board > :not(.scn) {
+  .sg .svc-board > :not(.scn) {
     grid-column: 1;
     margin-inline-start: calc(48 * var(--f));
   }

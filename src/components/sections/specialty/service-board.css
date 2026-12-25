@@ -1,72 +1,73 @@
 /*
- * What Events & Hospitality's sections share, but for Conferences, which fills the width by itself.
+ * A page's service sections laid out as boards (Events & Hospitality's, but for Conferences, and PR &
+ * Influencers').
  * Each is one board: on phones its parts one under the other, from 768px the list and the "who" side
  * by side under the scene, and from 1200px the drawing's 1366×607 board in its own pixels (`--f`),
  * in the middle of the screen, where each section's file places the parts.
  */
-.ev-board {
+.svc-board {
   display: grid;
   gap: 24px;
 }
-.ev-board h2 {
+.svc-board h2 {
   text-wrap: balance;
 }
-.ev-board > .svc-request {
+.svc-board > .svc-request {
   justify-self: start;
 }
 @media (min-width: 768px) and (max-width: 1199.98px) {
-  .ev-board {
+  .svc-board {
     grid-template-columns: 1fr 1fr;
     align-content: center;
     min-height: calc(100svh - 64px);
   }
-  .ev-board > *,
-  .ev-board .scn-picture,
-  .ev-board .scn-steps {
+  .svc-board > *,
+  .svc-board .scn-picture,
+  .svc-board .scn-steps {
     grid-column: 1 / -1;
   }
-  .ev-board > .ev-half {
+  .svc-board > .svc-half {
     grid-column: auto;
   }
 }
 @media (min-width: 1200px) {
-  .svc:has(> .ev-board) {
+  .svc:has(> .svc-board) {
     align-content: center;
     padding: 0;
   }
-  .ev-board {
+  .svc-board {
     width: calc(1366 * var(--f));
     min-height: calc(607 * var(--f));
     margin-inline: auto;
   }
   /* beside a picture, the words stand together in the middle of its height */
-  .ev-beside > :first-child {
+  .svc-beside > :first-child {
     grid-row: 2;
   }
-  .ev-beside > .ev-half {
+  .svc-beside > .svc-half {
     grid-row: 3;
   }
-  .ev-beside > .ev-half ~ .ev-half {
+  .svc-beside > .svc-half ~ .svc-half {
     grid-row: 4;
   }
-  .ev-beside > .svc-request {
+  .svc-beside > .svc-request {
     grid-row: 5;
   }
-  .ev-board h2 {
+  .svc-board h2 {
     font-size: calc(29 * var(--f));
   }
-  .ev-board .svc-name {
+  .svc-board .svc-name {
     margin-bottom: calc(4 * var(--f));
     font-size: max(14px, 16 * var(--f));
   }
-  .ev-board h3 {
+  .svc-board h3 {
     font-size: max(15px, 16 * var(--f));
   }
-  .ev-board .svc-text p {
+  .svc-board .svc-text p {
     font-size: max(14px, 15 * var(--f));
     line-height: 1.7;
   }
-  .ev-board .svc-checks {
+  .svc-board .svc-checks {
     gap: calc(6 * var(--f)) calc(24 * var(--f));
     font-size: max(14px, 14.5 * var(--f));
   }

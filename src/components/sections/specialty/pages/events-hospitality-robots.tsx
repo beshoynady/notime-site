@@ -30,7 +30,7 @@ export function RobotsSection({ detail, labels, requestHref }: ServiceSectionPro
   ];
   return (
     <ServiceSection anchor="robots" className="rb">
-      <div className="ev-board ev-beside">
+      <div className="svc-board svc-beside">
         <ServiceIntro anchor="robots" detail={detail} />
         <SceneSteps steps={detail.steps} notes={[words.note1, words.note2, words.note3, words.note4]} alt={detail.alt} numbered>
           {ROBOT_PHOTOS.map((photo, i) => (
@@ -40,8 +40,8 @@ export function RobotsSection({ detail, labels, requestHref }: ServiceSectionPro
             </div>
           ))}
         </SceneSteps>
-        <ServiceGets detail={detail} heading={labels.gets} className="ev-half" />
-        <ServiceWho detail={detail} heading={labels.who} className="ev-half rb-who">
+        <ServiceGets detail={detail} heading={labels.gets} className="svc-half" />
+        <ServiceWho detail={detail} heading={labels.who} className="svc-half rb-who">
           <p>{words.depends}</p>
         </ServiceWho>
         <RequestButton label={detail.request ?? labels.request} href={requestHref} />

@@ -45,7 +45,7 @@ export function LaunchesSection({ detail, labels, requestHref }: ServiceSectionP
   const { words } = detail;
   return (
     <ServiceSection anchor="launches" className="ln">
-      <div className="ev-board ev-beside ln-paper">
+      <div className="svc-board svc-beside ln-paper">
         <ServiceIntro anchor="launches" detail={detail} />
         <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="ln-leaf">
           <Invitation words={words} />
@@ -55,8 +55,8 @@ export function LaunchesSection({ detail, labels, requestHref }: ServiceSectionP
             </div>
           ))}
         </SceneSteps>
-        <ServiceGets detail={detail} heading={labels.gets} className="ev-half" />
-        <ServiceWho detail={detail} heading={labels.who} className="ev-half" />
+        <ServiceGets detail={detail} heading={labels.gets} className="svc-half" />
+        <ServiceWho detail={detail} heading={labels.who} className="svc-half" />
         <RequestButton label={detail.request ?? labels.request} href={requestHref} />
       </div>
     </ServiceSection>

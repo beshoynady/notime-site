@@ -21,7 +21,7 @@ export function StageSection({ detail, labels, requestHref }: ServiceSectionProp
   const notes = [words.note1, words.note2, words.note3, words.note4];
   return (
     <ServiceSection anchor="stage" className="sg">
-      <div className="ev-board ev-beside">
+      <div className="svc-board svc-beside">
         <ServiceIntro anchor="stage" detail={detail} />
         <SceneSteps
           steps={detail.steps}
@@ -47,8 +47,8 @@ export function StageSection({ detail, labels, requestHref }: ServiceSectionProp
             <path d={waves(285, -1) + waves(515, 1)} />
           </svg>
         </SceneSteps>
-        <ServiceGets detail={detail} heading={labels.gets} className="ev-half" />
-        <ServiceWho detail={detail} heading={labels.who} className="ev-half sg-who" />
+        <ServiceGets detail={detail} heading={labels.gets} className="svc-half" />
+        <ServiceWho detail={detail} heading={labels.who} className="svc-half sg-who" />
         <RequestButton label={detail.request ?? labels.request} href={requestHref} />
       </div>
     </ServiceSection>

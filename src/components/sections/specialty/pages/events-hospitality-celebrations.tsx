@@ -24,7 +24,7 @@ export function CelebrationsSection({ detail, labels, requestHref }: ServiceSect
   const grounds = Object.fromEntries(MOODS.map(({ ground }, i) => [`--mood${i}`, ground])) as CSSProperties;
   return (
     <ServiceSection anchor="celebrations" className="cb">
-      <div className="ev-board cb-board" style={grounds}>
+      <div className="svc-board cb-board" style={grounds}>
         <ServiceIntro anchor="celebrations" detail={detail} />
         <SceneSteps
           steps={detail.steps}
@@ -42,8 +42,8 @@ export function CelebrationsSection({ detail, labels, requestHref }: ServiceSect
             </div>
           ))}
         </SceneSteps>
-        <ServiceGets detail={detail} heading={labels.gets} className="svc-bare ev-half cb-gets" />
-        <ServiceWho detail={detail} heading={labels.who} className="svc-bare ev-half" />
+        <ServiceGets detail={detail} heading={labels.gets} className="svc-bare svc-half cb-gets" />
+        <ServiceWho detail={detail} heading={labels.who} className="svc-bare svc-half" />
         <RequestButton label={detail.request ?? labels.request} href={requestHref} />
         <small className="cb-ours">{detail.words.ours}</small>
       </div>

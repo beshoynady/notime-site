@@ -134,7 +134,7 @@
 
 /* ---------- from 1200px: the tray behind the words ---------- */
 @media (min-width: 1200px) {
-  .hs .ev-board {
+  .hs .svc-board {
     position: relative;
     grid-template-columns: calc(266 * var(--f)) 1fr calc(240 * var(--f));
     grid-template-rows: auto auto 1fr;
@@ -142,10 +142,10 @@
     box-sizing: border-box;
     padding: calc(34 * var(--f)) calc(48 * var(--f)) calc(22 * var(--f));
   }
-  .hs .ev-board > :not(.hs-scene) {
+  .hs .svc-board > :not(.hs-scene) {
     z-index: 1;
   }
-  .hs .ev-board > :first-child {
+  .hs .svc-board > :first-child {
     grid-area: 1 / 1 / span 3;
   }
   .hs-gets {
@@ -157,7 +157,7 @@
   .hs-gets .svc-checks {
     display: grid;
   }
-  .hs .ev-board > .svc-request {
+  .hs .svc-board > .svc-request {
     grid-area: 3 / 2;
     place-self: end center;
   }

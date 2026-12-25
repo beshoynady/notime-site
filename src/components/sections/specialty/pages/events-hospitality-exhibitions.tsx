@@ -36,7 +36,7 @@ export function ExhibitionsSection({ detail, labels, requestHref }: ServiceSecti
   const { words } = detail;
   return (
     <ServiceSection anchor="exhibitions" className="ex">
-      <div className="ev-board ex-map">
+      <div className="svc-board ex-map">
         <ServiceIntro anchor="exhibitions" detail={detail} className="ex-plot" />
         <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} className="ex-stand">
           <div className="ex-view">
@@ -49,8 +49,8 @@ export function ExhibitionsSection({ detail, labels, requestHref }: ServiceSecti
             <Image src={STAND_PHOTO} alt="" fill sizes="(min-width: 1200px) 50vw, 100vw" className="object-cover" />
           </div>
         </SceneSteps>
-        <ServiceGets detail={detail} heading={labels.gets} className="ex-plot ev-half" />
-        <ServiceWho detail={detail} heading={labels.who} className="ex-plot ev-half" />
+        <ServiceGets detail={detail} heading={labels.gets} className="ex-plot svc-half" />
+        <ServiceWho detail={detail} heading={labels.who} className="ex-plot svc-half" />
         <div className="svc-text ex-plot ex-quote">
           <h3>{words.quote}</h3>
           <p>{words.quoteText}</p>

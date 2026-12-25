@@ -1,7 +1,7 @@
 /** Events & Hospitality's services, each in a section of its own under the stage (`events-services.md`). */
 import type { DetailsProps } from "../frame-parts";
 import type { ServiceSectionProps } from "../service-section";
-import "./events-hospitality-board.css";
+import "../service-board.css";
 import { CelebrationsSection } from "./events-hospitality-celebrations";
 import { ConferencesSection } from "./events-hospitality-conferences";
 import { ExhibitionsSection } from "./events-hospitality-exhibitions";

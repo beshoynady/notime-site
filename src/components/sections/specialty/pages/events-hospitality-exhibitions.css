@@ -141,10 +141,10 @@
   .ex-stand .scn-lines {
     font-size: max(15px, 17 * var(--f));
   }
-  .ex-map > .ev-half {
+  .ex-map > .svc-half {
     grid-area: 2 / 1;
   }
-  .ex-map > .ev-half ~ .ev-half {
+  .ex-map > .svc-half ~ .svc-half {
     grid-area: 1 / 3;
   }
   .ex-quote {
