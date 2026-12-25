@@ -72,6 +72,7 @@ The rows below are the files the new build uses. The older tables further down d
 | Services stage, "the wall" (D315): branding, social media, digital marketing, content strategy, paid media | `public/images/ai/` `mk-brand-street`, `mk-reel`, `mk-search`, `mk-planning`, `mk-unboxing` | Google Flow stills in natural colours, mood imagery, no tag | **Yes** |
 | Services stage: the shoe that travels to every screen, and the two other products in the picker | `public/images/ai/` `mk-shoe` (cut from `mk-unboxing`), `mk-pick-cap`, `mk-pick-bottle` (from the `pt-*` cut-outs), and the hand with a phone `mk-hand` (cut from `mk-reel`) | Flow cut-outs | **Yes** |
 | Social media, opened: "Our work" | `work/post-sulaiman.webp` | Real NO TIME work for a sports federation | No |
+| The five services' sections (D333), another example client in each; listed per service in `src/content/specialty-pages/marketing-brand.ts` | Branding: `mk-brand-street`. Content: `pv-frame-drink`, `mk-reel`. Social: `ir-food`, `ir-12-food`, `pv-03-food`, `ir-post-table`. Digital: `ir-desert`, `ev-majlis`. Paid: `ev-stage`, `pv-frame-event` | Flow stills, mood imagery | **Yes** |
 
 Not used since D315: `ai/mk-03-planning`, `ai/mk-04-analytics`, `ai/mk-06-phone`, `stock/marketing-brand/cal-*`.
 

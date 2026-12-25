@@ -39,14 +39,11 @@
   .mk-side {
     width: 100%;
     min-height: 100svh;
-    gap: calc(18 * var(--f)) 0;
-    grid-template-rows: 1fr repeat(3, auto) 1fr;
+    gap: calc(12 * var(--f)) 0;
+    grid-template-rows: 1fr repeat(5, auto) 1fr; /* the first and last are the room left over */
   }
   .mk-side > .svc-text:first-child {
-    align-self: end;
-  }
-  .mk-side > .svc-request {
-    align-self: start;
+    grid-row: 2;
   }
   .mk-side .svc-checks {
     display: grid;

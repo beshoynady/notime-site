@@ -180,6 +180,10 @@
   font-weight: 600;
   line-height: 1.35;
 }
+/* the Arabic under the English titles, in the site's Arabic letters */
+[dir="ltr"] .cs-words em {
+  font-family: var(--font-arabic);
+}
 
 @media (min-width: 768px) {
   .cs-scene {
@@ -205,8 +209,7 @@
   }
   .cs-message {
     top: calc(222 * var(--k));
-    inset-inline-start: calc((333 + var(--n) * 240) * var(--k));
-    left: auto;
+    inset-inline: calc((333 + var(--n) * 240) * var(--k)) auto;
     width: calc(220 * var(--k));
     height: max(34px, 56 * var(--k));
     font-size: max(12px, 16 * var(--k));
@@ -255,6 +258,7 @@
     text-align: center;
   }
   .cs-scene {
+    --example-inset: calc(52 * var(--f));
     grid-column: 1 / -1;
   }
   .cs-scene .scn-steps {

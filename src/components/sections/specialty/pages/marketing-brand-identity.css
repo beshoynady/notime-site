@@ -175,7 +175,11 @@
 }
 
 @media (max-width: 767.98px) {
+  [dir="ltr"] .bi-lockup {
+    font-size: calc(39 * var(--k));
+  }
   .bi-scene .scn-picture {
+    --example-inset: 20px;
     width: auto;
     margin-inline: -20px;
   }
@@ -227,6 +231,7 @@
 /* ---------- from 1200px: the picture runs to the screen's edges, the words and the steps beside it ---------- */
 @media (min-width: 1200px) {
   .bi-board {
+    row-gap: calc(8 * var(--f));
     grid-template-columns: calc(470 * var(--f)) 1fr;
   }
   .bi-scene {
@@ -238,7 +243,7 @@
     margin-inline: calc(44 * var(--f)) calc(32 * var(--f));
   }
   .bi-scene .scn-steps {
-    grid-row: 2;
+    grid-row: 3;
     justify-content: flex-start;
     margin-top: 0;
   }
@@ -249,17 +254,18 @@
     text-align: start;
   }
   .bi-scene .scn-picture {
+    --example-inset: calc(20 * var(--f));
     grid-area: 1 / 2 / -1;
     aspect-ratio: auto;
   }
   .bi-board > .svc-half {
-    grid-row: 3;
-  }
-  .bi-board > .svc-half ~ .svc-half {
     grid-row: 4;
   }
-  .bi-board > .svc-request {
+  .bi-board > .svc-half ~ .svc-half {
     grid-row: 5;
+  }
+  .bi-board > .svc-request {
+    grid-row: 6;
   }
 }
 

@@ -144,3 +144,7 @@ Items that need an answer from Rand or the user before the related work can be b
 76. **PR & Influencers: does the team really do all of this (D331)?** The words are approved, but this was asked and not answered. **To confirm before launch:** that the team collects the published coverage in one file, sends the product to the influencers, and arranges interviews with the speakers. Anything they don't do comes out of the page.
 
 77. **Do they check each influencer's advertiser permit («تصريح معلن», UAE Media Council, 2025)?** It is not on the page. If the owner says yes, and the Council's current rules are read first, it is added to Choosing influencers.
+
+78. **Marketing: does the team answer comments and messages for the client (D333)?** The Social media section says it does, along the lines agreed with the client. If not, that line and the scene's third step change.
+
+79. **Marketing: who pays the ad budget?** Does the client pay Google and Meta directly, or is it part of the quote? Until the owner answers, the page says only «الميزانية التي تحدّدونها» / "the budget you set".

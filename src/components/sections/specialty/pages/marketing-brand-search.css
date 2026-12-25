@@ -1,9 +1,11 @@
 /* The Digital marketing section (marketing-brand-search.tsx): a browser with a search, a page and a report. */
-.dm {
-  /* the desert's own colours */
+/* the desert's own colours */
+.dm-board {
   --teal: #a84d1b;
   --sky: #fbe9d3;
   --coral: #d98236;
+}
+.dm {
   background: var(--color-champagne);
 }
 .dm-scene {
@@ -176,7 +178,7 @@
   list-style: none;
 }
 .dm-site li:first-child {
-  font-size: calc(16 * var(--k));
+  font-size: max(13px, 16 * var(--k));
   font-weight: 800;
 }
 .dm-site li:not(:first-child) {
@@ -224,7 +226,7 @@
   border-radius: calc(16 * var(--k));
 }
 .dm-report b {
-  font-size: calc(16 * var(--k));
+  font-size: max(13px, 16 * var(--k));
   font-weight: 800;
 }
 .dm-visits p {

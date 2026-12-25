@@ -1,10 +1,12 @@
 /* The Paid media section (marketing-brand-ads.tsx): one ad, its audience, its places and its second version. */
-.pd {
-  /* a concert's evening */
+/* a concert's evening */
+.pd-board {
   --teal: #5a3d9a;
   --coral: #c4508f;
   --brick: #5a3d9a;
   --peach: #e8dff6;
+}
+.pd {
   --ground: linear-gradient(200deg, #ddd5f0, #f3dfc3);
   background: #f9efdc;
 }
@@ -52,6 +54,12 @@
 }
 .pd-ad p {
   position: relative;
+  text-wrap: balance;
+}
+/* clear of the play button */
+.pd-wide p {
+  margin-bottom: calc(var(--ad) * 0.8);
+  padding-inline-end: calc(var(--ad) * 1.9);
 }
 .pd-ad b {
   display: block;
@@ -157,6 +165,9 @@
   --ad: calc(17 * var(--k));
   border-radius: 0;
 }
+.pd-places .pd-wide {
+  --ad: calc(15 * var(--k));
+}
 .pd-result {
   display: flex;
   align-items: center;
@@ -171,7 +182,7 @@
 .pd-result b {
   display: block;
   color: var(--blue);
-  font-size: calc(15 * var(--k));
+  font-size: max(13px, 15 * var(--k));
   line-height: 1.45;
 }
 .pd-result p span {
@@ -286,7 +297,12 @@
 }
 
 @media (max-width: 767.98px) {
+  .pd-places .pd-ad p span {
+    padding-inline: 0.7em;
+    white-space: nowrap;
+  }
   .pd-scene .scn-picture {
+    --example-inset: 20px;
     width: auto;
     margin-inline: -20px;
   }
@@ -389,16 +405,16 @@
   }
   .pd-board > .svc-half {
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 3;
   }
   .pd-board > .svc-half ~ .svc-half {
-    grid-row: 3;
+    grid-row: 4;
   }
   .pd-board > .svc-request {
     grid-row: 5;
   }
   .pd-board h2 {
-    font-size: calc(36 * var(--f));
+    font-size: calc(31 * var(--f));
   }
   .pd-scene {
     grid-area: 1 / 1 / -1;
@@ -408,6 +424,7 @@
     background: var(--ground);
   }
   .pd-scene .scn-picture {
+    --example-inset: calc(43 * var(--f));
     aspect-ratio: auto;
     background: none;
   }

@@ -33,8 +33,8 @@ export function DishMark() {
 export function DuneMark() {
   return (
     <svg viewBox="0 0 100 100" className="mk-mark" fill="currentColor" aria-hidden="true">
-      <circle cx={62} cy={32} r={13} />
-      <path d="M8 74q24-34 46-14 18-14 38 14z" />
+      <circle cx={68} cy={26} r={15} />
+      <path d="M2 86C22 38 44 40 60 62C72 46 86 56 98 86z" />
     </svg>
   );
 }
