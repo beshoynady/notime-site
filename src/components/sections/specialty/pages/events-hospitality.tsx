@@ -5,4 +5,4 @@ import { EventsServiceSections } from "./events-hospitality-details";
 import { EventsServices } from "./events-hospitality-services";
 
 /** Events & Hospitality's own kinds, for its route. */
-export const kinds: PageKinds = { Services: EventsServices, Details: EventsServiceSections };
+export const kinds: PageKinds = { Services: EventsServices, Details: EventsServiceSections, oneScreen: true };

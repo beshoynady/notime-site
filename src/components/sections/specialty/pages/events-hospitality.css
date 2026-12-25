@@ -1,7 +1,6 @@
 /*
- * Events & Hospitality's services stage, "the scene" (specialty-layouts.md, D311, D312). Under the
- * heading (the template's .sp-stage), the stage is a screen of its own: the picture fills the screen
- * under the header, as if you stood in the hall. Phones (the lead's phones.jpg): the stage as tall as
+ * Events & Hospitality's services stage, "the scene" (specialty-layouts.md, D311, D312). It shares
+ * one screen with its heading: the picture fills what the heading leaves, as if you stood in the hall. Phones (the lead's phones.jpg): the stage as tall as
  * the screen between the header and the bottom bar; the sharp picture fills its upper part and melts
  * into its own blurred copy under the card and the thumbnails, so the subject stays above the card.
  * From 1024px (ev.jpg): 16:9 up to 2.4:1 on a short screen (never a strip), the card at the start
@@ -152,14 +151,13 @@
 }
 
 @media (min-width: 1024px) {
-  /* A screen of its own under the floating header (96px) with a 24px foot; the stage takes as much
-     of it as 16:9 to 2.4:1 allows. */
+  /* One screen with its heading (.sp-one): the stage takes as much of what the heading leaves as
+     16:9 to 2.4:1 allows. */
   .ev-fit {
     display: grid;
     place-items: center;
-    height: calc(100svh - 96px - 24px);
     min-height: 320px;
-    margin-top: calc(22 * var(--u));
+    margin-top: 0;
     container-type: size;
   }
   .ev-stage {
