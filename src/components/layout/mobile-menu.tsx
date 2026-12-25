@@ -3,7 +3,8 @@
 /**
  * The phone menu (D193): the six specialties as rows that open to show their services, then Work,
  * About and Contact, the quote and WhatsApp buttons, and the language switch. It is a modal
- * dialog: focus stays inside, Esc closes it, and focus returns to the menu button.
+ * dialog: focus stays inside, Esc closes it, and focus returns to the menu button. The closed menu
+ * waits: its contents are made once the page has loaded, or as soon as it is opened.
  */
 import "./mobile-menu.css";
 import Image from "next/image";
@@ -15,6 +16,7 @@ import { Logo } from "@/components/ui/logo";
 import { companyLinks } from "@/config/nav";
 import { listSpecialties, specialtyHref, type SpecialtySlug } from "@/content/specialties";
 import { useDialog } from "@/hooks/use-dialog";
+import { useWhenIdle } from "@/hooks/use-when-idle";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 import { LangSwitch } from "./lang-switch";
@@ -24,12 +26,9 @@ import { useWhatsApp } from "./whatsapp-sheet";
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function MobileMenu({ id, open, originX, onClose }: { id: string; open: boolean; originX: number; onClose: () => void }) {
-  const t = useTranslations();
-  const locale = useLocale() as Locale;
+  const t = useTranslations("mobileMenu");
   const panel = useRef<HTMLDivElement>(null);
-  const openWhatsApp = useWhatsApp();
-  const specialties = listSpecialties();
-  const [expanded, setExpanded] = useState<SpecialtySlug | null>(specialties[0].slug);
+  const ready = useWhenIdle("(max-width: 1023.98px)");
   // The closed panel still counts as on screen, so its photos wait for the first open.
   const [seen, setSeen] = useState(false);
   if (open && !seen) setSeen(true);
@@ -42,10 +41,25 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
       className="mobile-menu"
       role="dialog"
       aria-modal="true"
-      aria-label={t("mobileMenu.label")}
+      aria-label={t("label")}
       data-open={open || undefined}
       style={{ "--cx": `${originX}px` } as CSSProperties}
     >
+      {(ready || seen) && <MenuContents photos={seen} onClose={onClose} />}
+    </div>
+  );
+}
+
+/** What the menu holds: its own bar, the specialties, the company links and the buttons. */
+function MenuContents({ photos, onClose }: { photos: boolean; onClose: () => void }) {
+  const t = useTranslations();
+  const locale = useLocale() as Locale;
+  const openWhatsApp = useWhatsApp();
+  const specialties = listSpecialties();
+  const [expanded, setExpanded] = useState<SpecialtySlug | null>(specialties[0].slug);
+
+  return (
+    <>
       <div className="flex h-[68px] items-center justify-between border-b border-cocoa/14 px-5">
         <Link href="/" onClick={onClose} aria-label={t("header.home")} className="leading-none">
           <Logo width={116} alt="NO TIME Creative House" />
@@ -74,7 +88,7 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
                 onClick={() => setExpanded(isOpen ? null : sp.slug)}
                 className="grid min-h-[72px] w-full cursor-pointer grid-cols-[52px_1fr_24px] items-center gap-3.5 border-0 bg-transparent py-2.5 text-start"
               >
-                {seen ? (
+                {photos ? (
                   <Image src={sp.menuImage} alt="" width={52} height={52} className="size-[52px] rounded-[10px] object-cover saturate-90" />
                 ) : (
                   <span className="size-[52px]" />
@@ -133,6 +147,6 @@ export function MobileMenu({ id, open, originX, onClose }: { id: string; open: b
           </button>
         </div>
       </div>
-    </div>
+    </>
   );
 }
