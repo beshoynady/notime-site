@@ -107,7 +107,6 @@
 .sp-hero-in {
   z-index: 2;
   display: grid;
-  gap: 28px;
 }
 .sp-crumbs {
   display: flex;
@@ -117,7 +116,10 @@
   font-size: 14px;
   color: var(--color-cocoa);
 }
+/* the links are 44px high to the finger, without moving the title */
 .sp-crumbs a {
+  margin-block: -14px;
+  padding-block: 14px;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: rgb(99 71 49 / 0.35);
@@ -131,10 +133,21 @@
   margin-top: 24px;
 }
 
-/* The film: phones show it first, above the text. */
+/* Below 1024px the title comes first, then the film, then the rest of the text (D329). */
+@media (max-width: 1023.98px) {
+  .sp-hero-text {
+    display: contents;
+  }
+  .sp-hero-text :is(.sp-crumbs, .sp-h1) {
+    order: -2;
+  }
+  .sp-film-w {
+    order: -1;
+    margin-block: 18px 24px;
+  }
+}
 .sp-film-w {
   position: relative;
-  order: -1;
 }
 .sp-film {
   position: relative;
@@ -228,22 +241,21 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px;
   border: 1px solid rgb(234 212 171 / 0.4);
   border-radius: 999px;
   background: rgb(46 32 23 / 0.82);
   color: var(--color-ivory);
   font: inherit;
-  font-size: var(--text-min);
+  font-size: 14px;
   cursor: pointer;
   backdrop-filter: blur(6px);
 }
-/* On phones the button is 40px high: an unseen band makes its touch area 44px (D294). */
-.sp-replay::before {
-  content: "";
-  position: absolute;
-  inset: -2px 0;
+/* The pages' pause buttons, as high as the replay button beside them. */
+.specialty .vid-toggle {
+  width: 44px;
+  height: 44px;
 }
 /* The film's buttons sit on any part of the photo, so their focus is two-tone, as the frames' pause
    buttons are: an Ivory band inside an Espresso outline. */
@@ -252,6 +264,56 @@
 }
 .sp-replay:focus-visible {
   box-shadow: 0 0 0 3px var(--color-ivory);
+}
+
+/* ---------- the list of services ---------- */
+.sp-list {
+  padding: 26px 0 30px;
+  border-top: 1px solid var(--color-taupe);
+  background: var(--color-ivory);
+}
+.sp-list h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 700;
+}
+.sp-list ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-list a {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 14px;
+  border: 1.5px solid var(--color-cocoa);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  transition:
+    background-color 0.3s ease-out,
+    color 0.3s ease-out;
+}
+@media (hover: hover) {
+  .sp-list a:hover {
+    background: var(--color-espresso);
+    color: var(--color-ivory);
+  }
+}
+@media (min-width: 768px) {
+  .sp-list ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sp-list a {
+    text-align: center;
+  }
 }
 
 /* ---------- the way ---------- */
@@ -504,16 +566,13 @@
   }
   .sp-crumbs {
     margin-bottom: calc(22 * var(--u));
-    font-size: calc(15 * var(--t));
+    font-size: max(14px, 15 * var(--t));
   }
   .sp-acts {
     display: flex;
     flex-wrap: wrap;
     gap: calc(12 * var(--u));
     margin-top: calc(34 * var(--u));
-  }
-  .sp-film-w {
-    order: 0;
   }
   .sp-film {
     height: var(--film-h);
@@ -534,10 +593,6 @@
   .sp-film-btns {
     top: 18px;
     inset-inline-end: 18px;
-  }
-  .sp-replay {
-    min-height: 44px;
-    font-size: 14px;
   }
 
   /* the way: four stops along a line that draws across */

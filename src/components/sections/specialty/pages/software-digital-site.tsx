@@ -6,15 +6,12 @@
  * show while it plays (`software-digital-scene.css`).
  */
 import { getLocale } from "next-intl/server";
-import type { SceneWords, ScreenWords } from "@/content/specialty-pages";
+import type { ScreenWords } from "@/content/specialty-pages";
 import { PHOTO_CHOICES } from "@/content/specialty-pages/software-digital";
 import { localeDir, otherLocale, type Locale } from "@/lib/locale";
 import type { Drawn } from "../frame-parts";
 import { LineIcon } from "./software-digital-icons";
 import { Brand, copyIn, PhoneBar, Screens, Shot, WINDOW_SIZES } from "./software-digital-parts";
-
-/** The words of the hero scene's example site. */
-export type SiteWords = SceneWords<"code-screen">;
 
 type RestaurantWords = ScreenWords<"site">;
 
@@ -78,7 +75,7 @@ export function Dishes({ words, photos }: { words: RestaurantWords; photos: stri
 }
 
 /** The restaurant's home page in one language, as the window shows it. */
-function SitePage({ words, visual, lang, main }: { words: RestaurantWords; visual: Drawn<"site">["visual"]; lang: Locale; main: boolean }) {
+export function SitePage({ words, visual, lang, main }: { words: RestaurantWords; visual: Drawn<"site">["visual"]; lang: Locale; main: boolean }) {
   return (
     <div className="sws-page" lang={lang} dir={localeDir(lang)} data-main={main || undefined}>
       <RestaurantBar words={words} lang={lang} />

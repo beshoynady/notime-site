@@ -1,7 +1,7 @@
 /**
  * A specialty page's hero: the breadcrumb, the specialty's name (the page's LCP, shown at once),
- * the lead and two buttons (the quote, with the specialty chosen, and down to the services),
- * beside the film. On phones the film comes first. The text rises in with CSS alone, so it never
+ * the lead and two buttons (the quote, with the specialty chosen, and down to the services, or to their list),
+ * beside the film. Below 1024px the film stands between the title and the lead (D329). The text rises in with CSS alone, so it never
  * waits for script. It meets "the way" on a straight edge, as the board shows (D271).
  */
 import { useTranslations } from "next-intl";
@@ -17,6 +17,7 @@ import { quoteHref } from "@/lib/quote-brief";
 import { revealStep } from "@/lib/reveal";
 import { HeroFilm } from "./hero-film";
 import { SERVICES_ID } from "./frame-parts";
+import { LIST_ID } from "./services-list";
 
 interface HeroProps {
   specialty: Specialty;
@@ -36,7 +37,7 @@ export function SpecialtyHero({ specialty, film, scene, ground, copy, locale }: 
     <section className="sp-hero" aria-labelledby="sp-title">
       {ground ?? <ContourLayer className="sp-contours" />}
       <div className="sp-box sp-hero-in">
-        <div>
+        <div className="sp-hero-text">
           <nav className="sp-crumbs sp-in" aria-label={t("crumbsLabel")}>
             <Link href="/#specialties">{t("services")}</Link>
             <span aria-hidden="true">/</span>
@@ -52,7 +53,7 @@ export function SpecialtyHero({ specialty, film, scene, ground, copy, locale }: 
             <ButtonLink href={quoteHref(specialty.slug)} size="lg" className="sp-btn">
               {copy.quote}
             </ButtonLink>
-            <a href={`#${SERVICES_ID}`} className={buttonClass("outline", "lg", "sp-btn")}>
+            <a href={`#${copy.list ? LIST_ID : SERVICES_ID}`} className={buttonClass("outline", "lg", "sp-btn")}>
               {copy.browse}
               {/* Points down in both languages, as on the board. */}
               <ArrowIcon size={16} className="rotate-90 rtl:scale-x-100" />

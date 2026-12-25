@@ -18,6 +18,7 @@ import { SpecialtyClose } from "./close";
 import { SpecialtyFaq } from "./faq";
 import type { PageKinds } from "./frame-parts";
 import { SpecialtyHero } from "./hero";
+import { ServicesList } from "./services-list";
 import { ServicesSection } from "./services-section";
 import { SpecialtyMotion } from "./specialty-motion";
 import { SpecialtyWay } from "./way";
@@ -58,6 +59,7 @@ export async function SpecialtyPageView({ slug, locale, kinds }: { slug: Special
         copy={copy.hero}
         locale={lang}
       />
+      {copy.hero.list && <ServicesList list={copy.hero.list} />}
       <SpecialtyWay way={copy.way} ground={ground} />
       <ServicesSection title={copy.services.title} lead={copy.services.lead} oneScreen={kinds.oneScreen}>
         <Services

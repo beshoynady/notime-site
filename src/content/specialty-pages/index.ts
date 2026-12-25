@@ -204,8 +204,8 @@ interface ServiceStory {
  *   photo's screen: its videos fill in, one grows out and plays as its views climb, hearts rise, and
  *   order and sales cards slide out while the laptop's sales line rises. Its pictures are mood
  *   imagery; its numbers are examples, written in each language's own way.
- * - `code-screen` (Websites & Apps): a cursor blinks on a laptop's blank screen, lines of code type
- *   in, a wireframe draws, and the example site goes live (`photo` and `cards` are stock).
+ * - `product-screens` (Websites & Apps, D329): a laptop with a finished site on it, then the shop, the
+ *   dashboard and the app it draws elsewhere on the page, and the site again. It rests on the first line.
  * - `live-show` (Visual Production, D295): a live event in layers: the hall, its big screen coming
  *   alive, a camera crane in front, and objects bursting out of the screen, then floating.
  * - `news-spread` (PR & Influencers, D295): a launch in Dubai; flashes go off in the crowd, a pair of
@@ -218,7 +218,7 @@ interface ServiceStory {
 export type FilmData =
   | { kind: "video"; video: string; poster: string }
   | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: string[]; reel: [string, string] }
-  | { kind: "code-screen"; still: string; blur: Blur; photo: string; cards: [string, string, string] }
+  | { kind: "product-screens"; still: string; blur: Blur }
   | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] }
   | { kind: "news-spread"; launch: string; blur: Blur; hands: string; objects: Record<NewsObject, string>; posts: [string, string, string] }
   | { kind: "print-live"; atelier: string; blur: Blur; pieces: Record<PrintedPiece, string> };
@@ -242,8 +242,6 @@ export type PrintedPiece = "shirt" | "squeegee" | "cap" | "medal" | "cards" | "b
 export const SCENE_KEYS = {
   // The example brand's page on the phone, the two cards and the laptop's headings.
   "social-page": ["brand", "bio", "follow", "message", "order", "orderLine", "sales", "salesLine", "orders"],
-  // The example site, as the scene and the websites frame draw it.
-  "code-screen": ["brand", "home", "services", "work", "contact", "title", "line", "cta", "events", "marketing", "gifts", "live"],
 } as const satisfies Partial<Record<FilmData["kind"], readonly string[]>>;
 
 /** A drawn scene's words, by the keys `SCENE_KEYS` lists for its kind. */
@@ -347,9 +345,11 @@ export interface SpecialtyCopy {
     lead: string;
     /** The quote button, in the hero and the close. */
     quote: string;
-    /** The button down to the services ("See the six services"). */
+    /** The button down to the services, or to their list where there is one. */
     browse: string;
-    /** The film's lines, shown one after another (the film kind's CSS times them); the last one stays. */
+    /** Every service with a section on the page, by its anchor and its short name (Websites & Apps, D329). */
+    list?: { title: string; links: { anchor: string; name: string }[] };
+    /** The film's lines, shown one after another (the film kind's CSS times them); the last one stays, or the first for `product-screens`. */
     captions: string[];
     /** The words a drawn scene writes, by key. */
     scene?: Record<string, string>;

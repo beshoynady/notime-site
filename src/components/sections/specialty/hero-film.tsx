@@ -2,15 +2,15 @@
 
 /**
  * The hero's film (D202, D264): it plays once when it comes into view and holds its last frame,
- * while the captions take turns over it (the last one stays). "Play the scene again" starts it
+ * while the captions take turns over it (one stays). "Play the scene again" starts it
  * over. A pause button stops the film and its captions while they run (WCAG 2.2.2, D228's look),
  * beside the replay button. The film is a clip (kind `video`), loaded only once it is near the
  * screen, or a scene drawn in code (any other kind, drawn by the page's own module as `scene`),
  * which ends when its part marked `data-scene-end` finishes. A scene with a part marked
  * `data-floats` keeps floating gently after its end, so its pause button stays. Under reduced motion nothing plays by
  * itself: the clip shows its poster, a scene its final state (and offers no replay, specialty.css),
- * with the last line. The film is decorative, so it is hidden from screen readers; its buttons are
- * not, and its last line is read once.
+ * with its resting line (the last one, or the first for `product-screens`, which ends as it began). The film is decorative, so it is hidden from screen readers; its buttons are
+ * not, and its resting line is read once.
  */
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type AnimationEvent, type ReactNode } from "react";
@@ -158,7 +158,7 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
         </div>
       </div>
       {/* The line that stays, for screen readers (the film itself is hidden from them). */}
-      <p className="sr-only">{captions[captions.length - 1]}</p>
+      <p className="sr-only">{captions[film.kind === "product-screens" ? 0 : captions.length - 1]}</p>
       <div className="sp-film-btns">
         {state !== "still" && <PauseButton playing={running} label={running ? t("pause") : t("play")} onClick={togglePause} className="relative" />}
         <button ref={replay} type="button" className="sp-replay" onClick={() => setTakes((n) => n + 1)}>
