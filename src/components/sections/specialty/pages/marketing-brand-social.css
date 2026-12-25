@@ -49,7 +49,8 @@
 /* ---------- every platform, by its logo and its name ---------- */
 .sm-platforms {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
   gap: 10px 8px;
   margin: 0;
   padding: 0;
