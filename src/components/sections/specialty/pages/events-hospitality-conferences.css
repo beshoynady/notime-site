@@ -70,7 +70,7 @@
   font-weight: 700;
 }
 .cf-band small {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 .cf-band[data-on] button > span {
@@ -174,7 +174,7 @@
   @media (max-width: 1199.98px) {
     .cf-band button > span {
       padding-inline: 8px;
-      font-size: 13px;
+      font-size: 14px;
     }
   }
   .cf-band b {
@@ -222,6 +222,25 @@
   }
   .cf-day {
     height: clamp(290px, 94svh - 232px, 46cqw);
+  }
+}
+/* ---------- the opening: the first photo opens like the hall's doors, then its line rises ---------- */
+.cf-day[data-opening] .cf-photo {
+  animation: cf-doors 1.6s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+.cf-day[data-opening] p {
+  --from: translateY(24px);
+  animation: scn-enter 0.7s ease-out 1.1s backwards;
+}
+.cf-day[data-opening] .cf-band:not([data-on]) :is(.cf-photo, p) {
+  animation: none;
+}
+@keyframes cf-doors {
+  from {
+    clip-path: inset(0 42%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -114,8 +114,8 @@
     gap: 8px 5px;
   }
   .ln-leaf .scn-steps button {
-    padding-inline: 11px;
-    font-size: 13px;
+    padding-inline: 10px;
+    font-size: 14px;
   }
 }
 @media (min-width: 768px) and (max-width: 1199.98px) {
@@ -169,6 +169,15 @@
     width: calc(34 * var(--f));
     background: linear-gradient(calc(var(--dir) * 90deg), rgb(99 71 49 / 0), rgb(99 71 49 / 0.3));
     pointer-events: none;
+  }
+}
+/* ---------- the opening: the card rises out of its envelope ---------- */
+.ln-leaf[data-opening] .ln-card {
+  animation: ln-rise 2s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+@keyframes ln-rise {
+  from {
+    translate: -50% 78cqh;
   }
 }
 @media (prefers-reduced-motion: reduce) {

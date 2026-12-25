@@ -33,11 +33,11 @@ function Engraving() {
 }
 
 export function TurningTray({ dishes, alt }: { dishes: Dish[]; alt: string }) {
-  const { scene, step, choose } = useSceneSteps<HTMLDivElement>(dishes.length, undefined, 0);
+  const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(dishes.length, { still: 0 });
   /** Whether a plate is the front one or beside it; the far ones wait out of sight. */
   const isNear = (i: number) => [0, 1, dishes.length - 1].includes((i - step + dishes.length) % dishes.length);
   return (
-    <div className="hs-scene">
+    <div className="hs-scene" data-opening={opening}>
       <div ref={scene} className="hs-picture" role="img" aria-label={alt}>
         <div className="hs-tray" style={{ "--step": step } as CSSProperties}>
           <Engraving />

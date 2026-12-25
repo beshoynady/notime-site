@@ -10,6 +10,20 @@
 .scn-picture {
   position: relative;
 }
+/* the first step's opening movement holds its first frame until the scene arrives */
+[data-opening="wait"],
+[data-opening="wait"] *,
+[data-opening="wait"] ::before,
+[data-opening="wait"] ::after {
+  animation-play-state: paused !important;
+}
+/* most openings bring a part in: from where --from puts it, unseen */
+@keyframes scn-enter {
+  from {
+    opacity: 0;
+    transform: var(--from, none);
+  }
+}
 .scn-steps {
   display: flex;
   justify-content: center;

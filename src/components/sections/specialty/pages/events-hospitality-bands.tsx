@@ -6,7 +6,7 @@
  * seconds each (`useSceneSteps`), and each band is a button that opens it.
  */
 import Image from "next/image";
-import { useSceneSteps } from "@/components/ui/scene-steps";
+import { STEP_MS, useSceneSteps } from "@/components/ui/scene-steps";
 
 interface DayBand {
   hour: string;
@@ -21,9 +21,9 @@ interface DayBand {
 }
 
 export function DayBands({ bands, label }: { bands: DayBand[]; label: string }) {
-  const { scene, step, choose } = useSceneSteps<HTMLDivElement>(bands.length);
+  const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(bands.length, { firstMs: STEP_MS });
   return (
-    <div ref={scene} className="cf-day" role="group" aria-label={label}>
+    <div ref={scene} className="cf-day" data-opening={opening} role="group" aria-label={label}>
       {bands.map(({ hour, part, name, text, photo, alt, focus }, i) => (
         <div key={hour} className="cf-band" data-on={i === step || undefined}>
           <div className="cf-photo">

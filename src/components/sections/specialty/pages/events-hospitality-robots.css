@@ -88,7 +88,7 @@
   }
   .rb .scn-steps small {
     display: block;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1.5;
   }
@@ -173,6 +173,19 @@
   }
   .rb .scn-steps button {
     padding-block: 6px;
+  }
+}
+/* ---------- the opening: the picture draws back from the robot, and it says its greeting ---------- */
+.rb [data-opening] .rb-role:first-child img {
+  animation: rb-back 2.8s ease-out backwards;
+}
+.rb [data-opening] .rb-role:first-child p {
+  --from: translateY(14px) scale(0.7);
+  animation: scn-enter 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 0.5s backwards;
+}
+@keyframes rb-back {
+  from {
+    transform: scale(1.12);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -192,6 +192,54 @@
     row-gap: 2px;
   }
 }
+/* ---------- the opening: the plan draws itself, its walls first, then what stands in it ---------- */
+.ex-stand[data-opening] .ex-walls {
+  animation: ex-draw 1.4s ease-in-out backwards;
+}
+.ex-stand[data-opening] .ex-grid {
+  animation: ex-spread 1.4s ease-in-out backwards;
+}
+.ex-stand[data-opening] .ex-plan > :is(rect, g, text, path):nth-child(n + 4) {
+  transform-box: fill-box;
+  transform-origin: center;
+  --from: scale(0.6);
+  animation: scn-enter 0.5s ease-out 0.9s backwards;
+}
+.ex-stand[data-opening] .ex-plan > g:nth-child(n + 6) {
+  animation-delay: 1.2s;
+}
+.ex-stand[data-opening] .ex-plan > :nth-child(n + 12) {
+  animation-delay: 1.6s;
+}
+.ex-stand[data-opening] ~ .ex-visitor {
+  animation: ex-walk 2.2s ease-out backwards;
+}
+.ex-stand[data-opening="wait"] ~ .ex-visitor {
+  animation-play-state: paused;
+}
+@keyframes ex-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ex-spread {
+  from {
+    clip-path: inset(0 100% 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes ex-walk {
+  from {
+    translate: 0 calc(44 * var(--f));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ex-view,
   .ex-visitor {

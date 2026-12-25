@@ -11,25 +11,22 @@
  * The stage is a `data-loop` section, so the scene pauses off screen and with its pause button.
  */
 import { useCallback, useEffect, useRef, useState, type AnimationEvent } from "react";
+import { whenNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { hashTarget } from "@/lib/hash-target";
+import { loadPictures } from "@/lib/load-pictures";
 import { cn } from "@/lib/cn";
 import { ReplayIcon } from "./icons";
 import { LoopToggle } from "./loop-toggle";
+import { ARRIVING } from "./scene-steps";
 
 export type SceneState = "wait" | "play" | "done";
-
-/** How much of the stage is on screen when its scene starts. */
-const IN_VIEW = 0.6;
 
 /** The longest the scene waits for its pictures, so a slow connection still plays it. */
 const PICTURES_MS = 3000;
 
-/** Resolves once the pictures in `el` that are on their way have loaded, or after `PICTURES_MS`. */
-function picturesReady(el: HTMLElement): Promise<unknown> {
-  const loads = Array.from(el.querySelectorAll("img"), (img) => (img.complete ? null : img.decode().catch(() => {})));
-  return Promise.race([Promise.all(loads), new Promise((resolve) => setTimeout(resolve, PICTURES_MS))]);
-}
+/** Resolves once the stage's pictures are ready, or after `PICTURES_MS`. */
+const picturesReady = (el: HTMLElement) => Promise.race([loadPictures(el), new Promise((resolve) => setTimeout(resolve, PICTURES_MS))]);
 
 /**
  * The scene's state for the stage whose element takes `stageProps`. `finish` ends the scene at once
@@ -38,6 +35,13 @@ function picturesReady(el: HTMLElement): Promise<unknown> {
 export function useStageScene<T extends HTMLElement>() {
   const stage = useRef<T>(null);
   const [state, setState] = useState<SceneState>("done");
+  const pictures = useRef<Promise<unknown>>(null);
+
+  // The pictures start to load a screen before the stage, so it seldom waits for them.
+  useEffect(() => {
+    const el = stage.current;
+    if (el && !prefersReducedMotion()) return whenNear(el, "100%", () => (pictures.current ??= picturesReady(el)));
+  }, []);
 
   useEffect(() => {
     const el = stage.current;
@@ -46,15 +50,15 @@ export function useStageScene<T extends HTMLElement>() {
     let gone = false;
     const view = new IntersectionObserver(
       ([entry]) => {
-        const arrived = entry.isIntersecting && entry.intersectionRatio >= IN_VIEW;
+        const arrived = entry.isIntersecting && entry.intersectionRatio >= ARRIVING;
         if (arrived) view.disconnect();
         // A visitor who is at the stage before the script starts keeps the services they see.
         if (first && !arrived) setState("wait");
         // Only from "wait": they may choose a service while the pictures load.
-        else if (!first && arrived) picturesReady(el).then(() => !gone && setState((was) => (was === "wait" ? "play" : was)));
+        else if (!first && arrived) (pictures.current ??= picturesReady(el)).then(() => !gone && setState((was) => (was === "wait" ? "play" : was)));
         first = false;
       },
-      { threshold: [0, IN_VIEW] },
+      { threshold: [0, ARRIVING] },
     );
     view.observe(el);
     return () => {

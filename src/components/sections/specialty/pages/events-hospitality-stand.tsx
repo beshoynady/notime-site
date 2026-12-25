@@ -29,8 +29,8 @@ export function StandPlan({ words }: { words: Record<string, string> }) {
   return (
     <svg viewBox="0 0 660 371" className="ex-plan">
       <rect x={110} y={46} width={480} height={280} fill={PAPER} />
-      <path d={grid} stroke="#e2cfa9" />
-      <path d="M110 326V46H590" fill="none" stroke={INK} strokeWidth={9} />
+      <path className="ex-grid" d={grid} stroke="#e2cfa9" />
+      <path className="ex-walls" pathLength={1} d="M110 326V46H590" fill="none" stroke={INK} strokeWidth={9} />
       <path d="M590 46V326H110" fill="none" stroke={LINE} strokeWidth={2} strokeDasharray="7 6" />
       <rect x={190} y={56} width={320} height={16} fill="#8fb3dd" stroke={LINE} strokeWidth={2} />
       {[255, 445].map(table)}

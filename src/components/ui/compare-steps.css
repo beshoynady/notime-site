@@ -68,6 +68,40 @@
 .cmp-picture[data-dragged] :is(.cmp-after, .cmp-line) {
   transition: none;
 }
+/* the opening: the line comes in from the edge, past its first place and back to it */
+[data-opening] .cmp-line {
+  animation: cmp-line 2.2s ease-in-out backwards;
+}
+[data-opening] .cmp-after {
+  animation: cmp-after 2.2s ease-in-out backwards;
+}
+[dir="rtl"] [data-opening] .cmp-after {
+  animation-name: cmp-after-rtl;
+}
+@keyframes cmp-line {
+  from {
+    inset-inline-start: 0%;
+  }
+  60% {
+    inset-inline-start: 34%;
+  }
+}
+@keyframes cmp-after {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  60% {
+    clip-path: inset(0 66% 0 0);
+  }
+}
+@keyframes cmp-after-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  60% {
+    clip-path: inset(0 0 0 66%);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .cmp-after,
   .cmp-line {

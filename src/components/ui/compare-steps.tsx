@@ -21,7 +21,7 @@ interface CompareStepsProps {
 }
 
 export function CompareSteps({ steps, stops, alt, label, before, after }: CompareStepsProps) {
-  const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
+  const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(steps.length);
   // Where the visitor left the line; a step's button gives it back to the steps.
   const [byHand, setByHand] = useState<number>();
   const shown = byHand ?? stops[step];
@@ -34,7 +34,7 @@ export function CompareSteps({ steps, stops, alt, label, before, after }: Compar
   };
 
   return (
-    <div className="scn cmp">
+    <div className="scn cmp" data-opening={opening}>
       <div ref={scene} className="scn-picture cmp-picture" data-dragged={byHand !== undefined || undefined} style={{ "--shown": `${shown}%` } as CSSProperties}>
         <div className="cmp-views" role="img" aria-label={alt}>
           {before}

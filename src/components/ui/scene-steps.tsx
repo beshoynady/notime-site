@@ -1,62 +1,105 @@
 "use client";
 
 /**
- * A service section's scene, told in steps (Websites & Apps, D325). It starts once most of it is on
- * screen, stays about 5 seconds on each step and stops at the last; it waits while it is off screen.
+ * A service section's scene, told in steps (Websites & Apps, D325). It moves as soon as a third of it
+ * is on screen: the first step's drawing has an opening movement, in the section's own CSS, which
+ * waits, plays or is absent by `data-opening` (D328). The steps are counted once most of the scene is
+ * on screen, about 5 seconds each, the first one less; it stops at the last and waits off screen.
  * The steps are real buttons: pressing one shows that step and ends the automatic run. Under reduced
  * motion nothing moves by itself, and the last step shows. The drawing is one picture to screen
  * readers, told by `alt`; its CSS reads the current step from `data-step`.
  */
 import "./scene-steps.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { whenNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
 import { cn } from "@/lib/cn";
+import { loadPictures } from "@/lib/load-pictures";
 import { SceneRing } from "./scene-ring";
 
-/** How much of the scene is on screen when it starts, and below which it waits. */
+/** How much of the scene is on screen when it starts to move, and below which it waits. */
+export const ARRIVING = 0.35;
+
+/** How much of it is on screen when its steps start to count. */
 const IN_VIEW = 0.6;
 
-/** How long each step stays, unless the scene sets its own time. */
-const STEP_MS = 5000;
+/** How long each step stays, and the first one, whose words are short, unless the scene sets its own times. */
+export const STEP_MS = 5000;
+const FIRST_MS = 3000;
 
-/** Whether enough of the scene is on screen; one taller than the screen has to fill most of it. */
-const mostlyInView = ({ intersectionRatio, intersectionRect }: IntersectionObserverEntry) =>
-  intersectionRatio >= IN_VIEW || intersectionRect.height >= IN_VIEW * window.innerHeight;
+/** The opening's speed until most of the scene is on screen, so it isn't over before it is seen. */
+const ARRIVING_RATE = 0.5;
 
-/** The current step of the scene that takes the `scene` ref, and `choose`, which a step's button calls. `still` is the step reduced motion shows. */
-export function useSceneSteps<T extends HTMLElement>(count: number, stepMs = STEP_MS, still = count - 1) {
+type View = "away" | "arriving" | "in";
+
+/** How far the scene has come on screen; one taller than the screen is measured by how much of the screen it fills. */
+const viewOf = ({ intersectionRatio, intersectionRect }: IntersectionObserverEntry): View => {
+  const shown = Math.max(intersectionRatio, intersectionRect.height / window.innerHeight);
+  if (shown >= IN_VIEW) return "in";
+  return shown >= ARRIVING ? "arriving" : "away";
+};
+
+interface SceneTimes {
+  stepMs?: number;
+  firstMs?: number;
+  /** The step reduced motion shows; the last one unless set. */
+  still?: number;
+}
+
+/**
+ * The current step of the scene that takes the `scene` ref, and `choose`, which a step's button calls.
+ * `opening` goes on the scene as `data-opening`: the first step's movement waits or plays. There is
+ * none after the first step, by hand, under reduced motion or without script.
+ */
+export function useSceneSteps<T extends HTMLElement>(count: number, { stepMs = STEP_MS, firstMs = FIRST_MS, still = count - 1 }: SceneTimes = {}) {
   const scene = useRef<T>(null);
   const last = count - 1;
   const [step, setStep] = useState(0);
-  const [inView, setInView] = useState(false);
+  const [view, setView] = useState<View>();
   const [byHand, setByHand] = useState(false);
+
+  // Its pictures load a screen ahead. The section is watched: until it is near, what it holds isn't laid out.
+  useEffect(() => {
+    const el = scene.current;
+    const section = el?.closest("section");
+    if (el && section) return whenNear(section, "100%", () => void loadPictures(el));
+  }, []);
 
   useEffect(() => {
     if (!scene.current) return;
-    const view = new IntersectionObserver(
+    const watch = new IntersectionObserver(
       ([entry]) => {
-        if (!prefersReducedMotion()) return setInView(mostlyInView(entry));
+        if (!prefersReducedMotion()) return setView(viewOf(entry));
         setStep(still);
-        view.disconnect();
+        watch.disconnect();
       },
-      { threshold: [0, 0.2, 0.3, 0.4, 0.5, IN_VIEW] },
+      { threshold: [0, 0.1, 0.2, 0.3, ARRIVING, 0.4, 0.5, IN_VIEW] },
     );
-    view.observe(scene.current);
-    return () => view.disconnect();
+    watch.observe(scene.current);
+    return () => watch.disconnect();
   }, [still]);
 
   useEffect(() => {
-    if (!inView || byHand || step === last) return;
-    const timer = setTimeout(() => setStep(step + 1), stepMs);
+    if (view !== "in" || byHand || step === last) return;
+    const timer = setTimeout(() => setStep(step + 1), step === 0 ? firstMs : stepMs);
     return () => clearTimeout(timer);
-  }, [inView, byHand, step, last, stepMs]);
+  }, [view, byHand, step, last, stepMs, firstMs]);
+
+  const opening = view && !byHand && step === 0 ? (view === "away" ? "wait" : "play") : undefined;
+
+  useEffect(() => {
+    if (opening !== "play") return;
+    // The opening may move parts beside the scene's own box, so its section is searched.
+    for (const animation of scene.current?.closest("section")?.getAnimations({ subtree: true }) ?? [])
+      if (animation instanceof CSSAnimation) animation.updatePlaybackRate(view === "in" ? 1 : ARRIVING_RATE);
+  }, [opening, view]);
 
   const choose = (index: number) => {
     setByHand(true);
     setStep(index);
   };
 
-  return { scene, step, choose };
+  return { scene, step, choose, opening };
 }
 
 interface SceneStepsProps {
@@ -76,16 +119,18 @@ interface SceneStepsProps {
   icons?: ReactNode[];
   /** The part of the drawing each step is about, by its selector; a ring moves between them. */
   spots?: string[];
+  /** How long the first step stays, where it has more to read. */
+  firstMs?: number;
   /** The drawing. */
   children: ReactNode;
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, children }: SceneStepsProps) {
-  const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
+export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, firstMs, children }: SceneStepsProps) {
+  const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(steps.length, { firstMs });
   const written = captions || numbered ? steps : lines;
   return (
-    <div className={cn("scn", numbered && "scn-numbered", className)} data-step={step}>
+    <div className={cn("scn", numbered && "scn-numbered", className)} data-step={step} data-opening={opening}>
       <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
         {children}
         {spots && <SceneRing scene={scene} spot={spots[step]} />}

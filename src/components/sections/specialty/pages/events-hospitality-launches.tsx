@@ -5,7 +5,7 @@
  */
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { SceneSteps } from "@/components/ui/scene-steps";
+import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import { LAUNCH_PHOTOS } from "@/content/specialty-pages/events-hospitality";
 import "./events-hospitality-launches.css";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
@@ -47,7 +47,7 @@ export function LaunchesSection({ detail, labels, requestHref }: ServiceSectionP
     <ServiceSection anchor="launches" className="ln">
       <div className="ev-board ev-beside ln-paper">
         <ServiceIntro anchor="launches" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} className="ln-leaf">
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="ln-leaf">
           <Invitation words={words} />
           {LAUNCH_PHOTOS.map(({ photo, focus }) => (
             <div key={photo} className="ln-view">

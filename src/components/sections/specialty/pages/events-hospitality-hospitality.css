@@ -186,6 +186,28 @@
     font-size: max(14.5px, 15.5 * var(--k));
   }
 }
+/* ---------- the opening: the tray turns its first dish to the front ---------- */
+.hs-scene[data-opening] :is(.hs-tray > svg, .hs-place) {
+  animation: hs-turn 1.8s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+}
+.hs-scene[data-opening] .hs-plate {
+  animation: hs-upright 1.8s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+}
+.hs-scene[data-opening] .hs-dishes [data-on] {
+  --from: translateY(10px);
+  animation: scn-enter 0.6s ease-out 1s backwards;
+}
+@keyframes hs-turn {
+  from {
+    rotate: calc((var(--i, 0) + 1) * 60deg);
+  }
+}
+@keyframes hs-upright {
+  from {
+    rotate: calc((var(--i) + 1) * -60deg);
+    scale: 0.58;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hs-tray > svg,
   .hs-place,

@@ -151,9 +151,6 @@
   --up: 76px;
 }
 @media (max-width: 767.98px) {
-  .sg .scn-steps button {
-    font-size: 13px;
-  }
   .sg .scn-name small {
     position: absolute;
     width: 1px;
@@ -243,6 +240,34 @@
   }
   .sg .scn-steps button {
     padding-block: 6px;
+  }
+}
+/* ---------- the opening: the first fader goes up, and the truss with it ---------- */
+.sg [data-opening] button:first-of-type .sg-fader i {
+  animation: sg-knob 2s ease-in-out backwards;
+}
+.sg [data-opening] button:first-of-type .sg-fader::after {
+  animation: sg-level 2s ease-in-out backwards;
+}
+.sg [data-opening] .sg-truss {
+  animation: sg-lift 2s ease-in-out backwards;
+}
+@keyframes sg-knob {
+  from {
+    bottom: 4px;
+  }
+}
+@keyframes sg-level {
+  from {
+    height: 14px;
+  }
+}
+@keyframes sg-lift {
+  from {
+    clip-path: inset(54% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
