@@ -43,17 +43,18 @@ export function localToday(now = new Date()): string {
   return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
 }
 
-/** One date format per language, made once: Gregorian, with Latin digits, read as a UTC day. */
-const DAY_FORMAT = { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" } as const;
-const DATE_FORMATS: Record<Locale, Intl.DateTimeFormat> = {
-  en: new Intl.DateTimeFormat("en-GB", DAY_FORMAT),
-  ar: new Intl.DateTimeFormat("ar-u-ca-gregory-nu-latn", DAY_FORMAT),
-};
+/** Each language's dates: Gregorian, with Latin digits. */
+const DATE_LOCALES: Record<Locale, string> = { en: "en-GB", ar: "ar-u-ca-gregory-nu-latn" };
 
-/** A YYYY-MM-DD day in the page's language: "15 March 2027", «15 مارس 2027». */
+/**
+ * A YYYY-MM-DD day in the page's language: "15 March 2027", «15 مارس 2027». The format is made here,
+ * not when the file loads: every page loads this file for its quote links, and making one is slow.
+ */
 export function formatDate(iso: string, locale: Locale): string {
   const [year, month, day] = iso.split("-").map(Number);
-  return DATE_FORMATS[locale].format(Date.UTC(year, month - 1, day));
+  // The day is read, and written, in UTC.
+  const format = new Intl.DateTimeFormat(DATE_LOCALES[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return format.format(Date.UTC(year, month - 1, day));
 }
 
 /** Service anchors that were renamed, old → new, so a link already shared still preselects its tile. */
