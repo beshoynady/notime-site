@@ -64,6 +64,8 @@ interface SceneStepsProps {
   captions?: boolean;
   /** A line of text under each step's name. */
   notes?: string[];
+  /** An icon before each step's name. */
+  icons?: ReactNode[];
   /** The part of the drawing each step is about, by its selector; a ring moves between them. */
   spots?: string[];
   /** The drawing. */
@@ -71,7 +73,7 @@ interface SceneStepsProps {
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, notes, spots, children }: SceneStepsProps) {
+export function SceneSteps({ steps, alt, className, captions = false, notes, icons, spots, children }: SceneStepsProps) {
   const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
   return (
     <div className={cn("scn", className)} data-step={step}>
@@ -92,6 +94,7 @@ export function SceneSteps({ steps, alt, className, captions = false, notes, spo
         )}
         {steps.map((label, i) => (
           <button key={label} type="button" aria-pressed={i === step} aria-label={captions ? label : undefined} onClick={() => choose(i)}>
+            {icons?.[i]}
             {captions ? <i /> : label}
             {notes && <small>{notes[i]}</small>}
           </button>

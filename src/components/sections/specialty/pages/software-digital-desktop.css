@@ -1,0 +1,453 @@
+/*
+ * The Desktop applications section (software-digital-desktop.tsx). Phones: the words stand on the
+ * wallpaper's sand, the program's window is as wide as the screen and the taskbar is under it. From
+ * 768px the section is the whole desktop: the words' window, the program's, and the taskbar across
+ * the bottom. The program's text is sized by its own window (`--s`).
+ */
+.dk {
+  --teal: #0f5e5a;
+  --task: rgb(255 250 240 / 0.9);
+  background: #f3dfb9;
+}
+[data-client="building"] {
+  --p: #0f5e5a;
+  --pl: #e3efee;
+  --ink: #1d2b2a;
+  --mute: #4a5a59;
+  --line: #d5dedd;
+}
+.dk-dunes,
+.dk-clock,
+.dk-words > .dk-bar {
+  display: none;
+}
+.dk-words,
+.dk-scene {
+  display: contents;
+}
+.dk .svc-request {
+  justify-self: start;
+}
+.dk :is(.dk-gets, .dk-who, .svc-request) {
+  order: 1;
+}
+.dk .scn-picture {
+  height: var(--mh);
+  container-type: size;
+}
+
+/* ---------- the taskbar ---------- */
+.dk .scn-steps {
+  padding: 6px;
+  margin-top: -10px;
+  border-radius: 12px;
+  background: var(--task);
+}
+.dk .scn-steps button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: none;
+  font-size: 15px;
+}
+.dk .scn-steps button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--teal);
+  box-shadow: inset 0 -3px 0 var(--teal);
+}
+
+/* ---------- a window ---------- */
+.dk-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  background: #e4e8e8;
+  color: #1d2b2a;
+  font-size: 13px;
+  font-weight: 600;
+  direction: ltr;
+}
+.dk-bar i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e2635a;
+}
+.dk-bar i:nth-child(2) {
+  background: #e3b341;
+}
+.dk-bar i:nth-child(3) {
+  background: #58b368;
+}
+.dk-bar span {
+  flex: 1;
+  padding-right: 52px;
+  text-align: center;
+}
+
+/* ---------- the program ---------- */
+.dk-program {
+  --s: min(100cqw / 340, 100cqh / 480);
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 20px 44px rgb(46 32 23 / 0.34);
+  font-size: max(11.5px, 13 * var(--s));
+}
+.dk-side {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.5em 0.9em;
+  background: var(--p);
+  color: #fff;
+}
+.dk-side strong {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-inline-end: auto;
+  font-size: 1.2em;
+  font-weight: 800;
+}
+.dk-side > span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.6em;
+  border-radius: 0.6em;
+  transition: background-color 0.4s ease;
+}
+.dk-side em {
+  display: none;
+}
+.dk-scene:not([data-step="1"]) .dk-side > span:nth-of-type(1),
+.dk-scene[data-step="1"] .dk-side > span:nth-of-type(2) {
+  background: #fff;
+  color: var(--p);
+  font-weight: 700;
+}
+.dk-pages {
+  position: relative;
+}
+.dk-page {
+  position: absolute;
+  inset: 0;
+  padding: 1em;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.dk-scene[data-step="0"] .dk-stock,
+.dk-scene[data-step="1"] .dk-invoice,
+.dk-scene[data-step="2"] .dk-after {
+  opacity: 1;
+}
+.dk-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 2.9em;
+  margin-bottom: 0.8em;
+}
+.dk-head > strong {
+  margin-inline-end: auto;
+  font-size: 1.3em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.dk-head .swd-user > span {
+  display: none;
+}
+.dk .dk-row {
+  display: grid;
+  grid-template-columns: 1.7fr 0.8fr 1fr;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3em;
+  padding-inline: 0.7em;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+  transition: background-color 0.6s ease 0.5s;
+}
+.dk-invoice .dk-row {
+  grid-template-columns: 1.7fr 0.8fr 0.7fr 0.8fr;
+}
+.dk .dk-labels {
+  min-height: 2.6em;
+  border: 0;
+  border-radius: 0.6em;
+  background: var(--pl);
+  font-size: 0.94em;
+  font-weight: 700;
+}
+.dk-row b {
+  font-weight: 600;
+}
+.dk-row .lat {
+  font-weight: 600;
+}
+.dk-row s {
+  margin-inline-start: 0.3em;
+  font-size: 0.86em;
+  color: #6b5a2a;
+}
+.dk-row .sws-status {
+  justify-self: start;
+  white-space: nowrap;
+}
+.dk-scene[data-step="2"] .dk-row[data-on] {
+  background: #fff6dd;
+}
+.dk-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+  margin-bottom: 0.8em;
+}
+.dk-fields span {
+  display: grid;
+  padding: 0.5em 0.8em;
+  border: 1px solid var(--line);
+  border-radius: 0.6em;
+  line-height: 1.4;
+}
+.dk-fields small {
+  font-size: max(11px, 0.86em);
+  color: var(--mute);
+}
+.dk .dk-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.3em 1.8em;
+  padding: 0.9em 0.7em 0;
+}
+.dk-total strong {
+  font-size: 1.2em;
+  font-weight: 800;
+}
+.dk-notes {
+  display: grid;
+  align-items: center;
+  min-height: 3.2em;
+  padding: 0.5em 1em;
+  background: var(--pl);
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.dk-notes span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.dk-scene[data-step="0"] .dk-notes :nth-child(1),
+.dk-scene[data-step="1"] .dk-notes :nth-child(2),
+.dk-scene[data-step="2"] .dk-notes :nth-child(3) {
+  opacity: 1;
+}
+
+/* ---------- the printed invoice, coming out over the window ---------- */
+.dk-paper {
+  position: absolute;
+  inset-inline-end: 0.9em;
+  bottom: 0.6em;
+  width: 16.5em;
+  padding: 1em 1.2em;
+  background: #fff;
+  box-shadow: 0 18px 38px rgb(20 40 38 / 0.38);
+  font-size: 0.92em;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(40%);
+  transition:
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s,
+    opacity 0.4s ease 0.4s;
+}
+.dk-scene[data-step="2"] .dk-paper {
+  opacity: 1;
+  transform: rotate(calc(-2deg * var(--dir) * -1));
+}
+.dk .dk-paper p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding-block: 0.45em;
+  border-bottom: 1px solid var(--line);
+}
+.dk .dk-paper p:is(:first-child, :nth-last-child(2)) {
+  border-bottom: 2px solid var(--p);
+}
+.dk .dk-paper p:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.dk-paper p:is(:first-child, :last-child) {
+  font-size: 1.2em;
+  color: var(--ink);
+}
+.dk-paper .sws-ic {
+  color: var(--p);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dk :is(.dk-page, .dk-paper, .dk-notes span, .dk-row, .dk-side > span) {
+    transition: none;
+  }
+}
+
+/* ---------- from 768px: the whole desktop ---------- */
+@media (min-width: 768px) {
+  .dk {
+    --side: max(28px, (100cqw - 1500px) / 2);
+    grid-template: 1fr auto auto 1fr auto / minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+  }
+  .dk-dunes,
+  .dk-words > .dk-bar {
+    display: flex;
+  }
+  .dk-dunes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .dk-words {
+    position: relative;
+    display: grid;
+    grid-area: 2 / 1;
+    grid-template-columns: 1.2fr 1fr;
+    align-content: start;
+    gap: 10px 32px;
+    margin: 24px var(--side) 0;
+    padding-bottom: 20px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fffaf0;
+    box-shadow: 0 20px 44px rgb(46 32 23 / 0.28);
+  }
+  .dk-words > * {
+    order: 0;
+    margin-inline: 28px;
+  }
+  .dk-words > .dk-bar {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .dk-words > .dk-gets {
+    grid-area: 2 / 2 / span 3;
+    margin-inline-start: 0;
+  }
+  .dk .scn-picture {
+    grid-area: 3 / 1;
+    height: clamp(420px, 100svh - 480px, 520px);
+    margin: 20px var(--side) 24px;
+  }
+  .dk .scn-steps {
+    grid-area: 5 / 1;
+    align-items: center;
+    height: 62px;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: 0 -1px 0 rgb(99 71 49 / 0.25);
+    z-index: 1;
+  }
+  .dk .scn-steps button {
+    min-height: 46px;
+    padding: 0 20px;
+  }
+  .dk-clock {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    inset-inline-end: 28px;
+    bottom: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dk-program {
+    --s: min(100cqw / 760, 100cqh / 462);
+    grid-template: auto minmax(0, 1fr) auto / calc(140 * var(--s)) minmax(0, 1fr);
+    font-size: max(12px, 14 * var(--s));
+  }
+  .dk-program > :is(.dk-bar, .dk-notes) {
+    grid-column: 1 / -1;
+  }
+  .dk-side {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.1em 0.7em;
+  }
+  .dk-side strong {
+    margin: 0 0 0.6em;
+    padding-inline: 0.4em;
+  }
+  .dk-side em {
+    display: inline;
+  }
+  .dk-page {
+    padding: 1.1em 1.4em;
+  }
+  .dk-head .swd-user > span {
+    display: grid;
+  }
+  .dk .dk-row {
+    min-height: calc(44 * var(--s));
+    padding-inline: 1em;
+  }
+  .dk .dk-labels {
+    min-height: calc(34 * var(--s));
+  }
+  .dk-paper {
+    inset-inline-end: 1.2em;
+    bottom: 1em;
+    width: 18em;
+  }
+}
+/* the two windows side by side */
+@media (min-width: 1200px) {
+  .dk {
+    grid-template: 1fr minmax(calc(474 * var(--f)), auto) 1fr auto / minmax(0, 472fr) minmax(0, 792fr);
+    column-gap: 30px;
+    padding-inline: var(--side);
+  }
+  .dk-words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: calc(12 * var(--f));
+    margin: 0;
+    padding-block: 52px 16px;
+  }
+  .dk-words > .dk-bar {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+  .dk-words > .dk-gets {
+    margin-inline-start: 28px;
+  }
+  .dk .dk-words .svc-checks {
+    gap: 4px;
+  }
+  .dk .scn-picture {
+    grid-area: 2 / 2;
+    height: auto;
+    margin: 0;
+  }
+  .dk .scn-steps {
+    grid-area: 4 / 1 / auto / -1;
+    margin-inline: calc(-1 * var(--side));
+  }
+}

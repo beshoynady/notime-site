@@ -354,6 +354,50 @@
                 "onPhone": "On phones",
                 "onComputer": "On computers"
               }
+            },
+            "desktop-apps": {
+              "title": "Desktop applications",
+              "what": "Software for your office computers, where staff manage stock, invoices and customer records.",
+              "gets": ["An app for Windows or macOS", "Permissions for each employee", "Printed invoices and reports", "Staff training and technical support"],
+              "who": "Companies, shops, warehouses and clinics.",
+              "steps": ["Stock", "Invoice", "Print"],
+              "alt": "A building-supplies shop’s program on a computer: an employee checks the stock, then issues an invoice to Khaled Ibrahim, then prints it and the stock quantities are updated.",
+              "words": {
+                "note1": "An employee checks what is in stock.",
+                "note2": "They issue an invoice and save it to the customer’s file.",
+                "note3": "They print it, and the stock is updated.",
+                "app": "Makhzani",
+                "menu1": "Stock",
+                "menu2": "Invoices",
+                "menu3": "Customers",
+                "menu4": "Reports",
+                "user": "Sara Mahmoud",
+                "role": "Storekeeper",
+                "after": "Stock after the sale",
+                "item": "Item",
+                "quantity": "Quantity",
+                "state": "Status",
+                "inStock": "In stock",
+                "low": "Running low",
+                "item1": "Cement, 50 kg",
+                "item2": "White paint, 18 L",
+                "item3": "Floor tiles, box",
+                "item4": "Electric cable, roll",
+                "item5": "Basin tap",
+                "add": "Add item",
+                "newInvoice": "New invoice",
+                "save": "Save invoice",
+                "customer": "Customer",
+                "customerName": "Khaled Ibrahim",
+                "date": "Date",
+                "dateValue": "14 January",
+                "price": "Price",
+                "sum": "Amount",
+                "vat": "VAT 5%",
+                "total": "Total",
+                "totalValue": "AED 840",
+                "invoice": "Invoice"
+              }
             }
           }
         }
