@@ -25,7 +25,7 @@
     --gutter: max(28px, calc(48 * var(--uw)));
     scroll-margin-top: -88px; /* full width, so a link lands it at the very top, not under the header's room */
     min-height: 100svh;
-    contain-intrinsic-height: auto 100svh;
+    contain-intrinsic-height: auto 1px; /* until then min-height is its height */
     padding: 32px var(--gutter);
   }
 }
