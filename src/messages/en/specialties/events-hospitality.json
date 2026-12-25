@@ -9,7 +9,40 @@
         "lead": "Conferences and summits, exhibitions, launches, galas and heritage hospitality. We take each one from the concept and the décor through production to the guest’s experience on the day, under one roof.",
         "quote": "Get a quote for your event",
         "browse": "See our services",
-        "captions": ["It starts with an empty room.", "Tables, flowers and candlelight, each in place.", "Every detail, ready before the first guest."]
+        "captions": ["It starts with an empty room.", "Tables, flowers and candlelight, each in place.", "Every detail, ready before the first guest."],
+        "list": {
+          "title": "Events & Hospitality services",
+          "links": [
+            {
+              "anchor": "conferences",
+              "name": "Conferences"
+            },
+            {
+              "anchor": "exhibitions",
+              "name": "Exhibitions"
+            },
+            {
+              "anchor": "launches",
+              "name": "Product launches"
+            },
+            {
+              "anchor": "robots",
+              "name": "Interactive robots"
+            },
+            {
+              "anchor": "celebrations",
+              "name": "Weddings & celebrations"
+            },
+            {
+              "anchor": "hospitality",
+              "name": "Catering"
+            },
+            {
+              "anchor": "stage",
+              "name": "Stage, sound & lighting"
+            }
+          ]
+        }
       },
       "way": {
         "title": "From the concept to the guest’s experience, under one roof.",

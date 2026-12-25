@@ -295,12 +295,24 @@
     color: var(--color-ivory);
   }
 }
+/* Phones: two columns, and the last of an odd number takes the whole row. */
+@media (width < 768px) {
+  .sp-list li:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+/* Two even rows on a tablet; on desktop one row, or two when the page has eight. */
 @media (min-width: 768px) {
   .sp-list ul {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(var(--half), 1fr);
   }
   .sp-list a {
     text-align: center;
+  }
+}
+@media (width >= 64rem) {
+  .sp-list ul {
+    grid-template-columns: repeat(var(--wide), 1fr);
   }
 }
 

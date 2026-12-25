@@ -10,7 +10,36 @@
         "lead": "We cover events and weddings in photos and video, shoot products and food, and design motion graphics. Then we do the edit, the colour and the sound, and deliver in the sizes you need.",
         "quote": "Get a quote for your shoot",
         "browse": "See our services",
-        "captions": ["We film your event.", "We pick the best moments.", "We add the titles and motion.", "And you get a video ready to post."]
+        "captions": ["We film your event.", "We pick the best moments.", "We add the titles and motion.", "And you get a video ready to post."],
+        "list": {
+          "title": "Visual production services",
+          "links": [
+            {
+              "anchor": "video",
+              "name": "Video"
+            },
+            {
+              "anchor": "photography",
+              "name": "Photography"
+            },
+            {
+              "anchor": "motion",
+              "name": "Motion graphics"
+            },
+            {
+              "anchor": "ai-content",
+              "name": "AI content"
+            },
+            {
+              "anchor": "set-design",
+              "name": "Sets & stages"
+            },
+            {
+              "anchor": "rental",
+              "name": "Equipment rental"
+            }
+          ]
+        }
       },
       "way": {
         "title": "How we work with you",

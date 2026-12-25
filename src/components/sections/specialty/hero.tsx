@@ -1,6 +1,6 @@
 /**
  * A specialty page's hero: the breadcrumb, the specialty's name (the page's LCP, shown at once),
- * the lead and two buttons (the quote, with the specialty chosen, and down to the services, or to their list),
+ * the lead and two buttons (the quote, with the specialty chosen, and down to the list of services),
  * beside the film. Below 1024px the film stands between the title and the lead (D329). Only the film moves (D337). It meets "the way" on a straight edge, as the board shows (D271).
  */
 import { useTranslations } from "next-intl";
@@ -14,7 +14,6 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/locale";
 import { quoteHref } from "@/lib/quote-brief";
 import { HeroFilm } from "./hero-film";
-import { SERVICES_ID } from "./frame-parts";
 import { LIST_ID } from "./services-list";
 
 interface HeroProps {
@@ -48,7 +47,7 @@ export function SpecialtyHero({ specialty, film, scene, copy, locale }: HeroProp
             <ButtonLink href={quoteHref(specialty.slug)} size="lg" className="sp-btn">
               {copy.quote}
             </ButtonLink>
-            <a href={`#${copy.list ? LIST_ID : SERVICES_ID}`} className={buttonClass("outline", "lg", "sp-btn")}>
+            <a href={`#${LIST_ID}`} className={buttonClass("outline", "lg", "sp-btn")}>
               {copy.browse}
               {/* Points down in both languages, as on the board. */}
               <ArrowIcon size={16} className="rotate-90 rtl:scale-x-100" />

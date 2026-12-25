@@ -50,7 +50,7 @@ export async function SpecialtyPageView({ slug, locale, kinds }: { slug: Special
   return (
     <SpecialtyMotion>
       <SpecialtyHero specialty={specialty} film={page.film} scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />} copy={copy.hero} locale={lang} />
-      {copy.hero.list && <ServicesList list={copy.hero.list} />}
+      <ServicesList list={copy.hero.list} />
       <SpecialtyWay way={copy.way} />
       <ServicesSection title={copy.services.title} lead={copy.services.lead} oneScreen={kinds.oneScreen}>
         <Services

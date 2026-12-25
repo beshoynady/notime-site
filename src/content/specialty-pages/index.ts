@@ -331,10 +331,10 @@ export interface SpecialtyCopy {
     lead: string;
     /** The quote button, in the hero and the close. */
     quote: string;
-    /** The button down to the services, or to their list where there is one. */
+    /** The button down to the list of services. */
     browse: string;
-    /** Every service with a section on the page, by its anchor and its short name (Websites & Apps, D329). */
-    list?: { title: string; links: { anchor: string; name: string }[] };
+    /** Every service with a section on the page, by its anchor and its short name (D329, D340). */
+    list: { title: string; links: { anchor: string; name: string }[] };
     /** The film's lines, shown one after another (the film kind's CSS times them); the last one stays, or the first for `product-screens`. */
     captions: string[];
     /** The words a drawn scene writes, by key. */

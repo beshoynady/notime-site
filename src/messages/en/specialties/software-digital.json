@@ -6,7 +6,7 @@
         "description": "Websites, mobile apps, custom systems and online stores, designed and built in Arabic and English, from UX and design systems to development, content management and analytics."
       },
       "hero": {
-        "lead": "Websites, mobile apps, custom systems and online stores, designed and built in Arabic and English. We take each one end to end, from UX and design systems to development, content management and analytics, and build it to load fast.",
+        "lead": "We design and build websites, apps, systems and online stores in Arabic and English, with fast, modern technology that suits your project. We also provide the domain, server and hosting.",
         "quote": "Book a free intro call",
         "browse": "See our services",
         "captions": ["We design and build websites.", "We build online stores.", "We develop systems and dashboards.", "We create mobile apps."],
@@ -288,8 +288,10 @@
               "gets": [
                 "Designed around your brand and logo",
                 "Easy to use (UI/UX)",
-                "Clean code that is easy to extend",
+                "A responsive design for phone and computer",
+                "Fast, modern technology that is easy to extend",
                 "A dashboard for updating text and photos",
+                "Domain, server and hosting",
                 "Set up for search engines",
                 "Maintenance and support after handover"
               ],
@@ -353,7 +355,13 @@
             "e-commerce": {
               "title": "Online stores",
               "what": "We design and build your online store, from the product pages and basket to payment and order tracking.",
-              "gets": ["A store for phones and computers", "Payment gateway integration", "A dashboard for products and orders", "Confirmation and tracking messages"],
+              "gets": [
+                "A store for phones and computers",
+                "Payment gateway integration",
+                "A dashboard for products and orders",
+                "Confirmation and tracking messages",
+                "Domain, server and hosting"
+              ],
               "who": "Shops and brands that sell their products online.",
               "steps": ["The customer picks a product", "They pay and get a confirmation", "You pack it and send it"],
               "alt": "A running shoe travels along one path: from the shelf with its price, to the customer’s phone where it is ordered and confirmed, to the store’s dashboard where the order goes from new, to preparing, to delivered.",
@@ -576,6 +584,14 @@
           {
             "question": "Can you connect to the systems we already use?",
             "answer": "Yes. We integrate with your tools through APIs and data feeds."
+          },
+          {
+            "question": "Do you provide the domain and hosting?",
+            "answer": "Yes. We register the domain, set up the server and hosting, and connect them to your website or store."
+          },
+          {
+            "question": "Which technologies do you use?",
+            "answer": "We choose modern technology that suits your project, so it runs fast on phone and computer and is easy to extend and improve as you grow."
           },
           {
             "question": "Do you build technology for events?",

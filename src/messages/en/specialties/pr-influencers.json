@@ -10,7 +10,36 @@
         "lead": "An idea, a project, a product or an event: we build a clear plan around your timeline, then take it to as many of the right people as we can, through the media and influencers.",
         "quote": "Get a quote for your campaign",
         "browse": "See our services",
-        "captions": ["A moment worth talking about.", "The press is there to cover it.", "Creators share it with their audience.", "And your news travels."]
+        "captions": ["A moment worth talking about.", "The press is there to cover it.", "Creators share it with their audience.", "And your news travels."],
+        "list": {
+          "title": "PR & influencer services",
+          "links": [
+            {
+              "anchor": "pr",
+              "name": "Public relations"
+            },
+            {
+              "anchor": "campaign-planning",
+              "name": "Campaign planning"
+            },
+            {
+              "anchor": "matching",
+              "name": "Choosing influencers"
+            },
+            {
+              "anchor": "briefs",
+              "name": "Briefs & review"
+            },
+            {
+              "anchor": "coordination",
+              "name": "Coordination"
+            },
+            {
+              "anchor": "reporting",
+              "name": "Campaign reports"
+            }
+          ]
+        }
       },
       "way": {
         "title": "From the brief to the report, in five steps you follow with us.",

@@ -21,7 +21,32 @@
           "salesLine": "Climbing",
           "orders": "New orders"
         },
-        "lead": "We build a marketing plan for your project, product or event, on a timeline we agree with you. We design the identity, publish the content and run the ads, to reach as many of the right people as we can."
+        "lead": "We build a marketing plan for your project, product or event, on a timeline we agree with you. We design the identity, publish the content and run the ads, to reach as many of the right people as we can.",
+        "list": {
+          "title": "Marketing & social media services",
+          "links": [
+            {
+              "anchor": "branding",
+              "name": "Branding"
+            },
+            {
+              "anchor": "content-strategy",
+              "name": "Content strategy"
+            },
+            {
+              "anchor": "social",
+              "name": "Social media"
+            },
+            {
+              "anchor": "digital-marketing",
+              "name": "Digital marketing"
+            },
+            {
+              "anchor": "paid-media",
+              "name": "Paid media"
+            }
+          ]
+        }
       },
       "way": {
         "title": "One plan, from the strategy to the report.",

@@ -10,7 +10,36 @@
         "lead": "We design, print and make stationery, boxes, gifts, clothing and exhibition stands. You approve a proof, then we produce the full order and deliver it.",
         "quote": "Get a quote for your order",
         "browse": "See our services",
-        "captions": ["We print your logo on fabric.", "We stitch it and engrave it.", "We foil it in gold on your cards.", "One identity on every piece."]
+        "captions": ["We print your logo on fabric.", "We stitch it and engrave it.", "We foil it in gold on your cards.", "One identity on every piece."],
+        "list": {
+          "title": "Print & gifts services",
+          "links": [
+            {
+              "anchor": "printing",
+              "name": "Printing"
+            },
+            {
+              "anchor": "packaging",
+              "name": "Packaging"
+            },
+            {
+              "anchor": "gifts",
+              "name": "Corporate gifts"
+            },
+            {
+              "anchor": "merchandise",
+              "name": "Clothing & merchandise"
+            },
+            {
+              "anchor": "fabrication",
+              "name": "Stands & signage"
+            },
+            {
+              "anchor": "print-ordering",
+              "name": "Print ordering"
+            }
+          ]
+        }
       },
       "way": {
         "title": "How we work with you",
