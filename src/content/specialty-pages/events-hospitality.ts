@@ -11,6 +11,14 @@ const work = (project: string, n: number) => `/images/work/${project}/${project}
 /** A Flow scene of a service, with its tiny blurred copy (24px webp), shown until it loads. */
 const scene = (name: string, blur: Blur) => ({ scene: `/images/ai/ev-${name}.webp`, blur });
 
+/** The conference's day, band by band: the hour, its photo, and which part of the photo stays in a narrow band. The break is NO TIME's own photo. */
+export const CONFERENCE_DAY = [
+  { hour: "8:30", photo: "/images/ai/ev-desk.webp", focus: "50% 62%" },
+  { hour: "10:00", photo: "/images/ai/ev-02-conference.webp", focus: "50% 30%" },
+  { hour: "12:30", photo: work("catering", 7), focus: "50% 50%" },
+  { hour: "7:30", photo: "/images/ai/ev-award.webp", focus: "50% 70%" },
+];
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.

@@ -8,7 +8,7 @@ import type { ScreenWords } from "@/content/specialty-pages";
 import { TRIP_PHOTO } from "@/content/specialty-pages/software-digital";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-apps.css";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import { Confirmed, Phone, screenWords, Shot } from "./software-digital-parts";
 import { AppTabs, HomeScreen, PageBar, TripPage, TripsPage } from "./software-digital-screens";
 

@@ -134,3 +134,5 @@ Items that need an answer from Rand or the user before the related work can be b
 71. **How long does website maintenance last?** The Websites section names "maintenance and support after handover" with no length of time (owner, 2026-12-25). The team needs one agreed answer for when a client asks.
 
 72. **Which robot roles does the supplier really offer?** Events' new script names four: welcoming guests, answering questions, presenting and shows. Confirm each with the supplier before the section goes live.
+
+73. **"What's included" on Events & Hospitality (D326).** The lists promise deliverables, so the owner confirms each before publishing. **To confirm:** Conferences (the conference programme, hall set-up and seating, the conference's branding on site, guest reception and session management); the other services as their sections are built.

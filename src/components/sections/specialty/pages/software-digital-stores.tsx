@@ -8,7 +8,7 @@ import { PRODUCTS } from "@/content/specialty-pages/software-digital";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-stores.css";
 import { CHART_COLORS, ChartCard, SignedIn, StatCard, WeekLines } from "./software-digital-charts";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import type { LineIconName } from "./software-digital-icons";
 import { Brand, Confirmed, Phone, PhoneBar, screenWords, Shot, Stages } from "./software-digital-parts";
 import { ProductPage, StatusPill, type Status } from "./software-digital-screens";

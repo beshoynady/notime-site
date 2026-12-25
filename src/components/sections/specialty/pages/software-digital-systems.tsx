@@ -5,7 +5,7 @@
  */
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-systems.css";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import { Phone, screenWords } from "./software-digital-parts";
 import { BranchCards, Dashboard, DayCards, OrdersList, PhoneDashHead, StockAlert } from "./software-digital-screens";
 

@@ -33,29 +33,29 @@
         ]
       },
       "services": {
-        "title": "Pick the occasion. We prepare everything in it.",
-        "lead": "Pick one or bring us the whole event. Either way, the décor, the hospitality and the technical crew work to one plan.",
+        "title": "Events & Hospitality services",
+        "lead": "Choose the service you need, or have us run the whole event.",
         "scene": {
           "date": "Event date",
           "alt": "A day is chosen on a calendar beside an empty hall. As the days pass, the stage, the flowers and the tables are set and the lights come on. On the day, the guests walk in."
         },
         "stories": {
           "conferences": {
-            "promise": "Programme, venue, speakers and the running of the day, planned as one.",
+            "promise": "Conferences and summits, from the programme and the hall to running the sessions.",
             "points": ["Programme and running order", "Venue and room layout", "Speaker and guest care", "Event branding on site", "Ceremonies and award nights"],
             "short": "Conferences",
             "scene": "An award on a lit stage, a guest receiving a trophy before a large screen.",
             "work": "Award night for a football league"
           },
           "exhibitions": {
-            "promise": "Stands designed, built and staffed to draw people in.",
+            "promise": "Exhibition stands designed, built and installed, with a team to welcome visitors.",
             "points": ["Stand concept and design", "Fabrication and installation", "Mall and exhibition stands", "Staffing on the stand", "On-site PR management"],
             "short": "Exhibitions",
             "scene": "A busy exhibition stand with a bright screen, plants and visitors talking.",
             "work": "A pavilion at the Dubai Airshow"
           },
           "launches": {
-            "promise": "Launches and brand activations in malls, venues and exhibitions, including technology and robotics experiences.",
+            "promise": "Product launches, displays in shopping malls, and robots that greet your guests.",
             "points": [
               "Launch concept and the reveal",
               "Brand activations in malls and venues",
@@ -67,7 +67,7 @@
             "scene": "A red car revealed under a lifting silver cover, with confetti and phones raised."
           },
           "celebrations": {
-            "promise": "Galas, weddings, baby receptions and intimate gatherings: theming, décor, florals, keepsakes and the full day.",
+            "promise": "Décor, flowers, tables and giveaways, with our team there on the day.",
             "points": [
               "Concept decks and theming",
               "Gala and wedding décor",
@@ -81,7 +81,7 @@
             "work": "A private celebration we prepared"
           },
           "hospitality": {
-            "promise": "Private and corporate catering, signature desserts and beverages, majlis setups, desert tents and Arabic coffee service.",
+            "promise": "Arabic coffee, sweets, drinks and hosts for private and formal occasions.",
             "points": [
               "Majlis setups and desert tents",
               "Arabic coffee and welcome ceremonies",
@@ -95,11 +95,43 @@
             "work": "A heritage majlis we set up"
           },
           "stage": {
-            "promise": "Stage, sound, light and screens, rigged and run by one crew.",
+            "promise": "Stage, sound, lighting and screens, installed and run by our technicians.",
             "points": ["Stage design", "Rigging", "Live sound", "Lighting", "Screens", "Technical setup, run by one crew"],
             "short": "Stage",
             "scene": "A concert stage with screens and light beams, the sound desk in front of the crowd.",
             "work": "Rigging a hall before the lights"
+          }
+        },
+        "details": {
+          "labels": {
+            "gets": "What’s included",
+            "who": "Who it’s for",
+            "request": "Get a quote for your event"
+          },
+          "sections": {
+            "conferences": {
+              "name": "Conferences & summits",
+              "title": "Your conference, planned and run by one team",
+              "what": "We write the programme, set up the hall and look after your speakers and guests. On the day, our team keeps every session on time. For companies, government bodies and professional associations.",
+              "gets": ["The conference programme", "Hall set-up and seating", "Your conference branding on site", "Guest reception and session management"],
+              "request": "Get a quote for your conference",
+              "steps": ["Welcome & registration", "Opening session", "Break & refreshments", "Awards ceremony"],
+              "alt": "The conference day, from the morning welcome to the evening awards",
+              "words": {
+                "part1": "am",
+                "part2": "am",
+                "part3": "pm",
+                "part4": "pm",
+                "text1": "Our team welcomes your guests and hands out their badges.",
+                "text2": "Sessions start on time, and our team looks after the sound and the screens.",
+                "text3": "We serve refreshments while the hall is set for the next session.",
+                "text4": "We manage the honourees’ entrance, the trophies and the photos.",
+                "alt1": "Guests collecting their badges at a reception desk in a bright lobby.",
+                "alt2": "A full conference hall facing a large screen.",
+                "alt3": "Canapés and sweets arranged on a break table.",
+                "alt4": "A guest receiving a trophy on a lit stage."
+              }
+            }
           }
         }
       },

@@ -7,7 +7,7 @@
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-desktop.css";
 import { SignedIn } from "./software-digital-charts";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import { LineIcon, type LineIconName } from "./software-digital-icons";
 import { StatusPill } from "./software-digital-screens";
 

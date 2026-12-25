@@ -9,7 +9,7 @@ import { RESTAURANT } from "@/content/specialty-pages/software-digital";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-menu.css";
 import { CHART_COLORS, ChartCard, SignedIn, StatCard, WeekLines } from "./software-digital-charts";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import { LineIcon, type LineIconName } from "./software-digital-icons";
 import { Brand, Confirmed, copyIn, Phone, PhoneBar, Shot, Stages } from "./software-digital-parts";
 import { getLocale } from "next-intl/server";

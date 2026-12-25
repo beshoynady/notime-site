@@ -5,7 +5,7 @@
  */
 import { CompareSteps } from "@/components/ui/compare-steps";
 import "./software-digital-ux.css";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import { LineIcon } from "./software-digital-icons";
 import { Phone, PhoneBar, screenWords } from "./software-digital-parts";
 import { Finding, OldPage } from "./software-digital-screens";

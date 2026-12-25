@@ -6,8 +6,9 @@
  * six scenes as thumbnails at the end. Choosing one opens its scene from the middle like a stage
  * curtain, then the camera moves in slowly. A real photo of that service, where NO TIME has one,
  * stands smaller in the corner as "Our work". Each scene carries its service's menu anchor, so the
- * mega menu's links land on the stage with that service on it. The template draws the section and
- * its heading around it. Each scene shows its tiny blurred copy until it loads (and, on phones, under
+ * mega menu's links land on the stage with that service on it; a service with a section of its own
+ * under the stage (`sections`) carries the anchor there, and its Details button goes to it. The
+ * template draws the section and its heading around it. Each scene shows its tiny blurred copy until it loads (and, on phones, under
  * the card, where the sharp picture melts into it, so the subject stays above the card); the real
  * photo's frame and label wait for the photo. It opens with a scene (`events-hospitality-opening.tsx`)
  * that ends as the celebrations service.
@@ -16,7 +17,7 @@ import "./events-hospitality-opening.css";
 import { useLocale } from "next-intl";
 import Image from "next/image";
 import { useState, type AnimationEvent } from "react";
-import { ButtonLink } from "@/components/ui/button-link";
+import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { DetailsToggle } from "@/components/ui/details-toggle";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
 import { SceneButton, useStageScene } from "@/components/ui/stage-scene";
@@ -31,7 +32,7 @@ const SCENE_SIZES = "(min-width: 1024px) 94vw, 100vw";
 /** The "Our work" photo: about a fifth of the stage on desktop, a third of the phone's. */
 const WORK_SIZES = "(min-width: 1024px) 320px, 36vw";
 
-export function EventsServices({ items, words, request, labels }: StageProps) {
+export function EventsServices({ items, words, sections, request, labels }: StageProps) {
   const locale = useLocale() as Locale;
   const { current: chosen, previous, seen, select } = useServiceStage(items);
   const { state, finish, replay, stageProps } = useStageScene<HTMLDivElement>();
@@ -62,7 +63,7 @@ export function EventsServices({ items, words, request, labels }: StageProps) {
           {items.map((item, i) => (
             <div
               key={item.anchor}
-              id={item.anchor}
+              id={sections.includes(item.anchor) ? undefined : item.anchor}
               className="ev-scene"
               style={{ backgroundImage: item.scene && `url("${item.scene.blur}")` }}
               data-on={i === current || undefined}
@@ -99,13 +100,19 @@ export function EventsServices({ items, words, request, labels }: StageProps) {
             <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} inert={opening} className="ev-card">
               <h3>{item.title}</h3>
               <p>{item.promise}</p>
-              <DetailsToggle label={labels.details}>
-                <ul>
-                  {item.points.map((point, j) => (
-                    <li key={j}>{point}</li>
-                  ))}
-                </ul>
-              </DetailsToggle>
+              {sections.includes(item.anchor) ? (
+                <a href={`#${item.anchor}`} className={buttonClass("outline", "sm")}>
+                  {labels.details}
+                </a>
+              ) : (
+                <DetailsToggle label={labels.details}>
+                  <ul>
+                    {item.points.map((point, j) => (
+                      <li key={j}>{point}</li>
+                    ))}
+                  </ul>
+                </DetailsToggle>
+              )}
             </div>
           ))}
           <div className="ev-actions">

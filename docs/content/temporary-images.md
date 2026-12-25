@@ -57,6 +57,7 @@ The rows below are the files the new build uses. The older tables further down d
 |---|---|---|---|
 | Hero film | `public/video/ai/ev-01-hall.webm`, poster `public/images/ai/ev-01-hall.webp` | Google Flow clip (D202), mood imagery, no tag | **Yes** (Rand's footage of a hall being set) |
 | Services stage, the six scenes (D311) | `public/images/ai/ev-award`, `ev-exhibition`, `ev-launch`, `ev-wedding`, `ev-majlis`, `ev-stage` (.webp) | Google Flow stills (D202), mood imagery, no tag | **Yes** (Rand's photos of each occasion) |
+| Conferences section, the day's bands (D326) | `public/images/ai/ev-desk`, `ev-02-conference`, `ev-award` (.webp); the break is NO TIME's own photo, `work/catering/catering-7` | Google Flow stills (D202), mood imagery, no tag | **Yes** (Rand's photos of a real conference), except the break |
 | Its opening scene (D319): the same hall empty, then its stage, flowers, tables and guests | `public/images/ai/ev-hall-{room,stage,flowers,table-centre,tables-left,tables-right,guests-left,guests-middle,guests-right}.webp` | Made from `ev-wedding`, the tables from the Flow film `ev-01-hall` | **Yes**, with `ev-wedding` |
 | Services stage, "Our work" in the corner | `work/uae-pro-league-2`, `egyptair-pavilion-1`, `private-celebrations-3` and `-8`, `heritage-3` | Real profile photos, no client named | No |
 

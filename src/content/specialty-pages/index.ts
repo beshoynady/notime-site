@@ -316,12 +316,16 @@ export function stageItems(specialty: Specialty, stories: SpecialtyPage["stories
 
 /** One service's own section: its full explanation, and its scene's steps and description. */
 export interface ServiceDetail {
+  /** The service's name, where the title is a sentence about it. */
+  name?: string;
   title: string;
   what: string;
   /** What the client receives. */
   gets: string[];
   /** Who it is for; the websites list their kinds instead, in `words`. */
   who?: string;
+  /** The section's own button label, where it differs from the page's. */
+  request?: string;
   /** The scene's steps, as their buttons name them. */
   steps: string[];
   /** What happens in the scene, for those who can't see it. */

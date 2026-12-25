@@ -6,7 +6,7 @@
 import type { ReactNode } from "react";
 import { RevealSteps } from "@/components/ui/reveal-steps";
 import "./software-digital-assistant.css";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
 import { LineIcon, type LineIconName } from "./software-digital-icons";
 
 type Words = Record<string, string>;

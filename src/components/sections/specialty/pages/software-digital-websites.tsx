@@ -11,7 +11,7 @@ import { RESTAURANT } from "@/content/specialty-pages/software-digital";
 import { localeDir, otherLocale, type Locale } from "@/lib/locale";
 import { SceneSteps } from "@/components/ui/scene-steps";
 import "./software-digital-websites.css";
-import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, type ServiceSectionProps } from "./software-digital-details";
+import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, type ServiceSectionProps } from "../service-section";
 import { copyIn, Shot } from "./software-digital-parts";
 import { Dishes, RestaurantBar } from "./software-digital-site";
 
