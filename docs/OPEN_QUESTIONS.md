@@ -136,3 +136,5 @@ Items that need an answer from Rand or the user before the related work can be b
 72. **Which robot roles does the supplier really offer?** Events' new script names four: welcoming guests, answering questions, presenting and shows. Confirm each with the supplier before the section goes live.
 
 73. **"What's included" on Events & Hospitality (D326).** The lists promise deliverables, so the owner confirms each before publishing. **To confirm:** Conferences (the conference programme, hall set-up and seating, the conference's branding on site, guest reception and session management); the other services as their sections are built.
+
+74. **The Conferences break photo.** NO TIME's own catering photo (`work/catering/catering-7`) has green bottles out of focus in the background, which could be read as alcohol. Keep it, or choose another? It stays until the owner answers.

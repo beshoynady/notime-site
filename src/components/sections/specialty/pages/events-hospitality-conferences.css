@@ -159,6 +159,18 @@
     border-radius: 4px;
     background: #fffaf0;
   }
+  /* where an English name may take two lines, every card has room for two, so the hours line up */
+  @media (max-width: 1499.98px) {
+    [dir="ltr"] .cf-band button > span {
+      align-content: start;
+      min-height: 112px;
+    }
+  }
+  [dir="ltr"] .cf-gets .svc-checks {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+  }
   @media (max-width: 1199.98px) {
     .cf-band button > span {
       padding-inline: 8px;
@@ -209,7 +221,7 @@
     line-height: 1.65;
   }
   .cf-day {
-    height: clamp(290px, 94.5svh - 232px, 46cqw);
+    height: clamp(290px, 94svh - 232px, 46cqw);
   }
 }
 @media (prefers-reduced-motion: reduce) {

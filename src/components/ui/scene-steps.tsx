@@ -66,6 +66,8 @@ interface SceneStepsProps {
   className?: string;
   /** Steps that are whole sentences: the current one is written, over one dot per step. */
   captions?: boolean;
+  /** On phones the steps are numbers in one row, under the current one's name and note. */
+  numbered?: boolean;
   /** A line of text under each step's name. */
   notes?: string[];
   /** An icon before each step's name. */
@@ -77,21 +79,22 @@ interface SceneStepsProps {
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, notes, icons, spots, children }: SceneStepsProps) {
+export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, icons, spots, children }: SceneStepsProps) {
   const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
   return (
-    <div className={cn("scn", className)} data-step={step}>
+    <div className={cn("scn", numbered && "scn-numbered", className)} data-step={step}>
       <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
         {children}
         {spots && <SceneRing scene={scene} spot={spots[step]} />}
       </div>
       <div className="scn-steps">
-        {captions && (
-          // All of them hold the space, so the dots stay in place.
-          <div className="scn-captions" aria-hidden="true">
+        {(captions || numbered) && (
+          // All of them hold the space, so the buttons stay in place.
+          <div className={captions ? "scn-captions" : "scn-lines"} aria-hidden="true">
             {steps.map((caption, i) => (
               <span key={caption} data-on={i === step || undefined}>
                 {caption}
+                {numbered && notes && <small>{notes[i]}</small>}
               </span>
             ))}
           </div>
@@ -99,8 +102,14 @@ export function SceneSteps({ steps, alt, className, captions = false, notes, ico
         {steps.map((label, i) => (
           <button key={label} type="button" aria-pressed={i === step} aria-label={captions ? label : undefined} onClick={() => choose(i)}>
             {icons?.[i]}
-            {captions ? <i /> : label}
-            {notes && <small>{notes[i]}</small>}
+            {captions ? (
+              <i />
+            ) : (
+              <span className="scn-name">
+                {label}
+                {notes && <small>{notes[i]}</small>}
+              </span>
+            )}
           </button>
         ))}
       </div>

@@ -5,28 +5,16 @@
  * middle (`--x` from the start edge, `--y` from the top) and its width (`--w`).
  */
 .st {
+  --mh: min(100svh - 88px - 84px - 88px, 580px); /* its steps take 74px: the current one's name over the numbers */
   background: var(--color-champagne);
 }
 .st-scene {
   --off: var(--color-ivory);
   display: grid;
-  gap: 18px;
+  gap: 12px;
 }
 .st .scn-picture {
   height: var(--mh);
-}
-.st .scn-steps {
-  counter-reset: step;
-  flex-direction: column;
-}
-.st .scn-steps button {
-  counter-increment: step;
-}
-.st .scn-steps button::before {
-  content: counter(step);
-  margin-inline-end: 9px;
-  font-family: var(--font-latin);
-  font-weight: 700;
 }
 .st-foot {
   display: grid;
@@ -114,10 +102,10 @@
 
 /* ---------- the customer's phone: its page for each step ---------- */
 .st-view {
-  --panel: 218px;
+  --panel: 202px;
 }
 .st .st-phone {
-  --ph: calc(var(--mh) - var(--panel) - 16px);
+  --ph: calc(var(--mh) - var(--panel) - 12px);
   position: absolute;
   top: 0;
   inset-inline-end: 6px;
@@ -282,7 +270,47 @@
     display: none;
   }
 }
+/* a short phone screen: the order's stage says it all, without the chart and the page's second button */
+@media (max-width: 767.98px) and (max-height: 740px) {
+  .st-view {
+    --panel: 142px;
+  }
+  .st-panel .swd-chart,
+  .st-page .st-dark {
+    display: none;
+  }
+  .st-phone .sws-product {
+    flex-basis: 20%;
+  }
+  .st .st-phone {
+    width: calc(var(--ph) * 0.6);
+  }
+  .st .st-phone .sws-done .sws-ic {
+    width: 2em;
+    height: 2em;
+    padding: 0.4em;
+  }
+  .st .st-shoe {
+    --x: 22%;
+    --w: 36%;
+  }
+  .st-tag {
+    width: 44%;
+    font-size: 15px;
+  }
+  .st-scene[data-step="1"] .st-shoe {
+    --x: 32%;
+    --y: 53%;
+    --w: 24%;
+  }
+}
 @media (max-width: 767.98px) {
+  .st-stages {
+    padding-block: 4px;
+  }
+  .st-panel .swd-chart {
+    margin-block: 4px 6px;
+  }
   .st-panel > .sws-cta {
     display: none;
   }
@@ -355,6 +383,12 @@
     padding-inline: 11px;
     font-size: 13px;
   }
+  .st .scn-steps button::before {
+    content: counter(step);
+    margin-inline-end: 9px;
+    font-family: var(--font-latin);
+    font-weight: 700;
+  }
   .st .st-phone {
     --ph: var(--mh);
     position: relative;
@@ -404,7 +438,7 @@
     gap: 14px;
     padding-block: 14px;
   }
-  .st-scene {
+  .st .st-scene {
     gap: 10px;
   }
   .st-board {

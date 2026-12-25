@@ -1,10 +1,16 @@
 /*
  * The Systems section (software-digital-systems.tsx). Phones: the manager's phone, whole, with the
- * four notes under it. From 768px: the whole dashboard, sized by its own box (`--s`), with the notes
+ * current note and the four numbers under it. From 768px: the whole dashboard, sized by its own box (`--s`), with the notes
  * in a row under it; from 1240px, where the dashboard keeps its width, two notes at each side.
  */
 .sy {
+  --mh: min(100svh - 88px - 84px - 116px, 580px); /* its steps take 95px: the current note over the numbers */
   background: var(--color-ivory);
+}
+@media (max-width: 767.98px) {
+  .sy .scn-steps {
+    margin-top: -12px;
+  }
 }
 .sy .scn {
   --on: #c2410c;
@@ -22,30 +28,6 @@
 }
 .sy .svc-request {
   justify-self: start;
-}
-
-/* ---------- the notes ---------- */
-.sy .scn-steps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.sy .scn-steps button {
-  display: grid;
-  align-content: start;
-  gap: 3px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.45;
-  text-align: start;
-  white-space: normal;
-}
-.sy .scn-steps small {
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.55;
 }
 
 /* ---------- the manager's phone ---------- */
@@ -86,6 +68,20 @@
   display: none;
 }
 
+/* a short phone screen: the parts the notes are about, without the day's cards */
+@media (max-width: 767.98px) and (max-height: 740px) {
+  .sy .sy-phone {
+    width: calc(var(--mh) * 0.6);
+  }
+  .sy-phone .sws-cards {
+    display: none;
+  }
+  .sy-phone :is(.sws-alert, .sws-card, .swd-chart) {
+    margin-block: 0.4em 0;
+    padding-block: 0.25em;
+  }
+}
+
 /* ---------- from 768px ---------- */
 @media (min-width: 768px) {
   .sy {
@@ -102,7 +98,26 @@
     height: clamp(480px, 100svh - 524px, 640px);
   }
   .sy .scn-steps {
+    display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .sy .scn-steps button {
+    display: grid;
+    align-content: start;
+    gap: 3px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: start;
+    white-space: normal;
+  }
+  .sy .scn-steps small {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
   }
   .sy .sws-win {
     border-radius: 16px;

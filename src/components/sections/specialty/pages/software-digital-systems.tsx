@@ -18,7 +18,7 @@ export async function SystemsSection({ detail, labels, requestHref }: ServiceSec
   return (
     <ServiceSection anchor="systems" className="sy">
       <ServiceIntro anchor="systems" detail={detail} className="sy-intro" />
-      <SceneSteps steps={detail.steps} notes={[note1, note2, note3, note4]} spots={SPOTS} alt={detail.alt} className="sy-scene">
+      <SceneSteps steps={detail.steps} notes={[note1, note2, note3, note4]} spots={SPOTS} alt={detail.alt} className="sy-scene" numbered>
         <div className="sws sws-dash" data-client="catering">
           <div className="sws-win">
             <Dashboard words={screen} />

@@ -134,7 +134,7 @@ export async function StoresSection({ detail, labels, requestHref }: ServiceSect
   return (
     <ServiceSection anchor="e-commerce" className="st">
       <ServiceIntro anchor="e-commerce" detail={detail} className="st-intro" />
-      <SceneSteps steps={detail.steps} alt={detail.alt} className="st-scene">
+      <SceneSteps steps={detail.steps} alt={detail.alt} className="st-scene" numbered>
         <StoreScene shop={shop} status={status} words={detail.words} />
       </SceneSteps>
       <div className="st-foot">
