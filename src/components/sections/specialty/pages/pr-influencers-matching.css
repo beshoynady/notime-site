@@ -316,7 +316,7 @@
     width: calc(180 * var(--k));
     font-size: max(12px, 14 * var(--k));
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.2;
     text-align: center;
     transition: opacity 0.6s;
   }

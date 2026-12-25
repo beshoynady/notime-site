@@ -350,7 +350,7 @@
   paint-order: stroke;
 }
 [data-scene="play"] .pst-like {
-  animation: pst-like 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) calc(5.25s + var(--n) * 0.2s) forwards;
+  animation: pst-like 0.5s cubic-bezier(0.22, 1, 0.36, 1) calc(5.25s + var(--n) * 0.2s) forwards;
 }
 @keyframes pst-like {
   from {

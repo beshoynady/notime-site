@@ -131,10 +131,10 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | Hero and the living ground: the heart, comment, star, megaphone, microphone and camera | `public/images/ai/ir-10-{heart,comment,star,megaphone,microphone,camera}.webp` | Flow still on green, cut into objects | **Yes** |
 | Hero's post cards | `ir-12-food.webp`, `ir-13-desert.webp`, `ir-14-unboxing.webp` | Flow stills | **Yes** |
 | Services stage: reporting, the meeting room (its screen drawn in code) | `ir-07-report.webp` | Flow still | **Yes** |
-| Services stage, "the stories" (D318): the press conference, the unveiling, the creators, the desert, the table | `ir-press`, `ir-unveiling`, `ir-creators-event`, `ir-desert`, `ir-food` | Flow stills in natural colours, mood imagery | **Yes** |
+| Services stage, "the stories" (D318): the unveiling, the plan, the creators, the desert, the table, and the press conference in the scene | `ir-press`, `ir-unveiling`, `ir-03-plan`, `ir-creators-event`, `ir-desert`, `ir-food` | Flow stills in natural colours, mood imagery | **Yes** |
 | Its opening scene: the empty waterside, the artwork's picture on the press screen and the phones, the posts | `ir-quay`, `ir-news-wide`, `ir-news-tall`, `ir-post-creators`, `ir-post-table` | Made from the stills above | **Yes** |
 | Its opening scene: the cover | `ir-cloth.webp` | Drawn in code | No, unless a photographed one is wanted |
-| The six services' sections (D331), one perfume campaign; listed per service in `src/content/specialty-pages/pr-influencers.ts` | `pv-02-product`, `ir-press`, `ir-14-unboxing`, `ir-desert`, `ir-food`, `ev-majlis`, `mk-unboxing`, `ev-launch-mall`, `pt-box` | Flow stills and one cut-out already used elsewhere, mood imagery; the newspaper, the board, the notebook, the van, the report and its chart are drawn in code | **Yes** |
+| The six services' sections (D331, D332), another example client in each; listed per service in `src/content/specialty-pages/pr-influencers.ts` | PR: `ev-launch-mall`, `ir-press`. Choosing: `ir-food`, `ev-majlis`, `mk-reel`, `ir-desert`, `mk-unboxing`, `ev-launch-mall`, `ir-14-unboxing`. Briefs: `mk-shoe`, `mk-unboxing`. Coordination: `pt-box`, `ir-14-unboxing`. Reports: `ev-exhibition`, `ir-creators-event`, `ev-award`, `pv-event-film` | Flow stills and one cut-out already used elsewhere, mood imagery; the newspaper, the board, the notebook, the van, the report and its chart are drawn in code | **Yes** |
 
 ## Print & Gifts page, new build (Phase 7, D320)
 
