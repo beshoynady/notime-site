@@ -69,11 +69,6 @@ export const prInfluencers: SpecialtyPage = {
       },
     },
   ],
-  // Far behind the hero and "the way", blurred and faint.
-  ground: [
-    { src: ai("ir-10-megaphone"), start: "44%", top: "89%", width: "6%", depth: 4, wideOnly: true },
-    { src: ai("ir-10-comment"), start: "3%", top: "86%", width: "6%", depth: 6 },
-  ],
 };
 
 /** The press conference: in the opening scene, and in the Public relations section. */

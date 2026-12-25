@@ -128,9 +128,4 @@ export const printGifts: SpecialtyPage = {
       },
     },
   ],
-  // Far behind the hero and "the way", blurred and faint.
-  ground: [
-    { src: ai("pt-bag"), start: "44%", top: "86%", width: "7%", depth: 4, wideOnly: true },
-    { src: ai("pt-medal"), start: "3%", top: "80%", width: "5%", depth: 6 },
-  ],
 };

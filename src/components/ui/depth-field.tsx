@@ -4,8 +4,7 @@
  * A box whose layers move at different depths (D295). It sets two CSS variables on itself, `--dx`
  * and `--dy`, each from −1 to 1: on a screen with a fine pointer they follow the pointer around
  * the box's centre while it is on screen; on touch screens scrolling the box through the screen
- * moves `--dy` instead. With `drift`, `--sy` follows the scroll (−1 as the box enters at the
- * bottom, 1 as it leaves at the top), for grounds that drift as the page moves. The layers read them in CSS, as `translate`, each by
+ * moves `--dy` instead. The layers read them in CSS, as `translate`, each by
  * its own depth (the `depth-layer` utility in globals.css: `--z` is its most movement, in px).
  * GSAP eases the variables with `quickTo`, so a layer never has a second tool moving it. Under
  * reduced motion nothing is set, so every layer rests in place, and a pause button (`data-paused`
@@ -19,8 +18,7 @@ import { cn } from "@/lib/cn";
 /** Pointer values are held to −1…1. */
 const clamp = gsap.utils.clamp(-1, 1);
 
-/** `drift` turns on `--sy`, for grounds that drift with the scroll (frames leave it off). */
-export function DepthField({ drift = false, className, children, ...rest }: ComponentProps<"div"> & { drift?: boolean }) {
+export function DepthField({ className, children, ...rest }: ComponentProps<"div">) {
   const box = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -29,7 +27,6 @@ export function DepthField({ drift = false, className, children, ...rest }: Comp
     const ease = { duration: 0.9, ease: "power3" };
     const toX = gsap.quickTo(el, "--dx", ease);
     const toY = gsap.quickTo(el, "--dy", ease);
-    const toS = gsap.quickTo(el, "--sy", { duration: 0.6, ease: "power2" });
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     // Active while the box is on screen; useGSAP's context removes it.
@@ -38,7 +35,6 @@ export function DepthField({ drift = false, className, children, ...rest }: Comp
       start: "top bottom",
       end: "bottom top",
       onUpdate: ({ progress }) => {
-        if (drift) toS(progress * 2 - 1);
         if (!finePointer && !el.closest("[data-paused]")) toY(progress * 2 - 1);
       },
     });

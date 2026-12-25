@@ -19,7 +19,6 @@ import { PauseButton } from "@/components/ui/pause-button";
 import type { FilmData } from "@/content/specialty-pages";
 import { useNear } from "@/hooks/use-near";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
-import { revealDelay } from "@/lib/reveal";
 
 interface HeroFilmProps {
   film: FilmData;
@@ -122,7 +121,7 @@ export function HeroFilm({ film, scene, captions, replayLabel }: HeroFilmProps) 
   };
 
   return (
-    <div className="sp-film-w sp-in" style={revealDelay(0.18)}>
+    <div className="sp-film-w">
       {/* A loop section like the frames' (globals.css): the visitor's pause stops everything in it. */}
       <div
         ref={box}

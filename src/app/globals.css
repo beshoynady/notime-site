@@ -163,13 +163,11 @@
      down, 64px tall, site-header.css): the board's 120px, but never less than 96px. */
   --sec-top: max(calc(120 * var(--u)), 96px);
 }
-/* Layers at depth (D295): a DepthField sets --dx, --dy (pointer, or scroll on touch) and --sy
-   (scroll), each −1…1; a layer moves by its own --z (its most movement, in px) on the pointer, and
-   by --zs on the scroll. Only `translate`, so a layer's own CSS animation (on `transform`) is left alone. */
+/* Layers at depth (D295): a DepthField sets --dx, --dy (pointer, or scroll on touch),
+   each −1…1; a layer moves by its own --z (its most movement, in px). Only `translate`, so a layer's own CSS animation (on `transform`) is left alone. */
 .depth-field {
   --dx: 0;
   --dy: 0;
-  --sy: 0;
 }
 /* A DepthLayer's box: it covers its picture, and is a size container for what sits in it. */
 .depth-box {
@@ -179,7 +177,7 @@
   pointer-events: none;
 }
 .depth-layer {
-  translate: calc(var(--dx) * var(--z, 0) * 1px) calc(var(--dy) * var(--z, 0) * 1px + var(--sy) * var(--zs, 0) * 1px);
+  translate: calc(var(--dx) * var(--z, 0) * 1px) calc(var(--dy) * var(--z, 0) * 1px);
 }
 
 /* Endless loops pause while their section is off screen (pauseLoopsOffscreen sets .is-off) and

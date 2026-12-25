@@ -9,7 +9,6 @@ import "./specialty.css";
 import type { Metadata } from "next";
 import { getMessages, getTranslations } from "next-intl/server";
 import { getSpecialty, specialtyHref, type SpecialtySlug } from "@/content/specialties";
-import { LivingGround } from "@/components/ui/living-ground";
 import { getSpecialtyCopy, getSpecialtyPage, stageItems } from "@/content/specialty-pages";
 import type { Locale } from "@/lib/locale";
 import { pageAlternates } from "@/lib/page-urls";
@@ -46,21 +45,13 @@ export async function SpecialtyPageView({ slug, locale, kinds }: { slug: Special
   const copy = await copyFor(slug, lang);
   const { Details, Scene, Services, Visual } = kinds;
   const { details } = copy.services;
-  const ground = page.ground && <LivingGround objects={page.ground} />;
   const t = await getTranslations({ locale: lang, namespace: "specialtyPage" });
 
   return (
     <SpecialtyMotion>
-      <SpecialtyHero
-        specialty={specialty}
-        film={page.film}
-        scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />}
-        ground={ground}
-        copy={copy.hero}
-        locale={lang}
-      />
+      <SpecialtyHero specialty={specialty} film={page.film} scene={Scene && <Scene film={page.film} words={copy.hero.scene ?? {}} />} copy={copy.hero} locale={lang} />
       {copy.hero.list && <ServicesList list={copy.hero.list} />}
-      <SpecialtyWay way={copy.way} ground={ground} />
+      <SpecialtyWay way={copy.way} />
       <ServicesSection title={copy.services.title} lead={copy.services.lead} oneScreen={kinds.oneScreen}>
         <Services
           items={stageItems(specialty, page.stories, copy.services, lang)}

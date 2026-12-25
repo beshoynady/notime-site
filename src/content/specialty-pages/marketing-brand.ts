@@ -26,11 +26,6 @@ export const marketingBrand: SpecialtyPage = {
     // The video grows out of the grid's second post, then plays on to these two.
     reel: [ai("ev-03-launch"), ai("mk-07-identity")],
   },
-  // The living ground behind the hero and "the way" (D295), with two of the site's faint objects.
-  ground: [
-    { src: ai("pv-11-play"), start: "44%", top: "89%", width: "6%", depth: 4, wideOnly: true },
-    { src: ai("pv-11-ring"), start: "3%", top: "86%", width: "6%", depth: 6 },
-  ],
   // The wall: a Flow photo per service (natural colours). The page's own module draws the client's shoe
   // (`mk-unboxing`) onto the screens in the others. The social tile opens with a real post beside it.
   stories: [

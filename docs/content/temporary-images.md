@@ -68,7 +68,6 @@ The rows below are the files the new build uses. The older tables further down d
 |---|---|---|---|
 | Hero scene: the phone with a brand's page beside a laptop (D295, the owner's choice); both screens are drawn in code over it | `public/images/ai/mk-09-social-page.webp` (from `assets-inbox/flow/marketing/mk-09-social-page-clean.png`, 1152×864) | Google Flow still (D202), mood imagery, no tag | **Yes** |
 | Hero scene: the pictures on the drawn page (avatar, stories, the nine videos and the video that grows out) | `public/images/ai/` `pv-02-product`, `pv-03-food`, `ev-03-launch`, `mk-07-identity`, `pv-06-stage`, `ev-01-hall`, `mk-02-shoot`, `pv-09-hall`, `ev-02-conference` | The site's own mood pictures, never client work; the scene says "Example" | **Yes** |
-| Living ground behind the hero and "the way" | `public/images/ai/pv-11-play.webp`, `pv-11-ring.webp` | Flow cut-outs (mood), faint | **Yes** |
 | Services stage, "the wall" (D315): branding, social media, digital marketing, content strategy, paid media | `public/images/ai/` `mk-brand-street`, `mk-reel`, `mk-search`, `mk-planning`, `mk-unboxing` | Google Flow stills in natural colours, mood imagery, no tag | **Yes** |
 | Services stage: the shoe that travels to every screen, and the two other products in the picker | `public/images/ai/` `mk-shoe` (cut from `mk-unboxing`), `mk-pick-cap`, `mk-pick-bottle` (from the `pt-*` cut-outs), and the hand with a phone `mk-hand` (cut from `mk-reel`) | Flow cut-outs | **Yes** |
 | Social media, opened: "Our work" | `work/post-sulaiman.webp` | Real NO TIME work for a sports federation | No |
@@ -117,7 +116,7 @@ The pictures are Flow stills (D202), mood imagery with no tag, cut into layers t
 |---|---|---|---|
 | Hero: the hall (back layer, and its screen's drifting copy) | `public/images/ai/pv-09-hall.webp` | Flow still | **Yes** |
 | Hero: the camera crane and its operator | `public/images/ai/pv-10-crane.webp` | Flow still on green, keyed and despilled in this build | **Yes** |
-| Hero, the motion frame and the living ground: the ribbon, sphere, ring, film strip, play sign, and the clapperboard in two parts | `public/images/ai/pv-11-{ribbon,sphere,ring,film,play,clapper-arm,clapper-body}.webp` | Flow still on green, keyed, split into objects | **Yes** |
+| Hero and the motion frame: the ribbon, sphere, ring, film strip, and the clapperboard in two parts | `public/images/ai/pv-11-{ribbon,sphere,ring,film,clapper-arm,clapper-body}.webp` | Flow still on green, keyed, split into objects | **Yes** |
 | Services stage, "the edit" (D317): one photo per service | `public/images/ai/` `pv-photo-shoot`, `pv-wedding-film`, `pv-motion`, `pv-ai`, `pv-decor`, `pv-kit` | Flow stills in natural colours, mood imagery, no tag | **Yes** |
 | Its opening scene: the celebration and the café, the three frames shot, the blurred wedding | `pv-event-film`, `pv-reel`, `pv-frame-{wedding,event,drink}`, `pv-wedding-soft` | Two Flow stills; the rest made from the stills above | **Yes** |
 | The six services' sections (D334), another example client in each; listed per service in `src/content/specialty-pages/creative-production.ts` | Video: `pv-wedding-film`, `ev-wedding`, `pv-frame-wedding`. Photography: `pv-03-food`, `ir-12-food`, `pv-dallah`. AI: `pv-07-{dunes,bottle}`, `pv-bottle`, `pv-flower-*`. Sets: `pv-06-stage`, `pv-06-stage-{drawing,model}`. Rental: `pv-kit`, `ev-stage` | Flow stills and cut-outs, mood imagery | **Yes** |
@@ -131,7 +130,7 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 |---|---|---|---|
 | Hero, back: the launch on a terrace in Dubai | `public/images/ai/ir-08-unveiling.webp` | Flow still | **Yes** |
 | Hero, front, and the services' opening scene: two hands filming with a phone | `public/images/ai/ir-09-hands.webp` | Flow still on green, keyed again in this build a pixel tighter, despilled | **Yes** |
-| Hero and the living ground: the heart, comment, star, megaphone, microphone and camera | `public/images/ai/ir-10-{heart,comment,star,megaphone,microphone,camera}.webp` | Flow still on green, cut into objects | **Yes** |
+| Hero: the heart, comment, star, megaphone, microphone and camera | `public/images/ai/ir-10-{heart,comment,star,megaphone,microphone,camera}.webp` | Flow still on green, cut into objects | **Yes** |
 | Hero's post cards | `ir-12-food.webp`, `ir-13-desert.webp`, `ir-14-unboxing.webp` | Flow stills | **Yes** |
 | Services stage: reporting, the meeting room (its screen drawn in code) | `ir-07-report.webp` | Flow still | **Yes** |
 | Services stage, "the stories" (D318): the unveiling, the plan, the creators, the desert, the table, and the press conference in the scene | `ir-press`, `ir-unveiling`, `ir-03-plan`, `ir-creators-event`, `ir-desert`, `ir-food` | Flow stills in natural colours, mood imagery | **Yes** |

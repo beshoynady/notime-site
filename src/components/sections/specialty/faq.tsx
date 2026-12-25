@@ -7,12 +7,12 @@ import type { SpecialtyCopy } from "@/content/specialty-pages";
 
 export function SpecialtyFaq({ faq }: { faq: SpecialtyCopy["faq"] }) {
   return (
-    <section className="sp-sec sp-faq" data-reveal aria-labelledby="sp-faq-title">
+    <section className="sp-sec sp-faq" aria-labelledby="sp-faq-title">
       <div className="sp-box">
-        <h2 id="sp-faq-title" className="sp-h2 rv">
+        <h2 id="sp-faq-title" className="sp-h2">
           {faq.title}
         </h2>
-        <FaqList items={faq.items} className="rv" />
+        <FaqList items={faq.items} />
       </div>
     </section>
   );
