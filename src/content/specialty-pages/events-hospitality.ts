@@ -19,6 +19,9 @@ export const CONFERENCE_DAY = [
   { hour: "7:30", photo: "/images/ai/ev-award.webp", focus: "50% 70%" },
 ];
 
+/** The finished stand, the last step of the Exhibitions section. */
+export const STAND_PHOTO = "/images/ai/ev-exhibition.webp";
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.

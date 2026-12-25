@@ -98,7 +98,7 @@
   counter-increment: step;
 }
 @media (min-width: 768px) {
-  .scn-lines {
+  .scn-numbered .scn-lines {
     display: none;
   }
 }
@@ -107,11 +107,11 @@
     flex-wrap: wrap;
     gap: 6px 12px;
   }
-  .scn-lines {
+  .scn-numbered .scn-lines {
     text-align: center;
     line-height: 1.5;
   }
-  .scn-lines small {
+  .scn-numbered .scn-lines small {
     display: block;
     font-size: 14px;
     font-weight: 400;

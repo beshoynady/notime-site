@@ -9,7 +9,11 @@
         "lead": "Conferences and summits, exhibitions, launches, galas and heritage hospitality. We take each one from the concept and the décor through production to the guest’s experience on the day, under one roof.",
         "quote": "Get a quote for your event",
         "browse": "See the six services",
-        "captions": ["It starts with an empty room.", "Tables, flowers and candlelight, each in place.", "Every detail, ready before the first guest."]
+        "captions": [
+          "It starts with an empty room.",
+          "Tables, flowers and candlelight, each in place.",
+          "Every detail, ready before the first guest."
+        ]
       },
       "way": {
         "title": "From the concept to the guest’s experience, under one roof.",
@@ -42,14 +46,26 @@
         "stories": {
           "conferences": {
             "promise": "Conferences and summits, from the programme and the hall to running the sessions.",
-            "points": ["Programme and running order", "Venue and room layout", "Speaker and guest care", "Event branding on site", "Ceremonies and award nights"],
+            "points": [
+              "Programme and running order",
+              "Venue and room layout",
+              "Speaker and guest care",
+              "Event branding on site",
+              "Ceremonies and award nights"
+            ],
             "short": "Conferences",
             "scene": "An award on a lit stage, a guest receiving a trophy before a large screen.",
             "work": "Award night for a football league"
           },
           "exhibitions": {
             "promise": "Exhibition stands designed, built and installed, with a team to welcome visitors.",
-            "points": ["Stand concept and design", "Fabrication and installation", "Mall and exhibition stands", "Staffing on the stand", "On-site PR management"],
+            "points": [
+              "Stand concept and design",
+              "Fabrication and installation",
+              "Mall and exhibition stands",
+              "Staffing on the stand",
+              "On-site PR management"
+            ],
             "short": "Exhibitions",
             "scene": "A busy exhibition stand with a bright screen, plants and visitors talking.",
             "work": "A pavilion at the Dubai Airshow"
@@ -96,7 +112,14 @@
           },
           "stage": {
             "promise": "Stage, sound, lighting and screens, installed and run by our technicians.",
-            "points": ["Stage design", "Rigging", "Live sound", "Lighting", "Screens", "Technical setup, run by one crew"],
+            "points": [
+              "Stage design",
+              "Rigging",
+              "Live sound",
+              "Lighting",
+              "Screens",
+              "Technical setup, run by one crew"
+            ],
             "short": "Stage",
             "scene": "A concert stage with screens and light beams, the sound desk in front of the crowd.",
             "work": "Rigging a hall before the lights"
@@ -113,9 +136,19 @@
               "name": "Conferences & summits",
               "title": "Your conference, planned and run by one team",
               "what": "We write the programme, set up the hall and look after your speakers and guests. On the day, our team keeps every session on time. For companies, government bodies and professional associations.",
-              "gets": ["The conference programme", "Hall set-up and seating", "Your conference branding on site", "Guest reception and session management"],
+              "gets": [
+                "The conference programme",
+                "Hall set-up and seating",
+                "Your conference branding on site",
+                "Guest reception and session management"
+              ],
               "request": "Get a quote for your conference",
-              "steps": ["Welcome & registration", "Opening session", "Break & refreshments", "Awards ceremony"],
+              "steps": [
+                "Welcome & registration",
+                "Opening session",
+                "Break & refreshments",
+                "Awards ceremony"
+              ],
               "alt": "The conference day, from the morning welcome to the evening awards",
               "words": {
                 "part1": "am",
@@ -130,6 +163,38 @@
                 "alt2": "A full conference hall facing a large screen.",
                 "alt3": "Canapés and sweets arranged on a break table.",
                 "alt4": "A guest receiving a trophy on a lit stage."
+              }
+            },
+            "exhibitions": {
+              "name": "Exhibitions & stands",
+              "title": "Exhibition stands, designed and built",
+              "what": "We design your stand, build it and install it at the venue. We can also staff it for you.",
+              "gets": [
+                "3D design",
+                "Building, installing and dismantling",
+                "Screens, lighting and furniture",
+                "A team to welcome visitors",
+                "PR during the exhibition"
+              ],
+              "who": "Companies taking part in exhibitions, and brands that need a stand in a shopping mall.",
+              "request": "Get a quote for your stand",
+              "steps": [
+                "Floor plan",
+                "3D design",
+                "Finished stand"
+              ],
+              "alt": "An exhibition stand in three stages: a floor plan with its measurements, a 3D design, then the finished stand full of visitors.",
+              "words": {
+                "line1": "We draw the plan around your space and what you need in it.",
+                "line2": "You see the stand in 3D. Once you approve it, we start building.",
+                "line3": "We install the stand and get it ready for visitors.",
+                "quote": "For your quote",
+                "quoteText": "Send us the exhibition’s name, your stand number and its size.",
+                "screen": "Screen",
+                "desk": "Reception",
+                "width": "9 metres",
+                "depth": "6 metres",
+                "logo": "Your logo"
               }
             }
           }

@@ -23,8 +23,8 @@ const STEP_MS = 5000;
 const mostlyInView = ({ intersectionRatio, intersectionRect }: IntersectionObserverEntry) =>
   intersectionRatio >= IN_VIEW || intersectionRect.height >= IN_VIEW * window.innerHeight;
 
-/** The current step of the scene that takes the `scene` ref, and `choose`, which a step's button calls. */
-export function useSceneSteps<T extends HTMLElement>(count: number, stepMs = STEP_MS) {
+/** The current step of the scene that takes the `scene` ref, and `choose`, which a step's button calls. `still` is the step reduced motion shows. */
+export function useSceneSteps<T extends HTMLElement>(count: number, stepMs = STEP_MS, still = count - 1) {
   const scene = useRef<T>(null);
   const last = count - 1;
   const [step, setStep] = useState(0);
@@ -36,14 +36,14 @@ export function useSceneSteps<T extends HTMLElement>(count: number, stepMs = STE
     const view = new IntersectionObserver(
       ([entry]) => {
         if (!prefersReducedMotion()) return setInView(mostlyInView(entry));
-        setStep(last);
+        setStep(still);
         view.disconnect();
       },
       { threshold: [0, 0.2, 0.3, 0.4, 0.5, IN_VIEW] },
     );
     view.observe(scene.current);
     return () => view.disconnect();
-  }, [last]);
+  }, [still]);
 
   useEffect(() => {
     if (!inView || byHand || step === last) return;
@@ -70,6 +70,8 @@ interface SceneStepsProps {
   numbered?: boolean;
   /** A line of text under each step's name. */
   notes?: string[];
+  /** What happens in each step, the current one's written apart from the buttons. */
+  lines?: string[];
   /** An icon before each step's name. */
   icons?: ReactNode[];
   /** The part of the drawing each step is about, by its selector; a ring moves between them. */
@@ -79,8 +81,9 @@ interface SceneStepsProps {
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, icons, spots, children }: SceneStepsProps) {
+export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, children }: SceneStepsProps) {
   const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
+  const written = captions || numbered ? steps : lines;
   return (
     <div className={cn("scn", numbered && "scn-numbered", className)} data-step={step}>
       <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
@@ -88,10 +91,10 @@ export function SceneSteps({ steps, alt, className, captions = false, numbered =
         {spots && <SceneRing scene={scene} spot={spots[step]} />}
       </div>
       <div className="scn-steps">
-        {(captions || numbered) && (
+        {written && (
           // All of them hold the space, so the buttons stay in place.
           <div className={captions ? "scn-captions" : "scn-lines"} aria-hidden="true">
-            {steps.map((caption, i) => (
+            {written.map((caption, i) => (
               <span key={caption} data-on={i === step || undefined}>
                 {caption}
                 {numbered && notes && <small>{notes[i]}</small>}
@@ -108,6 +111,7 @@ export function SceneSteps({ steps, alt, className, captions = false, numbered =
               <span className="scn-name">
                 {label}
                 {notes && <small>{notes[i]}</small>}
+                {lines && !notes && <span className="sr-only">{lines[i]}</span>}
               </span>
             )}
           </button>

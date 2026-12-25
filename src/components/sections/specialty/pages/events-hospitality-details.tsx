@@ -1,9 +1,18 @@
 /** Events & Hospitality's services, each in a section of its own under the stage (`events-services.md`). */
 import type { DetailsProps } from "../frame-parts";
+import type { ServiceSectionProps } from "../service-section";
+import "./events-hospitality-board.css";
 import { ConferencesSection } from "./events-hospitality-conferences";
+import { ExhibitionsSection } from "./events-hospitality-exhibitions";
 
-/** The sections built so far, in the menu's order. */
+/** The sections in the menu's order; the robots follow the launches they belong to. */
 export function EventsServiceSections({ details, requestHref }: DetailsProps) {
   const { labels, sections } = details;
-  return <ConferencesSection detail={sections.conferences} labels={labels} requestHref={requestHref} />;
+  const of = (anchor: string): ServiceSectionProps => ({ detail: sections[anchor], labels, requestHref });
+  return (
+    <>
+      <ConferencesSection {...of("conferences")} />
+      <ExhibitionsSection {...of("exhibitions")} />
+    </>
+  );
 }
