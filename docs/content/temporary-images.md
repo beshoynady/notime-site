@@ -134,6 +134,7 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | Services stage, "the stories" (D318): the press conference, the unveiling, the creators, the desert, the table | `ir-press`, `ir-unveiling`, `ir-creators-event`, `ir-desert`, `ir-food` | Flow stills in natural colours, mood imagery | **Yes** |
 | Its opening scene: the empty waterside, the artwork's picture on the press screen and the phones, the posts | `ir-quay`, `ir-news-wide`, `ir-news-tall`, `ir-post-creators`, `ir-post-table` | Made from the stills above | **Yes** |
 | Its opening scene: the cover | `ir-cloth.webp` | Drawn in code | No, unless a photographed one is wanted |
+| The six services' sections (D331), one perfume campaign; listed per service in `src/content/specialty-pages/pr-influencers.ts` | `pv-02-product`, `ir-press`, `ir-14-unboxing`, `ir-desert`, `ir-food`, `ev-majlis`, `mk-unboxing`, `ev-launch-mall`, `pt-box` | Flow stills and one cut-out already used elsewhere, mood imagery; the newspaper, the board, the notebook, the van, the report and its chart are drawn in code | **Yes** |
 
 ## Print & Gifts page, new build (Phase 7, D320)
 

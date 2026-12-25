@@ -140,3 +140,7 @@ Items that need an answer from Rand or the user before the related work can be b
 74. **The Conferences break photo.** NO TIME's own catering photo (`work/catering/catering-7`) has green bottles out of focus in the background, which could be read as alcohol. Keep it, or choose another? It stays until the owner answers.
 
 75. **Events & Hospitality on a tablet on its side (1024×768).** Its sections are up to a quarter taller than the screen there (Exhibitions 1.28 screens, Stage 1.23, Launches 1.21). Every picture is still seen whole. Tighten them as on Websites & Apps (D329), or leave them?
+
+76. **PR & Influencers: does the team really do all of this (D331)?** The words are approved, but this was asked and not answered. **To confirm before launch:** that the team collects the published coverage in one file, sends the product to the influencers, and arranges interviews with the speakers. Anything they don't do comes out of the page.
+
+77. **Do they check each influencer's advertiser permit («تصريح معلن», UAE Media Council, 2025)?** It is not on the page. If the owner says yes, and the Council's current rules are read first, it is added to Choosing influencers.
