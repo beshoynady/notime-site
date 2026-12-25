@@ -31,6 +31,21 @@ export const LAUNCH_PHOTOS = [
 /** The robot's four roles, in the order of the section's steps. */
 export const ROBOT_PHOTOS = ["welcome", "talk", "stage", "show"].map((role) => `/images/ai/ev-robot-${role}.webp`);
 
+/** The moods a celebration can take: the ground, the fabric's colours, and four photos of NO TIME's own work. */
+export const MOODS = [
+  { ground: "#dde6ef", fabric: ["#3f5d8c", "#a9bdd6", "#fffaf0"], photos: [4, 9, 2, 6].map((n) => work("private-celebrations", n)) },
+  {
+    ground: "#f6e1d3",
+    fabric: ["#c2402a", "#e9a13b", "#2f6b3f"],
+    photos: [work("private-celebrations", 1), work("catering", 8), work("private-celebrations", 10), work("catering", 6)],
+  },
+  {
+    ground: "#f3dfdc",
+    fabric: ["#d79a94", "#c8a24f", "#fffaf0"],
+    photos: [work("private-celebrations", 5), work("catering", 3), work("catering", 9), work("catering", 5)],
+  },
+];
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.

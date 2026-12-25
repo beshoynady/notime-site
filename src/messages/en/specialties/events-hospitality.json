@@ -261,6 +261,30 @@
                 "say3": "Welcome to the opening ceremony.",
                 "depends": "What a robot can do depends on the model."
               }
+            },
+            "celebrations": {
+              "name": "Weddings & private celebrations",
+              "title": "Celebrations styled around your theme",
+              "what": "Pick the colours and the mood. We match the flowers, tables, sweets and giveaways to them.",
+              "gets": [
+                "Theme and colours",
+                "Stage and décor",
+                "Flowers",
+                "A photo corner",
+                "Giveaways and gifts",
+                "Our team there on the day"
+              ],
+              "who": "Weddings, engagements, baby receptions, graduations and family occasions.",
+              "request": "Get a quote for your celebration",
+              "steps": [
+                "Soft blue",
+                "Warm tropical",
+                "Rose & gold"
+              ],
+              "alt": "Four photos of celebrations we have styled, with tables, flowers, sweets and giveaways, changing with the mood you choose.",
+              "words": {
+                "ours": "Photos from our own work."
+              }
             }
           }
         }

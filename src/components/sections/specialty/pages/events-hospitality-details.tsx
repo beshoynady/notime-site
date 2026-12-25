@@ -2,6 +2,7 @@
 import type { DetailsProps } from "../frame-parts";
 import type { ServiceSectionProps } from "../service-section";
 import "./events-hospitality-board.css";
+import { CelebrationsSection } from "./events-hospitality-celebrations";
 import { ConferencesSection } from "./events-hospitality-conferences";
 import { ExhibitionsSection } from "./events-hospitality-exhibitions";
 import { LaunchesSection } from "./events-hospitality-launches";
@@ -17,6 +18,7 @@ export function EventsServiceSections({ details, requestHref }: DetailsProps) {
       <ExhibitionsSection {...of("exhibitions")} />
       <LaunchesSection {...of("launches")} />
       <RobotsSection {...of("robots")} />
+      <CelebrationsSection {...of("celebrations")} />
     </>
   );
 }

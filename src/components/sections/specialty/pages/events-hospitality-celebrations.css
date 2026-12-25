@@ -1,0 +1,201 @@
+/*
+ * The Celebrations section (events-hospitality-celebrations.tsx). From 1200px the four photos hang at
+ * the board's corners with the words between them; below that they are a small collage of two rows,
+ * a wide photo and a tall one in each. The ground takes the chosen mood's colour.
+ */
+.cb {
+  background: #dde6ef;
+}
+/* the ground fills the section, behind the board */
+.cb-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mood0);
+  transition: background-color 1.2s ease;
+}
+.cb-board:has([data-step="1"])::before {
+  background: var(--mood1);
+}
+.cb-board:has([data-step="2"])::before {
+  background: var(--mood2);
+}
+.cb-board > * {
+  position: relative;
+}
+.cb .svc-text p,
+.cb-ours {
+  color: var(--color-espresso);
+}
+.cb-ours {
+  font-size: 14px;
+}
+
+/* ---------- the photos ---------- */
+.cb .scn-picture {
+  display: grid;
+  grid-template-columns: repeat(100, 1fr);
+  grid-auto-rows: min(41cqw, (100svh - 88px - 84px - 130px) / 2);
+  gap: 10px 0;
+}
+.cb-photo {
+  position: relative;
+  grid-column: 1 / span 66;
+  border: 6px solid #fff;
+  background: #fff;
+  box-shadow: 0 12px 24px rgb(46 32 23 / 0.22);
+  rotate: -1.2deg;
+}
+.cb-photo:nth-child(2) {
+  grid-area: 2 / 36 / auto / span 65;
+  rotate: 1deg;
+}
+.cb-photo:nth-child(3) {
+  grid-area: 1 / 70 / auto / span 31;
+  rotate: 1.8deg;
+}
+.cb-photo:nth-child(4) {
+  grid-area: 2 / 1 / auto / span 32;
+  rotate: -1.6deg;
+}
+.cb-photo img {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.cb-photo:nth-child(2) img {
+  transition-delay: 0.25s;
+}
+.cb-photo:nth-child(3) img {
+  transition-delay: 0.5s;
+}
+.cb-photo:nth-child(4) img {
+  transition-delay: 0.75s;
+}
+.cb-moods[data-step="0"] img:nth-child(1),
+.cb-moods[data-step="1"] img:nth-child(2),
+.cb-moods[data-step="2"] img:nth-child(3) {
+  opacity: 1;
+}
+
+/* ---------- the moods ---------- */
+.cb .scn-steps {
+  --off: rgb(255 255 255 / 0.55);
+  --on: #fff;
+  --on-text: var(--color-espresso);
+  margin-top: 18px;
+}
+.cb .scn-steps button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+.cb .scn-steps button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2.5px var(--color-espresso);
+}
+.cb-fabric {
+  display: flex;
+  overflow: hidden;
+  width: 66px;
+  height: 36px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(46 32 23 / 0.25);
+}
+.cb-fabric i {
+  flex: 1;
+}
+@media (max-width: 767.98px) {
+  .cb .scn-steps button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .cb .scn-picture {
+    grid-auto-rows: clamp(150px, (100svh - 660px) / 2, 240px);
+    width: min(100%, 560px);
+    margin-inline: auto;
+  }
+}
+
+/* ---------- from 1200px: the words between the photos ---------- */
+@media (min-width: 1200px) {
+  .cb .cb-board {
+    grid-template-columns: calc(474 * var(--f));
+    align-content: center;
+    justify-content: center;
+    justify-items: center;
+    gap: calc(12 * var(--f));
+    text-align: center;
+  }
+  .cb-board > * {
+    position: static;
+  }
+  .cb-board > :not(.scn) {
+    z-index: 1;
+  }
+  .cb-board > .svc-request {
+    justify-self: center;
+  }
+  .cb-moods {
+    display: contents;
+  }
+  .cb .scn-steps {
+    z-index: 1;
+    margin: 0;
+    gap: 9px;
+  }
+  .cb .scn-picture {
+    position: absolute;
+    inset-block: 50% auto;
+    left: 50%;
+    display: block;
+    width: calc(1366 * var(--f));
+    height: calc(607 * var(--f));
+    translate: -50% -50%;
+  }
+  .cb-photo {
+    position: absolute;
+    inset: calc(34 * var(--f)) auto auto;
+    inset-inline-start: calc(36 * var(--f));
+    box-sizing: border-box;
+    width: calc(372 * var(--f));
+    height: calc(248 * var(--f));
+    border-width: calc(9 * var(--f));
+    rotate: -2deg;
+  }
+  .cb-photo:nth-child(2) {
+    inset: auto auto calc(34 * var(--f));
+    inset-inline-end: calc(36 * var(--f));
+    rotate: -1.5deg;
+  }
+  .cb-photo:nth-child(3) {
+    inset: calc(28 * var(--f)) auto auto;
+    inset-inline-end: calc(62 * var(--f));
+    rotate: 2.5deg;
+  }
+  .cb-photo:nth-child(4) {
+    inset: auto auto calc(28 * var(--f));
+    inset-inline-start: calc(62 * var(--f));
+    rotate: 2deg;
+  }
+  .cb-photo:nth-child(n + 3) {
+    width: calc(200 * var(--f));
+    height: calc(270 * var(--f));
+  }
+  .cb-gets .svc-checks {
+    display: grid;
+    grid-template-columns: auto auto;
+    text-align: start;
+  }
+  .cb-ours {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-board::before,
+  .cb-photo img {
+    transition: none;
+  }
+}
