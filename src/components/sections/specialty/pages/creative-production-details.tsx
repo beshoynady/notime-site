@@ -7,7 +7,7 @@ import type { DetailsProps } from "../frame-parts";
 import type { ServiceSectionProps } from "../service-section";
 import "../service-board.css";
 import "../scene-board.css";
-import "./creative-production-board.css";
+import "../scene-layouts.css";
 import { AiSection } from "./creative-production-ai";
 import { MotionSection } from "./creative-production-motion";
 import { PhotographySection } from "./creative-production-photography";

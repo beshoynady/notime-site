@@ -4,7 +4,7 @@
  * creators from behind or only their hands, never a name, a handle, a count or a face as an influencer.
  */
 import type { NewsObject, SpecialtyPage } from ".";
-import { ai, photo } from "./media";
+import { ai, cutout, photo } from "./media";
 
 /** The objects the news is made of: three that leave the phone, three that come in from the sides. */
 const objects = Object.fromEntries((["heart", "comment", "star", "megaphone", "microphone", "camera"] as const).map((name) => [name, ai(`ir-10-${name}`)])) as Record<
@@ -104,10 +104,10 @@ export const PRINT_PHOTOS = [
 ];
 
 /** Briefs, a sports shoe's launch: what the draft video opens on (a cut-out), then the final version. */
-export const VIDEO_PHOTOS = { draft: photo("mk-shoe"), final: photo("mk-unboxing", "64% 50%") };
+export const VIDEO_PHOTOS = { draft: cutout("mk-shoe"), final: photo("mk-unboxing", "64% 50%") };
 
 /** Coordination, a perfume's launch: the product's box, its filming and the post. */
-export const DELIVERY_PHOTOS = { box: photo("pt-box"), filming: photo("ir-14-unboxing", "60% 50%"), post: photo("ir-14-unboxing", "70% 50%") };
+export const DELIVERY_PHOTOS = { box: cutout("pt-box"), filming: photo("ir-14-unboxing", "60% 50%"), post: photo("ir-14-unboxing", "70% 50%") };
 
 /** Reports, a trade show's campaign: its four posts. */
 export const POST_PHOTOS = [photo("ev-exhibition", "45% 50%"), photo("ir-creators-event", "35% 50%"), photo("ev-award", "50% 60%"), photo("pv-event-film", "60% 50%")];

@@ -17,8 +17,8 @@ import { EditServices } from "./creative-production-services";
 const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
 
 /**
- * The hero's scene, a live production in layers: a clapperboard snaps shut, the hall lights up,
- * its big screen comes alive under sweeping beams, the camera crane rises into place in front,
+ * The hero's scene, a live production in layers: over the lit hall a clapperboard snaps shut and leaves,
+ * the big screen comes alive under sweeping beams, the camera crane rises into place in front,
  * a circle on the screen turns into a square, then a play sign, and four objects burst out of the
  * screen towards us, then float at their depths until paused.
  */
@@ -44,7 +44,6 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
           ))}
         </div>
       </DepthLayer>
-      <i className="pv-dark" />
       {film.objects.map((o, i) => (
         <DepthLayer key={o.name} z={6 + i * 2} className={`pv-o-${o.name}`}>
           <div className="pv-burst" style={nth(i)}>

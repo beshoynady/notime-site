@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 /** A photo filling its box, cut around the part that matters. */
 export function Photo({ photo, sizes, className }: { photo: ScenePhoto; sizes: string; className?: string }) {
   return (
-    <span className={cn("pk-photo", className)}>
+    <span className={cn("pk-photo", !photo.cutout && "pk-ground", className)}>
       <Image src={photo.src} alt="" fill sizes={sizes} className="object-cover" style={{ objectPosition: photo.focus }} />
     </span>
   );

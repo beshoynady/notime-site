@@ -17,7 +17,7 @@ export function PhotographySection({ detail, labels, requestHref }: ServiceSecti
   const { words } = detail;
   return (
     <ServiceSection anchor="photography" className="ph">
-      <div className="svc-board pk vp vp-side ph-board">
+      <div className="svc-board pk sl sl-side ph-board">
         <ServiceIntro anchor="photography" detail={detail} />
         <SceneSteps
           steps={detail.steps}
@@ -25,17 +25,17 @@ export function PhotographySection({ detail, labels, requestHref }: ServiceSecti
           alt={detail.alt}
           example={words.example}
           firstMs={STEP_MS}
-          className="pk-scene vp-row vp-wide ph-scene"
+          className="pk-scene sl-row sl-wide ph-scene"
         >
           <div className="ph-photo">
-            <div className="vp-cover">
+            <div className="sl-cover">
               <Dish />
               <i className="ph-shade" />
               <i className="ph-shade" />
               <i className="ph-focus" />
             </div>
             <div className="ph-after">
-              <div className="vp-cover">
+              <div className="sl-cover">
                 <Dish />
               </div>
             </div>

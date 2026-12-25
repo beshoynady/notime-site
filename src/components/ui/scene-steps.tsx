@@ -58,11 +58,26 @@ export function useSceneSteps<T extends HTMLElement>(count: number, { stepMs = S
   const [view, setView] = useState<View>();
   const [byHand, setByHand] = useState(false);
 
-  // Its pictures load a screen ahead. The section is watched: until it is near, what it holds isn't laid out.
+  // Its pictures load a screen ahead, or as soon as a link to its section is pressed or focused. The
+  // section is watched: until it is near, what it holds isn't laid out.
   useEffect(() => {
     const el = scene.current;
     const section = el?.closest("section");
-    if (el && section) return whenNear(section, "100%", () => void loadPictures(el));
+    if (!el || !section) return;
+    const stop = new AbortController();
+    const load = () => {
+      stop.abort();
+      void loadPictures(el);
+    };
+    const unwatch = whenNear(section, "100%", load);
+    const linked = ({ target }: Event) => {
+      if (target instanceof Element && target.closest("a")?.hash === `#${section.id}`) load();
+    };
+    for (const type of ["pointerdown", "focusin"]) document.addEventListener(type, linked, { signal: stop.signal });
+    return () => {
+      stop.abort();
+      unwatch();
+    };
   }, []);
 
   useEffect(() => {

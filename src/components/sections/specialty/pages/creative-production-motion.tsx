@@ -15,7 +15,7 @@ export function MotionSection({ detail, labels, requestHref }: ServiceSectionPro
   const film: FilmWords = { lines: [words.shot1, words.shot2, words.shot3, words.shot4], brand: words.brand };
   return (
     <ServiceSection anchor="motion" className="mg">
-      <div className="svc-board pk vp mg-board">
+      <div className="svc-board pk sl mg-board">
         <ServiceIntro anchor="motion" detail={detail} />
         <SceneSteps
           steps={detail.steps}

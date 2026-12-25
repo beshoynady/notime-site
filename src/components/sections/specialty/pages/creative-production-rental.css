@@ -1,4 +1,4 @@
-/* The Equipment rental section (creative-production-rental.tsx): a table from above, and a case. */
+/* The Equipment rental section (creative-production-rental.tsx): the camera table, the show, and five tiles. */
 .rt {
   background: var(--color-ivory);
 }
@@ -6,44 +6,54 @@
   --w: 390;
   --h: 385;
 }
-.rt-table {
+.rt-view {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #4f86a0;
 }
-/* the four pieces are left of the photo's middle */
-.rt-table .vp-cover {
+.rt-view .sl-cover {
   --shape: 1.792;
+}
+/* the camera is left of the photo's middle */
+.rt-table .sl-cover {
   width: max(108.7cqw, 100cqh * var(--shape)); /* so its start still reaches the edge */
   translate: -46% -50%;
 }
+/* the show opens out of the table's middle */
+.rt-show {
+  background: #17120f;
+  clip-path: circle(0 at 50% 45%);
+  transition: clip-path 0.9s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.rt-scene:not([data-step="0"]) .rt-show {
+  clip-path: circle(75% at 50% 45%);
+}
 .rt-over,
-.rt-dim,
 .rt-piece {
   opacity: 0;
   transition: opacity 0.5s ease;
 }
-.rt-scene[data-step="0"] .rt-shoots,
-.rt-scene[data-step="1"] :is(.rt-dim, .rt-piece),
-.rt-scene[data-step="2"] .rt-shoots + .rt-over {
+.rt-scene[data-step="0"] .rt-plans,
+.rt-scene[data-step="1"] .rt-piece,
+.rt-scene[data-step="2"] .rt-show + .rt-over {
   opacity: 1;
 }
 .rt-over {
   position: absolute;
   inset: 0;
-  background: rgb(18 48 63 / 0.6);
+  background: rgb(15 14 22 / 0.66);
 }
 
-/* ---------- the kinds of shoot ---------- */
-.rt-shoots {
+/* ---------- the client's plans ---------- */
+.rt-plans {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: calc(12 * var(--k));
   background: rgb(24 52 68 / 0.36);
 }
-.rt-shoots > div {
+.rt-plans > div {
   position: relative;
   display: grid;
   place-content: center;
@@ -56,14 +66,16 @@
   box-shadow: 0 12px 26px rgb(0 0 0 / 0.3);
   font-size: max(14px, 16 * var(--k));
   font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
 }
-.rt-shoots > div:last-child {
+.rt-plans > div:last-child {
   background: #fff;
   box-shadow:
     0 0 0 5px #ffb52e,
     0 12px 26px rgb(0 0 0 / 0.3);
 }
-.rt-shoots > div > svg {
+.rt-plans > div > svg {
   width: 2.5em;
   height: 2.5em;
   fill: none;
@@ -72,23 +84,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rt-shoots .vp-tick {
+.rt-plans .sl-tick {
   position: absolute;
   top: -12px;
   inset-inline-end: -10px;
   font-size: 19px;
 }
 
-/* ---------- the pieces that suit it ---------- */
-.rt-dim {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.rt-dim > rect {
-  fill-opacity: 0.72;
-}
+/* ---------- the equipment that suits it: frames on the show ---------- */
 .rt-piece {
   position: absolute;
   top: calc(var(--y) * 1%);
@@ -113,45 +116,46 @@
   white-space: nowrap;
 }
 
-/* ---------- the case ---------- */
-.rt-case {
+/* over what they name, not on it */
+:is(.rt-screens, .rt-sound) b {
+  top: 0;
+  bottom: auto;
+  translate: -50% -55%;
+}
+/* from the table: a small picture of its own, over the audience */
+.rt-cameras {
+  top: 47%;
+  inset-inline: auto 4%;
+  width: calc(92 * var(--k));
+  height: calc(84 * var(--k));
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- the five, the stage the largest ---------- */
+.rt-tiles {
   display: grid;
-  grid-template: repeat(3, 1fr) / 1.35fr 1fr;
+  grid-template: 1.35fr 1fr 1fr / 1fr 1fr;
   gap: calc(10 * var(--k));
-  box-sizing: border-box;
-  width: calc(342 * var(--k));
-  height: calc(300 * var(--k));
-  padding: calc(14 * var(--k));
-  border-radius: 20px;
-  background: #23272a;
-  box-shadow:
-    0 0 0 4px #3f464b,
-    0 26px 50px rgb(0 0 0 / 0.5);
+  width: calc(350 * var(--k));
+  height: calc(340 * var(--k));
 }
-/* its handle */
-.rt-case::before {
-  content: "";
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  width: 28%;
-  height: calc(15 * var(--k));
-  border: calc(6 * var(--k)) solid #3f464b;
-  border-bottom: 0;
-  border-radius: 12px 12px 0 0;
-  translate: -50%;
-}
-.rt-case > div {
+.rt-tiles > div {
   position: relative;
+  border: 2px solid rgb(255 255 255 / 0.85);
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.45);
+}
+.rt-tiles > div:first-child {
+  grid-column: 1 / -1;
+}
+.rt-crop {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   container-type: size;
-  border-radius: 10px;
+  border-radius: 11px;
 }
-.rt-case > div:first-child {
-  grid-row: 1 / -1;
-}
-/* the table's photo, moved and enlarged until this piece fills its place */
-.rt-crop {
+.rt-crop .pk-photo {
   --size: max(100cqw / (var(--bw) / 100), 100cqh / (var(--bh) / 100) * 1.792);
   position: absolute;
   top: calc(50cqh - (var(--y) + var(--bh) / 2) / 100 * var(--size) / 1.792);
@@ -159,25 +163,22 @@
   width: var(--size);
   aspect-ratio: 1.792;
 }
-.rt-crop .pk-photo {
-  height: 100%;
-}
-.rt-case b {
+.rt-tiles b {
   position: absolute;
   bottom: 6px;
   inset-inline-start: 6px;
   display: flex;
   align-items: center;
   gap: 0.35em;
-  padding: 2px 6px;
+  padding: 2px 8px 2px 6px;
   border-radius: 7px;
   background: #fff;
-  font-size: max(12px, 14 * var(--case, var(--k)));
+  font-size: max(13px, 14 * var(--k));
   font-weight: 700;
   line-height: 1.7;
   white-space: nowrap;
 }
-.rt-case .vp-tick {
+.rt-tiles .sl-tick {
   width: 1.4em;
   height: 1.4em;
   font-size: 0.9em;
@@ -188,10 +189,10 @@
     --w: 916;
     --h: 579;
   }
-  .rt-shoots {
+  .rt-plans {
     gap: calc(24 * var(--k));
   }
-  .rt-shoots > div {
+  .rt-plans > div {
     gap: calc(14 * var(--k));
     width: calc(232 * var(--k));
     height: calc(168 * var(--k));
@@ -200,33 +201,54 @@
   .rt-piece b {
     padding: 4px 16px;
   }
-  .rt-case {
-    grid-template-columns: 1.6fr 1fr;
+  .rt-cameras {
+    top: 49%;
+    inset-inline-end: 5%;
+    width: calc(176 * var(--k));
+    height: calc(150 * var(--k));
+  }
+  .rt-tiles {
+    grid-template: 1fr 1fr / 1.5fr 1fr 1fr;
     gap: calc(16 * var(--k));
-    width: calc(690 * var(--k));
-    height: calc(440 * var(--k));
-    padding: calc(24 * var(--k));
+    width: calc(780 * var(--k));
+    height: calc(480 * var(--k));
   }
-  .rt-case::before {
-    height: calc(24 * var(--k));
-    border-width: calc(8 * var(--k));
+  .rt-tiles > div:first-child {
+    grid-area: 1 / 1 / 3;
   }
-  .rt-case b {
+  .rt-tiles b {
+    bottom: 12px;
     gap: 0.5em;
     padding: 3px 0.7em;
-    font-size: max(13px, 16 * var(--case, var(--k)));
+    inset-inline-start: 12px;
+    font-size: max(14px, 18 * var(--k));
   }
 }
 
 /* ---------- from 1200px: the table runs to the screen's edges, the words on a sheet ---------- */
 @media (min-width: 1200px) {
   .rt-board {
-    grid-template-columns: calc(450 * var(--f)) 1fr;
+    grid-template-columns: calc(500 * var(--f)) 1fr;
+    row-gap: calc(8 * var(--f));
+  }
+  .rt-board h2 {
+    font-size: calc(21 * var(--f));
+  }
+  .rt-board > .svc-text:first-child p {
+    font-size: max(15px, 15.5 * var(--f));
+    line-height: 1.65;
+  }
+  .rt-board > .svc-half ~ .svc-half h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .rt-board > *,
   .rt-scene .scn-steps {
     grid-column: 1;
-    margin-inline: calc(48 * var(--f)) calc(32 * var(--f));
+    margin-inline: calc(48 * var(--f)) calc(20 * var(--f));
   }
   .rt-scene {
     display: contents;
@@ -241,11 +263,11 @@
   /* on the dark table, at the end's foot */
   .rt-scene .scn-example {
     z-index: 1;
-    inset: auto 0 calc(16 * var(--f));
-    padding-inline: calc(28 * var(--f));
+    inset: auto 0 0;
+    padding: calc(30 * var(--f)) calc(28 * var(--f)) calc(10 * var(--f));
+    background: linear-gradient(transparent, rgb(10 10 16 / 0.75) 65%);
     color: #fff;
     text-align: end;
-    text-shadow: 0 1px 6px rgb(0 0 0 / 0.7);
   }
   .rt-scene .scn-steps {
     grid-row: 5;
@@ -258,37 +280,32 @@
   .rt-board .svc-checks {
     grid-template-columns: 1fr 1fr;
     display: grid;
-    gap: calc(9 * var(--f));
-    font-size: max(15px, 16 * var(--f));
+    gap: calc(6 * var(--f)) calc(10 * var(--f));
+    font-size: max(15px, 15 * var(--f));
   }
 }
 
-/* ---------- movement: the kinds light up and one is ticked; the pieces come forward; they settle ---------- */
+/* ---------- movement: the plans appear and one is ticked; each piece is framed; the five are checked ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .rt-scene[data-opening] .rt-shoots > div {
+  .rt-scene[data-opening] .rt-plans > div {
     --from: translateY(24px);
     animation: scn-enter 0.5s ease calc(0.1s + var(--n) * 0.7s) backwards;
   }
-  .rt-scene[data-opening] .rt-shoots .vp-tick {
+  .rt-scene[data-opening] .rt-plans .sl-tick {
     --from: scale(1.7);
     animation: scn-enter 0.4s ease 2.6s backwards;
   }
   .rt-scene[data-step="1"] .rt-piece {
     --from: scale(1.4);
-    animation: scn-enter 0.5s ease calc(0.3s + var(--n) * 0.9s) backwards;
+    animation: scn-enter 0.5s ease calc(0.7s + var(--n) * 0.75s) backwards;
   }
-  .rt-scene[data-step="2"] .rt-case {
-    --from: translateY(30px);
-    animation: scn-enter 0.5s ease backwards;
+  .rt-scene[data-step="2"] .rt-tiles > div {
+    --from: translateY(30px) scale(0.94);
+    animation: scn-enter 0.5s ease calc(0.1s + var(--n) * 0.25s) backwards;
   }
-  .rt-scene[data-step="2"] .rt-crop,
-  .rt-scene[data-step="2"] .rt-case b {
-    --from: translateY(-50px) scale(1.2);
-    animation: scn-enter 0.6s ease calc(0.3s + var(--n) * 0.8s) backwards;
-  }
-  .rt-scene[data-step="2"] .rt-case .vp-tick {
+  .rt-scene[data-step="2"] .rt-tiles .sl-tick {
     --from: scale(1.7);
-    animation: scn-enter 0.35s ease calc(0.9s + var(--n) * 0.8s) backwards;
+    animation: scn-enter 0.35s ease calc(1.2s + var(--n) * 0.6s) backwards;
   }
 }
 @media (prefers-reduced-motion: reduce) {

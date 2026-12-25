@@ -15,7 +15,7 @@ export function SetsSection({ detail, labels, requestHref }: ServiceSectionProps
   const { words } = detail;
   return (
     <ServiceSection anchor="set-design" className="sd">
-      <div className="svc-board pk vp sd-board">
+      <div className="svc-board pk sl sd-board">
         <ServiceIntro anchor="set-design" detail={detail} />
         <SceneSteps
           steps={detail.steps}
@@ -23,7 +23,7 @@ export function SetsSection({ detail, labels, requestHref }: ServiceSectionProps
           alt={detail.alt}
           example={words.example}
           firstMs={STEP_MS}
-          className="pk-scene vp-row sd-scene"
+          className="pk-scene sl-row sd-scene"
         >
           <div className="pk-art sd-place">
             <Photo photo={STAGE_PHOTOS.drawing} sizes={SIZES} className="sd-drawing" />

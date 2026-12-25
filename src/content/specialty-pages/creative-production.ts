@@ -3,7 +3,7 @@
  * messages). Each stage is a Flow picture of the service (mood imagery, D202) in its natural colours.
  */
 import type { Blur, SpecialtyPage } from ".";
-import { ai, photo, type ScenePhoto } from "./media";
+import { ai, cutout, photo, type ScenePhoto } from "./media";
 
 /** A Flow picture of a service, with its tiny blurred copy (24px webp), shown until it loads. */
 const scene = (name: string, blur: Blur) => ({ scene: ai(`pv-${name}`), blur });
@@ -35,7 +35,7 @@ export const MENU_PHOTOS = {
 export const PERFUME_PHOTOS = {
   bottle: ai("pv-bottle"),
   dunes: photo("pv-07-dunes", "50% 72%"),
-  onDune: photo("pv-07-bottle", "50% 72%"),
+  onDune: cutout("pv-07-bottle", "50% 72%"),
   flowers: {
     peony: { src: ai("pv-flower-peony"), ratio: 368 / 331 },
     orange: { src: ai("pv-flower-orange"), ratio: 404 / 426 },
@@ -48,8 +48,8 @@ export const PERFUME_PHOTOS = {
 /** Sets, an awards stage: drawn, modelled and built. */
 export const STAGE_PHOTOS = { drawing: photo("pv-06-stage-drawing"), model: photo("pv-06-stage-model"), built: photo("pv-06-stage") };
 
-/** Equipment rental: the table from above. */
-export const KIT_PHOTO = photo("pv-kit");
+/** Equipment rental: the camera table from above, and the show with its stage, lights and sound desk. */
+export const RENTAL_PHOTOS = { table: photo("pv-kit"), show: photo("ev-stage") };
 
 /** The objects that come out of a screen, at their depths. */
 const objects = (["ribbon", "sphere", "ring", "film"] as const).map((name) => ({ name, src: ai(`pv-11-${name}`) }));

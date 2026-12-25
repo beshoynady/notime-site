@@ -74,7 +74,7 @@ export function AiSection({ detail, labels, requestHref }: ServiceSectionProps) 
   const { words } = detail;
   return (
     <ServiceSection anchor="ai-content" className="ac">
-      <div className="svc-board pk vp ac-board">
+      <div className="svc-board pk sl ac-board">
         <ServiceIntro anchor="ai-content" detail={detail} />
         <SceneSteps
           steps={detail.steps}
@@ -82,7 +82,7 @@ export function AiSection({ detail, labels, requestHref }: ServiceSectionProps) 
           alt={detail.alt}
           example={words.example}
           firstMs={STEP_MS}
-          className="pk-scene vp-wide ac-scene"
+          className="pk-scene sl-wide ac-scene"
         >
           <div className="ac-stage">
             <World className="ac-whole" />
@@ -113,7 +113,7 @@ export function AiSection({ detail, labels, requestHref }: ServiceSectionProps) 
               <div key={i} style={nth(i)}>
                 {version}
                 {i === 0 && (
-                  <i className="vp-tick">
+                  <i className="sl-tick">
                     <Sign name="check" />
                   </i>
                 )}

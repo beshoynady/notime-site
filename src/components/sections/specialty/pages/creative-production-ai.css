@@ -126,7 +126,7 @@
 .ac-rose {
   background: linear-gradient(#f6cfd0, #f4a7a0);
 }
-.ac-choices .vp-tick {
+.ac-choices .sl-tick {
   position: absolute;
   top: 5px;
   inset-inline-start: 5px;
@@ -335,7 +335,7 @@
     --from: scale(0.6);
     animation: scn-enter 0.5s ease calc(0.1s + var(--n) * 0.25s) backwards;
   }
-  .ac-scene[data-step="1"] .ac-choices .vp-tick {
+  .ac-scene[data-step="1"] .ac-choices .sl-tick {
     --from: scale(1.7);
     animation: scn-enter 0.4s ease 1.6s backwards;
   }

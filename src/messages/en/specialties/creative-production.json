@@ -3,7 +3,7 @@
     "creative-production": {
       "meta": {
         "title": "Visual Production · NO TIME Creative House",
-        "description": "Photos and video of events, weddings and products, motion graphics and AI content, with editing, colour and sound, set design, and camera equipment to rent."
+        "description": "Photos and video of events, weddings and products, motion graphics and AI content, with editing, colour and sound, set design, and shoot and event equipment to rent."
       },
       "hero": {
         "promise": "We film your events and products, ready to publish",
@@ -72,9 +72,9 @@
             "scene": "A team builds a stage of coloured arches and flowers inside a hall."
           },
           "rental": {
-            "short": "Camera rental",
-            "promise": "Cameras, lenses and lighting, ready for your production.",
-            "points": ["Cameras", "Lenses", "Lighting", "Audio"],
+            "short": "Equipment rental",
+            "promise": "Cameras, lighting, sound, screens and staging, ready for your project.",
+            "points": ["Cameras and lenses", "Shoot and stage lighting", "Speakers and sound equipment", "Large screens", "Staging"],
             "scene": "A camera, lenses, a gimbal, microphones and a light laid out on a blue table."
           }
         },
@@ -187,25 +187,26 @@
             },
             "rental": {
               "name": "Equipment rental",
-              "title": "Equipment for your own crew",
-              "what": "We rent out cameras, lenses, lighting and sound to people with their own crew. Tell us what you’re shooting, and we’ll suggest what you need.",
-              "gets": ["Cameras", "Lenses", "Lighting", "Sound"],
-              "who": "For camera crews and freelance photographers.",
+              "title": "Shoot and event equipment for your crew",
+              "what": "We rent out cameras and lenses, lighting for shoots and stages, large speakers and sound equipment, large screens, staging and camping gear. Tell us what you’re filming or hosting, and we’ll suggest what you need.",
+              "gets": ["Cameras and lenses", "Shoot and stage lighting", "Speakers and sound equipment", "Large screens", "Staging", "Camping gear"],
+              "who": "For camera crews, and event and trip organisers.",
               "request": "Ask for equipment",
-              "steps": ["Your shoot", "Equipment", "Pick-up"],
-              "alt": "An equipment table seen from above. Three kinds of shoot appear, an event, a product and an interview, and the interview is chosen. The camera, the lens, the light and the microphone come forward with their names, then settle in a case, each with a tick.",
+              "steps": ["Your plan", "Equipment", "Pick-up"],
+              "alt": "A table of camera equipment seen from above, with three choices over it: a product shoot, an interview and a stage show. The show is chosen. A large show appears, with its equipment framed and named: the stage, the screens, the lighting, the sound and the cameras. Then the five stand together, each with a tick.",
               "words": {
-                "example": "Example: filming an interview",
-                "line1": "You tell us what you’re shooting.",
-                "line2": "We suggest the right equipment.",
+                "example": "Example: a show on a stage",
+                "line1": "You tell us what you’re filming or hosting.",
+                "line2": "We suggest the right equipment, from the camera to the stage.",
                 "line3": "We check it with you at pick-up.",
-                "event": "Event",
-                "product": "Product",
+                "product": "Product shoot",
                 "interview": "Interview",
-                "camera": "Camera",
-                "lens": "Lens",
-                "light": "Light",
-                "mic": "Microphone"
+                "show": "Stage show",
+                "stage": "Stage",
+                "lighting": "Lighting",
+                "sound": "Sound",
+                "cameras": "Cameras",
+                "screens": "Screens"
               }
             }
           }

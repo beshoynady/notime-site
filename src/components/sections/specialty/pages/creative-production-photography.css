@@ -11,7 +11,7 @@
   inset: 0;
   overflow: hidden;
 }
-.ph-photo .vp-cover {
+.ph-photo .sl-cover {
   --shape: 1.792;
 }
 /* as photographed the free table is at the left: turned in Arabic, so the prints lie next to the words */
@@ -117,7 +117,7 @@
 }
 
 /* ---------- before and after ---------- */
-.ph-scene[data-step="2"] .ph-photo > .vp-cover > .pk-photo {
+.ph-scene[data-step="2"] .ph-photo > .sl-cover > .pk-photo {
   filter: saturate(0.4) brightness(0.78) contrast(0.85);
 }
 .ph-after {

@@ -77,6 +77,10 @@
   display: block;
   overflow: hidden;
 }
+/* tinted until its picture arrives */
+.pk-ground {
+  background: rgb(99 71 49 / 0.16);
+}
 .pk-sign {
   flex: none;
   width: 1.15em;

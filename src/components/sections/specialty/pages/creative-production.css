@@ -10,6 +10,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  background: #8a6a4c; /* the hall’s own tone, until its picture arrives */
 }
 /* The hall (a .sp-cover box, so the screen and the beams sit on it at any size), pushing in on its screen. */
 .pv-hall {
@@ -76,13 +77,6 @@
   mix-blend-mode: screen;
   opacity: 0.5;
 }
-/* The hall dimmed, before the lights come up: always in sight, never a dark box. */
-.pv-dark {
-  position: absolute;
-  inset: 0;
-  background: rgb(13 8 5 / 0.45);
-  opacity: 0;
-}
 /* The objects: each bursts out of the screen's centre to its place (--tx, --ty), then floats. */
 .pv-burst {
   position: absolute;
@@ -143,29 +137,23 @@
   transform-origin: 11.4% 28.4%;
 }
 
-/* Before the first play (until its pictures have loaded) the hall is dimmed and nothing is in place
+/* Before the first play (until its pictures have loaded) the hall is lit and nothing is in place
    yet: the beams wait for the hall (the film starts on its own). */
 @media (prefers-reduced-motion: no-preference) {
   .sp-film[data-kind="live-show"]:not([data-play]) :is(.pv-burst, .pv-crane-rise, .pv-beam, .sp-cap p) {
     opacity: 0;
   }
-  .sp-film[data-kind="live-show"]:not([data-play]) .pv-dark {
-    opacity: 1;
-  }
 }
-/* Playing, about 8 seconds: the clapper snaps → the hall lights up → the crane rises → the objects
+/* Playing, about 8 seconds: the clapper snaps and leaves → the beams come on → the crane rises → the objects
    burst out of the screen → everything floats gently, until paused or out of sight. */
 .sp-film[data-play] .pv-clap {
-  animation: pv-clap 1.9s ease both;
+  animation: pv-clap 1.1s ease both;
 }
 .sp-film[data-play] .pv-clap-arm {
-  animation: pv-snap 0.9s cubic-bezier(0.7, 0, 0.9, 0.4) both;
-}
-.sp-film[data-play] .pv-dark {
-  animation: pv-out 1.6s ease 1.3s both;
+  animation: pv-snap 0.55s cubic-bezier(0.7, 0, 0.9, 0.4) both;
 }
 .sp-film[data-play] .pv-hall {
-  animation: pv-push 14s cubic-bezier(0.25, 0.1, 0.25, 1) 1.3s both;
+  animation: pv-push 14s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
 }
 .sp-film[data-play] .pv-screen-in {
   animation: pv-screen 9s ease-in-out 2s infinite alternate both;
@@ -184,8 +172,8 @@
 }
 .sp-film[data-play] .pv-beam {
   animation:
-    pv-in 1.2s ease calc(1.8s + var(--n) * 0.2s) both,
-    pv-sweep calc(6s + var(--n) * 1.3s) ease-in-out calc(1.8s + var(--n) * 0.2s) infinite alternate both;
+    pv-in 1.2s ease calc(0.9s + var(--n) * 0.2s) both,
+    pv-sweep calc(6s + var(--n) * 1.3s) ease-in-out calc(0.9s + var(--n) * 0.2s) infinite alternate both;
 }
 .sp-film[data-play] .pv-crane-rise {
   animation: pv-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2.7s both;
@@ -237,15 +225,6 @@
 }
 @keyframes pv-in {
   from {
-    opacity: 0;
-  }
-}
-/* The dark veil lifts (its own opacity is 0, so pv-in reversed can't do it). */
-@keyframes pv-out {
-  from {
-    opacity: 1;
-  }
-  to {
     opacity: 0;
   }
 }

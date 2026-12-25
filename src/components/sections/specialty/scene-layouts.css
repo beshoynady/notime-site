@@ -1,0 +1,131 @@
+/* What Visual Production's sections share: the service's name large over its line, and small marks. */
+.sl h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.sl .svc-name {
+  font-size: 32px;
+  line-height: 1.4;
+}
+/* a green round tick, on what was chosen or checked */
+.sl-tick {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+/* a photo's box, always wide enough to cover its scene and in the photo's own shape */
+.sl-cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * var(--shape));
+  aspect-ratio: var(--shape);
+  translate: -50% -50%;
+}
+.sl-cover > .pk-photo {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 767.98px) {
+  /* a long button wraps, rather than widen the page */
+  .sl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sl > .svc-request {
+    max-width: 100%;
+    padding-block: 10px;
+    line-height: 1.5;
+    white-space: normal;
+    text-align: center;
+  }
+  /* a scene that runs to the phone's edges */
+  .sl-wide .scn-picture {
+    --example-inset: 20px;
+    width: auto;
+    height: min(100vw * var(--h) / var(--w), 100svh - 292px);
+    margin-inline: -20px;
+    aspect-ratio: auto;
+  }
+}
+/* on a tablet the picture keeps its shape: narrower when the screen is short, never cropped */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .sl-wide .scn-picture {
+    width: min(100%, (max(340px, 100svh - 400px) - var(--example-line)) * var(--w) / var(--h));
+    margin-inline: auto;
+  }
+}
+@media (min-width: 1200px) {
+  .sl h2 {
+    font-size: calc(22 * var(--f));
+  }
+  .sl .svc-name {
+    margin-bottom: 0;
+    line-height: 1.35;
+    font-size: calc(38 * var(--f));
+  }
+  /* the current step's line at the start of the row, the buttons at its end */
+  .sl-row .scn-steps {
+    flex-wrap: nowrap;
+    align-items: center;
+    margin: 0;
+  }
+  .sl-row .scn-lines {
+    flex: 1;
+    text-align: start;
+  }
+  /* the words beside a scene that fills the screen's height, together in the middle */
+  .sl-side {
+    width: 100%;
+    min-height: 100svh;
+    gap: calc(16 * var(--f)) 0;
+    grid-template-rows: 1fr repeat(5, auto) 1fr; /* the first and last are the room left over */
+  }
+  .sl-side > .svc-text:first-child {
+    grid-row: 2;
+  }
+  .sl-side > .svc-half {
+    grid-row: 3;
+  }
+  .sl-side > .svc-half ~ .svc-half {
+    grid-row: 4;
+  }
+  .sl-side > .svc-request {
+    grid-row: 6;
+  }
+}
+/*
+ * From 1200px, a scene that fills its whole section, the words over it (Print & Gifts). Its steps stay
+ * among the words, in the fifth row.
+ */
+@media (min-width: 1200px) {
+  .sl-full {
+    display: contents;
+  }
+  .sl-full .scn-picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .sl-full .scn-room {
+    inset: 0;
+  }
+  .sl-full .scn-steps {
+    grid-row: 5;
+    justify-content: flex-start;
+    margin-block: 0;
+  }
+  .sl-full .scn-lines {
+    text-align: start;
+  }
+  .sl-side:where(:has(> .sl-full)) > :where(:not(.scn)),
+  .sl-full .scn-steps {
+    position: relative;
+    z-index: 1;
+  }
+}

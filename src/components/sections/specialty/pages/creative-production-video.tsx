@@ -32,7 +32,7 @@ export function VideoSection({ detail, labels, requestHref }: ServiceSectionProp
   const { frames, reel } = WEDDING_PHOTOS;
   return (
     <ServiceSection anchor="video" className="vd">
-      <div className="svc-board svc-bare pk vp vd-board">
+      <div className="svc-board svc-bare pk sl vd-board">
         <ServiceIntro anchor="video" detail={detail} />
         <SceneSteps
           steps={detail.steps}
@@ -40,7 +40,7 @@ export function VideoSection({ detail, labels, requestHref }: ServiceSectionProp
           alt={detail.alt}
           example={words.example}
           firstMs={STEP_MS}
-          className="pk-scene vp-row vd-scene"
+          className="pk-scene sl-row vd-scene"
         >
           <div className="pk-art vd-cut">
             {frames.map((frame, i) => (

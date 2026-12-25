@@ -5,5 +5,8 @@ export const ai = (name: string) => `/images/ai/${name}.webp`;
 export interface ScenePhoto {
   src: string;
   focus: string;
+  /** Its ground is see-through, so nothing may show behind it. */
+  cutout?: boolean;
 }
 export const photo = (name: string, focus = "50% 50%"): ScenePhoto => ({ src: ai(name), focus });
+export const cutout = (name: string, focus?: string): ScenePhoto => ({ ...photo(name, focus), cutout: true });
