@@ -126,11 +126,11 @@ const specialties: Specialty[] = [
     menuImage: "/images/ai/menu-06-print.webp",
     services: [
       s("printing", "Commercial & large-format printing", "الطباعة التجارية وكبيرة الحجم"),
-      s("fabrication", "Stand fabrication & signage", "تصنيع الأجنحة واللافتات"),
       s("packaging", "Packaging design", "تصميم التغليف"),
       s("gifts", "Corporate gifts", "هدايا الشركات"),
-      s("print-ordering", "Print ordering", "طلب المطبوعات"),
       s("merchandise", "Branded merchandise", "منتجات بهوية العلامة"),
+      s("fabrication", "Stand fabrication & signage", "تصنيع الأجنحة واللافتات"),
+      s("print-ordering", "Print ordering", "طلب المطبوعات"),
     ],
   },
 ];

@@ -1,0 +1,484 @@
+/* The Printing section (production-print-gifts-printing.tsx): a printer across the page, and what it prints. */
+.pr {
+  --a: #2456c8;
+  --b: #e4452f;
+  --ink: #16316f;
+  background: #e4ecf1;
+}
+.pr-scene {
+  --w: 390;
+  --h: 330;
+  --bar: 50; /* the printer's height */
+}
+.pr-scene .pk-view {
+  top: calc(var(--bar) * var(--k));
+  overflow: hidden;
+}
+
+/* ---------- the printer ---------- */
+.pr-printer {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--bar) * var(--k));
+  background: linear-gradient(#4a5157, #2a2f33 60%, #1c2023);
+  box-shadow: 0 12px 22px rgb(20 25 30 / 0.35);
+}
+.pr-printer::before {
+  content: "";
+  position: absolute;
+  inset: 42% 0 22%;
+  background: linear-gradient(transparent 42%, #8d979e 42% 52%, transparent 52%) #12161a;
+  box-shadow: inset 0 3px 8px #000;
+}
+.pr-head {
+  position: absolute;
+  top: 30%;
+  inset-inline-end: 34%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  width: calc(var(--bar) * 1.1 * var(--k));
+  height: 60%;
+  border-radius: 8px;
+  background: #e9edef;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.5);
+}
+.pr-head i {
+  width: 9%;
+  height: 34%;
+  border-radius: 2px;
+}
+.pr-progress {
+  position: absolute;
+  top: 12%;
+  inset-inline-start: 24px;
+  box-sizing: border-box;
+  width: calc(var(--bar) * 1.3 * var(--k));
+  height: 24%;
+  padding: 3px;
+  border-radius: 5px;
+  background: #0c2b33;
+}
+.pr-progress i {
+  display: block;
+  width: 12%;
+  height: 100%;
+  border-radius: 3px;
+  background: #58d3a4;
+}
+.pr-scene:not([data-step="0"]) .pr-progress i {
+  width: 100%;
+}
+
+/* ---------- the design ---------- */
+.pr-poster {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #fff6e2;
+  text-align: center;
+}
+.pr-poster > svg {
+  flex: none;
+  height: var(--top, 56%);
+}
+.pr-poster > div {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  gap: 0.2em;
+  padding-inline: var(--edge, 0.5em);
+  color: var(--ink);
+}
+.pr-poster > div > b {
+  font-size: 0.95em;
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* ---------- the file on its screen, the fan and the inks ---------- */
+.pr-file {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(10 * var(--k));
+}
+.pr-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(var(--screen) * var(--k));
+  height: calc(var(--screen) * 0.667 * var(--k));
+  margin-bottom: calc(24 * var(--k));
+  border: calc(var(--screen) * 0.023 * var(--k)) solid #22282c;
+  border-radius: 12px;
+  background: #d9dfe3;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+  --screen: 248;
+}
+/* its foot */
+.pr-screen::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--screen) * 0.023 * var(--k));
+  width: 42%;
+  height: calc(22 * var(--k));
+  background:
+    linear-gradient(#22282c 0 0) 50% 100% / 100% 34% no-repeat,
+    linear-gradient(#3a4247 0 0) 50% 0 / 48% 100% no-repeat;
+}
+.pr-screen .pr-poster {
+  --edge: 0;
+  width: 46%;
+  height: 90%;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  font-size: calc(var(--screen) * 0.055 * var(--k));
+}
+.pr-fan {
+  display: none;
+}
+.pr-inks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pr-inks span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgb(46 32 23 / 0.14);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pr-inks i {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+}
+.pr-inks svg {
+  color: var(--green);
+}
+
+/* ---------- the printed sheet ---------- */
+.pr-sheet {
+  --top: 60%;
+  width: 72%;
+  height: calc(100% - 18 * var(--k));
+  margin-inline: auto;
+  box-shadow: 0 14px 26px rgb(46 32 23 / 0.28);
+  font-size: calc(20.5 * var(--k));
+  --edge: 0;
+}
+
+/* ---------- everything made from it, drawn 870 wide ---------- */
+.pr-results {
+  --u: calc(var(--k) * 0.448);
+}
+.pr-floor {
+  position: absolute;
+  inset: calc(50% + 150 * var(--u)) 0 0;
+  background: #cfd9e0;
+}
+.pr-group {
+  position: absolute;
+  inset: 0;
+  width: calc(870 * var(--u));
+  height: calc(480 * var(--u));
+  margin: auto;
+}
+.pr-group > div {
+  position: absolute;
+  bottom: calc(var(--y) * var(--u));
+  inset-inline-end: calc(var(--x) * var(--u));
+  width: calc(var(--width) * var(--u));
+  height: calc(var(--height) * var(--u));
+  filter: drop-shadow(0 8px 10px rgb(46 32 23 / 0.3));
+}
+.pr-wall {
+  --x: 20;
+  --y: 60;
+  --width: 390;
+  --height: 370;
+  font-size: calc(32 * var(--u));
+}
+.pr-group .pr-flag {
+  --x: 432;
+  --y: 48;
+  --width: 84;
+  --height: 400;
+  border-inline-end: calc(5 * var(--u)) solid #50585e;
+}
+.pr-flag svg {
+  height: 88%;
+  border-radius: 50% 50% 0 60% / 16% 16% 0 24%;
+}
+.pr-flag b {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  padding: 0 0.5em;
+  border-radius: 0.3em;
+  background: var(--a);
+  color: #fff;
+  font-size: calc(30 * var(--u));
+  font-weight: 800;
+  line-height: 1.6;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.pr-rollup {
+  --x: 540;
+  --y: 42;
+  --width: 132;
+  --height: 330;
+  --top: 60%;
+  border-bottom: calc(13 * var(--u)) solid #9aa3a9;
+  font-size: calc(17.5 * var(--u));
+  --edge: 0;
+}
+.pr-group .pr-brochure {
+  --x: 684;
+  --y: 26;
+  --width: 186;
+  --height: 150;
+  display: flex;
+  font-size: calc(16 * var(--u));
+}
+/* a panel is too narrow for the name: the mark alone */
+.pr-brochure b {
+  display: none;
+}
+.pr-brochure > div {
+  flex: 1;
+  min-width: 0;
+  transform: skewY(7deg);
+}
+.pr-brochure > div:nth-child(2) {
+  transform: skewY(-7deg);
+}
+.pr-cards {
+  --x: 706;
+  --y: 212;
+  --width: 164;
+  --height: 104;
+}
+.pr-cards > div {
+  position: absolute;
+  inset: 0 0 24% 14%;
+  overflow: hidden;
+  border-radius: 4px;
+  rotate: -9deg;
+}
+.pr-cards > div + div {
+  inset: 24% 12% 0 0;
+  display: grid;
+  place-items: center;
+  background: #fffdf6;
+  box-shadow: 0 4px 10px rgb(46 32 23 / 0.2);
+  font-size: calc(20 * var(--u));
+  rotate: 4deg;
+}
+
+/* on a phone the small pieces carry the mark alone: their words would be too small to read */
+@media (max-width: 767.98px) {
+  .pr-screen .pr-poster > div > b,
+  .pr-group > :is(.pr-rollup, .pr-cards) b {
+    display: none;
+  }
+  .pr-screen .pm-logo {
+    font-size: 1.05em;
+  }
+  .pr-group > .pr-wall {
+    font-size: calc(36 * var(--u));
+  }
+  .pr-flag b {
+    font-size: calc(34 * var(--u));
+  }
+  .pr-group > .pr-rollup .pm-mark {
+    font-size: 1.7em;
+  }
+  .pr-group > .pr-cards .pm-mark {
+    font-size: 1.5em;
+  }
+}
+
+@media (min-width: 768px) {
+  .pr-scene {
+    --w: 900;
+    --h: 540;
+    --bar: 76;
+  }
+  .pr-file {
+    grid-template-columns: auto auto;
+    gap: calc(30 * var(--k)) calc(44 * var(--k));
+    align-items: center;
+  }
+  .pr-screen {
+    --screen: 450;
+    grid-row: 1 / 3;
+  }
+  /* each strip turns about the fan's rivet */
+  .pr-fan {
+    position: relative;
+    display: block;
+    width: calc(285 * var(--k));
+    height: calc(190 * var(--k));
+  }
+  .pr-fan i {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 23 * var(--k));
+    width: calc(46 * var(--k));
+    height: calc(175 * var(--k));
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.25);
+    transform: rotate(calc(-58deg + var(--n) * 16.5deg));
+    transform-origin: 50% 96%;
+  }
+  .pr-inks {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 12px;
+  }
+  .pr-inks span {
+    gap: 0.55em;
+    padding: 0.5em 0.9em;
+    font-size: max(14px, 15 * var(--k));
+  }
+  .pr-inks i {
+    width: 1.5em;
+    height: 1.5em;
+  }
+  .pr-sheet {
+    height: calc(100% - 30 * var(--k));
+    font-size: calc(46 * var(--k));
+  }
+  .pr-results {
+    --u: var(--k);
+  }
+}
+
+/* ---------- from 1200px: the printer runs across the section, the words under it at the start ---------- */
+@media (min-width: 1200px) {
+  .pr-scene {
+    --w: 1366;
+    --h: 607;
+    --bar: 88;
+  }
+  .pr-board {
+    grid-template-columns: calc(392 * var(--f));
+    gap: calc(13 * var(--f)) 0;
+    box-sizing: border-box;
+    padding-block: calc(94 * var(--f)) calc(6 * var(--f));
+    padding-inline: calc(48 * var(--f));
+  }
+  .pr-board .svc-name {
+    font-size: calc(35 * var(--f));
+  }
+  .pr-board h2 {
+    font-size: calc(19.5 * var(--f));
+  }
+  .pr-board .svc-checks {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: calc(7 * var(--f)) calc(22 * var(--f));
+  }
+  .pr-board .svc-checks li:last-child {
+    grid-column: 1 / -1;
+  }
+  .pr-scene .pk-view {
+    inset-inline-start: auto;
+    width: calc(100% - 466 * var(--f));
+  }
+  .pr-file {
+    justify-content: center;
+  }
+  .pr-progress {
+    inset-inline-start: calc(48 * var(--f));
+  }
+  /* written on the printer, over what it prints */
+  .pr-scene .scn-example {
+    z-index: 1;
+    inset: calc(5 * var(--f)) calc(48 * var(--f)) auto;
+    padding: 0;
+    color: #fff;
+    text-align: end;
+  }
+}
+
+/* ---------- movement: the fan opens and the inks are ticked; the head runs and the sheet comes down; the pieces grow ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pr-scene[data-opening] .pr-screen {
+    --from: translateY(22px);
+    animation: scn-enter 0.5s ease backwards;
+  }
+  .pr-scene[data-opening] .pr-fan i {
+    --from: rotate(0deg);
+    animation: pm-from 0.9s ease calc(0.1s + var(--n) * 0.09s) backwards;
+  }
+  .pr-scene[data-opening] .pr-inks svg {
+    --from: scale(1.8);
+    animation: scn-enter 0.4s ease calc(1.3s + var(--n) * 0.7s) backwards;
+  }
+  .pr-scene[data-step="1"] .pr-head {
+    animation: pr-run 4.4s linear;
+  }
+  .pr-scene[data-step="1"] .pr-progress i {
+    animation: pr-fill 4.4s linear;
+  }
+  .pr-scene[data-step="1"] .pr-sheet {
+    animation: pr-down 4.4s steps(26);
+  }
+  .pr-scene[data-step="2"] .pr-group > div {
+    --from: scale(0.6);
+    animation: scn-enter 0.55s ease backwards;
+  }
+  .pr-scene[data-step="2"] .pr-group > .pr-brochure {
+    animation-delay: 0.6s;
+  }
+  .pr-scene[data-step="2"] .pr-group > .pr-rollup {
+    animation-delay: 1.1s;
+  }
+  .pr-scene[data-step="2"] .pr-group > .pr-flag {
+    animation-delay: 1.6s;
+  }
+  .pr-scene[data-step="2"] .pr-group > .pr-wall {
+    animation-delay: 2.2s;
+  }
+}
+@keyframes pr-run {
+  12%,
+  37%,
+  62%,
+  87% {
+    translate: calc(-250 * var(--k));
+  }
+  25%,
+  50%,
+  75% {
+    translate: calc(250 * var(--k));
+  }
+}
+@keyframes pr-fill {
+  from {
+    width: 6%;
+  }
+}
+@keyframes pr-down {
+  from {
+    clip-path: inset(0 -30px 98%);
+  }
+  to {
+    clip-path: inset(0 -30px -40px);
+  }
+}

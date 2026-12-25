@@ -1,0 +1,256 @@
+/* The Stands section (production-print-gifts-fabrication.tsx): a view that travels from the model to the hall. */
+.fa {
+  --navy: #233f7d;
+  background: #f3f1ea;
+}
+.fa-scene {
+  --w: 390;
+  --h: 290;
+}
+.fa-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+/* the three places stand side by side, and the view moves one along at each step */
+.fa-view {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--at, 0) * var(--dir) * -100%));
+  transition: transform 1.5s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.fa-scene[data-step="1"] {
+  --at: 1;
+}
+.fa-scene[data-step="2"] {
+  --at: 2;
+}
+.fa-place {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  overflow: hidden;
+}
+.fa-place + .fa-place {
+  inset-inline-start: 100%;
+}
+.fa-place + .fa-place + .fa-place {
+  inset-inline-start: 200%;
+}
+.fa-place .pk-photo {
+  height: 100%;
+}
+.fa-table {
+  background: linear-gradient(150deg, #d3ab78, #b98a55);
+}
+.fa-model {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+/* ---------- the workshop: each job ticked ---------- */
+.fa-shop i {
+  position: absolute;
+  top: 34%;
+  left: 17%;
+  width: 26%;
+  height: 36%;
+  background: radial-gradient(rgb(255 255 255 / 0.75), transparent 70%);
+  opacity: 0.35;
+}
+.fa-shop b {
+  position: absolute;
+  top: 70%;
+  left: 62%;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.3em 0.9em 0.3em 0.5em;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+  font-size: max(14px, 18 * var(--k));
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.fa-shop b + b {
+  top: 20%;
+  left: 58%;
+}
+.fa-shop b + b + b {
+  top: 30%;
+  left: 14%;
+}
+.fa-shop b svg {
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+  stroke-width: 3.2;
+}
+
+/* ---------- the hall: the stand in four parts, and its sign ---------- */
+.fa-hall {
+  background: #c9ced6;
+}
+.fa-hall > div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 calc(74.8% - var(--n) * 25%) 0 calc(var(--n) * 25%));
+}
+.fa-hall > div:nth-child(4) {
+  clip-path: inset(0 0 0 75%);
+}
+.fa-hall > span {
+  --a: #fff;
+  --b: #8fb4ff;
+  position: absolute;
+  top: 7.5%;
+  left: 50%;
+  padding: 0.25em 0.75em;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  background: var(--navy);
+  box-shadow: 0 0 34px rgb(255 255 255 / 0.9);
+  font-size: calc(18 * var(--k));
+  translate: -50%;
+}
+.fa-board > .pm-ours {
+  --ours-w: 240px;
+  --ours-h: 160px;
+}
+.fa-board .pm-ours img {
+  padding: 0;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .fa-scene {
+    --w: 926;
+    --h: 560;
+  }
+  .fa-hall > span {
+    font-size: calc(28 * var(--k));
+  }
+}
+
+/* ---------- from 1200px: the view runs to the screen's edges, the words stay beside it ---------- */
+@media (min-width: 1200px) {
+  .fa-board {
+    grid-template-columns: calc(280 * var(--f)) calc(130 * var(--f)) 1fr;
+    gap: calc(11 * var(--f)) 0;
+  }
+  .fa-board > :not(.scn),
+  .fa-scene .scn-steps {
+    grid-column: 1 / 3;
+    margin-inline-start: calc(48 * var(--f));
+  }
+  .fa-board .svc-name {
+    font-size: calc(30 * var(--f));
+  }
+  .fa-board h2 {
+    font-size: calc(20 * var(--f));
+  }
+  .fa-board > .svc-half {
+    grid-column: 1 / 3;
+  }
+  .fa-board > .svc-half ~ .svc-half h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fa-board > .pm-ours {
+    --ours-w: calc(128 * var(--f));
+    --ours-h: calc(86 * var(--f));
+    grid-area: 3 / 2;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+  }
+  .fa-scene {
+    display: contents;
+  }
+  .fa-scene .scn-picture {
+    grid-area: 1 / 3 / -1;
+    width: auto;
+    margin-inline-start: calc(28 * var(--f));
+    aspect-ratio: auto;
+  }
+  .fa-scene .scn-room {
+    inset: 0;
+  }
+  /* over the view, at its foot, on a dark edge that all three places share */
+  .fa-scene .scn-example {
+    z-index: 1;
+    inset: auto 0 0;
+    padding: calc(30 * var(--f)) calc(28 * var(--f)) calc(10 * var(--f));
+    background: linear-gradient(transparent, rgb(30 20 10 / 0.72) 60%);
+    color: #fff;
+    text-align: end;
+  }
+  .fa-scene .scn-steps {
+    grid-row: 5;
+    justify-content: flex-start;
+    margin-block: 0;
+  }
+  .fa-scene .scn-lines {
+    text-align: start;
+  }
+}
+
+/* ---------- movement: the model is assembled; each job is ticked; the stand locks together and lights ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .fa-scene[data-opening] .fa-pieces > g {
+    --from: translateY(-60px);
+    animation: scn-enter 0.5s ease calc(0.1s + var(--n) * 0.5s) backwards;
+  }
+  .fa-scene[data-step="1"] .fa-shop b {
+    --from: scale(1.7);
+    animation: scn-enter 0.45s ease calc(1.3s + var(--n) * 1.1s) backwards;
+  }
+  .fa-scene[data-step="1"] .fa-shop i {
+    animation: fa-glow 2s ease 3.2s backwards;
+  }
+  .fa-scene[data-step="2"] .fa-hall > div > .pk-photo {
+    --from: translateY(105%);
+    animation: pm-from 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.9s + var(--n) * 0.45s) backwards;
+  }
+  .fa-scene[data-step="2"] .fa-hall > div:nth-child(odd) > .pk-photo {
+    --from: translateY(-105%);
+  }
+  .fa-scene[data-step="2"] .fa-hall > span {
+    animation: fa-lit 0.8s ease 3.1s backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fa-view {
+    transition: none;
+  }
+}
+@keyframes fa-glow {
+  from {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes fa-lit {
+  from {
+    opacity: 0.2;
+    box-shadow: none;
+  }
+  40% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.4;
+  }
+}

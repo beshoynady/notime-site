@@ -1,0 +1,324 @@
+/* The Packaging section (production-print-gifts-packaging.tsx): a flat box that folds and is filled. */
+.pa {
+  --a: #3f6b57;
+  --b: #e59a7d;
+  --ink: #2f5443;
+  background: #f6e2d6;
+}
+.pa-scene {
+  --w: 536;
+  --h: 572;
+}
+.pa-scene .scn-picture {
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+/* ---------- the bottle, `--tall` high ---------- */
+.pa-bottle {
+  position: absolute;
+  width: calc(var(--tall) * 0.459 * var(--k));
+  height: calc(var(--tall) * var(--k));
+}
+.pa-bottle svg:first-child {
+  width: 100%;
+  height: 100%;
+}
+.pa-bottle .pm-mark {
+  position: absolute;
+  top: 55%;
+  left: 32%;
+  width: 36%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.pa-flat ~ .pa-bottle {
+  --tall: 205;
+  inset: 0;
+  margin: auto;
+}
+
+/* ---------- the flat box: a 206×250 base and walls 126 high ---------- */
+.pa-flat {
+  --wall: calc(126 * var(--k));
+  position: absolute;
+  inset: calc(35 * var(--k)) calc(39 * var(--k));
+}
+.pa-flat > * {
+  position: absolute;
+  inset: var(--wall);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  background: #fffaf0;
+}
+.pa-flat > i {
+  border: 2.5px dashed var(--b);
+}
+.pa-flat > div:nth-of-type(1) {
+  inset-block: 0 calc(100% - var(--wall));
+  --fold: rotateX(-84deg);
+  transform-origin: 50% 100%;
+}
+.pa-flat > div:nth-of-type(2) {
+  inset-block: calc(100% - var(--wall)) 0;
+  --fold: rotateX(84deg);
+  transform-origin: 50% 0;
+}
+.pa-flat > div:nth-of-type(3) {
+  right: calc(100% - var(--wall));
+  left: 0;
+  --fold: rotateY(84deg);
+  transform-origin: 100% 50%;
+}
+.pa-flat > div:nth-of-type(4) {
+  right: 0;
+  left: calc(100% - var(--wall));
+  --fold: rotateY(-84deg);
+  transform-origin: 0 50%;
+}
+/* printed, turned and folded */
+.pk-art:has(> .pa-printed) {
+  perspective: calc(1500 * var(--k));
+}
+.pa-printed {
+  transform: rotateX(50deg) rotateZ(-28deg) scale(1.08);
+  transform-style: preserve-3d;
+}
+.pa-printed > * {
+  border: 0;
+  background: #fbf1e2;
+}
+.pa-printed > i {
+  border: 0;
+  background: #f3cdb9;
+}
+.pa-printed > div {
+  transform: var(--fold);
+}
+
+/* ---------- its measures ---------- */
+.pa-size {
+  --mark: #b4532a;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: calc(425 * var(--k));
+  left: calc(165 * var(--k));
+  width: calc(206 * var(--k));
+  height: 3px;
+  background: var(--mark);
+}
+.pa-size ~ .pa-size {
+  top: calc(161 * var(--k));
+  left: calc(151 * var(--k));
+  width: 3px;
+  height: calc(250 * var(--k));
+}
+.pa-size b {
+  position: absolute;
+  padding: 1px 10px;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(46 32 23 / 0.2);
+  color: #8c3c1b;
+  font-size: max(14px, 15 * var(--k));
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+/* ---------- the box, the bag and the gift box ---------- */
+.pa-set::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(170 * var(--k));
+  border-radius: 50% / 40%;
+  background: linear-gradient(#e6c3b0, #edd0c0);
+}
+.pa-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.pa-face > svg {
+  position: absolute;
+  inset: 0;
+}
+.pa-face .pm-logo {
+  position: relative;
+  padding: 0.7em 0.6em 0.6em;
+  border-radius: 6px;
+  background: #fbf1e2;
+}
+.pa-box {
+  top: calc(196 * var(--k));
+  left: calc(178 * var(--k));
+  font-size: calc(25 * var(--k));
+}
+.pa-box .pa-bottle {
+  --tall: 200;
+  top: calc(40 * var(--k));
+  left: calc(34 * var(--k));
+}
+.pa-box .pm-top {
+  background: var(--a);
+}
+.pa-bag {
+  position: absolute;
+  top: calc(262 * var(--k));
+  left: calc(8 * var(--k));
+  width: calc(140 * var(--k));
+  height: calc(230 * var(--k));
+  filter: drop-shadow(0 12px 12px rgb(46 32 23 / 0.28));
+  font-size: calc(21.5 * var(--k));
+}
+.pa-bag .pa-face {
+  clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+}
+/* its handles */
+.pa-bag::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 30%;
+  box-sizing: border-box;
+  width: 40%;
+  height: calc(52 * var(--k));
+  border: calc(5 * var(--k)) solid var(--ink);
+  border-bottom: 0;
+  border-radius: 99px 99px 0 0;
+}
+.pa-gift {
+  top: calc(392 * var(--k));
+  left: calc(348 * var(--k));
+}
+.pa-gift .pm-top {
+  background: linear-gradient(90deg, transparent 42%, var(--b) 42% 58%, transparent 58%) #f3cdb9;
+}
+.pa-gift .pm-front::after {
+  content: "";
+  position: absolute;
+  inset: 0 42%;
+  background: var(--b);
+}
+.pa-set > .pa-bottle {
+  --tall: 140;
+  top: calc(248 * var(--k));
+  left: calc(402 * var(--k));
+}
+
+/* ---------- from 1200px: the box in the middle, the words in the corners ---------- */
+@media (min-width: 1200px) {
+  .pa-board {
+    grid-template: auto 1fr auto auto auto / 345fr 540fr 337fr;
+    gap: calc(14 * var(--f)) calc(24 * var(--f));
+    box-sizing: border-box;
+    padding: calc(26 * var(--f)) calc(48 * var(--f)) calc(22 * var(--f));
+  }
+  .pa-board > .svc-text:first-child {
+    grid-area: 1 / 1 / 3;
+  }
+  .pa-board > .svc-text:first-child p {
+    margin-top: calc(8 * var(--f));
+    font-size: calc(16.5 * var(--f));
+  }
+  .pa-scene {
+    display: contents;
+  }
+  .pa-scene .scn-picture {
+    grid-area: 1 / 2 / -1;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+  }
+  .pa-scene .scn-steps {
+    grid-area: 3 / 1 / -1;
+    align-self: end;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .pa-scene .scn-lines {
+    text-align: start;
+  }
+  .pa-board > :is(.svc-half, .pm-ours, .svc-request) {
+    grid-column: 3;
+  }
+  .pa-board > .pm-ours {
+    --ours-w: calc(210 * var(--f));
+    --ours-h: calc(150 * var(--f));
+    grid-row: 1;
+  }
+  .pa-board > .svc-half {
+    grid-row: 3;
+  }
+  .pa-board > .svc-half ~ .svc-half {
+    grid-row: 4;
+  }
+  .pa-board > .svc-half ~ .svc-half h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pa-board > .svc-request {
+    grid-row: 5;
+  }
+  .pa-board .svc-checks {
+    font-size: max(15px, 15.5 * var(--f));
+  }
+}
+
+/* ---------- movement: the walls are drawn round the bottle; they print and fold; the bottle goes in ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pa-scene[data-opening] .pa-flat > div {
+    --from: scale(0.8);
+    animation: scn-enter 0.5s ease calc(0.3s + var(--n) * 0.35s) backwards;
+  }
+  .pa-scene[data-opening] .pa-bottle {
+    --from: translateY(-34px);
+    animation: scn-enter 0.6s ease backwards;
+  }
+  .pa-scene[data-opening] .pa-size {
+    --unwritten: inset(-20px 100% -20px 0);
+    animation: pk-type 0.7s ease 2.1s backwards;
+  }
+  .pa-scene[data-opening] .pa-size ~ .pa-size {
+    --unwritten: inset(100% -60px 0);
+    animation-delay: 2.7s;
+  }
+  .pa-scene[data-step="1"] .pa-printed {
+    --from: none;
+    animation: pm-from 1.4s ease 1.2s backwards;
+  }
+  .pa-scene[data-step="1"] .pa-printed > div {
+    --from: none;
+    animation: pm-from 1.1s ease calc(1.6s + var(--n) * 0.45s) backwards;
+  }
+  .pa-scene[data-step="1"] .pa-printed svg {
+    --unwritten: inset(0 100% 0 0);
+    animation: pk-type 0.9s ease calc(0.1s + var(--n) * 0.15s) backwards;
+  }
+  .pa-scene[data-step="2"] .pa-box .pa-bottle {
+    --from: translateY(calc(-240 * var(--k)));
+    animation: pm-from 1.5s ease-in 0.1s backwards;
+  }
+  .pa-scene[data-step="2"] .pa-box .pm-top {
+    animation: pm-appear 0.45s ease 1.7s backwards;
+  }
+  .pa-scene[data-step="2"] .pa-bag {
+    --from: translateX(-60px);
+    animation: scn-enter 0.7s ease 2.4s backwards;
+  }
+  .pa-scene[data-step="2"] .pa-gift {
+    --from: translateX(60px);
+    animation: scn-enter 0.6s ease 3.2s backwards;
+  }
+  .pa-scene[data-step="2"] .pa-set > .pa-bottle {
+    --from: scale(0.6);
+    animation: scn-enter 0.5s ease 3.9s backwards;
+  }
+}

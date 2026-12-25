@@ -5,13 +5,48 @@
  * table are in `pages/production-print-gifts-pieces.tsx`.
  */
 import type { Blur, SpecialtyPage } from ".";
-import { ai } from "./media";
+import { ai, photo } from "./media";
 
 /** A workshop photo, with its tiny blurred copy (24px webp), shown until it loads. */
 const scene = (name: string, blur: Blur) => ({ scene: ai(`pt-${name}`), blur });
 
 /** A real piece from the client's own designs or the company profile. */
 const work = (name: string) => `/images/work/${name}.webp`;
+
+/** A cut-out with its size. */
+const cut = (name: string, width: number, height: number) => ({ src: ai(`pt-${name}`), width, height });
+
+/** Corporate gifts, a staff recognition day: what lies on the table. */
+export const GIFT_CUTS = {
+  notebook: cut("notebook", 356, 526),
+  bottle: cut("bottle", 178, 556),
+  dates: cut("dates", 220, 220),
+  mug: cut("mug", 304, 280),
+  medal: cut("medal", 168, 339),
+};
+
+/** Merchandise, an event crew: what hangs from the rail. */
+export const WEAR_CUTS = {
+  ivory: cut("shirt", 730, 914),
+  navy: cut("shirt-navy", 438, 548),
+  orange: cut("shirt-orange", 438, 548),
+  teal: cut("shirt-teal", 438, 548),
+  cap: cut("cap-teal", 328, 159),
+  tote: cut("tote-plain", 204, 334),
+  bottle: cut("bottle", 178, 556),
+  squeegee: cut("squeegee", 448, 206),
+};
+
+/** Stands, a property show: the workshop, and the finished stand among its visitors. */
+export const STAND_PHOTOS = { workshop: photo("pt-workshop", "42% 50%"), hall: photo("pt-hall", "45% 50%") };
+
+/** NO TIME's own pieces, each beside the service it belongs to; the only pictures marked as our work. */
+export const OUR_PIECES = {
+  packaging: [work("print/awards-box")],
+  gifts: [work("print/set-box"), work("print/gift-set")],
+  merchandise: [work("print/cap-plate"), work("print/gift-bag")],
+  fabrication: [work("smith-gulf/smith-gulf-1")],
+};
 
 export const printGifts: SpecialtyPage = {
   slug: "production-print-gifts",
@@ -41,16 +76,6 @@ export const printGifts: SpecialtyPage = {
       },
     },
     {
-      anchor: "fabrication",
-      stage: {
-        ...scene(
-          "stand",
-          "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABQBACdASoYAA0APtFUo0uoJKMhsAgBABoJbACdDBOyI4F5V/vB5nnRsEWoAP7N9V1eqznsCVkrQI9AOVzthCVE67SylU0i11SWiNdLWRv20mQwmKi/7uQKtsDIidQfO04gohkS3djVfa23WlrXj0gc7Krh+LfZTTcg9eDZLxcPb9jrzdQu8epp/PmsHf1dt72fFh8vEPblWB/kq764n3UHvh10+ldo/lnb2BukZU8B+soFpss/vMqkyhB3h3G14dSn5j/8eT6nr83hkz3AAA==",
-        ),
-        work: work("smith-gulf/smith-gulf-1"),
-      },
-    },
-    {
       anchor: "packaging",
       stage: {
         ...scene(
@@ -73,15 +98,6 @@ export const printGifts: SpecialtyPage = {
       },
     },
     {
-      anchor: "print-ordering",
-      stage: {
-        ...scene(
-          "order",
-          "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBACdASoYAA0APtFUo0uoJKMhsAgBABoJQBOgMXDRIAspe23S7Vy/nAAA/sHTnrgmT17F1ywJIESqpeRH2RUcvT0Y+kPjjJx0tUt7ZGFsDddn3lVa9XlTY8T2At+13zIGmlWdfmAOPORSkhQbqlRbgYWdJNOPiUO9Mt+eUuQpSXsQ2Rco5sNhtUPFce53kPu/OOMAoM06iitNbx1tbO2nIunoWTbIiq+y9bVuARrKmJrPK27fWSSY1zQjc8AA",
-        ),
-      },
-    },
-    {
       anchor: "merchandise",
       stage: {
         ...scene(
@@ -90,6 +106,25 @@ export const printGifts: SpecialtyPage = {
         ),
         // TODO: replace placeholder (the design picture) with a photo of the piece itself, when the client sends one.
         work: work("print/cap-horses"),
+      },
+    },
+    {
+      anchor: "fabrication",
+      stage: {
+        ...scene(
+          "stand",
+          "data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAABQBACdASoYAA0APtFUo0uoJKMhsAgBABoJbACdDBOyI4F5V/vB5nnRsEWoAP7N9V1eqznsCVkrQI9AOVzthCVE67SylU0i11SWiNdLWRv20mQwmKi/7uQKtsDIidQfO04gohkS3djVfa23WlrXj0gc7Krh+LfZTTcg9eDZLxcPb9jrzdQu8epp/PmsHf1dt72fFh8vEPblWB/kq764n3UHvh10+ldo/lnb2BukZU8B+soFpss/vMqkyhB3h3G14dSn5j/8eT6nr83hkz3AAA==",
+        ),
+        work: work("smith-gulf/smith-gulf-1"),
+      },
+    },
+    {
+      anchor: "print-ordering",
+      stage: {
+        ...scene(
+          "order",
+          "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBACdASoYAA0APtFUo0uoJKMhsAgBABoJQBOgMXDRIAspe23S7Vy/nAAA/sHTnrgmT17F1ywJIESqpeRH2RUcvT0Y+kPjjJx0tUt7ZGFsDddn3lVa9XlTY8T2At+13zIGmlWdfmAOPORSkhQbqlRbgYWdJNOPiUO9Mt+eUuQpSXsQ2Rco5sNhtUPFce53kPu/OOMAoM06iitNbx1tbO2nIunoWTbIiq+y9bVuARrKmJrPK27fWSSY1zQjc8AA",
+        ),
       },
     },
   ],

@@ -1,0 +1,421 @@
+/* The Merchandise section (production-print-gifts-merchandise.tsx): everything hangs from one rail. */
+.mr {
+  --teal: #127a78;
+  --a: var(--teal);
+  --b: #f07830;
+  background: linear-gradient(#e6f0ee, #f7efe0 60%);
+}
+.mr-scene {
+  --w: 390;
+  --h: 290;
+  --hang: 12; /* from the picture's top to the rail's hooks */
+}
+.mr-rail {
+  position: absolute;
+  inset: calc(8 * var(--k)) calc(50% - 50vw) auto;
+  height: 9px;
+  background: linear-gradient(#fdf8ee, #b9a68a 45%, #7d6a4e);
+  box-shadow: 0 5px 8px rgb(46 32 23 / 0.25);
+}
+.mr-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mr-shirts > .mr-hung,
+.mr-set > div {
+  position: absolute;
+  top: calc(var(--hang) * var(--k));
+  inset-inline-start: calc(var(--x) * var(--k));
+  width: calc(var(--width) * var(--k));
+  transform-origin: 50% 0;
+}
+.mr-hanger {
+  display: block;
+  width: 50%;
+  margin-inline: auto;
+  fill: none;
+  stroke: #6b5138;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mr-hung > div {
+  position: relative;
+  margin-top: -4.5%;
+}
+
+/* ---------- the shirts, and the middle one's colours ---------- */
+.mr-shirts > .mr-hung {
+  --x: -40;
+  --width: 118;
+}
+.mr-shirts > .mr-hung:is(:nth-child(1), :nth-child(5)) {
+  display: none;
+}
+.mr-shirts > .mr-hung:nth-child(4) {
+  --x: 312;
+}
+.mr-shirts > .mr-hung:nth-child(3) {
+  --x: 102;
+  --width: 186;
+}
+.mr-hung img + img {
+  position: absolute;
+  inset: 0;
+}
+.mr-colours {
+  position: absolute;
+  bottom: calc(6 * var(--k));
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+  translate: -50%;
+}
+.mr-colours i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #efe7d6;
+  box-shadow: 0 0 0 1.5px rgb(46 32 23 / 0.3);
+}
+.mr-colours i:nth-child(2) {
+  background: var(--b);
+}
+.mr-colours i:nth-child(3) {
+  background: var(--teal);
+  box-shadow: 0 0 0 3px var(--color-espresso);
+}
+
+/* ---------- close up: stitched, then printed ---------- */
+.mr-close {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--between, 12) * var(--k));
+  box-sizing: border-box;
+  padding: calc(28 * var(--k)) calc(var(--side, 14) * var(--k)) calc(12 * var(--k));
+}
+.mr-close > div {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #f2c79d, #e9b17e);
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+  container-type: size;
+}
+.mr-close > .mr-stitch {
+  background:
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 2px, transparent 2px 5px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 2px, transparent 2px 5px),
+    var(--teal);
+}
+.mr-close > div > b {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  padding: 3px 12px;
+  border-radius: 8px;
+  background: #fffaf0;
+  font-size: max(14px, 16 * var(--k));
+  font-weight: 700;
+  line-height: 1.6;
+}
+/* the stitched mark: 66 of the card's height, or most of a narrow card's width */
+.mr-stitch {
+  --mark: min(66cqh, 78cqw);
+}
+.mr-stitch .pm-mark {
+  position: absolute;
+  top: calc(47cqh - var(--mark) / 2);
+  left: calc(50cqw - var(--mark) / 2);
+  width: var(--mark);
+  height: var(--mark);
+}
+.mr-stitch span {
+  position: absolute;
+  top: 0;
+  left: calc(50cqw + var(--mark) * 0.38);
+}
+.mr-stitch span svg {
+  display: block;
+  width: auto;
+  height: 52cqh;
+}
+.mr-print > img {
+  --bag: min(74cqh, 115cqw);
+  position: absolute;
+  bottom: -26cqh;
+  left: calc(50cqw - var(--bag) / 2);
+  width: var(--bag);
+}
+.mr-print .pm-logo {
+  position: absolute;
+  inset: 40cqh 0 auto;
+  font-size: min(9.5cqh, 10.5cqw);
+}
+.mr-print span:not(.pm-logo) {
+  position: absolute;
+  top: 63cqh;
+  left: calc(50cqw - min(24cqh, 30cqw));
+  width: min(48cqh, 60cqw);
+  filter: drop-shadow(0 12px 12px rgb(60 36 14 / 0.38));
+}
+
+/* ---------- the crew's set ---------- */
+.mr-set > div {
+  --x: 6;
+  --width: 156;
+  font-size: calc(var(--logo, 14) * var(--k));
+}
+/* the hook each piece without a hanger hangs from */
+.mr-set > div:not(.mr-hung)::before {
+  content: "";
+  display: block;
+  width: 3px;
+  height: calc(20 * var(--k));
+  margin-inline: auto;
+  background: #6b5138;
+}
+.mr-set .pm-logo {
+  position: absolute;
+  inset: 31% 0 auto;
+}
+.mr-set > .mr-hung {
+  --ink: #fff;
+  --a: #f07830;
+  --b: #fff;
+}
+.mr-set > .mr-cap {
+  --x: 166;
+  --width: 104;
+  --a: #f07830;
+  --b: #fff;
+}
+.mr-set > .mr-cap .pm-mark {
+  position: absolute;
+  bottom: 32%;
+  left: 20%;
+}
+.mr-set > .mr-tote {
+  --x: 278;
+  --width: 106;
+}
+.mr-set > .mr-tote .pm-logo {
+  top: 60%;
+}
+.mr-set > .mr-bottle {
+  --x: 196;
+  --width: 46;
+  top: calc(106 * var(--k));
+}
+.mr-set > .mr-bottle::before {
+  visibility: hidden;
+}
+.mr-set > .mr-bottle .pm-mark {
+  position: absolute;
+  top: 48%;
+  left: calc(50% - 0.85em);
+}
+
+@media (min-width: 768px) {
+  .mr-scene {
+    --w: 1366;
+    --h: 352;
+    --hang: 10;
+  }
+  .mr-shirts > .mr-hung:is(:nth-child(1), :nth-child(5)) {
+    display: block;
+  }
+  .mr-shirts > .mr-hung {
+    --x: 60;
+    --width: 200;
+  }
+  .mr-shirts > .mr-hung:nth-child(2) {
+    --x: 300;
+  }
+  .mr-shirts > .mr-hung:nth-child(3) {
+    --x: 570;
+    --width: 226;
+  }
+  .mr-shirts > .mr-hung:nth-child(4) {
+    --x: 866;
+  }
+  .mr-shirts > .mr-hung:nth-child(5) {
+    --x: 1106;
+  }
+  .mr-close {
+    --between: 46;
+    --side: 160;
+  }
+  .mr-set > div {
+    --x: 84;
+    --width: 226;
+    --logo: 21;
+  }
+  .mr-set > .mr-cap {
+    --x: 356;
+    --width: 200;
+    --logo: 27;
+  }
+  .mr-set > .mr-tote {
+    --x: 600;
+    --width: 176;
+    --logo: 22;
+  }
+  .mr-set > .mr-bottle {
+    --x: 826;
+    --width: 90;
+    --logo: 28;
+    top: calc(var(--hang) * var(--k));
+  }
+  .mr-set > .mr-bottle::before {
+    visibility: visible;
+  }
+}
+
+/* ---------- from 1200px: the rail across the section, the words in three columns under it ---------- */
+@media (min-width: 1200px) {
+  .mr-board {
+    grid-template: auto auto 1fr / 470fr 400fr 374fr;
+    align-content: center;
+    gap: calc(12 * var(--f)) calc(24 * var(--f));
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 max(calc(48 * var(--f)), calc(50% - 635 * var(--f))) calc(14 * var(--f));
+  }
+  .mr-scene {
+    display: contents;
+  }
+  .mr-scene .scn-picture {
+    grid-area: 1 / 1 / 2 / -1;
+    width: auto;
+    height: calc((352 + 30) * var(--f));
+    margin-inline: calc(-1 * max(calc(48 * var(--f)), calc(50% - 635 * var(--f))));
+    aspect-ratio: auto;
+  }
+  .mr-scene .scn-example {
+    padding-inline: calc(48 * var(--f));
+  }
+  .mr-board > .svc-text:first-child {
+    grid-area: 2 / 1 / 4;
+  }
+  .mr-board .svc-name {
+    font-size: calc(28 * var(--f));
+  }
+  .mr-board > .svc-text:first-child p {
+    margin-top: calc(6 * var(--f));
+    font-size: max(15px, 15.5 * var(--f));
+  }
+  .mr-board > .svc-half {
+    grid-area: 2 / 2;
+  }
+  .mr-board > .svc-half ~ .svc-half {
+    grid-area: 3 / 2;
+  }
+  .mr-board .svc-checks {
+    gap: calc(4 * var(--f));
+  }
+  .mr-board > .svc-half ~ .svc-half h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mr-scene .scn-steps {
+    grid-area: 2 / 3;
+    align-content: flex-start;
+    justify-content: flex-start;
+    margin: 0;
+  }
+  .mr-scene .scn-lines {
+    text-align: start;
+  }
+  .mr-board > .svc-request {
+    grid-area: 3 / 3;
+    align-self: start;
+  }
+  /* our own pieces, at the end of the finished set */
+  .mr-board > .pm-ours {
+    --ours-w: calc(166 * var(--f));
+    --ours-h: calc(200 * var(--f));
+    grid-area: 1 / 3;
+    align-self: center;
+    justify-self: end;
+    margin-top: calc(50 * var(--f));
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .mr-board:has(> [data-step="2"]) > .pm-ours {
+    opacity: 1;
+  }
+}
+
+/* ---------- movement: the shirts slide in and one changes; stitched and printed; the set drops in ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mr-scene[data-opening] .mr-shirts > .mr-hung {
+    --from: translateX(calc(-420 * var(--k)));
+    animation: pm-from 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--n) * 0.12s) backwards;
+  }
+  .mr-scene[data-opening] .mr-hung > div {
+    transform-origin: 50% 0;
+    animation: mr-swing 1.8s ease calc(0.2s + var(--n) * 0.12s);
+  }
+  .mr-scene[data-opening] .mr-hung img + img {
+    animation: scn-enter 0.5s ease 2.1s backwards;
+  }
+  .mr-scene[data-opening] .mr-hung img + img + img {
+    animation-delay: 3.5s;
+  }
+  .mr-scene[data-step="1"] .mr-stitch .pm-mark {
+    --unwritten: inset(0 100% 0 0);
+    animation: pk-type 2.1s linear 0.1s backwards;
+  }
+  .mr-scene[data-step="1"] .mr-stitch span {
+    --from: translateX(calc(var(--mark) * -0.88));
+    animation: pm-from 2.1s linear 0.1s backwards;
+  }
+  .mr-scene[data-step="1"] .mr-stitch span svg {
+    animation: mr-needle 0.3s ease-in-out 0.1s 7;
+  }
+  .mr-scene[data-step="1"] .mr-print .pm-logo {
+    --unwritten: inset(0 0 100%);
+    animation: pk-type 1.5s linear 2.5s backwards;
+  }
+  .mr-scene[data-step="1"] .mr-print span:not(.pm-logo) {
+    --from: translateY(-34cqh);
+    animation: pm-from 1.5s linear 2.5s backwards;
+  }
+  .mr-scene[data-step="2"] .mr-set > div {
+    --from: translateY(-40px) rotate(8deg);
+    animation: scn-enter 0.7s ease calc(0.1s + var(--n) * 0.35s) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-board > .pm-ours {
+    transition: none;
+  }
+}
+@keyframes mr-swing {
+  0% {
+    rotate: 9deg;
+  }
+  30% {
+    rotate: -6deg;
+  }
+  60% {
+    rotate: 3deg;
+  }
+  80% {
+    rotate: -1.5deg;
+  }
+}
+@keyframes mr-needle {
+  50% {
+    transform: translateY(14%);
+  }
+}

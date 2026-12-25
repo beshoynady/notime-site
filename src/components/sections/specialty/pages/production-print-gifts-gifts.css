@@ -1,0 +1,355 @@
+/* The Corporate gifts section (production-print-gifts-gifts.tsx): a table from above, and a box that is filled. */
+.gi {
+  --wood: repeating-linear-gradient(rgb(110 70 30 / 0.1) 0 2px, transparent 2px 118px), linear-gradient(115deg, #dfc49a, #cfae7d);
+  --green-box: #1d5b43;
+  --gold: linear-gradient(120deg, #8a6018, #f6dc92 38%, #b98a2f 60%, #f3d787);
+  background: #f3e4c8;
+}
+.gi-scene {
+  --w: 870;
+  --h: 607;
+}
+.gi-table {
+  position: absolute;
+  inset: 0;
+  background: var(--wood);
+}
+.gi-art > div > * {
+  position: absolute;
+  top: calc(var(--y) * var(--k));
+  inset-inline-end: calc(var(--x) * var(--k));
+  width: calc(var(--width) * var(--k));
+}
+.gi-art img,
+.gi-in svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.gi-choice > :is(img, .gi-in),
+.gi-marked > div {
+  filter: drop-shadow(0 calc(12 * var(--k)) calc(12 * var(--k)) rgb(60 36 14 / 0.38));
+}
+
+/* ---------- the gifts, on their way into the box ---------- */
+.gi-choice > img:first-child {
+  --x: 40;
+  --y: 420;
+  --width: 124;
+  width: calc(var(--width) * var(--k));
+}
+.gi-choice > img:nth-child(2) {
+  --x: 64;
+  --y: 46;
+  --width: 80;
+  width: calc(var(--width) * var(--k));
+}
+.gi-choice > .gi-box {
+  --x: 205;
+  --y: 104;
+  --width: 470;
+  height: calc(400 * var(--k));
+  box-sizing: border-box;
+  border: calc(14 * var(--k)) solid var(--green-box);
+  border-radius: 10px;
+  background: repeating-linear-gradient(62deg, #e9d3a4 0 5px, #dcc18a 5px 9px, #f1e0b8 9px 12px);
+  box-shadow:
+    0 22px 40px rgb(60 36 14 / 0.42),
+    inset 0 8px 18px rgb(60 36 14 / 0.45);
+}
+.gi-in {
+  --x: 236;
+  --y: 134;
+  --width: 150;
+  --from: translate(calc(var(--dir) * -190 * var(--k)), calc(-60 * var(--k))) rotate(-22deg);
+}
+.gi-in + .gi-in {
+  --x: 420;
+  --y: 136;
+  --width: 106;
+  --from: translate(calc(var(--dir) * 290 * var(--k)), calc(-60 * var(--k))) rotate(24deg);
+}
+.gi-in + .gi-in + .gi-in {
+  --x: 570;
+  --y: 150;
+  --width: 28;
+  --from: translate(calc(var(--dir) * 190 * var(--k)), calc(170 * var(--k))) rotate(50deg);
+}
+.gi-in + .gi-in + .gi-in + .gi-in {
+  --x: 250;
+  --y: 366;
+  --width: 118;
+  --from: translate(calc(var(--dir) * -190 * var(--k)), calc(-120 * var(--k))) rotate(-60deg);
+}
+
+/* ---------- three ways to put the logo ---------- */
+.gi-marked > div {
+  --x: 66;
+  --y: 60;
+  --width: 134;
+  --logo: 44;
+}
+.gi-marked > div:nth-child(2) {
+  --x: 262;
+  --y: 96;
+  --width: 236;
+  --logo: 72;
+  rotate: -3deg;
+}
+.gi-marked > div:nth-child(3) {
+  --x: 556;
+  --y: 140;
+  --width: 270;
+  --logo: 104;
+  rotate: 3deg;
+}
+.gi-marked i {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  background: var(--green-box);
+}
+.gi-marked .pm-logo {
+  --a: #5f676c;
+  --b: #c9ced1;
+  position: absolute;
+  inset: 0 0 calc(48 * var(--k));
+  font-size: calc(var(--logo) * 0.45 * var(--k));
+}
+.gi-marked .pm-mark {
+  width: 2.2em;
+  height: 2.2em;
+}
+.gi-marked > div:nth-child(1) .pm-logo {
+  top: 16%;
+}
+.gi-marked > div:nth-child(2) .pm-logo {
+  --a: #14523a;
+  --b: #1c6b4c;
+  right: 16%;
+  filter: drop-shadow(0 -1px 0 rgb(0 0 0 / 0.55)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.35));
+}
+.gi-marked > div:nth-child(3) .pm-logo {
+  --a: #d3a544;
+  --b: #fff4d2;
+}
+/* how it was put on */
+.gi-marked > div > b {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 7.6em;
+  margin: calc(14 * var(--k)) 50% 0;
+  padding: 0.25em 0.9em;
+  border-radius: 8px;
+  background: #fffaf0;
+  font-size: max(14px, 16.5 * var(--k));
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  translate: calc(var(--dir) * -50%);
+}
+/* on a phone the bottle is too narrow for the name: its mark alone is engraved */
+@media (max-width: 767.98px) {
+  .gi-marked > div:nth-child(1) .pm-logo b {
+    display: none;
+  }
+  .gi-art > .gi-marked > div:nth-child(1) {
+    --x: 72;
+    --y: 24;
+    --width: 116;
+  }
+  .gi-art > .gi-marked > div:nth-child(2) {
+    --x: 286;
+  }
+  .gi-marked > div > b {
+    max-width: 6.9em;
+    padding-inline: 0.5em;
+  }
+}
+
+/* ---------- closed, tied and labelled ---------- */
+.gi-art > div > .gi-closed {
+  --x: 30;
+  --y: 56;
+  --width: 230;
+  height: calc(var(--tall, 200) * var(--k));
+  border-radius: 10px;
+  background:
+    var(--gold) 50% 0 / 8% 100% no-repeat,
+    var(--gold) 0 48% / 100% 9% no-repeat,
+    linear-gradient(130deg, #256b50, var(--green-box));
+  box-shadow: 0 18px 30px rgb(60 36 14 / 0.4);
+}
+.gi-art > div > .gi-closed:nth-child(2) {
+  --x: 300;
+  --y: 40;
+}
+.gi-art > div > .gi-closed:nth-child(3) {
+  --x: 572;
+  --y: 60;
+}
+.gi-art > div > .gi-first {
+  --x: 70;
+  --y: 196;
+  --width: 410;
+  --tall: 330;
+  background: linear-gradient(130deg, #256b50, var(--green-box));
+}
+.gi-first i {
+  position: absolute;
+  inset: 0 46%;
+  background: var(--gold);
+  transform-origin: 50% 0;
+}
+.gi-first i + i {
+  inset: 43.5% 0 47.5%;
+  transform-origin: 0 50%;
+}
+.gi-bow {
+  position: absolute;
+  top: calc(96 * var(--k));
+  left: calc(50% - 75 * var(--k));
+  width: calc(150 * var(--k));
+}
+.gi-first p {
+  position: absolute;
+  bottom: 2%;
+  inset-inline-end: 3%;
+  margin: 0;
+  padding: calc(14 * var(--k)) calc(22 * var(--k));
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow: 0 8px 16px rgb(46 32 23 / 0.3);
+  color: var(--color-cocoa);
+  font-size: max(12px, 15 * var(--k));
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+  rotate: -4deg;
+}
+.gi-first b {
+  display: block;
+  color: var(--color-espresso);
+  font-size: max(15px, 25 * var(--k));
+  font-weight: 800;
+}
+
+/* ---------- from 1200px: the table fills the section, the words on a card at its start ---------- */
+@media (min-width: 1200px) {
+  .gi {
+    background: var(--wood);
+  }
+  .gi-scene {
+    --w: 1366;
+  }
+  .gi-art {
+    width: calc(870 * var(--k));
+    margin-inline: auto 0;
+  }
+  .gi-board {
+    grid-template: 1fr repeat(5, auto) 1fr / calc(440 * var(--f));
+    align-content: center;
+    gap: calc(8 * var(--f)) 0;
+    box-sizing: border-box;
+    padding-inline: calc(36 * var(--f));
+  }
+  .gi-board::before {
+    content: "";
+    position: relative;
+    z-index: 1;
+    grid-area: 2 / 1 / 7;
+    margin-block: calc(-14 * var(--f));
+    border-radius: calc(16 * var(--f));
+    background: #fffaf0;
+    box-shadow: 0 18px 44px rgb(46 32 23 / 0.32);
+  }
+  .gi-board > :not(.scn, .pm-ours),
+  .gi-scene .scn-steps {
+    grid-column: 1;
+    margin-inline: calc(28 * var(--f));
+  }
+  .gi-board .svc-name {
+    font-size: calc(30 * var(--f));
+  }
+  .gi-board h2 {
+    font-size: calc(18.5 * var(--f));
+  }
+  .gi-board .svc-checks {
+    gap: calc(3 * var(--f));
+  }
+  .gi-board > .svc-half ~ .svc-half h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .gi-board > .svc-request {
+    justify-self: stretch;
+  }
+  /* on the wood, over the gifts */
+  .gi-scene .scn-example {
+    z-index: 1;
+    inset: calc(8 * var(--f)) 0 auto;
+    padding-inline: calc(48 * var(--f));
+    text-align: end;
+  }
+  /* our own sets join the finished boxes on the table */
+  .gi-board > .pm-ours {
+    --ours-w: calc(168 * var(--f));
+    --ours-h: calc(172 * var(--f));
+    position: absolute;
+    top: 50%;
+    inset-inline-end: calc(506 * var(--f));
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .gi-board:has(> [data-step="2"]) > .pm-ours {
+    opacity: 1;
+  }
+}
+
+/* ---------- movement: the gifts go in; the logo is put on each; the ribbon is tied ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .gi-scene[data-opening] .gi-in {
+    animation: pm-from 1s ease-in-out calc(0.2s + var(--n) * 0.8s) backwards;
+  }
+  .gi-scene[data-step="1"] .pm-logo {
+    --unwritten: inset(-10% 100% -10% 0);
+    animation: pk-type 1s ease calc(0.1s + var(--n, 0) * 1.4s) backwards;
+  }
+  .gi-scene[data-step="1"] .gi-marked > div > b {
+    --from: scale(1.6);
+    animation: scn-enter 0.4s ease calc(0.6s + var(--n, 0) * 1.4s) backwards;
+  }
+  .gi-scene[data-step="2"] .gi-first i {
+    animation: gi-tie 0.7s ease 0.2s backwards;
+  }
+  .gi-scene[data-step="2"] .gi-first i + i {
+    animation: pk-grow 0.7s ease 0.8s backwards;
+  }
+  .gi-scene[data-step="2"] .gi-bow {
+    --from: scale(0.5);
+    animation: scn-enter 0.5s ease 1.5s backwards;
+  }
+  .gi-scene[data-step="2"] .gi-first p {
+    --from: translateY(-30px);
+    animation: scn-enter 0.6s ease 2.1s backwards;
+  }
+  .gi-scene[data-step="2"] .gi-closed:not(.gi-first) {
+    --from: translateX(60px);
+    animation: scn-enter 0.7s ease calc(2.7s + var(--n) * 0.5s) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gi-board > .pm-ours {
+    transition: none;
+  }
+}
+@keyframes gi-tie {
+  from {
+    transform: scaleY(0);
+  }
+}

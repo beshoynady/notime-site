@@ -3,28 +3,29 @@
     "production-print-gifts": {
       "meta": {
         "title": "Print & Gifts · NO TIME Creative House",
-        "description": "Stands and signage, commercial and large-format print, packaging, corporate gifts and merchandise, produced to brand standard."
+        "description": "Print, boxes, gifts, clothing and exhibition stands that carry your brand. We design, produce and deliver them once you approve the sample."
       },
       "hero": {
-        "lead": "Stands and signage, commercial and large-format print, packaging, corporate gifts and merchandise, produced to brand standard. We design, fabricate and install, and finish each gift with the branding method that suits it.",
+        "promise": "We put your brand on everything your customers hold",
+        "lead": "We design, print and make stationery, boxes, gifts, clothing and exhibition stands. You approve a sample, then we produce the full order and deliver it.",
         "quote": "Get a quote for your order",
-        "browse": "See the six services",
-        "captions": ["Your logo, printed on fabric.", "Stitched on a cap, engraved on a medal.", "Pressed in gold on your cards.", "One identity on every piece."]
+        "browse": "See our services",
+        "captions": ["We print your logo on fabric.", "We stitch it and engrave it.", "We foil it in gold on your cards.", "One identity on every piece."]
       },
       "way": {
-        "title": "From design to delivery, to your brand standard.",
+        "title": "How we work with you",
         "steps": [
           {
             "title": "Design",
-            "text": "Stands, boxes and print, designed to your brand standard."
+            "text": "We prepare the design around your identity and the size of the piece."
           },
           {
             "title": "Produce",
-            "text": "Printed and fabricated, with the branding method that suits each item."
+            "text": "You approve a sample, then we produce the full order."
           },
           {
-            "title": "Install and deliver",
-            "text": "Stands installed on the event floor, and gifts delivered to your clients and team."
+            "title": "Deliver",
+            "text": "We deliver your order and install what needs installing."
           }
         ]
       },
@@ -42,16 +43,9 @@
             "points": ["Roll-up banners", "Feather flags", "Business cards", "Brochures", "Backdrops and wall graphics"],
             "scene": "A print shop where a large printer runs a colourful design. In front, a roll-up banner, a feather flag and business cards carry the NO TIME logo."
           },
-          "fabrication": {
-            "short": "Stand fabrication",
-            "promise": "Exhibition stands, activations and branded spaces, designed, fabricated and installed, with the signage that guides guests.",
-            "points": ["Stand design", "Fabrication", "Installation on site", "Activations and branded spaces", "Wayfinding signage"],
-            "scene": "A workshop where a team builds a red exhibition stand. In front, a small model of a stand and a wayfinding sign.",
-            "work": "Our work: an exhibition stand on the event floor, black with orange light frames."
-          },
           "packaging": {
             "short": "Packaging",
-            "promise": "Boxes and wraps that open like part of the brand.",
+            "promise": "Boxes and bags made to your product’s size and in your brand.",
             "points": ["Custom boxes and wraps", "Packaging for awards and gift sets", "Structure and dielines", "Print-ready artwork"],
             "scene": "A family of boxes, bags and tins in one colourful pattern.",
             "work": "Our work: an ivory gift box with a woven stripe, holding a cap, a bottle and a leather case, beside a black awards box."
@@ -63,18 +57,182 @@
             "scene": "Two hands open the ribbon of a blue gift box with a notebook, a pen, a bottle and dates inside.",
             "work": "Our work: a heritage gift set in its box, and a cotton bag with a matching cap."
           },
-          "print-ordering": {
-            "short": "Print ordering",
-            "promise": "Order approved print items online, on brand every time.",
-            "points": ["Choose the item and the quantity", "Send your artwork, or ask for a reprint", "Approve the proof before printing", "Printed to brand standard"],
-            "scene": "Two people choose colours for a print order. In front, the proof of a shirt and the printed shirt."
-          },
           "merchandise": {
             "short": "Merchandise",
-            "promise": "Apparel and objects carrying the brand with restraint.",
+            "promise": "Shirts, caps and bags that carry your brand.",
             "points": ["Apparel", "Bags and totes", "Desk and everyday objects", "Printed or engraved, to suit the material"],
             "scene": "A shop display of folded shirts, caps, bottles and bags in bright colours.",
             "work": "Our work: three beige caps, one printed with running horses, one with a leather patch and one with a metal plate, and a bottle with the same horses."
+          },
+          "fabrication": {
+            "short": "Stand fabrication",
+            "promise": "Exhibition stands, activations and branded spaces, designed, fabricated and installed, with the signage that guides guests.",
+            "points": ["Stand design", "Fabrication", "Installation on site", "Activations and branded spaces", "Wayfinding signage"],
+            "scene": "A workshop where a team builds a red exhibition stand. In front, a small model of a stand and a wayfinding sign.",
+            "work": "Our work: an exhibition stand on the event floor, black with orange light frames."
+          },
+          "print-ordering": {
+            "short": "Print ordering",
+            "promise": "Reorder your approved print, in the same colours and on the same material.",
+            "points": ["Choose the item and the quantity", "Send your artwork, or ask for a reprint", "Approve the proof before printing", "Consistent colour and material"],
+            "scene": "Two people choose colours for a print order. In front, the proof of a shirt and the printed shirt."
+          }
+        },
+        "details": {
+          "labels": {
+            "gets": "What’s included",
+            "who": "Who it’s for",
+            "request": "Get a quote for your order"
+          },
+          "sections": {
+            "printing": {
+              "name": "Printing",
+              "title": "From a business card to a whole wall",
+              "what": "We print cards, brochures, banners, backdrops and wall graphics, and check the colours before the press starts.",
+              "gets": ["Business cards", "Brochures", "Roll-up banners", "Feather flags", "Backdrops and wall graphics"],
+              "who": "For companies, shops and event organisers.",
+              "request": "Get a quote for printing",
+              "steps": ["File", "Printing", "Result"],
+              "alt": "A design for a new branch opening is on a screen, and its colours are checked against a colour fan. The printer’s head passes and the design comes down printed on a large sheet. From the same design come business cards, a brochure, a roll-up banner, a feather flag and a wall.",
+              "words": {
+                "example": "Example: a new branch opening",
+                "line1": "We check the file and the colours first.",
+                "line2": "We print at the right size, on the right material.",
+                "line3": "Your prints arrive ready to use.",
+                "logo": "Your logo",
+                "news": "Our new branch is open",
+                "blue": "Blue",
+                "yellow": "Yellow",
+                "red": "Red",
+                "teal": "Teal"
+              }
+            },
+            "packaging": {
+              "name": "Packaging",
+              "title": "A box that protects your product and introduces it",
+              "what": "We design the box around your product, prepare the print files, and make a sample before the full run.",
+              "gets": ["Made-to-order boxes", "Branded bags", "Award and gift boxes", "Print-ready files"],
+              "who": "For shops, manufacturers and new products.",
+              "request": "Get a quote for packaging",
+              "steps": ["Template", "Folding", "Box"],
+              "alt": "A box lies flat and is measured around a skincare bottle. A pattern prints on it and its sides fold up. The bottle goes in and the box closes, and a bag and a gift box in the same pattern stand beside it.",
+              "words": {
+                "example": "Example: a skincare box",
+                "line1": "We draw the box to fit your product.",
+                "line2": "We print it, fold it and send you a sample.",
+                "line3": "We produce the full run once you approve.",
+                "logo": "Your logo",
+                "width": "Width",
+                "height": "Height",
+                "ours": "Our work",
+                "oursAlt": "A black awards box made by NO TIME."
+              }
+            },
+            "gifts": {
+              "name": "Corporate gifts",
+              "title": "Gifts that carry your name to clients and staff",
+              "what": "We suggest gifts to suit the occasion, put your logo on them, pack them in a box and deliver them.",
+              "gets": ["Gift sets", "Notebooks, pens and bottles", "Bags", "Engraving, embossing and foil", "Wrapping and delivery"],
+              "who": "For company occasions, and for thanking staff and clients.",
+              "request": "Ask for gift ideas",
+              "steps": ["Choice", "Logo", "Delivery"],
+              "alt": "On a table seen from above, a notebook, a bottle, a pen and a plate of dates move into a gift box. The logo is engraved on the bottle, pressed into the notebook and foiled in gold on the lid. The box closes with a ribbon and a thank-you card for the team, with more boxes behind it.",
+              "words": {
+                "example": "Example: staff recognition",
+                "line1": "You choose the gifts that suit the occasion.",
+                "line2": "We add your logo in the way that suits each piece.",
+                "line3": "We wrap them and deliver them to your clients and team.",
+                "logo": "Your logo",
+                "engraved": "Laser engraving",
+                "pressed": "Embossing",
+                "foiled": "Gold foil",
+                "to": "To",
+                "team": "The whole team",
+                "thanks": "Thank you for your work",
+                "ours": "Our work",
+                "oursAlt": "Two gift sets made by NO TIME, in their boxes."
+              }
+            },
+            "merchandise": {
+              "name": "Branded clothing and merchandise",
+              "title": "Clothing your team and customers will wear",
+              "what": "We print or stitch your identity on shirts, caps and bags, and help you choose the fabric and the colour.",
+              "gets": ["Shirts and caps", "Tote bags", "Mugs and bottles", "Printing and embroidery"],
+              "who": "For teams, events and shops.",
+              "request": "Get a quote for team clothing",
+              "steps": ["Piece", "Logo", "Team"],
+              "alt": "Shirts hang on a clothes rail, and the middle one changes colour twice. A needle stitches the logo on fabric, and it is printed on a tote bag. The shirt, the cap, the bag and the bottle then hang together with one identity.",
+              "words": {
+                "example": "Example: an event crew",
+                "line1": "You choose the piece, the colour and the fabric.",
+                "line2": "We stitch the logo or print it, depending on the fabric.",
+                "line3": "You get a full set with one identity.",
+                "logo": "Your logo",
+                "stitched": "Embroidery",
+                "printed": "Printing",
+                "ours": "Our work",
+                "oursAlt": "A cap with a metal plate, and a cotton bag with a cap, made by NO TIME."
+              }
+            },
+            "fabrication": {
+              "name": "Stands and signage",
+              "title": "We make your stand and install it on site",
+              "what": "We design the stand and make its parts in the workshop, then transport it and install it at the exhibition or shop, with the signs that guide visitors.",
+              "gets": ["Stand design", "Fabrication", "Transport and installation", "Wayfinding signs"],
+              "who": "For exhibitors and shops.",
+              "request": "Get a quote for your stand",
+              "steps": ["Model", "Workshop", "Installation"],
+              "alt": "A small model of a stand comes together piece by piece on a table. In the workshop its parts are cut, painted and lit. In the exhibition hall the stand is complete and its sign lights up among the visitors.",
+              "words": {
+                "example": "Example: a stand at a property show",
+                "line1": "We make a small model for you to approve.",
+                "line2": "We make the parts in the workshop.",
+                "line3": "We install it and hand it over ready for visitors.",
+                "logo": "Your logo",
+                "cut": "Cutting",
+                "paint": "Painting",
+                "light": "Lighting",
+                "ours": "Our work",
+                "oursAlt": "An exhibition stand by NO TIME, black with orange frames."
+              }
+            },
+            "print-ordering": {
+              "name": "Print ordering",
+              "title": "Reorder your print without the fuss",
+              "what": "Once your designs are approved, send us the product and the quantity. We confirm the proof with you, then start.",
+              "gets": ["Your approved designs", "Reprints", "A proof before every run", "Consistent colour and material"],
+              "who": "For companies that order print often, or have several branches.",
+              "request": "Order your print",
+              "steps": ["Order", "Approval", "Production"],
+              "alt": "A company’s approved designs are listed on a screen, and business cards and their quantity are chosen. The proof appears and is approved. The cards then go into a parcel, which is closed and labelled with the company’s logo.",
+              "words": {
+                "example": "Example: a company with several branches",
+                "line1": "You choose the product and the quantity.",
+                "line2": "We send you the proof to approve.",
+                "line3": "We print it in the same colours, on the same material.",
+                "logo": "Your logo",
+                "page": "Company print",
+                "branch": "Dubai branch",
+                "designs": "Your approved designs",
+                "cards": "Business cards",
+                "brochure": "Brochure",
+                "rollup": "Roll-up banner",
+                "bags": "Bags",
+                "quantity": "Quantity:",
+                "amount": "2 boxes",
+                "ready": "Approved design",
+                "proof": "The proof",
+                "item": "Business cards, 2 boxes",
+                "approve": "Approve proof",
+                "approved": "Approved",
+                "order": "Your current order",
+                "got": "Order received",
+                "agreed": "Proof approved",
+                "printing": "Printing",
+                "sent": "On its way to you",
+                "same": "Same colours, same material"
+              }
+            }
           }
         }
       },
@@ -104,7 +262,7 @@
         ]
       },
       "close": {
-        "title": "What should we make for you?",
+        "title": "What shall we make for you?",
         "lead": "Tell us the item, the quantity and your deadline, and send your logo. We’ll come back with options and a proposal."
       }
     }

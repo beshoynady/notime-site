@@ -1,0 +1,124 @@
+/* What Print & Gifts' sections share (production-print-gifts-marks.tsx). */
+.pm-mark {
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+}
+.pm-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  color: var(--ink, var(--a));
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.pm-logo b {
+  font-weight: 800;
+}
+.pm-tall {
+  flex-direction: column;
+}
+.pm-pattern {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- a box in 3D ---------- */
+.pm-carton {
+  --rx: -16deg;
+  --ry: -32deg;
+  position: absolute;
+  width: calc(var(--bw) * var(--k));
+  height: calc(var(--bh) * var(--k));
+  perspective: calc(1500 * var(--k));
+}
+.pm-solid {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+}
+.pm-solid > * {
+  position: absolute;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.pm-back,
+.pm-front {
+  inset: 0;
+  transform: translateZ(calc(var(--bd) / 2 * var(--k)));
+}
+.pm-back {
+  background: var(--inside, #dcc9b0);
+  transform: translateZ(calc(var(--bd) / -2 * var(--k)));
+}
+.pm-far,
+.pm-side {
+  inset-block: 0;
+  left: calc((var(--bw) - var(--bd)) / 2 * var(--k));
+  width: calc(var(--bd) * var(--k));
+  transform: rotateY(90deg) translateZ(calc(var(--bw) / 2 * var(--k)));
+}
+.pm-solid > .pm-far {
+  background: var(--inside-shade, #cbb698);
+  backface-visibility: visible;
+  transform: rotateY(90deg) translateZ(calc(var(--bw) / -2 * var(--k)));
+}
+.pm-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(40 25 10 / 0.16);
+}
+.pm-top {
+  inset-inline: 0;
+  top: calc((var(--bh) - var(--bd)) / 2 * var(--k));
+  height: calc(var(--bd) * var(--k));
+  transform: rotateX(90deg) translateZ(calc(var(--bh) / 2 * var(--k)));
+}
+
+/* ---------- our own pieces ---------- */
+.pm-ours {
+  justify-self: start;
+  margin: 0;
+}
+.pm-ours > div {
+  display: flex;
+  gap: 12px;
+}
+.pm-ours span {
+  position: relative;
+  width: var(--ours-w, 150px);
+  height: var(--ours-h, 150px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fffaf0;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+}
+.pm-ours img {
+  box-sizing: border-box;
+  padding: 8px;
+  object-fit: contain;
+}
+.pm-ours figcaption {
+  margin-top: 7px;
+  font-size: max(14.5px, 15 * var(--f, 1px));
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- movement the sections share ---------- */
+/* from where --from puts it, in sight all along */
+@keyframes pm-from {
+  from {
+    transform: var(--from);
+  }
+}
+/* in its place, for a part whose own transform must stay */
+@keyframes pm-appear {
+  from {
+    opacity: 0;
+  }
+}

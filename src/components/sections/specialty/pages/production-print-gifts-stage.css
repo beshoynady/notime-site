@@ -86,7 +86,6 @@
   border-radius: 14px;
   touch-action: pan-y;
 }
-/* The anchors stay on the page while their pictures are not, so a link to one still lands on the stage. */
 .pg-service {
   position: absolute;
   inset: 0;
@@ -103,7 +102,7 @@
   z-index: 1;
 }
 /* the gift in the photo steps back behind the real set in front of it */
-#gifts .pg-photo img {
+.pg-service:nth-child(3) .pg-photo img {
   filter: blur(4px) brightness(0.82);
   scale: 1.03;
 }
@@ -317,16 +316,6 @@
 .pg-points {
   display: none;
 }
-.pg-panel .stg-more-body {
-  position: absolute;
-  z-index: 7;
-  bottom: calc(100% + 4px);
-  inset-inline: 0;
-  padding: 4px 18px 16px;
-  border-radius: 14px;
-  background: var(--color-ivory);
-  box-shadow: 0 24px 50px -18px rgb(46 32 23 / 0.5);
-}
 /* a very narrow phone: some lines take four rows */
 @container pg (max-width: 330px) {
   .pg {
@@ -359,10 +348,6 @@
   }
   .pg-panel p {
     font-size: 16px;
-  }
-  .pg-panel .stg-more-body {
-    inset-inline: auto 0;
-    width: 420px;
   }
 }
 
@@ -440,21 +425,12 @@
     margin: 8px 0 14px;
     font-size: clamp(15px, 2.6cqh, 17px);
   }
-  /* over the name, above its button, so the button can close it */
-  .pg-panel .stg-more {
-    position: relative;
-  }
-  .pg-panel .stg-more-body {
-    bottom: calc(100% + 6px);
-    inset-inline: 0 auto;
-    width: 330px;
+  .pg-panel a {
+    margin-top: clamp(8px, 2.4cqh, 20px);
   }
 }
 /* tall enough for the points as well */
 @container pg (min-width: 1100px) and (min-height: 480px) {
-  .pg-panel .stg-more {
-    display: none;
-  }
   .pg-points {
     display: grid;
     margin: clamp(8px, 2.6cqh, 22px) 0 0;
@@ -466,13 +442,6 @@
   .pg-points li {
     padding-block: clamp(4px, 1.4cqh, 11px);
     border-top: 1px solid rgb(99 71 49 / 0.25);
-  }
-}
-
-/* from 1024px a #service link lands with the section's heading in view, under the floating header */
-@media (min-width: 1024px) {
-  .pg .pg-service {
-    scroll-margin-top: 54px;
   }
 }
 

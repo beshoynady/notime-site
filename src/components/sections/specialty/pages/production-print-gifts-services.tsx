@@ -5,16 +5,15 @@
  * table in front of a workshop, one per service, each with its name (they are the tabs). The chosen
  * one comes forward, large, with its group, and the workshop behind it changes. The opening scene
  * (`production-print-gifts-opening.tsx`) follows one gift from the choice to the hands that open it,
- * on this same table, and leaves the corporate gifts service on it. Each workshop carries its
- * service's menu anchor, so the mega menu's links land here with that service on the table.
+ * on this same table, and leaves the corporate gifts service on it. Each service's menu anchor is on
+ * its own section under the stage, and its Details button goes there.
  */
 import "./production-print-gifts-stage.css";
 import "./production-print-gifts-scene.css";
 import "./production-print-gifts-scene-play.css";
 import Image from "next/image";
 import { useEffect, type AnimationEvent } from "react";
-import { ButtonLink } from "@/components/ui/button-link";
-import { DetailsToggle } from "@/components/ui/details-toggle";
+import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
 import { SceneButton, useStageScene } from "@/components/ui/stage-scene";
 import { Tag } from "@/components/ui/tag";
@@ -84,15 +83,7 @@ export function TableServices({ items, words, request, labels }: StageProps) {
 
         <div className="pg-pic" {...swipe}>
           {items.map(({ anchor, scene, work }, i) => (
-            <div
-              key={anchor}
-              id={anchor}
-              className="pg-service"
-              data-on={i === current || undefined}
-              data-prev={i === previous || undefined}
-              aria-hidden={i !== current}
-              style={nth(i)}
-            >
+            <div key={anchor} className="pg-service" data-on={i === current || undefined} data-prev={i === previous || undefined} aria-hidden={i !== current} style={nth(i)}>
               {scene && (
                 <div className="pg-photo" style={{ backgroundImage: `url("${scene.blur}")` }}>
                   {seen.has(i) && <Image src={scene.src} alt={scene.alt} fill sizes={PHOTO_SIZES} className="object-cover" style={{ objectPosition: FOCUS[anchor] }} />}
@@ -121,20 +112,21 @@ export function TableServices({ items, words, request, labels }: StageProps) {
         </div>
 
         <div className="pg-side" onFocus={endScene}>
-          {items.map((item, i) => {
-            const points = item.points.map((point) => <li key={point}>{point}</li>);
-            return (
-              <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== lit} className="pg-panel">
-                <h3>{item.title}</h3>
-                <p>{item.promise}</p>
-                {/* The points show beside a tall picture; where there is less room, behind Details. */}
-                <ul className="pg-points">{points}</ul>
-                <DetailsToggle label={labels.details}>
-                  <ul>{points}</ul>
-                </DetailsToggle>
-              </div>
-            );
-          })}
+          {items.map((item, i) => (
+            <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== lit} className="pg-panel">
+              <h3>{item.title}</h3>
+              <p>{item.promise}</p>
+              {/* The points show only beside a tall picture. */}
+              <ul className="pg-points">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <a href={`#${item.anchor}`} className={buttonClass("outline", "sm")}>
+                {labels.details}
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </div>

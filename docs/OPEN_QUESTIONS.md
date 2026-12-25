@@ -49,7 +49,7 @@ Items that need an answer from Rand or the user before the related work can be b
 
 ## Added with the category pages (D57, 2026-11-08)
 <!-- Category pages replacing per-service pages was approved by the user under Rand's delegation (2026-11-07): DECISIONS D57, no open question. -->
-22. **Rental equipment inventory.** Which cameras, lenses, lighting, sound and stage equipment does NO TIME actually rent out? Until this list arrives, the rental module shows four categories only (Camera, Lighting, Sound, Stage): no models, brands, quantities or prices (CONTENT_CHECKLIST #20). **Also (D71):** does NO TIME rent out event equipment (LED screens, audio, lighting, kiosks) as well as cameras? If yes, LED screens and kiosks join the module as two more categories; until the client confirms, they are not shown.
+22. **Rental equipment inventory.** Which cameras, lenses, lighting, sound and stage equipment does NO TIME actually rent out? Until this list arrives, the rental module shows four categories only (Camera, Lighting, Sound, Stage): no models, brands, quantities or prices (CONTENT_CHECKLIST #20). **Partly answered 2026-12-25 (D336):** the owner confirmed cameras, lighting, large speakers and sound, large screens, staging and camping equipment. **Still open:** the full equipment list, kiosks, and whether a crew comes with the equipment. Until then the page mentions no crew, installation, models or quantities.
 23. **Online print store.** Is an online print store live today, or planned? Until a real store exists, the page presents "Order your print online" through the quote form: no cart, no prices (CONTENT_CHECKLIST #21).
 
 ## Added with the Software & Digital brief (D65, 2026-11-08)
@@ -154,3 +154,9 @@ Items that need an answer from Rand or the user before the related work can be b
 81. **Visual Production's opening scene still shows a clapperboard and a camera crane.** The brief keeps the scene as it is, but also rules out film-set props. Keep them, or take them out?
 
 82. **Real photos inside an example.** NO TIME's own photos of a celebration and of catering stand among the pictures of Visual Production's wedding and restaurant examples, without «من عملنا», as in the approved drawing. Is that all right with those clients?
+
+83. **Print ordering: a page, or WhatsApp (D335)?** Will clients reorder on an online page, or by message? The section shows a request on a screen and promises no login, account or payment. The question "Can I order prints online?" on the page also waits for this answer.
+
+84. **Print & Gifts: is there always a printed sample before the full run,** or is a digital proof sometimes enough? The packaging section says a sample is made first, and print ordering says the proof is confirmed with the client.
+
+85. **Gifts: where are they delivered?** To each recipient, or to the client's office? The section says only that the gifts are wrapped and delivered.

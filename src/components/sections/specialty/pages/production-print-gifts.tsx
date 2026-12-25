@@ -1,6 +1,6 @@
 /**
  * What only Print & Gifts shows, handed to the template by its route so no other page downloads it:
- * the hero, printed in front of you (D295), and the services, "the table". The pieces are Flow
+ * the hero, printed in front of you (D295), the services, "the table", and their own sections. The pieces are Flow
  * cut-outs (D202) and the logo on them is NO TIME's own, from the brand files; the film is
  * decorative, as on every specialty page.
  */
@@ -12,6 +12,7 @@ import { DepthLayer } from "@/components/ui/depth-layer";
 import type { FilmData, PrintedPiece } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 import { Fill, FILM_SIZES, type PageKinds } from "../frame-parts";
+import { PrintServiceSections } from "./production-print-gifts-details";
 import { TableServices } from "./production-print-gifts-services";
 
 /** The logo as each piece carries it (light and texture added to the brand files, never new colours). */
@@ -134,9 +135,10 @@ function PrintLive({ film }: { film: Extract<FilmData, { kind: "print-live" }> }
   );
 }
 
-/** Print & Gifts' own parts, for its route: the hero's scene and its services, "the table". */
+/** Print & Gifts' own parts, for its route: the hero's scene and its services, "the table" and their sections. */
 export const kinds: PageKinds = {
   Scene: ({ film }) => (film.kind === "print-live" ? <PrintLive film={film} /> : null),
   Services: TableServices,
+  Details: PrintServiceSections,
   oneScreen: true,
 };

@@ -20,7 +20,8 @@
   - [x] 7. 404
   - [x] 8. A simple Work index
   - [ ] 9. Whole-site check and the bilingual README
-- **Now (2026-12-25, D334): Visual Production is built**, six sections with an example client in each. Questions left: OQ 80–82. **Next:** `docs/prompts/print-services.md` (Print & Gifts, local, approved by the owner), the last service page.
+- **Now (2026-12-25, D335, D336): Print & Gifts is built**, the last service page: six sections with an example client in each (OQ 83–85). Visual Production's rental section shows the stage, lighting, sound, screens and camping gear as well (OQ 22), and its hero opens lit. **Next:** step 9, the whole-site check and the bilingual README, with mobile speed.
+- **Before that (2026-12-25, D334): Visual Production is built**, six sections with an example client in each. Questions left: OQ 80–82.
 - **Before that (2026-12-25, D333): Marketing & Social Media is built** with an example client in each of its five sections and all seven platforms. Questions left: OQ 78, 79.
 - **Before that (2026-12-25, D332): PR & Influencers has the owner's changes** (`docs/prompts/owner-changes-examples.md`, local): the first service stays lit, every platform, another example in each section. The first service also stays lit on Events, Visual Production and Print & Gifts.
 - **Before that (2026-12-25, D331): PR & Influencers is built** from `docs/prompts/influence-services.md` (local): the page's message in the hero and the six services' sections. **Next:** Marketing & Social Media, `docs/prompts/marketing-services.md` (local), approved by the owner. Questions left on PR: OQ 76, 77.

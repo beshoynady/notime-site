@@ -1,0 +1,506 @@
+/* The Print ordering section (production-print-gifts-ordering.tsx): an order on a screen, and its parcel. */
+.or {
+  --a: #8a2d4f;
+  --b: #e58a6c;
+  --pink: #f0b7a0;
+  background: #f5d9cb;
+}
+.or-scene {
+  --w: 358;
+  --h: 446;
+}
+.or-art {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- the company's card, `--card` wide ---------- */
+.or-card {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(var(--card) * var(--k));
+  height: calc(var(--card) * 0.6 * var(--k));
+  padding-inline-start: 10%;
+  border-radius: 4px;
+  background: linear-gradient(calc(var(--dir) * 90deg), var(--a) 10%, #fffdf8 10%);
+  box-shadow: 0 5px 12px rgb(46 32 23 / 0.25);
+  font-size: calc(var(--card) * 0.115 * var(--k));
+}
+
+/* ---------- the screen ---------- */
+.or-screen {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: calc(292 * var(--k));
+  overflow: hidden;
+  border: 6px solid #2a2522;
+  border-radius: 16px;
+  background: #fffaf5;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+  font-size: max(12px, 14 * var(--k));
+  line-height: 1.4;
+}
+.or-bar {
+  --a: #fff;
+  --b: var(--pink);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(38 * var(--k));
+  padding: 0 12px;
+  background: #8a2d4f;
+  color: #fff;
+  font-weight: 700;
+}
+.or-bar > span:nth-child(2) {
+  display: none;
+}
+.or-bar > span:last-child {
+  padding: 1px 12px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.18);
+  font-weight: 600;
+}
+.or-pages {
+  position: relative;
+  flex: 1;
+}
+
+/* ---------- 1: the approved designs, and a quantity ---------- */
+.or-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(6 * var(--k));
+  padding: 0 calc(12 * var(--k));
+}
+.or-list > b {
+  font-size: 1.12em;
+  font-weight: 800;
+}
+.or-list > div {
+  --card: 38;
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--k));
+  padding: calc(4 * var(--k)) calc(10 * var(--k));
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #ead9cd;
+  white-space: nowrap;
+}
+.or-list > div:nth-child(2) {
+  background: #fbeee7;
+  box-shadow: inset 0 0 0 2.5px var(--a);
+}
+.or-list > div > b {
+  flex: 1;
+  font-weight: 700;
+}
+/* the design's small picture; the card's name is too small to read, so only its mark shows */
+.or-list > div > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(46 * var(--k));
+  height: calc(33 * var(--k));
+  border-radius: 8px;
+  background: #f7e6dc;
+}
+.or-list .or-card {
+  font-size: calc(9 * var(--k));
+}
+.or-list .or-card b {
+  display: none;
+}
+.or-list > div i {
+  --a: #fff;
+  --b: var(--pink);
+  display: grid;
+  place-items: center;
+  width: calc(18 * var(--k));
+  height: calc(26 * var(--k));
+  background: #8a2d4f;
+  font-size: calc(7 * var(--k));
+}
+.or-list > div .or-rollup {
+  width: calc(12 * var(--k));
+  height: calc(30 * var(--k));
+  background: linear-gradient(#8a2d4f 60%, var(--pink) 60%);
+}
+.or-list > div .or-bag {
+  --a: #8a2d4f;
+  --b: #fff;
+  border-top: 3px solid #8a2d4f;
+  background: var(--pink);
+}
+.or-list em {
+  padding: 0.15em 0.8em;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--a);
+  font-style: normal;
+  font-weight: 700;
+}
+.or-list em b {
+  color: var(--a);
+}
+.or-list small {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  color: var(--green);
+  font-size: max(12px, 0.9em);
+  font-weight: 600;
+}
+
+/* ---------- 2: the proof ---------- */
+.or-proof {
+  --card: 146;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--k));
+}
+.or-proof > div {
+  position: relative;
+  padding: calc(12 * var(--k));
+  border-radius: 12px;
+  background: #f1e4da;
+}
+/* where it will be cut */
+.or-proof > div::after {
+  content: "";
+  position: absolute;
+  inset: calc(7 * var(--k));
+  border: 1.5px dashed var(--a);
+  border-radius: 4px;
+}
+.or-proof p {
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+  margin: 0;
+  color: var(--color-cocoa);
+  font-weight: 600;
+}
+.or-proof p > b {
+  color: var(--color-espresso);
+  font-size: 1.2em;
+  font-weight: 800;
+}
+.or-proof p > span {
+  display: grid;
+}
+.or-proof p > span > * {
+  grid-area: 1 / 1;
+  justify-content: center;
+  padding: 0.4em 1.5em;
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.or-proof u {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--a);
+  color: var(--a);
+}
+
+/* ---------- 3: where the order stands ---------- */
+.or-status {
+  --card: 118;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+  padding-inline: calc(10 * var(--k));
+}
+.or-status ul {
+  display: grid;
+  gap: calc(10 * var(--k));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.or-status li {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 700;
+}
+.or-status li:first-child {
+  font-size: 1.15em;
+  font-weight: 800;
+}
+.or-status > div {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  max-width: calc(140 * var(--k));
+  text-align: center;
+}
+.or-status > div .or-card {
+  margin-bottom: 0.6em;
+  rotate: -3deg;
+}
+.or-status > div b {
+  font-weight: 700;
+}
+.or-status small {
+  color: var(--color-cocoa);
+  font-size: max(12px, 0.9em);
+  font-weight: 600;
+}
+
+/* ---------- the parcel, drawn 500×390 ---------- */
+.or-parcel {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(500 * var(--p) * var(--k));
+  height: calc(390 * var(--p) * var(--k));
+  translate: -50%;
+  --p: 0.37;
+}
+.or-parcel > * {
+  --k: calc(var(--p) * var(--scene));
+}
+.or-art {
+  --scene: var(--k);
+}
+.or-parcel::before {
+  content: "";
+  position: absolute;
+  inset: auto 4% 2% 12%;
+  height: 20%;
+  border-radius: 50%;
+  background: rgb(90 45 25 / 0.28);
+  filter: blur(calc(14 * var(--p) * 1px));
+}
+.or-parcel .pm-carton {
+  --rx: -24deg;
+  --ry: -30deg;
+  --inside: #a9794a;
+  --inside-shade: #b5844f;
+  top: calc(136 * var(--k));
+  left: calc(96 * var(--k));
+}
+.or-parcel .pm-front {
+  background: linear-gradient(#d3a571, #c4935c);
+}
+.or-parcel .pm-side {
+  background: #bd8d57;
+}
+/* the lid with its tape */
+.or-parcel .pm-top {
+  background: linear-gradient(90deg, transparent 44%, rgb(255 250 240 / 0.65) 44% 56%, transparent 56%) #d9ae7b;
+}
+.or-label {
+  position: absolute;
+  inset: 24% 14% 18%;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #fffaf0;
+  font-size: calc(30 * var(--k));
+}
+.or-scene:not([data-step="2"]) :is(.pm-top, .or-label, .or-going) {
+  visibility: hidden;
+}
+.or-going,
+.or-shown {
+  --card: 190;
+  position: absolute;
+  top: calc(44 * var(--k));
+  left: calc((54 + var(--n) * 12) * var(--k));
+  rotate: calc(-6deg + var(--n) * 7deg);
+}
+/* the approved proof, over its parcel */
+.or-shown {
+  --card: 230;
+  top: calc(20 * var(--k));
+  left: calc(170 * var(--k));
+  opacity: 0;
+  rotate: -5deg;
+  transition: opacity 0.4s ease;
+}
+.or-scene[data-step="1"] .or-shown {
+  opacity: 1;
+}
+
+/* on a phone the parcel is small: its card and its label carry the mark alone */
+@media (max-width: 767.98px) {
+  .or-parcel .pm-logo b {
+    display: none;
+  }
+  .or-parcel .pm-mark {
+    font-size: 1.8em;
+  }
+}
+
+@media (min-width: 768px) {
+  .or-scene {
+    --w: 1270;
+    --h: 372;
+  }
+  .or-screen {
+    inset: 0 auto 0 0;
+    inset-inline: 0 auto;
+    width: calc(700 * var(--k));
+    height: 100%;
+    border-width: max(6px, 11 * var(--k));
+    font-size: max(12px, 16 * var(--k));
+  }
+  .or-bar {
+    height: calc(52 * var(--k));
+    padding-inline: calc(22 * var(--k));
+  }
+  .or-list {
+    gap: calc(7 * var(--k));
+    padding-inline: calc(22 * var(--k));
+  }
+  .or-list > div {
+    --card: 42;
+    gap: calc(16 * var(--k));
+    padding: calc(5 * var(--k)) calc(16 * var(--k));
+  }
+  .or-list > div > span {
+    width: calc(54 * var(--k));
+    height: calc(38 * var(--k));
+  }
+  .or-proof {
+    --card: 290;
+    flex-direction: row;
+    gap: calc(38 * var(--k));
+  }
+  .or-proof > div {
+    padding: calc(24 * var(--k));
+  }
+  .or-proof > div::after {
+    inset: calc(14 * var(--k));
+  }
+  .or-proof p {
+    justify-items: start;
+    gap: 0.7em;
+  }
+  .or-status {
+    --card: 250;
+  }
+  .or-status ul {
+    gap: calc(15 * var(--k));
+  }
+  .or-status > div {
+    max-width: none;
+  }
+  .or-parcel {
+    --p: 0.95;
+    inset-inline: auto calc(20 * var(--k));
+    translate: none;
+  }
+}
+@media (min-width: 1000px) {
+  .or-bar > span:nth-child(2) {
+    display: block;
+  }
+}
+
+/* ---------- from 1200px: the names over the screen, the list and the request on one row under it ---------- */
+@media (min-width: 1200px) {
+  /* the table the parcel stands on */
+  .or::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(50% - 56 * var(--f));
+    background: #ecc5b2;
+  }
+  .or-board {
+    position: relative;
+    grid-template: auto auto auto auto / 1fr auto;
+    align-content: center;
+    gap: calc(4 * var(--f)) calc(20 * var(--f));
+    box-sizing: border-box;
+    padding-inline: calc(48 * var(--f));
+  }
+  .or-board > .svc-text:first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(50 * var(--f));
+  }
+  .or-board > .svc-text:first-child p {
+    flex: none;
+    width: calc(560 * var(--f));
+    margin: 0;
+    font-size: max(15px, 16.5 * var(--f));
+  }
+  .or-scene {
+    grid-column: 1 / -1;
+  }
+  .or-scene .scn-steps {
+    margin-top: calc(8 * var(--f));
+  }
+  .or-board > .svc-half {
+    grid-area: 3 / 1;
+  }
+  .or-board > .svc-half ~ .svc-half {
+    grid-area: 4 / 1;
+  }
+  .or-board > .svc-request {
+    grid-area: 3 / 2 / 5;
+    align-self: center;
+  }
+}
+
+/* ---------- movement: the designs are listed and a quantity set; the proof is approved; the parcel is filled ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .or-scene[data-opening] .or-list > div {
+    --from: translateY(22px);
+    animation: scn-enter 0.45s ease calc(0.05s + var(--n) * 0.2s) backwards;
+  }
+  .or-scene[data-opening] .or-list em {
+    --from: scale(0.6);
+    animation: scn-enter 0.4s ease 1.9s backwards;
+  }
+  .or-scene[data-opening] .or-list em b {
+    animation: scn-enter 0.3s ease 2.8s backwards;
+  }
+  .or-scene[data-step="1"] .or-proof > div {
+    --from: translateX(calc(var(--dir) * -60px));
+    animation: scn-enter 0.7s ease 0.1s backwards;
+  }
+  .or-scene[data-step="1"] .or-shown .or-card {
+    --from: translateY(-34px);
+    animation: scn-enter 0.7s ease 0.3s backwards;
+  }
+  .or-scene[data-step="1"] .pk-done {
+    --from: scale(1.7);
+    animation: scn-enter 0.45s ease 2.6s backwards;
+  }
+  .or-scene[data-step="2"] .or-status .sl-tick {
+    --from: scale(1.7);
+    animation: scn-enter 0.4s ease calc(0.2s + var(--n) * 1s) backwards;
+  }
+  .or-scene[data-step="2"] .or-going .or-card {
+    --from: translateY(calc(-260 * var(--k)));
+    animation: scn-enter 1s ease-in calc(0.1s + var(--n) * 0.5s) backwards;
+  }
+  .or-scene[data-step="2"] .pm-top {
+    animation: pm-appear 0.45s ease 2.4s backwards;
+  }
+  .or-scene[data-step="2"] .or-label {
+    --from: scale(1.6);
+    animation: scn-enter 0.5s ease 3.2s backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .or-shown {
+    transition: none;
+  }
+}
