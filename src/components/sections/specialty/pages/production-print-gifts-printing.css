@@ -365,6 +365,13 @@
   .pr-results {
     --u: var(--k);
   }
+  /* the English words are longer: smaller, so they keep the Arabic margin */
+  [dir="ltr"] .pr-rollup {
+    font-size: calc(14 * var(--u));
+  }
+  [dir="ltr"] .pr-cards > div + div {
+    font-size: calc(17 * var(--u));
+  }
 }
 
 /* ---------- from 1200px: the printer runs across the section, the words under it at the start ---------- */
