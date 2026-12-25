@@ -148,6 +148,8 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | Services stage: the six workshops | `pt-{printing,stand,packaging,gifts,order,merch}.webp` | Flow stills, mood imagery | **Yes** |
 | Its opening scene: the plain gifts and the bow | `pt-{cap,jersey,bottle,notebook,tote,bow}.webp` | Flow cut-outs | **Yes** |
 | On the table: the roll-up, the flag, the cards, the proof, the stand model, the sign | `pt-{rollup,flag,cards-printed,proof,stand-model,sign}.webp` | Drawn in code | No |
+| The six services’ sections (D335), another example client in each; listed per service in `src/content/specialty-pages/production-print-gifts.ts` | Gifts: `pt-{bottle,notebook,mug,medal,dates}`. Clothing: `pt-{shirt,shirt-navy,shirt-orange,shirt-teal,cap-teal,tote-plain,bottle,squeegee}`. Stands: `pt-workshop`, `pt-hall` | Flow stills and cut-outs, mood imagery (printing, packaging and print ordering are drawn in code) | **Yes** |
+| NO TIME’s own pieces beside them, marked «من عملنا» | `public/images/work/print/{awards-box,set-box,gift-set,cap-plate,gift-bag}`, `work/smith-gulf/smith-gulf-1` | Real work | No |
 | "Our work": the horse box, the heritage set and its bag, three caps, the bottle | `public/images/work/print/{set-box,gift-set,gift-bag,cap-horses,cap-patch,cap-plate,bottle-horses}.webp` | The client's Drive, design pictures of pieces the owner confirmed were produced (OQ 63) | **Yes**, with photos of the pieces |
 | "Our work": the awards box | `public/images/work/print/awards-box.webp` | Company profile, p. 24 | No, but the client's permission is needed (OQ 17) |
 
