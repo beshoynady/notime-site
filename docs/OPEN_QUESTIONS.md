@@ -129,4 +129,8 @@ Items that need an answer from Rand or the user before the related work can be b
 
 69. **The test site can be found by search engines.** `notime-site-amber.vercel.app` sends no "noindex". Its canonical links point to `notimehub.com`, which today shows another site. Should the test site be hidden from search until launch? *Suggestion:* yes, with one setting that launch day removes.
 
-70. **"What you receive" on Websites & Apps (D325).** The lists come from the agreed drawing and promise deliverables, so the owner confirms each. **Confirmed (owner, 2026-12-25):** Websites, as written; support after launch is named with no length of time. The other services’ lists are added here as their sections are built. **Button, settled (owner, 2026-12-25):** every button on the page says «احجزوا مكالمة تعارف مجانية» / "Book a free intro call"; the 30 minutes stay in the FAQ answer.
+70. **"What you receive" on Websites & Apps (D325).** The lists come from the agreed drawing and promise deliverables, so the owner confirms each. **Confirmed (owner, 2026-12-25):** Websites, as written; support after launch is named with no length of time. **To confirm:** the lists of Mobile apps, Desktop applications, Systems, Online stores, QR menu, UX and AI (`services.details.sections.<anchor>.gets` in the messages). **Button, settled (owner, 2026-12-25):** every button on the page says «احجزوا مكالمة تعارف مجانية» / "Book a free intro call"; the 30 minutes stay in the FAQ answer.
+
+71. **How long does website maintenance last?** The Websites section names "maintenance and support after handover" with no length of time (owner, 2026-12-25). The team needs one agreed answer for when a client asks.
+
+72. **Which robot roles does the supplier really offer?** Events' new script names four: welcoming guests, answering questions, presenting and shows. Confirm each with the supplier before the section goes live.

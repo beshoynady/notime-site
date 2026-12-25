@@ -36,6 +36,17 @@
   justify-self: start;
 }
 
+/* a small phone on small screens: its page keeps every stage */
+@media (max-width: 767.98px) {
+  .st .st-phone .sws-done {
+    padding-top: 0.3em;
+  }
+  .st .st-phone .sws-stages {
+    gap: 0.35em;
+    padding: 0.55em;
+  }
+}
+
 /* ---------- the path and the shoe ---------- */
 .st-path {
   position: absolute;

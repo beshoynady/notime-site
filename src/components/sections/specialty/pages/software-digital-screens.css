@@ -347,7 +347,7 @@
   }
 }
 /* a low window: the days step aside for the lines */
-@container (min-width: 900px) and (max-height: 345px) {
+@container (min-width: 640px) and (min-aspect-ratio: 2 / 1) and (max-height: 385px) {
   .sws-main .swd-days {
     display: none;
   }
@@ -360,7 +360,7 @@
   }
 }
 /* a narrow window: the charts go under the orders */
-@container (min-width: 640px) and (max-width: 899.98px) {
+@container (min-width: 640px) and (max-width: 899.98px) and (max-aspect-ratio: 2 / 1) {
   .sws-dash .sws-win {
     grid-template-columns: 124px minmax(0, 1fr);
   }

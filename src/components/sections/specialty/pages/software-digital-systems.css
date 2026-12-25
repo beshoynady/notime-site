@@ -1,7 +1,7 @@
 /*
  * The Systems section (software-digital-systems.tsx). Phones: the manager's phone, whole, with the
  * four notes under it. From 768px: the whole dashboard, sized by its own box (`--s`), with the notes
- * in a row under it; from 1330px, where the dashboard keeps its width, two notes at each side.
+ * in a row under it; from 1240px, where the dashboard keeps its width, two notes at each side.
  */
 .sy {
   background: var(--color-ivory);
@@ -135,7 +135,7 @@
     min-height: 370px;
   }
 }
-@media (min-width: 1330px) {
+@media (min-width: 1240px) {
   .sy {
     --pad: max(28px, (100cqw - 1660px) / 2);
     grid-template-columns: 168px minmax(0, 1fr) 168px;

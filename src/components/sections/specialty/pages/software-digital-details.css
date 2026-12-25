@@ -9,6 +9,9 @@
   display: grid;
   gap: 24px;
   overflow: clip;
+  /* laid out only as it comes near the screen: the eight drawings are most of the page's elements */
+  content-visibility: auto;
+  contain-intrinsic-height: auto 1250px;
   padding: 56px 20px 64px;
   color: var(--color-espresso);
 }
@@ -22,6 +25,7 @@
     --gutter: max(28px, calc(48 * var(--uw)));
     scroll-margin-top: -88px; /* full width, so a link lands it at the very top, not under the header's room */
     min-height: 100svh;
+    contain-intrinsic-height: auto 100svh;
     padding: 32px var(--gutter);
   }
 }
