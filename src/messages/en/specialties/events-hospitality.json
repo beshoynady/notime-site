@@ -196,6 +196,38 @@
                 "depth": "6 metres",
                 "logo": "Your logo"
               }
+            },
+            "launches": {
+              "name": "Product launches & brand activations",
+              "title": "Launch your product at an event of its own",
+              "what": "We handle the invitations, the venue and the reveal. Afterwards, we take the product to shopping malls so the public can see it too.",
+              "gets": [
+                "Event concept and programme",
+                "Invitations and guest reception",
+                "Stage, sound and lighting",
+                "Displays in shopping malls",
+                "Sponsor activations"
+              ],
+              "who": "Companies launching a product, opening a branch or rebranding, and event sponsors.",
+              "request": "Get a quote for your launch",
+              "steps": [
+                "The invitation",
+                "The launch",
+                "On show"
+              ],
+              "alt": "An invitation to a car launch in a red envelope, then the cover lifts off the car in front of the guests, then the same car on show in a shopping mall.",
+              "words": {
+                "line1": "We design and send the invitations, and follow up on replies.",
+                "line2": "We set up the stage, lights and sound, and reveal the product to your guests.",
+                "line3": "We display the product at the mall, and our team answers visitors’ questions.",
+                "logo": "Your logo",
+                "invite": "You are invited to",
+                "event1": "the launch of",
+                "event2": "our new car",
+                "date": "Thursday 14 January, 7:30 pm",
+                "place": "Dubai",
+                "reply": "RSVP"
+              }
             }
           }
         }

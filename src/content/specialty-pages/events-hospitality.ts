@@ -22,6 +22,12 @@ export const CONFERENCE_DAY = [
 /** The finished stand, the last step of the Exhibitions section. */
 export const STAND_PHOTO = "/images/ai/ev-exhibition.webp";
 
+/** The launch and the display after it, the same car in both, and which part of each stays in view. */
+export const LAUNCH_PHOTOS = [
+  { photo: "/images/ai/ev-launch.webp", focus: "45% 50%" },
+  { photo: "/images/ai/ev-launch-mall.webp", focus: "62% 50%" },
+];
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.
