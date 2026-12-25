@@ -12,7 +12,7 @@ import "./production-print-gifts-stage.css";
 import "./production-print-gifts-scene.css";
 import "./production-print-gifts-scene-play.css";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, type AnimationEvent } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { DetailsToggle } from "@/components/ui/details-toggle";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
@@ -40,14 +40,27 @@ export function TableServices({ items, words, request, labels }: StageProps) {
   const { current, previous, seen, select } = useServiceStage(items);
   const { state, finish, replay, stageProps } = useStageScene<HTMLDivElement>();
 
-  // The scene is about one gift: the corporate gifts service waits under it, and is what it leaves on the table.
+  // The scene is about one gift: the corporate gifts service waits under it. The first service's name is lit
+  // all along, and it opens when the scene ends.
   const gifts = items.findIndex(({ anchor }) => anchor === "gifts");
   useEffect(() => {
     if (state !== "done") select(gifts, false);
   }, [state, gifts, select]);
 
-  // Reaching the services with the keyboard ends the scene that covers them.
-  const endScene = state === "done" ? undefined : finish;
+  /** The service named in the tabs and beside the picture. */
+  const lit = state === "done" ? current : 0;
+
+  const onAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
+    if (event.target instanceof Element && event.target.hasAttribute("data-scene-end")) select(0);
+    stageProps.onAnimationEnd(event);
+  };
+
+  /** Reaching the services with the keyboard ends the scene that covers them, on the first one. */
+  const endScene = () => {
+    if (state === "done") return;
+    finish();
+    select(0, false);
+  };
 
   /** Shows a service; choosing one during the scene ends it. */
   const choose = (index: number) => {
@@ -61,7 +74,7 @@ export function TableServices({ items, words, request, labels }: StageProps) {
 
   return (
     <div className="stg-fit">
-      <div className="pg" data-fit-box {...stageProps}>
+      <div className="pg" data-fit-box {...stageProps} onAnimationEnd={onAnimationEnd}>
         <div className="pg-ctl">
           <SceneButton state={state} onReplay={replay} label={labels.replay} />
           <ButtonLink href={request.href} className="pg-request">
@@ -102,7 +115,7 @@ export function TableServices({ items, words, request, labels }: StageProps) {
           ))}
           <div className="pg-table" aria-hidden="true" />
           <div className="pg-row" onFocus={endScene}>
-            <StageThumbs items={row} current={current} onSelect={choose} label={labels.services} />
+            <StageThumbs items={row} current={lit} onSelect={choose} label={labels.services} />
           </div>
           {state !== "done" && <Opening alt={words.alt} blurs={[items.at(-1)?.scene?.blur, items[gifts]?.scene?.blur]} focus={FOCUS.gifts} />}
         </div>
@@ -111,7 +124,7 @@ export function TableServices({ items, words, request, labels }: StageProps) {
           {items.map((item, i) => {
             const points = item.points.map((point) => <li key={point}>{point}</li>);
             return (
-              <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} className="pg-panel">
+              <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== lit} className="pg-panel">
                 <h3>{item.title}</h3>
                 <p>{item.promise}</p>
                 {/* The points show beside a tall picture; where there is less room, behind Details. */}

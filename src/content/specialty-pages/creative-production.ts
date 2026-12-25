@@ -26,15 +26,6 @@ export const creativeProduction: SpecialtyPage = {
   },
   stories: [
     {
-      anchor: "photography",
-      stage: {
-        ...scene(
-          "photo-shoot",
-          "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABQBACdASoYAA0APtFUo0uoJKMhsAgBABoJQBUesW+U1FHRO2Zu/G8d2YcQAOJ9izfTG/NOLFmzLLWo1cteeUOyCmZsbepYUb9utqkfaXInmm9JQe3Me66JjNVJgnuc5ba+NrbBszl+Du9LVbUrPjA2HiKF1uvwqAAVIGruirPbcX2jIn14qBWn3Flu9hb3LeH9ij3e7BR/KaKMX5KSJmzx97t2C9a3l/Talc/sOa+LOe6K78oSUvZMswN0OYTlo+AJeZ/MGkwgAA==",
-        ),
-      },
-    },
-    {
       anchor: "video",
       stage: {
         ...scene(
@@ -42,6 +33,15 @@ export const creativeProduction: SpecialtyPage = {
           "data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADwBACdASoYAA0APtFUo0uoJKMhsAgBABoJYgCdFQAuwAcq42oQ3nS7JUeDAnN2HIAA3lOJyRatXWxnVtEerkkMJeXZdJjpFGlIjO9HPHGSdzF/ZfNmq4qQ9oFjW2zqu36ifU97bc2GQ55SPgU+C4dLOHivn8LqI8GzKCwhHBowI4esH8+UtBG2eJMNdfvA+X1R6apIUaG74/LR7tm0Vs+nezbITmEpXT/xpGk4BE8jRmhje78EMmOoDp/FaLDIWi2ugNIAAAA=",
         ),
         work: OUR_REELS[0].poster,
+      },
+    },
+    {
+      anchor: "photography",
+      stage: {
+        ...scene(
+          "photo-shoot",
+          "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAABQBACdASoYAA0APtFUo0uoJKMhsAgBABoJQBUesW+U1FHRO2Zu/G8d2YcQAOJ9izfTG/NOLFmzLLWo1cteeUOyCmZsbepYUb9utqkfaXInmm9JQe3Me66JjNVJgnuc5ba+NrbBszl+Du9LVbUrPjA2HiKF1uvwqAAVIGruirPbcX2jIn14qBWn3Flu9hb3LeH9ij3e7BR/KaKMX5KSJmzx97t2C9a3l/Talc/sOa+LOe6K78oSUvZMswN0OYTlo+AJeZ/MGkwgAA==",
+        ),
       },
     },
     {

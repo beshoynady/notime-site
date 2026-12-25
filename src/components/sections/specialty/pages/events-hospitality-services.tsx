@@ -11,7 +11,7 @@
  * template draws the section and its heading around it. Each scene shows its tiny blurred copy until it loads (and, on phones, under
  * the card, where the sharp picture melts into it, so the subject stays above the card); the real
  * photo's frame and label wait for the photo. It opens with a scene (`events-hospitality-opening.tsx`)
- * that ends as the celebrations service.
+ * that ends on the celebrations; the first service's name is lit all along, and opens after it.
  */
 import "./events-hospitality-opening.css";
 import { useLocale } from "next-intl";
@@ -40,6 +40,8 @@ export function EventsServices({ items, words, sections, request, labels }: Stag
   /** The service the scene ends as: it is on the stage, under the scene, while the scene plays. */
   const celebrated = items.findIndex((item) => item.anchor === CELEBRATED);
   const current = opening ? celebrated : chosen;
+  /** The service whose name is lit. */
+  const lit = opening ? 0 : chosen;
 
   /** Puts a service on the stage; choosing one during the scene ends it and opens from the service under it. */
   const choose = (index: number) => {
@@ -50,9 +52,12 @@ export function EventsServices({ items, words, sections, request, labels }: Stag
   const swipe = useSwipe(items.length, current, choose);
   const [workShown, setWorkShown] = useState<ReadonlySet<string>>(() => new Set());
 
-  /** The scene's end chooses the service it ends as. */
+  /** The scene's end opens the first service from the celebrations it ends on. */
   const onAnimationEnd = (event: AnimationEvent<HTMLDivElement>) => {
-    if (event.target instanceof Element && event.target.hasAttribute("data-scene-end")) select(celebrated, false);
+    if (event.target instanceof Element && event.target.hasAttribute("data-scene-end")) {
+      select(celebrated, false);
+      select(0);
+    }
     stageProps.onAnimationEnd(event);
   };
 
@@ -97,7 +102,7 @@ export function EventsServices({ items, words, sections, request, labels }: Stag
           ))}
           {opening && <Opening words={words} locale={locale} photo={items[celebrated].scene?.src} sizes={SCENE_SIZES} />}
           {items.map((item, i) => (
-            <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} inert={opening} className="ev-card">
+            <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== lit} inert={opening} className="ev-card">
               <h3>{item.title}</h3>
               <p>{item.promise}</p>
               {sections.includes(item.anchor) ? (
@@ -122,7 +127,7 @@ export function EventsServices({ items, words, sections, request, labels }: Stag
             <SceneButton state={state} onReplay={replay} label={labels.replay} />
           </div>
         </div>
-        <StageThumbs items={items} current={current} onSelect={choose} label={labels.services} className="ev-thumbs" />
+        <StageThumbs items={items} current={lit} onSelect={choose} label={labels.services} className="ev-thumbs" />
       </div>
     </div>
   );

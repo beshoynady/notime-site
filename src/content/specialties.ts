@@ -89,8 +89,8 @@ const specialties: Specialty[] = [
     },
     menuImage: "/images/ai/menu-04-visual.webp",
     services: [
-      s("photography", "Photography", "التصوير الفوتوغرافي"),
       s("video", "Video production", "إنتاج الفيديو"),
+      s("photography", "Photography", "التصوير الفوتوغرافي"),
       s("motion", "Motion graphics", "الموشن جرافيك"),
       s("ai-content", "AI content creation", "صناعة المحتوى بالذكاء الاصطناعي"),
       s("set-design", "Set & stage design", "تصميم الديكور والمسرح"),
