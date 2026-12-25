@@ -1,6 +1,6 @@
 /**
  * What only Visual Production shows, handed to the template by its route so no other page downloads
- * it: the hero's live-show scene (D295) and the services, "the edit". The hero's pictures are Flow
+ * it: the hero's live-show scene (D295), the services, "the edit", and their own sections. The hero's pictures are Flow
  * stills (D202), cut into layers that move at different depths; the film is decorative, as on every
  * specialty page.
  */
@@ -10,6 +10,7 @@ import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
 import type { FilmData } from "@/content/specialty-pages";
 import { Cutout, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
+import { ProductionServiceSections } from "./creative-production-details";
 import { EditServices } from "./creative-production-services";
 
 /** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
@@ -76,5 +77,6 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
 export const kinds: PageKinds = {
   Scene: ({ film }) => (film.kind === "live-show" ? <LiveShow film={film} /> : null),
   Services: EditServices,
+  Details: ProductionServiceSections,
   oneScreen: true,
 };

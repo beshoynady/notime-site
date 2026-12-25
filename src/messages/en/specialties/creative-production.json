@@ -3,32 +3,33 @@
     "creative-production": {
       "meta": {
         "title": "Visual Production · NO TIME Creative House",
-        "description": "Photography, video, motion graphics and AI content, with the sets and the equipment behind them: event coverage, product and food shoots, editing, sound and post-production."
+        "description": "Photos and video of events, weddings and products, motion graphics and AI content, with editing, colour and sound, set design, and camera equipment to rent."
       },
       "hero": {
-        "lead": "Photography, video, motion graphics and AI content, with the sets and the equipment behind them. We cover events on the ground, shoot products and food, and take every piece through editing, sound and post-production. We also use AI tools to develop richer visual ideas.",
-        "quote": "Get a quote for your production",
-        "browse": "See the six services",
-        "captions": ["Take one.", "We film the moment as it happens.", "We animate what a camera can’t catch.", "Then, the final frame."]
+        "promise": "We film your events and products, ready to publish",
+        "lead": "We cover events and weddings in photos and video, shoot products and food, and design motion graphics. Then we do the edit, the colour and the sound, and deliver in the sizes you need.",
+        "quote": "Get a quote for your shoot",
+        "browse": "See our services",
+        "captions": ["We film your event.", "We pick the best moments.", "We add the titles and motion.", "And you get a video ready to post."]
       },
       "way": {
-        "title": "From the idea to the final frame, in four steps.",
+        "title": "How we work with you",
         "steps": [
           {
-            "title": "Idea & script",
-            "text": "The treatment and the script, approved by you before we shoot."
+            "title": "Idea",
+            "text": "We agree the idea and the place before we shoot."
           },
           {
             "title": "Shoot",
-            "text": "Light, set and camera planned for each shot."
+            "text": "We set up the light and the space, and shoot."
           },
           {
             "title": "Edit",
-            "text": "Editing, colour, sound design and post-production."
+            "text": "We choose the shots, set the colour and sound, and you send your notes."
           },
           {
-            "title": "Deliver",
-            "text": "Cut and sized for the channels you show it on."
+            "title": "Delivery",
+            "text": "You get the photos and video in the sizes you need."
           }
         ]
       },
@@ -39,24 +40,18 @@
           "alt": "A camera films a couple’s wedding entrance, then a celebration on stage, then a drink being poured in a café. Each shot drops onto an editing timeline, and together they become one reel that plays on a phone."
         },
         "stories": {
-          "photography": {
-            "short": "Photography",
-            "promise": "Event, product and portrait photography, lit with intent.",
-            "points": ["Event coverage", "Product photography", "Food styling and photography", "Portraits", "Light planned for each shot"],
-            "scene": "A photographer shoots a plate of fruit against a coloured backdrop in a studio."
-          },
           "video": {
             "short": "Video",
-            "promise": "From script and shoot to the final edit and colour.",
-            "points": [
-              "Reels, short videos and event coverage",
-              "Wedding and event videos",
-              "Product and brand videos",
-              "Script, shoot, editing and colour",
-              "Sound design and post-production"
-            ],
+            "promise": "We film your occasion, pick its best shots and get them ready to post.",
+            "points": ["Event coverage", "Weddings and celebrations", "Reels and short videos", "Product videos", "Editing, colour and sound"],
             "scene": "A videographer with a handheld camera films a couple’s wedding entrance among their guests.",
             "work": "Our work: a reel we shot at an exhibition, and a motion graphics reel of a hurdler."
+          },
+          "photography": {
+            "short": "Photography",
+            "promise": "We photograph events, products, food and people.",
+            "points": ["Event coverage", "Product photography", "Food styling and photography", "Portraits", "Light planned for each shot"],
+            "scene": "A photographer shoots a plate of fruit against a coloured backdrop in a studio."
           },
           "motion": {
             "short": "Motion graphics",
@@ -66,7 +61,7 @@
           },
           "ai-content": {
             "short": "AI content",
-            "promise": "AI-assisted imagery and video, art-directed to the brand.",
+            "promise": "Pictures and videos that would be hard to film.",
             "points": ["AI video ads and short videos", "AI imagery and campaign key visuals", "Art direction true to your brand", "Editing, sound and finishing"],
             "scene": "A large screen showing the Dubai skyline among giant flowers, a picture made with AI."
           },
@@ -82,6 +77,138 @@
             "points": ["Cameras", "Lenses", "Lighting", "Audio"],
             "scene": "A camera, lenses, a gimbal, microphones and a light laid out on a blue table."
           }
+        },
+        "details": {
+          "labels": {
+            "gets": "What’s included",
+            "who": "Who it’s for",
+            "request": "Get a quote for your shoot"
+          },
+          "sections": {
+            "video": {
+              "name": "Video",
+              "title": "We film the occasion, and you get a video to post",
+              "what": "We film events, weddings and products, then choose the best shots and cut them into short videos for your accounts.",
+              "gets": ["Event coverage", "Weddings and celebrations", "Reels and short videos", "Product videos", "Editing, colour and sound"],
+              "who": "For companies and individuals with an event, a wedding or a new product.",
+              "request": "Get a quote for video",
+              "steps": ["Filming", "Editing", "Posting"],
+              "alt": "Three cameras film a wedding: the couple’s entrance, the hall and the dessert table. The best shots drop onto an editing strip and their colours warm. Then the video plays upright on a phone, beside a wide and a square version, and two reels NO TIME made.",
+              "words": {
+                "example": "Example: a wedding",
+                "line1": "We film from several angles.",
+                "line2": "We choose the best shots and set the colour and sound.",
+                "line3": "You get the video in the sizes your accounts need.",
+                "title": "Our big night",
+                "subtitle": "The best moments",
+                "tall": "Upright: reels, stories",
+                "wide": "Wide: YouTube",
+                "square": "Square: posts",
+                "ours": "Our work",
+                "wideMore": "and your website"
+              }
+            },
+            "photography": {
+              "name": "Photography",
+              "title": "Photos that do your product justice",
+              "what": "We set up the space and the light, photograph products, food, people and events, then retouch the photos and send them to you.",
+              "gets": ["Event coverage", "Product photography", "Food styling and photography", "Portraits"],
+              "who": "For shops, restaurants and companies.",
+              "request": "Get a quote for a photo shoot",
+              "steps": ["Light", "Shoot", "Retouch"],
+              "alt": "A plate of mezze on a table half in shadow; light reaches it from one side, then the other. The camera focuses and takes the photo, and prints drop beside it: the table, desserts, drinks and a coffee pot. Then a line passes over the photo, from before retouching to after.",
+              "words": {
+                "example": "Example: a restaurant’s menu",
+                "line1": "We arrange the product and set the light.",
+                "line2": "We shoot from more than one angle.",
+                "line3": "We correct the colour, and the photos are ready to use.",
+                "before": "Before",
+                "after": "After"
+              }
+            },
+            "motion": {
+              "name": "Motion graphics",
+              "title": "We explain your idea in motion",
+              "what": "We write the script, draw the scenes and animate them, so your audience gets the idea in one short video.",
+              "gets": ["Explainer videos", "Logo animation", "Titles", "Event screen content"],
+              "who": "For a service or an idea that’s hard to show with a camera alone.",
+              "request": "Get a quote for motion graphics",
+              "steps": ["Drawing", "Animation", "Screening"],
+              "alt": "Four scenes drawn in pencil take colour and play as a short video: a coffee bean falls and sprouts two leaves; a cup fills and its steam draws a street; a shop’s awning opens and people walk to it; then the logo “Your café” with “Opening soon” under it. Last, the same video plays on a phone and on an event screen.",
+              "words": {
+                "example": "Example: a café opening",
+                "line1": "We write the script and draw the scenes for you to approve.",
+                "line2": "We animate them and add the sound.",
+                "line3": "You get it for your accounts and your event screens.",
+                "shot1": "It starts with a bean",
+                "shot2": "Roasted and brewed",
+                "shot3": "In the heart of the city",
+                "shot4": "Opening soon",
+                "brand": "Your café"
+              }
+            },
+            "ai-content": {
+              "name": "AI content",
+              "title": "Pictures and videos that would be hard to film",
+              "what": "We use AI tools for ideas that would otherwise need far-off locations and big sets, and our designers check every picture against your identity.",
+              "gets": ["Campaign images", "Short video ads", "Art direction that follows your identity", "Editing and sound"],
+              "who": "For campaigns that need a striking idea.",
+              "request": "Get a quote for AI content",
+              "steps": ["Idea", "Picture", "Video"],
+              "alt": "A perfume bottle on a plain table, with a typed request beside it: our bottle among dunes of flowers. Sand dunes and giant flowers grow around it, with three versions, one of them chosen. Then the chosen picture moves and becomes an ad on a phone.",
+              "words": {
+                "example": "Example: a perfume brand’s campaign",
+                "line1": "You describe the idea, and we send you a few directions.",
+                "line2": "We develop the one you choose.",
+                "line3": "We turn it into pictures and video for your ads.",
+                "yours": "Your request",
+                "request": "“Our bottle among dunes of flowers”",
+                "slogan": "A scent that blooms in the desert",
+                "discover": "Discover it"
+              }
+            },
+            "set-design": {
+              "name": "Sets & stages",
+              "title": "We design the set, then build it",
+              "what": "We draw the set and model it in 3D, then build it in the studio or at your venue.",
+              "gets": ["Set concept", "Drawings and 3D model", "Build and installation", "Lighting"],
+              "who": "For shoots, celebrations and stage shows.",
+              "request": "Get a quote for a set",
+              "steps": ["Drawing", "Model", "Build"],
+              "alt": "A stage with arches and flowers drawn in lines, its width and height marked. It becomes a 3D model that turns a little, then the real stage is built in the same place and its lights come on.",
+              "words": {
+                "example": "Example: an awards stage",
+                "line1": "We draw it to fit the space.",
+                "line2": "You see it from every angle before we build.",
+                "line3": "We build it and light it before the shoot.",
+                "width": "Stage width",
+                "height": "Height"
+              }
+            },
+            "rental": {
+              "name": "Equipment rental",
+              "title": "Equipment for your own crew",
+              "what": "We rent out cameras, lenses, lighting and sound to people with their own crew. Tell us what you’re shooting, and we’ll suggest what you need.",
+              "gets": ["Cameras", "Lenses", "Lighting", "Sound"],
+              "who": "For camera crews and freelance photographers.",
+              "request": "Ask for equipment",
+              "steps": ["Your shoot", "Equipment", "Pick-up"],
+              "alt": "An equipment table seen from above. Three kinds of shoot appear, an event, a product and an interview, and the interview is chosen. The camera, the lens, the light and the microphone come forward with their names, then settle in a case, each with a tick.",
+              "words": {
+                "example": "Example: filming an interview",
+                "line1": "You tell us what you’re shooting.",
+                "line2": "We suggest the right equipment.",
+                "line3": "We check it with you at pick-up.",
+                "event": "Event",
+                "product": "Product",
+                "interview": "Interview",
+                "camera": "Camera",
+                "lens": "Lens",
+                "light": "Light",
+                "mic": "Microphone"
+              }
+            }
+          }
         }
       },
       "faq": {
@@ -93,11 +220,11 @@
           },
           {
             "question": "Do you make images and video with AI?",
-            "answer": "Yes: AI video ads and short videos, cinematic AI video, and AI imagery and key visuals for campaigns, art-directed to your brand."
+            "answer": "Yes. We make campaign images and short video ads, and our designers check them against your identity."
           },
           {
             "question": "Do you style and shoot food and products?",
-            "answer": "Yes: food styling, product photography and cinematic product videos."
+            "answer": "Yes. We style and shoot food, and photograph and film products."
           },
           {
             "question": "Do you handle editing and sound?",
@@ -110,7 +237,7 @@
         ]
       },
       "close": {
-        "title": "Your first take starts here.",
+        "title": "What shall we film for you?",
         "lead": "Tell us what you want to make, where it will be shown and when you need it. We’ll come back with a treatment and a proposal."
       }
     }

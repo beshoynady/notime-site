@@ -3,13 +3,53 @@
  * messages). Each stage is a Flow picture of the service (mood imagery, D202) in its natural colours.
  */
 import type { Blur, SpecialtyPage } from ".";
-import { ai } from "./media";
+import { ai, photo, type ScenePhoto } from "./media";
 
 /** A Flow picture of a service, with its tiny blurred copy (24px webp), shown until it loads. */
 const scene = (name: string, blur: Blur) => ({ scene: ai(`pv-${name}`), blur });
 
 /** NO TIME's own reels, shown on the video service as "Our work" (the same files Home shows). */
 export const OUR_REELS = ["up-stand", "reel-mariam"].map((name) => ({ video: `/video/${name}.webm`, poster: `/images/work/${name}.webp` }));
+
+/** One of the site's photos of real work, in a scene that doesn't name it as ours. */
+const taken = (path: string, focus = "50% 50%"): ScenePhoto => ({ src: `/images/work/${path}.webp`, focus });
+
+/*
+ * The services' own sections: what each scene shows, for a different example in each. Temporary
+ * pictures, to be replaced by the client's own one service at a time.
+ */
+
+/** Video, a wedding: what the three cameras see, and the finished reel. */
+export const WEDDING_PHOTOS = {
+  frames: [photo("pv-wedding-film"), photo("ev-wedding", "50% 40%"), taken("private-celebrations/private-celebrations-5")],
+  reel: photo("pv-frame-wedding", "50% 20%"),
+};
+
+/** Photography, a restaurant's menu: the dish, and the prints beside it. */
+export const MENU_PHOTOS = {
+  dish: photo("pv-03-food"),
+  prints: [photo("ir-12-food", "50% 60%"), taken("catering/catering-4"), taken("catering/catering-6", "50% 60%"), photo("pv-dallah")],
+};
+
+/** AI content, a perfume brand: the bottle, the dunes, the same bottle on them, and the flowers (width over height). */
+export const PERFUME_PHOTOS = {
+  bottle: ai("pv-bottle"),
+  dunes: photo("pv-07-dunes", "50% 72%"),
+  onDune: photo("pv-07-bottle", "50% 72%"),
+  flowers: {
+    peony: { src: ai("pv-flower-peony"), ratio: 368 / 331 },
+    orange: { src: ai("pv-flower-orange"), ratio: 404 / 426 },
+    pink: { src: ai("pv-flower-pink"), ratio: 288 / 295 },
+    coral: { src: ai("pv-flower-coral"), ratio: 332 / 247 },
+    blue: { src: ai("pv-flower-blue"), ratio: 238 / 228 },
+  },
+};
+
+/** Sets, an awards stage: drawn, modelled and built. */
+export const STAGE_PHOTOS = { drawing: photo("pv-06-stage-drawing"), model: photo("pv-06-stage-model"), built: photo("pv-06-stage") };
+
+/** Equipment rental: the table from above. */
+export const KIT_PHOTO = photo("pv-kit");
 
 /** The objects that come out of a screen, at their depths. */
 const objects = (["ribbon", "sphere", "ring", "film"] as const).map((name) => ({ name, src: ai(`pv-11-${name}`) }));

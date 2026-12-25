@@ -1,0 +1,258 @@
+/* The Photography section (creative-production-photography.tsx): a dish, its light, its prints and its retouch. */
+.ph {
+  background: #fbf6ea;
+}
+.ph-scene {
+  --w: 390;
+  --h: 312;
+}
+.ph-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ph-photo .vp-cover {
+  --shape: 1.792;
+}
+/* as photographed the free table is at the left: turned in Arabic, so the prints lie next to the words */
+.ph-photo .pk-photo img {
+  transform: scaleX(var(--dir));
+}
+.ph-photo i {
+  position: absolute;
+}
+
+/* ---------- the light, from one side then the other ---------- */
+.ph-shade {
+  inset: 0;
+  background: linear-gradient(to left, rgb(24 14 6 / 0.9), rgb(24 14 6 / 0.55) 45%, transparent);
+  opacity: 0;
+}
+.ph-shade + .ph-shade {
+  rotate: 180deg;
+}
+
+/* ---------- the viewfinder, the flash and the prints ---------- */
+.ph-taken,
+.ph-focus,
+.ph-tags {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.ph-scene[data-step="1"] :is(.ph-taken, .ph-focus),
+.ph-scene[data-step="2"] .ph-tags {
+  opacity: 1;
+}
+.ph-taken {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ph-focus {
+  top: 23%;
+  inset-inline-end: 15%;
+  box-sizing: border-box;
+  width: 29%;
+  height: 60%;
+  border: 3px solid #ffd25e;
+  border-radius: 10px;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.5));
+}
+.ph-finder {
+  --corner: calc(26 * var(--k));
+  position: absolute;
+  inset: calc(16 * var(--k));
+  background:
+    linear-gradient(#fff 0 0) 0 0 / var(--corner) 4px,
+    linear-gradient(#fff 0 0) 0 0 / 4px var(--corner),
+    linear-gradient(#fff 0 0) 100% 0 / var(--corner) 4px,
+    linear-gradient(#fff 0 0) 100% 0 / 4px var(--corner),
+    linear-gradient(#fff 0 0) 0 100% / var(--corner) 4px,
+    linear-gradient(#fff 0 0) 0 100% / 4px var(--corner),
+    linear-gradient(#fff 0 0) 100% 100% / var(--corner) 4px,
+    linear-gradient(#fff 0 0) 100% 100% / 4px var(--corner);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px rgb(0 0 0 / 0.6));
+}
+.ph-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+/* the prints keep to the start edge of a wider picture, beside the words */
+.ph-taken .pk-art {
+  inset-inline: 0 auto;
+}
+.ph-print {
+  --x: 10;
+  --turn: -6deg;
+  position: absolute;
+  top: calc((8 + var(--n) * var(--gap)) * var(--k));
+  inset-inline-start: calc(var(--x) * var(--k));
+  box-sizing: border-box;
+  width: calc(var(--print) * var(--k));
+  padding: calc(var(--print) * 0.05 * var(--k)) calc(var(--print) * 0.05 * var(--k)) calc(var(--print) * 0.14 * var(--k));
+  background: #fff;
+  box-shadow: 0 10px 24px rgb(46 32 23 / 0.32);
+  rotate: calc(var(--dir) * -1 * var(--turn));
+}
+.ph-taken .pk-art {
+  --print: 112;
+  --gap: 66;
+}
+.ph-print .pk-photo {
+  aspect-ratio: 1.45;
+}
+.ph-print:nth-child(2) {
+  --x: 56;
+  --turn: 5deg;
+}
+.ph-print:nth-child(3) {
+  --turn: -4deg;
+}
+.ph-print:nth-child(4) {
+  --x: 58;
+  --turn: 6deg;
+}
+
+/* ---------- before and after ---------- */
+.ph-scene[data-step="2"] .ph-photo > .vp-cover > .pk-photo {
+  filter: saturate(0.4) brightness(0.78) contrast(0.85);
+}
+.ph-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 26% 0 0);
+  visibility: hidden;
+}
+[dir="rtl"] .ph-after {
+  clip-path: inset(0 0 0 26%);
+}
+.ph-scene[data-step="2"] .ph-after {
+  visibility: visible;
+}
+/* both are cut at the same line, 26% of the picture from its end edge */
+.ph-line {
+  inset-block: 0;
+  inset-inline-end: 26%;
+  width: 4px;
+  background: #fff;
+  box-shadow: 0 0 10px rgb(0 0 0 / 0.4);
+  opacity: 0;
+}
+.ph-scene[data-step="2"] .ph-line {
+  opacity: 1;
+}
+.ph-tags {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  justify-content: space-between;
+}
+.ph-tags b {
+  padding: 2px 14px;
+  border-radius: 8px;
+  background: #fffaf0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .ph-scene {
+    --w: 896;
+    --h: 472;
+  }
+  .ph-taken .pk-art {
+    --print: 215;
+    --gap: 98;
+  }
+  .ph-print {
+    --x: 27;
+  }
+  .ph-print:nth-child(2) {
+    --x: 125;
+  }
+  .ph-print:nth-child(4) {
+    --x: 134;
+  }
+  .ph-finder {
+    --corner: calc(54 * var(--k));
+    inset: calc(30 * var(--k));
+  }
+}
+
+/* ---------- from 1200px: the photo runs to the screen's edges, over its line and steps ---------- */
+@media (min-width: 1200px) {
+  .ph-board {
+    grid-template-columns: 1fr 1.92fr;
+  }
+  .ph-board > * {
+    margin-inline: calc(48 * var(--f)) calc(36 * var(--f));
+  }
+  .ph-board .svc-name {
+    font-size: calc(33 * var(--f));
+    white-space: nowrap;
+  }
+  .ph-board .svc-checks {
+    display: grid;
+    gap: calc(9 * var(--f));
+    font-size: max(15px, 16 * var(--f));
+  }
+  .ph-scene {
+    display: grid;
+    grid-area: 1 / 2 / -1;
+    grid-template-rows: 1fr auto;
+    margin: 0;
+  }
+  .ph-scene .scn-picture {
+    --example-inset: calc(20 * var(--f));
+    aspect-ratio: auto;
+  }
+  .ph-scene .scn-steps {
+    padding: calc(18 * var(--f)) calc(20 * var(--f)) calc(22 * var(--f));
+    padding-inline-end: calc(48 * var(--f));
+  }
+}
+
+/* ---------- movement: the light comes on; focus, flash, prints; the line passes ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ph-scene[data-opening] .ph-shade {
+    animation: ph-lit 1.3s ease 0.3s backwards;
+  }
+  .ph-scene[data-opening] .ph-shade + .ph-shade {
+    animation-delay: 2.4s;
+  }
+  .ph-scene[data-step="1"] .ph-focus {
+    --from: scale(1.5);
+    animation: scn-enter 0.6s ease 0.1s backwards;
+  }
+  .ph-scene[data-step="1"] .ph-flash {
+    animation: ph-flash 0.45s ease 1s;
+  }
+  .ph-scene[data-step="1"] .ph-print {
+    --from: translateY(-40px);
+    animation: scn-enter 0.55s ease calc(1.5s + var(--n) * 0.7s) backwards;
+  }
+  .ph-scene[data-step="2"] .ph-after {
+    animation: pk-type 2.6s ease-in-out 0.2s backwards;
+  }
+  .ph-scene[data-step="2"] .ph-line {
+    animation: ph-sweep 2.6s ease-in-out 0.2s backwards;
+  }
+}
+@keyframes ph-lit {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes ph-flash {
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes ph-sweep {
+  from {
+    inset-inline-end: 100%;
+  }
+}

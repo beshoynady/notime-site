@@ -1,0 +1,190 @@
+/* The Motion graphics section (creative-production-motion.tsx): the drawings, the video, and where it is shown. */
+.mg {
+  background: #e3eee4;
+}
+.mg-scene {
+  --w: 350;
+  --h: 262;
+}
+.mg-scene .pk-view {
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+}
+.mg .scn-steps {
+  --on-text: #174a3c;
+}
+
+/* ---------- the pencil drawings ---------- */
+.mg-sheets {
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: calc(9 * var(--k));
+  box-sizing: border-box;
+  padding: calc(9 * var(--k));
+  background: #e0d2b4;
+}
+.mf-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fffdf6;
+  box-shadow: 0 4px 12px rgb(46 32 23 / 0.2);
+  counter-increment: shot;
+}
+.mg-sheets {
+  counter-reset: shot;
+}
+.mf-sheet::before {
+  content: counter(shot);
+  position: absolute;
+  top: calc(5 * var(--k));
+  inset-inline-start: calc(5 * var(--k));
+  width: 1.7em;
+  border-radius: 50%;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  font-size: max(12px, 14 * var(--k));
+  font-weight: 700;
+  line-height: 1.7;
+  text-align: center;
+}
+.mf-sheet svg {
+  flex: 1;
+  min-height: 0;
+}
+.mf-sheet p {
+  margin: 0;
+  padding: 0 4px calc(6 * var(--k));
+  color: #5b4a3d;
+  font-size: max(12px, 19 * var(--k));
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ---------- the event's screen and the phone ---------- */
+.mg-shown {
+  background: linear-gradient(#efe2c6 0 74%, #cdb48a 74%);
+}
+.mg-screen {
+  position: absolute;
+  top: calc(14 * var(--k));
+  inset-inline-end: calc(12 * var(--k));
+  box-sizing: border-box;
+  overflow: hidden;
+  width: calc(290 * var(--k));
+  aspect-ratio: 16 / 9;
+  border: calc(5 * var(--k)) solid #2a2522;
+  border-radius: calc(6 * var(--k));
+  box-shadow: 0 16px 34px rgb(46 32 23 / 0.35);
+}
+/* the screen's stand */
+.mg-shown .pk-art::before {
+  content: "";
+  position: absolute;
+  top: calc(177 * var(--k));
+  inset-inline-end: calc(70 * var(--k));
+  width: calc(170 * var(--k));
+  height: calc(16 * var(--k));
+  background: #6b5138;
+  clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+}
+.mg-shown .pk-phone {
+  position: absolute;
+  bottom: calc(8 * var(--k));
+  inset-inline-start: calc(8 * var(--k));
+  width: calc(108 * var(--k));
+  aspect-ratio: 0.49;
+  border-width: calc(5 * var(--k));
+  border-radius: calc(20 * var(--k));
+}
+
+@media (max-width: 767.98px) {
+  /* the logo stands clear of the phone in front of the screen */
+  .mg-screen .mf-film {
+    translate: calc(var(--dir) * 16%) 0;
+  }
+}
+@media (min-width: 768px) {
+  .mg-scene {
+    --w: 730;
+    --h: 400;
+  }
+  .mg-screen {
+    top: calc(50 * var(--k));
+    inset-inline-end: calc(26 * var(--k));
+    width: calc(478 * var(--k));
+    border-width: calc(9 * var(--k));
+  }
+  .mg-shown .pk-art::before {
+    top: calc(319 * var(--k));
+    inset-inline-end: calc(120 * var(--k));
+    width: calc(290 * var(--k));
+    height: calc(20 * var(--k));
+  }
+  .mg-shown .pk-phone {
+    bottom: calc(34 * var(--k));
+    inset-inline-start: calc(26 * var(--k));
+    width: calc(162 * var(--k));
+    border-width: calc(7 * var(--k));
+    border-radius: calc(28 * var(--k));
+  }
+}
+
+/* ---------- from 1200px: the screen in the middle, the words on both sides ---------- */
+@media (min-width: 1200px) {
+  .mg-board {
+    grid-template: 1fr auto auto / 254fr 730fr 254fr;
+    gap: calc(16 * var(--f)) calc(24 * var(--f));
+    box-sizing: border-box;
+    padding: calc(22 * var(--f)) calc(40 * var(--f));
+  }
+  .mg-board > .svc-text:first-child {
+    grid-area: 1 / 1;
+    padding-top: calc(28 * var(--f));
+  }
+  .mg-board .svc-name {
+    margin-bottom: calc(10 * var(--f));
+    font-size: calc(35 * var(--f));
+  }
+  .mg-board .svc-text h2 + p {
+    margin-top: calc(12 * var(--f));
+    font-size: max(15px, 16.5 * var(--f));
+  }
+  .mg-scene .scn-picture {
+    aspect-ratio: 730 / 430;
+  }
+  .mg-scene {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+  }
+  .mg-board > .svc-half {
+    grid-area: 1 / 3;
+    padding-top: calc(28 * var(--f));
+  }
+  .mg-board > .svc-half ~ .svc-half {
+    grid-area: 2 / 3;
+    padding: 0;
+  }
+  .mg-board .svc-checks {
+    display: grid;
+    gap: calc(11 * var(--f));
+    font-size: max(15px, 16 * var(--f));
+  }
+  .mg-board > .svc-request {
+    grid-area: 3 / 3;
+    padding-block: calc(9 * var(--f));
+    line-height: 1.45;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ---------- movement: the drawings appear in order; the video plays, then again on both screens ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mg-scene[data-opening] .mf-sheet {
+    animation: pk-type 0.8s ease-in-out calc(var(--n) * 0.8s) backwards;
+  }
+}

@@ -148,3 +148,9 @@ Items that need an answer from Rand or the user before the related work can be b
 78. **Marketing: does the team answer comments and messages for the client (D333)?** The Social media section says it does, along the lines agreed with the client. If not, that line and the scene's third step change.
 
 79. **Marketing: who pays the ad budget?** Does the client pay Google and Meta directly, or is it part of the quote? Until the owner answers, the page says only «الميزانية التي تحدّدونها» / "the budget you set".
+
+80. **Visual Production: does the team really do these three things (D334)?** The words are approved; **to confirm before launch:** that rented equipment is checked with the client at pick-up, that the team adds the sound to motion videos, and that sets are built in the studio as well as at the venue.
+
+81. **Visual Production's opening scene still shows a clapperboard and a camera crane.** The brief keeps the scene as it is, but also rules out film-set props. Keep them, or take them out?
+
+82. **Real photos inside an example.** NO TIME's own photos of a celebration and of catering stand among the pictures of Visual Production's wedding and restaurant examples, without «من عملنا», as in the approved drawing. Is that all right with those clients?

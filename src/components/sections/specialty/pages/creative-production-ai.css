@@ -1,0 +1,376 @@
+/*
+ * The AI content section (creative-production-ai.tsx): a picture that fills it from 1200px, the words on
+ * a card. A world is drawn 1366×607, --wk being one of its pixels, and stands at the end edge, so the
+ * bottle is always on the side the card leaves free.
+ */
+.ac {
+  background: #f3e6cd;
+}
+.ac-scene {
+  --w: 390;
+  --h: 478;
+}
+.ac-world {
+  position: absolute;
+  bottom: 0;
+  inset-inline-end: calc(var(--shift, 0) * -1 * var(--wk));
+  width: calc(1366 * var(--wk));
+  height: calc(607 * var(--wk));
+}
+.ac-world > .pk-photo {
+  position: absolute;
+  inset: 0;
+}
+/* photographed with the bottle at the right: turned in Arabic, where the card is */
+.ac-world > .pk-photo img {
+  transform: scaleX(var(--dir));
+}
+.ac-flower {
+  position: absolute;
+  top: calc(var(--top) * var(--wk));
+  inset-inline-end: calc(var(--end) * var(--wk));
+  width: calc(var(--width) * var(--wk));
+  filter: drop-shadow(0 calc(14 * var(--wk)) calc(12 * var(--wk)) rgb(60 30 10 / 0.35));
+  transform-origin: 50% 90%;
+}
+.ac-bottle {
+  position: absolute;
+  top: calc(80 * var(--wk));
+  inset-inline-end: calc(207 * var(--wk));
+  width: calc(243 * var(--wk));
+  filter: drop-shadow(0 calc(10 * var(--wk)) calc(10 * var(--wk)) rgb(60 34 14 / 0.4));
+}
+.ac-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #f4ece0;
+  --wk: max(100cqw / 1366, 100cqh / 607);
+  --shift: 60;
+}
+.ac-whole {
+  transition: inset-inline-end 0.8s ease;
+}
+/* the bottle moves over for the ad */
+.ac-scene[data-step="2"] .ac-whole {
+  --shift: 150;
+}
+
+/* ---------- the plain table, with the request ---------- */
+.ac-plain {
+  background: linear-gradient(#efe7da 0 66%, #c79f73 66%, #b98d5f);
+  transition: opacity 1s ease;
+}
+.ac-scene:not([data-step="0"]) .ac-plain {
+  opacity: 0;
+}
+.ac-over {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.ac-scene[data-step="0"] .ac-asked,
+.ac-scene[data-step="1"] .ac-choices,
+.ac-scene[data-step="2"] .ac-ad {
+  opacity: 1;
+}
+.ac-asked {
+  inset: auto calc(16 * var(--k)) calc(16 * var(--k));
+}
+.ac-asked p {
+  margin: 0;
+  padding: calc(12 * var(--k)) calc(20 * var(--k));
+  border-radius: 18px;
+  border-end-start-radius: 4px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+  color: var(--color-cocoa);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ac-asked b {
+  display: block;
+  color: var(--color-espresso);
+  font-size: max(15px, 18 * var(--k));
+  font-weight: 700;
+}
+
+/* ---------- the three versions ---------- */
+.ac-choices {
+  inset: auto calc(16 * var(--k)) calc(16 * var(--k));
+  display: flex;
+  justify-content: space-between;
+}
+.ac-choices > div {
+  --wk: calc(var(--mini) * var(--k) / 607);
+  --mini: 68;
+  --shift: 0;
+  position: relative;
+  width: calc(var(--mini) * 1.65 * var(--k));
+  height: calc(var(--mini) * var(--k));
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 0.7),
+    0 8px 18px rgb(46 32 23 / 0.35);
+}
+.ac-choices > div:first-child {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 8px 18px rgb(46 32 23 / 0.35);
+}
+.ac-evening {
+  background: linear-gradient(#2c4a6b, #7d8fb0 60%, #c9a98a);
+}
+.ac-rose {
+  background: linear-gradient(#f6cfd0, #f4a7a0);
+}
+.ac-choices .vp-tick {
+  position: absolute;
+  top: 5px;
+  inset-inline-start: 5px;
+  font-size: 15px;
+}
+
+/* ---------- the ad on a phone ---------- */
+.ac-ad {
+  inset-block: calc(16 * var(--k));
+  inset-inline-start: calc(16 * var(--k));
+}
+.ac-ad .pk-phone {
+  --wk: calc(0.78 * var(--phone) * var(--k) / 607);
+  --shift: 185;
+  --phone: 400;
+  width: calc(var(--phone) * 0.49 * var(--k));
+  height: calc(var(--phone) * var(--k));
+  background: #f5eee2;
+  text-align: center;
+}
+/* its sky fades into the ad's own */
+.ac-ad .ac-world {
+  mask-image: linear-gradient(transparent, #000 16%);
+}
+.ac-ad b,
+.ac-ad .pk-phone > span {
+  position: absolute;
+  inset-inline: 8%;
+}
+.ac-ad b {
+  top: 6%;
+  font-size: calc(var(--phone) * 0.05 * var(--k));
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.ac-ad .pk-phone > span {
+  bottom: 4%;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.4em 1.2em;
+  border-radius: 99px;
+  background: #fff;
+  font-size: max(12px, 14 * var(--k));
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .ac-scene {
+    --w: 900;
+    --h: 500;
+  }
+  .ac-stage,
+  .ac-scene[data-step="2"] .ac-whole {
+    --shift: 0;
+  }
+  .ac-asked {
+    inset: calc(60 * var(--k)) auto auto;
+    inset-inline: calc(40 * var(--k)) auto;
+  }
+  .ac-choices {
+    inset-inline: calc(30 * var(--k)) auto;
+    gap: 14px;
+  }
+}
+
+/* ---------- from 1200px: the picture is the section, the words on a card at its start ---------- */
+@media (min-width: 1200px) {
+  .ac-board {
+    grid-template: calc(104 * var(--f)) repeat(5, auto) 1fr / calc(432 * var(--f));
+    align-content: center;
+    gap: calc(8 * var(--f)) 0;
+    width: 100%;
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding-inline: calc(48 * var(--f));
+  }
+  /* the card, a little below the middle, under the versions */
+  .ac-board::before {
+    content: "";
+    position: relative;
+    z-index: 1;
+    grid-area: 2 / 1 / 7;
+    border-radius: calc(16 * var(--f));
+    background: #fffaf0;
+    box-shadow: 0 18px 44px rgb(46 32 23 / 0.35);
+    margin-block: calc(-14 * var(--f));
+  }
+  .ac-board > :not(.ac-scene),
+  .ac-scene .scn-steps {
+    grid-column: 1;
+    position: relative;
+    z-index: 1;
+    margin-inline: calc(26 * var(--f));
+  }
+  .ac-board > .svc-text:first-child {
+    grid-row: 2;
+  }
+  .ac-board .svc-name {
+    font-size: calc(26 * var(--f));
+  }
+  .ac-board .svc-text p {
+    line-height: 1.6;
+  }
+  .ac-board h2 {
+    font-size: calc(18 * var(--f));
+  }
+  .ac-board > .svc-half {
+    grid-row: 3;
+  }
+  .ac-board > .svc-half ~ .svc-half {
+    grid-row: 4;
+  }
+  .ac-board > .svc-half h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ac-board .svc-checks {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .ac-scene {
+    --w: 1366;
+    --h: 607;
+    display: contents;
+  }
+  .ac-scene .scn-picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .ac-scene .scn-room {
+    inset: 0;
+  }
+  /* on the sky, at the end */
+  .ac-scene .scn-example {
+    z-index: 1;
+    inset: calc(18 * var(--f)) 0 auto;
+    padding-inline: calc(48 * var(--f));
+    text-align: end;
+  }
+  .ac-scene .scn-steps {
+    grid-row: 5;
+    justify-content: flex-start;
+    margin-block: 0;
+  }
+  .ac-scene .scn-lines {
+    text-align: start;
+  }
+  .ac-board > .svc-request {
+    grid-row: 6;
+    justify-self: stretch;
+  }
+  .ac-stage,
+  .ac-scene[data-step="2"] .ac-whole {
+    --shift: 0;
+  }
+  .ac-asked {
+    inset: calc(60 * var(--f)) auto auto;
+    inset-inline-start: calc(510 * var(--f));
+    width: calc(340 * var(--f));
+  }
+  .ac-asked b {
+    font-size: calc(20 * var(--f));
+  }
+  .ac-choices {
+    inset: calc(14 * var(--f)) auto auto;
+    inset-inline-start: calc(48 * var(--f));
+    width: calc(432 * var(--f));
+  }
+  .ac-choices > div {
+    --wk: calc(74 * var(--f) / 607);
+    width: calc(135 * var(--f));
+    height: calc(74 * var(--f));
+  }
+  .ac-ad {
+    inset-block: 0;
+    inset-inline-start: calc(510 * var(--f));
+    display: grid;
+    align-items: center;
+  }
+  .ac-ad .pk-phone {
+    --phone: 462;
+    --k: var(--f);
+  }
+}
+
+/* ---------- movement: the request is typed; the flowers grow; the picture sways and the ad comes in ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ac-scene[data-opening] .ac-plain .ac-bottle {
+    --from: translateY(-24px);
+    animation: scn-enter 0.6s ease backwards;
+  }
+  .ac-scene[data-opening] .ac-asked b {
+    animation: pk-type 2s steps(26) 0.4s backwards;
+  }
+  .ac-scene[data-step="1"] .ac-whole .ac-flower {
+    --from: translateY(90px) scale(0.15) rotate(-50deg);
+    animation: scn-enter 1.1s ease-out calc(0.2s + var(--n) * 0.35s) backwards;
+  }
+  .ac-scene[data-step="1"] .ac-choices > div {
+    --from: scale(0.6);
+    animation: scn-enter 0.5s ease calc(0.1s + var(--n) * 0.25s) backwards;
+  }
+  .ac-scene[data-step="1"] .ac-choices .vp-tick {
+    --from: scale(1.7);
+    animation: scn-enter 0.4s ease 1.6s backwards;
+  }
+  .ac-scene[data-step="2"] .ac-flower {
+    animation: ac-sway 5s ease-in-out calc(var(--n) * -0.4s);
+  }
+  .ac-scene[data-step="2"] .ac-stage {
+    animation: ac-near 5s linear;
+  }
+  .ac-scene[data-step="2"] .ac-ad .pk-phone {
+    --from: translateX(calc(var(--dir) * -120px)) scale(0.7);
+    animation: scn-enter 0.8s ease 0.2s backwards;
+  }
+  .ac-scene[data-step="2"] .ac-ad :is(b, .pk-phone > span:last-child) {
+    --from: translateY(20px);
+    animation: scn-enter 0.6s ease 1s backwards;
+  }
+}
+@keyframes ac-sway {
+  30% {
+    transform: rotate(-5deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes ac-near {
+  50% {
+    scale: 1.05;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ac-over,
+  .ac-plain,
+  .ac-whole {
+    transition: none;
+  }
+}

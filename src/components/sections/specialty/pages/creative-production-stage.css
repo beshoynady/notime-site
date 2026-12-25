@@ -88,7 +88,6 @@
   border-radius: 14px;
   touch-action: pan-y;
 }
-/* The anchors stay on the page while their pictures are not, so a link to one still lands on the stage. */
 .ve-service {
   position: absolute;
   inset: 0;
@@ -185,16 +184,6 @@
 }
 .ve-points {
   display: none;
-}
-.ve-panel .stg-more-body {
-  position: absolute;
-  z-index: 4;
-  bottom: calc(100% + 4px);
-  inset-inline: 0;
-  padding: 4px 18px 16px;
-  border-radius: 14px;
-  background: var(--color-ivory);
-  box-shadow: 0 24px 50px -18px rgb(46 32 23 / 0.5);
 }
 
 /* ---------- the timeline ---------- */
@@ -316,10 +305,6 @@
   .ve-panel p {
     font-size: 16px;
   }
-  .ve-panel .stg-more-body {
-    inset-inline: auto 0;
-    width: 420px;
-  }
 }
 
 /* ---------- the player beside the name, in a wide box ---------- */
@@ -350,8 +335,8 @@
     margin-top: 6px;
     font-size: clamp(14px, 2.6cqh, 17px);
   }
-  .ve-panel .stg-more {
-    display: none;
+  .ve-panel a {
+    margin-top: clamp(8px, 2.4cqh, 20px);
   }
   .ve-points {
     display: grid;
@@ -397,13 +382,6 @@
   }
   .ve-head i {
     inset-inline-start: calc(var(--pic) + 8.5px);
-  }
-}
-
-/* from 1024px a #service link lands with the section's heading in view, under the floating header */
-@media (min-width: 1024px) {
-  .ve .ve-service {
-    scroll-margin-top: 54px;
   }
 }
 

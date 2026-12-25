@@ -6,8 +6,8 @@
  * chosen one and the player cuts to it (dragging the playhead along the ruler does the same). The
  * video service also plays NO TIME's own reels as "Our work". The opening scene
  * (`creative-production-opening.tsx`) films three moments and cuts them into a reel on this same
- * player and timeline, then leaves the video service on them. Each picture carries its service's menu
- * anchor, so the mega menu's links land here with that service in the player.
+ * player and timeline, then leaves the video service on them. Each service's menu anchor is on its own
+ * section under the stage, and its Details button goes there.
  */
 import "./creative-production-stage.css";
 import "./creative-production-scene.css";
@@ -15,8 +15,7 @@ import "./creative-production-scene-play.css";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useEffect, type CSSProperties, type PointerEvent } from "react";
-import { ButtonLink } from "@/components/ui/button-link";
-import { DetailsToggle } from "@/components/ui/details-toggle";
+import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { InViewVideo } from "@/components/ui/in-view-video";
 import { LoopToggle } from "@/components/ui/loop-toggle";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
@@ -98,7 +97,6 @@ export function EditServices({ items, words, request, labels }: StageProps) {
           {items.map(({ anchor, scene, work }, i) => (
             <div
               key={anchor}
-              id={anchor}
               className="ve-service"
               data-on={i === current || undefined}
               data-prev={i === previous || undefined}
@@ -116,20 +114,21 @@ export function EditServices({ items, words, request, labels }: StageProps) {
         </div>
 
         <div className="ve-side" onFocus={endScene}>
-          {items.map((item, i) => {
-            const points = item.points.map((point) => <li key={point}>{point}</li>);
-            return (
-              <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} className="ve-panel">
-                <h3>{item.title}</h3>
-                <p>{item.promise}</p>
-                {/* The points show beside the player; where the player takes the full width, behind Details. */}
-                <ul className="ve-points">{points}</ul>
-                <DetailsToggle label={labels.details}>
-                  <ul>{points}</ul>
-                </DetailsToggle>
-              </div>
-            );
-          })}
+          {items.map((item, i) => (
+            <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} className="ve-panel">
+              <h3>{item.title}</h3>
+              <p>{item.promise}</p>
+              {/* The points show only beside the player, where there is room. */}
+              <ul className="ve-points">
+                {item.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <a href={`#${item.anchor}`} className={buttonClass("outline", "sm")}>
+                {labels.details}
+              </a>
+            </div>
+          ))}
         </div>
 
         <div className="ve-time" style={{ "--clips": lengths.map((length) => `${length}fr`).join(" ") } as CSSProperties} onFocus={endScene}>

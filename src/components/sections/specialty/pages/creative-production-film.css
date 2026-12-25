@@ -1,0 +1,140 @@
+/*
+ * The café's motion graphics video (creative-production-film.tsx). `--pace` is how long a shot stays; a part starts `--at` after its shot, `--shot` shots in. At rest, or under
+ * reduced motion, everything is in place and the last shot covers the others.
+ */
+.mf-film,
+.mf-pencil {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mf-film {
+  overflow: visible;
+}
+.mf-film text,
+.mf-pencil text {
+  font-family: inherit;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.mf-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mf-part {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mf-sprout {
+  transform-origin: 100% 100%;
+}
+.mf-fill {
+  transform-origin: 50% 100%;
+}
+.mf-unroll {
+  transform-origin: 50% 0;
+}
+.mf-steam path {
+  stroke-dasharray: 100;
+}
+
+/* ---------- the pencil drawings ---------- */
+.mf-pencil :is(rect, path, circle, ellipse) {
+  fill: #fffdf6;
+  stroke: #5b4a3d;
+  stroke-width: 3;
+}
+.mf-pencil .mf-line {
+  fill: none;
+}
+.mf-pencil .mf-ground {
+  display: none;
+}
+.mf-pencil text {
+  fill: #5b4a3d;
+}
+
+/* ---------- playing: large in its own step, then once more on the phone and the event's screen ---------- */
+.mg-film {
+  --pace: 2.6s;
+}
+.mg-shown {
+  --pace: 1.15s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-step="1"] .mg-film, [data-step="2"] .mg-shown) {
+    .mf-shot:not(:first-child) {
+      animation: scn-enter 0.25s linear calc(var(--shot) * var(--pace)) backwards;
+    }
+    .mf-part {
+      animation: scn-enter 0.55s ease calc(var(--shot) * var(--pace) + var(--at)) backwards;
+    }
+    .mf-part.mf-fall {
+      animation-name: mf-fall;
+      animation-duration: 1.2s;
+    }
+    .mf-part.mf-fill {
+      animation-name: mf-fill;
+      animation-duration: 1.1s;
+    }
+    .mf-part.mf-unroll {
+      animation-name: mf-fill;
+    }
+    .mf-part.mf-walk {
+      animation-name: mf-walk;
+      animation-duration: 1.7s;
+      animation-timing-function: ease-out;
+    }
+    .mf-part.mf-steam {
+      animation: none;
+    }
+    .mf-steam path {
+      animation: mf-steam 1.3s ease calc(var(--shot) * var(--pace) + var(--at)) backwards;
+    }
+  }
+  .mf-rise {
+    --from: translateY(22px);
+  }
+  .mf-pop {
+    --from: scale(0.6);
+  }
+  .mf-sprout {
+    --from: scale(0.2);
+  }
+  .mf-lift {
+    --from: translateY(84px) scale(1.08);
+  }
+}
+@keyframes mf-fall {
+  0% {
+    transform: translateY(-300px);
+    animation-timing-function: ease-in;
+  }
+  45% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  68% {
+    transform: translateY(-46px);
+    animation-timing-function: ease-in;
+  }
+  90% {
+    transform: none;
+  }
+}
+@keyframes mf-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mf-steam {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes mf-walk {
+  from {
+    transform: translateX(-110px);
+  }
+}

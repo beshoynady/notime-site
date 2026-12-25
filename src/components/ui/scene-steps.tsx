@@ -121,6 +121,8 @@ interface SceneStepsProps {
   spots?: string[];
   /** How long the first step stays, where it has more to read. */
   firstMs?: number;
+  /** How long the others stay, where one plays something longer. */
+  stepMs?: number;
   /** What the drawing is an example of, in one plain line over it. */
   example?: string;
   /** The drawing. */
@@ -128,8 +130,8 @@ interface SceneStepsProps {
 }
 
 /** The scene with its steps' buttons. */
-export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, firstMs, example, children }: SceneStepsProps) {
-  const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(steps.length, { firstMs });
+export function SceneSteps({ steps, alt, className, captions = false, numbered = false, notes, lines, icons, spots, firstMs, stepMs, example, children }: SceneStepsProps) {
+  const { scene, step, choose, opening } = useSceneSteps<HTMLDivElement>(steps.length, { firstMs, stepMs });
   const written = captions || numbered ? steps : lines;
   return (
     <div className={cn("scn", numbered && "scn-numbered", className)} data-step={step} data-opening={opening}>

@@ -1,0 +1,402 @@
+/* The Video section (creative-production-video.tsx): three frames over an editing strip, then the finished sizes. */
+.vd {
+  background: var(--color-ivory);
+}
+.vd-scene {
+  --w: 350;
+  --h: 392;
+}
+.vd-scene .pk-art {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.vd-scene:not([data-step="2"]) .vd-cut,
+.vd-scene[data-step="2"] .vd-sizes {
+  opacity: 1;
+}
+
+/* ---------- the three frames ---------- */
+.vd-cut {
+  display: grid;
+  grid-template: 197fr 96fr 79fr / 1fr 1fr;
+  gap: calc(10 * var(--k));
+}
+.vd-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(12 * var(--k));
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+}
+.vd-frame:first-child,
+.vd-strip {
+  grid-column: 1 / -1;
+}
+.vd-frame .pk-photo {
+  height: 100%;
+  scale: 1.12;
+  transition: filter 1.6s ease calc(var(--n) * 0.5s);
+}
+/* the colours as the camera recorded them */
+.vd-scene[data-step="0"] .vd-frame .pk-photo {
+  filter: saturate(0.62) contrast(0.88) brightness(1.06);
+  transition: none;
+}
+/* the camera's four corners */
+.vd-frame i {
+  --corner: calc(22 * var(--k));
+  --line: calc(3 * var(--k));
+  position: absolute;
+  inset: calc(11 * var(--k));
+  background:
+    linear-gradient(#fff 0 0) 0 0 / var(--corner) var(--line),
+    linear-gradient(#fff 0 0) 0 0 / var(--line) var(--corner),
+    linear-gradient(#fff 0 0) 100% 0 / var(--corner) var(--line),
+    linear-gradient(#fff 0 0) 100% 0 / var(--line) var(--corner),
+    linear-gradient(#fff 0 0) 0 100% / var(--corner) var(--line),
+    linear-gradient(#fff 0 0) 0 100% / var(--line) var(--corner),
+    linear-gradient(#fff 0 0) 100% 100% / var(--corner) var(--line),
+    linear-gradient(#fff 0 0) 100% 100% / var(--line) var(--corner);
+  background-repeat: no-repeat;
+}
+.vd-frame span:last-child {
+  position: absolute;
+  top: calc(18 * var(--k));
+  right: calc(26 * var(--k));
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: #fff;
+  font-size: max(12px, 14 * var(--k));
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 1px 5px rgb(0 0 0 / 0.8);
+}
+.vd-frame span:last-child::before {
+  content: "";
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: #ff4136;
+}
+.vd-frame :is(i, span:last-child) {
+  transition: opacity 0.4s ease;
+}
+.vd-scene:not([data-step="0"]) .vd-frame :is(i, span:last-child) {
+  opacity: 0;
+}
+
+/* ---------- the editing strip ---------- */
+.vd-strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(9 * var(--k)) calc(12 * var(--k));
+  border-radius: calc(12 * var(--k));
+  background: var(--color-espresso);
+}
+.vd-clips {
+  display: flex;
+  gap: calc(6 * var(--k));
+  height: calc(42 * var(--k));
+}
+.vd-clips > div {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: calc(6 * var(--k));
+  box-shadow: inset 0 0 0 1.5px rgb(245 233 211 / 0.35);
+}
+.vd-clips .pk-photo {
+  height: 100%;
+  border-radius: inherit;
+}
+.vd-strip svg {
+  width: 100%;
+  height: calc(13 * var(--k));
+  stroke: #c98a3a;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transform-origin: left;
+}
+[dir="rtl"] .vd-strip svg {
+  transform-origin: right;
+}
+.vd-scene[data-step="0"] :is(.vd-clips .pk-photo, .vd-strip svg) {
+  opacity: 0;
+}
+/* the playhead: its line stands at the start of a box that slides along the strip */
+.vd-head {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(12 * var(--k));
+  translate: calc(var(--dir) * 74%) 0;
+}
+.vd-scene[data-step="0"] .vd-head {
+  translate: 0;
+}
+.vd-head::before {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: #ffb52e;
+}
+
+/* ---------- the finished sizes ---------- */
+.vd-sizes {
+  display: grid;
+  grid-template: auto auto / 190fr 142fr;
+  align-content: center;
+  align-items: end;
+  gap: calc(14 * var(--k)) calc(18 * var(--k));
+}
+.vd-sizes > div > p {
+  margin: calc(6 * var(--k)) 0 0;
+  font-size: max(12px, 14 * var(--k));
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+.vd-sizes > div > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(12 * var(--k));
+  box-shadow: 0 14px 30px rgb(46 32 23 / 0.24);
+}
+.vd-sizes .pk-photo {
+  height: 100%;
+}
+.vd-tall {
+  grid-row: 1 / -1;
+}
+.vd-sizes .pk-phone {
+  height: calc(344 * var(--k));
+  border-radius: calc(28 * var(--k));
+}
+.vd-tall .pk-phone p {
+  position: absolute;
+  inset: auto 0 12%;
+  margin: 0;
+  color: #fff;
+  font-size: max(12px, 13.5 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.75);
+}
+.vd-tall b {
+  display: block;
+  font-size: calc(24 * var(--k));
+  font-weight: 800;
+  line-height: 1.3;
+}
+/* the foot of the reel, darker under its words */
+.vd-tall .pk-photo::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(46 20 16 / 0.72));
+}
+.vd-tall u {
+  position: absolute;
+  inset: auto calc(12 * var(--k)) calc(12 * var(--k));
+  height: calc(4 * var(--k));
+  border-radius: 9px;
+  background: rgb(255 255 255 / 0.4);
+}
+.vd-tall u::before {
+  content: "";
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: left;
+}
+[dir="rtl"] .vd-tall u::before {
+  transform-origin: right;
+}
+.vd-wide > div {
+  aspect-ratio: 16 / 9;
+}
+.vd-square > div {
+  aspect-ratio: 1;
+}
+.vd-sizes .pk-sign {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: calc(40 * var(--k));
+  height: calc(40 * var(--k));
+  padding: calc(9 * var(--k));
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.93);
+  fill: currentColor;
+}
+/* on phones our reels are up on the stage */
+.vd-ours,
+.vd-wide span:not(.pk-photo) {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .vd-frame:not(:first-child) span:last-child {
+    top: calc(14 * var(--k));
+    right: calc(40 * var(--k));
+  }
+}
+
+@media (min-width: 1200px) {
+  .vd-board {
+    grid-template-columns: 1fr auto;
+    align-content: center;
+    gap: calc(11 * var(--f)) calc(20 * var(--f));
+    box-sizing: border-box;
+    padding-inline: calc(48 * var(--f));
+  }
+  /* the name at the start, the explanation at the end */
+  .vd-board > .svc-text:first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(50 * var(--f));
+  }
+  .vd-board > .svc-text:first-child p {
+    flex: none;
+    width: calc(520 * var(--f));
+    margin: 0;
+    font-size: max(15px, 16.5 * var(--f));
+  }
+  .vd-scene {
+    --w: 1270;
+    --h: 292;
+    grid-column: 1 / -1;
+  }
+  .vd-scene .scn-picture {
+    aspect-ratio: 1270 / 322;
+  }
+  .vd-scene .scn-steps {
+    margin-top: calc(10 * var(--f));
+    padding-bottom: calc(10 * var(--f));
+    border-bottom: 1.5px solid #d5c19a;
+  }
+  .vd-cut {
+    grid-template: 203fr 79fr / repeat(3, 1fr);
+    gap: calc(10 * var(--k)) calc(20 * var(--k));
+  }
+  .vd-frame:first-child {
+    grid-column: auto;
+  }
+  .vd-frame span:last-child {
+    top: calc(18 * var(--k));
+    right: calc(42 * var(--k));
+  }
+  .vd-sizes {
+    grid-template: auto / auto auto auto auto;
+    justify-content: space-between;
+  }
+  .vd-tall {
+    grid-row: auto;
+  }
+  .vd-sizes .pk-phone {
+    width: calc(150 * var(--k));
+    height: calc(262 * var(--k));
+    margin-inline: auto;
+  }
+  .vd-tall b {
+    font-size: calc(21 * var(--k));
+  }
+  .vd-wide > div {
+    width: calc(400 * var(--k));
+  }
+  .vd-square > div {
+    width: calc(225 * var(--k));
+  }
+  .vd-wide span:not(.pk-photo) {
+    display: inline;
+  }
+  .vd-ours {
+    display: block;
+    padding-inline-start: calc(40 * var(--k));
+    border-inline-start: 1.5px solid #cdb78e;
+  }
+  .vd-ours > div {
+    display: flex;
+    gap: calc(12 * var(--k));
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .vd-ours img {
+    width: calc(127 * var(--k));
+    height: calc(225 * var(--k));
+    border-radius: calc(12 * var(--k));
+  }
+  .vd-board > .svc-half {
+    grid-column: 1;
+  }
+  .vd-board > .svc-half ~ .svc-half {
+    margin-top: calc(-8 * var(--f));
+  }
+  .vd-board > .svc-request {
+    grid-area: 3 / 2 / span 2;
+    align-self: center;
+  }
+}
+
+/* ---------- movement: the cameras film; the shots drop on the strip; the sizes come out of it ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .vd-head {
+    transition: translate 4.4s linear;
+  }
+  .vd-scene[data-opening] .vd-frame .pk-photo {
+    animation: vd-pan 5.5s linear both;
+  }
+  .vd-scene[data-opening] .vd-frame:nth-child(2) .pk-photo {
+    animation-direction: reverse;
+  }
+  .vd-scene[data-opening] .vd-frame span:last-child::before {
+    animation: vd-blink 1.5s linear infinite;
+  }
+  .vd-scene[data-step="1"] .vd-clips .pk-photo {
+    --from: translateY(-34px);
+    animation: scn-enter 0.5s ease calc(0.2s + var(--n) * 0.35s) backwards;
+  }
+  .vd-scene[data-step="1"] .vd-strip svg {
+    animation: pk-grow 2.2s ease 1.8s backwards;
+  }
+  .vd-scene[data-step="2"] .vd-tall {
+    --from: translateY(60px) scale(1.5, 0.3);
+    animation: scn-enter 0.8s ease backwards;
+  }
+  .vd-scene[data-step="2"] .vd-tall .pk-photo {
+    animation: pk-push 5s linear;
+  }
+  .vd-scene[data-step="2"] .vd-tall u::before {
+    animation: pk-grow 4.6s linear backwards;
+  }
+  .vd-scene[data-step="2"] .vd-sizes > div:not(.vd-tall) {
+    --from: scale(0.7);
+    animation: scn-enter 0.6s ease calc(var(--n) * 0.6s) backwards;
+  }
+}
+@keyframes vd-pan {
+  from {
+    transform: translateX(3%);
+  }
+  to {
+    transform: translateX(-3%);
+  }
+}
+@keyframes vd-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vd-scene * {
+    transition: none !important;
+  }
+}
