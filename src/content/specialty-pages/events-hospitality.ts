@@ -56,6 +56,9 @@ export const TRAY = [
   { photo: work("catering", 12), focus: "50% 60%" },
 ];
 
+/** The stage the four channels build and light. */
+export const STAGE_PHOTO = "/images/ai/ev-stage.webp";
+
 export const eventsHospitality: SpecialtyPage = {
   slug: "events-hospitality",
   // Google Flow footage (D202): mood imagery, not a NO TIME project, so it carries no tag.

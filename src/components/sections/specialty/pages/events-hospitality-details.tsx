@@ -8,6 +8,7 @@ import { ExhibitionsSection } from "./events-hospitality-exhibitions";
 import { HospitalitySection } from "./events-hospitality-hospitality";
 import { LaunchesSection } from "./events-hospitality-launches";
 import { RobotsSection } from "./events-hospitality-robots";
+import { StageSection } from "./events-hospitality-stage";
 
 /** The sections in the menu's order; the robots follow the launches they belong to. */
 export function EventsServiceSections({ details, requestHref }: DetailsProps) {
@@ -21,6 +22,7 @@ export function EventsServiceSections({ details, requestHref }: DetailsProps) {
       <RobotsSection {...of("robots")} />
       <CelebrationsSection {...of("celebrations")} />
       <HospitalitySection {...of("hospitality")} />
+      <StageSection {...of("stage")} />
     </>
   );
 }

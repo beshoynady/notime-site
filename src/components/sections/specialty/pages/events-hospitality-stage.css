@@ -1,0 +1,254 @@
+/*
+ * The Stage section (events-hospitality-stage.tsx): the stage over a control desk. A channel's fader
+ * is up once its step has come, and the picture follows: grey and dark with the truss drawn, then the
+ * sound's waves, then the lights, then the screens. On phones the desk's four channels stand side by
+ * side with the current one's line over them; from 768px each channel carries its own line.
+ */
+.sg {
+  --desk: var(--color-taupe);
+  background: var(--color-champagne);
+}
+.sg .scn-picture {
+  overflow: hidden;
+  aspect-ratio: 800 / 447;
+  margin-inline: -20px;
+  background: #0b0f1c;
+}
+.sg .scn-picture > img {
+  transition: filter 1.2s ease;
+}
+.sg .scn:is([data-step="0"], [data-step="1"]) .scn-picture > img {
+  filter: grayscale(1) brightness(0.62) contrast(1.15);
+}
+.sg-screens,
+.sg-truss,
+.sg-sound {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+/* the three screens, switched off */
+.sg-screens i {
+  position: absolute;
+  top: 21.4%;
+  left: 19.2%;
+  width: 7%;
+  height: 14.9%;
+  background: #0b0f1c;
+}
+.sg-screens i:nth-child(2) {
+  top: 24.3%;
+  left: 39.5%;
+  width: 20.9%;
+  height: 15.4%;
+}
+.sg-screens i:nth-child(3) {
+  left: 73.6%;
+  width: 7.2%;
+}
+.sg-truss path,
+.sg-sound path {
+  fill: none;
+  stroke: var(--color-champagne);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.sg-sound path {
+  stroke: #ffd27a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sg .scn:not([data-step="3"]) .sg-screens,
+.sg .scn[data-step="0"] .sg-truss,
+.sg .scn[data-step="1"] .sg-sound {
+  opacity: 1;
+}
+
+/* ---------- the desk ---------- */
+.sg .scn-steps {
+  --on: #fffaf0;
+  --on-text: var(--color-espresso);
+  --off: #fffaf0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-inline: -20px;
+  padding: 12px 14px 14px;
+  background: var(--desk);
+}
+.sg .scn-lines {
+  grid-column: 1 / -1;
+  font-size: 15px;
+  text-align: center;
+}
+.sg .scn-steps button {
+  --channel: #7d5a22;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 2px 8px;
+  border-radius: 8px;
+}
+.sg .scn-steps button:nth-of-type(2) {
+  --channel: #a4471f;
+}
+.sg .scn-steps button:nth-of-type(3) {
+  --channel: #22559c;
+}
+.sg .scn-steps button:nth-of-type(4) {
+  --channel: #7a3b69;
+}
+.sg .scn-steps button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--color-espresso);
+}
+.sg .scn-name {
+  display: block;
+  color: var(--channel);
+  font-weight: 700;
+}
+/* a fader: its slot, coloured up to the knob */
+.sg-fader {
+  --up: 4px;
+  position: relative;
+  width: 34px;
+  height: 104px;
+}
+.sg-fader::before,
+.sg-fader::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 14px;
+  width: 6px;
+  height: 100%;
+  border-radius: 3px;
+  background: #cdb58c;
+}
+.sg-fader::after {
+  height: calc(var(--up) + 10px);
+  background: var(--channel);
+  transition: height 1s ease;
+}
+.sg-fader i {
+  position: absolute;
+  z-index: 1;
+  bottom: var(--up);
+  left: 0;
+  width: 34px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--color-espresso);
+  box-shadow: 0 3px 5px rgb(46 32 23 / 0.4);
+  transition: bottom 1s ease;
+}
+.sg button:first-of-type .sg-fader,
+.sg .scn[data-step="1"] button:nth-of-type(-n + 2) .sg-fader,
+.sg .scn[data-step="2"] button:nth-of-type(-n + 3) .sg-fader,
+.sg .scn[data-step="3"] .sg-fader {
+  --up: 76px;
+}
+@media (max-width: 767.98px) {
+  .sg .scn-steps button {
+    font-size: 13px;
+  }
+  .sg .scn-name small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (min-width: 768px) {
+  .sg .scn-picture {
+    height: clamp(300px, 100svh - 720px, 480px);
+    margin-inline: auto;
+  }
+  .sg .scn-lines {
+    display: none;
+  }
+  .sg .scn-steps {
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 14px 32px;
+  }
+  .sg .scn-steps button {
+    justify-items: start;
+    padding: 12px;
+    font-size: 17px;
+    text-align: start;
+    white-space: normal;
+  }
+  .sg .scn-steps small {
+    display: block;
+    color: var(--color-espresso);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.55;
+  }
+}
+
+/* ---------- from 1200px: the stage beside the words, the desk under both ---------- */
+@media (min-width: 1200px) {
+  .sg .ev-board {
+    --edge: calc((100cqw - 1366 * var(--f)) / 2);
+    grid-template-columns: calc(518 * var(--f)) 1fr;
+    grid-template-rows: 1fr repeat(4, auto) 1fr auto;
+    gap: calc(14 * var(--f)) 0;
+  }
+  .sg .ev-board > :not(.scn) {
+    grid-column: 1;
+    margin-inline-start: calc(48 * var(--f));
+  }
+  .sg h2 {
+    font-size: calc(27 * var(--f));
+  }
+  .sg-who h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sg .scn {
+    display: contents;
+  }
+  .sg .scn-picture {
+    grid-area: 1 / 2 / 7;
+    justify-self: end;
+    height: calc(447 * var(--f));
+    margin: 0 0 calc(-14 * var(--f));
+  }
+  .sg .scn-steps {
+    grid-area: 7 / 1 / auto / -1;
+    align-items: stretch;
+    margin-inline: calc(-1 * var(--edge));
+    padding-inline: calc(var(--edge) + 32 * var(--f));
+  }
+  .sg .scn-steps button {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+    font-size: 18px;
+  }
+}
+/* a short laptop screen: a lower desk */
+@media (min-width: 1200px) and (max-height: 600px) {
+  .sg .scn-steps {
+    padding-block: 8px;
+  }
+  .sg .scn-steps button {
+    padding-block: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg .scn-picture > *,
+  .sg-fader::after,
+  .sg-fader i {
+    transition: none;
+  }
+}
