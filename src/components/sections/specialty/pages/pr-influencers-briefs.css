@@ -1,0 +1,344 @@
+/*
+ * The Briefs section (pr-influencers-briefs.tsx): a notebook and a phone on a green desk. From 1200px
+ * the words are on the ivory beside the desk, which runs to the screen's edge.
+ */
+.nb {
+  --desk: #dfe6d6;
+  background: var(--desk);
+}
+.nb-scene {
+  --w: 350;
+  --h: 340;
+}
+.nb-scene p,
+.nb-scene ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nb-scene li {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-weight: 600;
+}
+.nb-scene li .pk-sign {
+  color: var(--green);
+}
+.nb-scene li.nb-avoid .pk-sign,
+.nb-name.nb-avoid {
+  color: var(--red);
+}
+.nb-name {
+  color: var(--green);
+}
+.nb-page ul {
+  display: grid;
+  gap: calc(5 * var(--k));
+  margin-top: calc(5 * var(--k));
+}
+
+/* ---------- the notebook ---------- */
+.nb-page {
+  position: absolute;
+  top: calc(4 * var(--k));
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: calc(158 * var(--k));
+  height: calc(238 * var(--k));
+  padding: calc(9 * var(--k)) calc(8 * var(--k)) 0 calc(8 * var(--k));
+  padding-inline-start: calc(22 * var(--k));
+  background: var(--paper);
+  box-shadow: 0 14px 28px rgb(46 32 23 / 0.22);
+  font-size: max(12px, 13.5 * var(--k));
+  line-height: 1.45;
+  rotate: calc(var(--dir) * -1deg);
+}
+/* the page's margin, with the holes of its rings */
+.nb-page::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: calc(17 * var(--k));
+  border-inline-end: 1.5px solid #e5a9a2;
+  background: radial-gradient(circle, #e3cba0 calc(var(--hole, 3.5) * var(--k)), transparent calc((var(--hole, 3.5) + 0.5) * var(--k))) 50% 0 / 100%
+    calc(var(--hole, 3.5) * 6 * var(--k));
+}
+.nb-page strong {
+  font-size: calc(15.5 * var(--k));
+  font-weight: 800;
+}
+
+/* ---------- the client's note ---------- */
+.nb-notes {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: calc(2 * var(--k));
+  width: calc(158 * var(--k));
+  height: calc(88 * var(--k));
+}
+.nb-scene .nb-notes p {
+  inset-block: auto 0;
+  box-sizing: border-box;
+  min-height: 100%;
+  font-size: max(12px, 14.5 * var(--k));
+  font-weight: 700;
+  line-height: 1.45;
+}
+.nb-notes small {
+  display: block;
+  font-size: max(12px, 0.8em);
+  font-weight: 600;
+}
+.nb-scene .nb-notes .nb-note {
+  padding: calc(9 * var(--k)) calc(12 * var(--k));
+  border-radius: calc(16 * var(--k));
+  background: var(--note);
+  box-shadow: 0 10px 22px rgb(46 32 23 / 0.2);
+}
+.nb-scene .nb-notes .nb-reply {
+  background: #d3e8cf;
+}
+.nb-scene .nb-notes .nb-arrives {
+  padding-top: calc(12 * var(--k));
+  font-weight: 600;
+}
+
+/* ---------- the phone ---------- */
+.nb-phone {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 0;
+  width: calc(181 * var(--k));
+  height: calc(338 * var(--k));
+}
+.nb-approval {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(8 * var(--k));
+  padding: calc(16 * var(--k)) calc(10 * var(--k)) calc(12 * var(--k));
+  background: #f3e8d2;
+  font-size: max(12px, 12.5 * var(--k));
+  text-align: center;
+}
+.nb-approval strong {
+  font-size: 1.06em;
+  line-height: 1.4;
+}
+.nb-approval .pk-photo {
+  flex: 1;
+  border-radius: 10px;
+}
+.nb-approval ul {
+  display: grid;
+  gap: calc(5 * var(--k));
+  padding: calc(9 * var(--k)) calc(10 * var(--k));
+  border-radius: 10px;
+  background: #fff;
+  line-height: 1.5;
+  text-align: start;
+}
+.nb-approval > b {
+  border-radius: 99px;
+  background: var(--green);
+  color: #fff;
+  line-height: calc(36 * var(--k));
+}
+.nb-video > .pk-photo {
+  height: 100%;
+}
+.nb-video > :is(em, .pk-done) {
+  position: absolute;
+  top: calc(10 * var(--k));
+  inset-inline-start: calc(10 * var(--k));
+  font-size: max(12px, 14 * var(--k));
+}
+.nb-video > em {
+  padding: 0.2em 1em;
+  border-radius: 99px;
+  background: var(--note);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.nb-order {
+  position: absolute;
+  inset-inline: calc(6 * var(--k));
+  bottom: calc(8 * var(--k));
+  padding: calc(8 * var(--k)) calc(6 * var(--k));
+  border-radius: calc(12 * var(--k));
+  background: rgb(255 253 247 / 0.94);
+  font-size: max(12px, 12.5 * var(--k));
+}
+.nb-order small {
+  font-size: max(12px, 0.94em);
+  font-weight: 600;
+}
+.nb-order div {
+  display: flex;
+  gap: calc(3 * var(--k));
+  margin-top: calc(4 * var(--k));
+}
+.nb-order span {
+  flex: 1 1 auto;
+  border-radius: 6px;
+  background: #eadfc6;
+  font-weight: 700;
+  line-height: calc(28 * var(--k));
+  text-align: center;
+  white-space: nowrap;
+}
+.nb-order [data-box] {
+  background: var(--note);
+}
+.nb-final [data-box] {
+  background: var(--green);
+  color: #fff;
+}
+/* how far the video has played */
+.nb-order i {
+  display: block;
+  height: 4px;
+  margin-top: calc(8 * var(--k));
+  border-radius: 2px;
+  background: var(--color-espresso);
+  transform-origin: left;
+}
+.nb-final i {
+  width: 34%;
+}
+[dir="rtl"] .nb-order i {
+  transform-origin: right;
+}
+
+@media (min-width: 768px) {
+  .nb-scene {
+    --w: 870;
+    --h: 528;
+  }
+  .nb-page {
+    top: calc(34 * var(--k));
+    inset-inline-start: calc(46 * var(--k));
+    width: calc(330 * var(--k));
+    height: calc(324 * var(--k));
+    padding: calc(16 * var(--k)) calc(20 * var(--k)) 0;
+    padding-inline-start: calc(46 * var(--k));
+    font-size: max(12px, 17 * var(--k));
+    line-height: calc(29 * var(--k));
+  }
+  .nb-page::before {
+    --hole: 6;
+    width: calc(31 * var(--k));
+  }
+  .nb-page strong {
+    font-size: calc(20 * var(--k));
+  }
+  .nb-notes {
+    top: calc(384 * var(--k));
+    bottom: auto;
+    inset-inline-start: calc(61 * var(--k));
+    width: calc(300 * var(--k));
+    height: calc(84 * var(--k));
+  }
+  .nb-scene .nb-notes p {
+    font-size: calc(18 * var(--k));
+  }
+  .nb-scene .nb-notes .nb-note {
+    padding: calc(12 * var(--k)) calc(18 * var(--k));
+  }
+  .nb-phone {
+    top: calc(22 * var(--k));
+    inset-inline-end: calc(144 * var(--k));
+    width: calc(252 * var(--k));
+    height: calc(490 * var(--k));
+  }
+  .nb-approval {
+    padding: calc(24 * var(--k)) calc(14 * var(--k)) calc(18 * var(--k));
+    font-size: max(12px, 15 * var(--k));
+  }
+  .nb-approval ul {
+    gap: calc(9 * var(--k));
+    padding: calc(13 * var(--k));
+  }
+  .nb-approval > b {
+    line-height: calc(46 * var(--k));
+  }
+  .nb-video > :is(em, .pk-done) {
+    font-size: max(12px, 15 * var(--k));
+  }
+  .nb-order {
+    font-size: max(12px, 13.5 * var(--k));
+  }
+}
+@media (min-width: 1200px) {
+  .nb {
+    /* the desk starts where the words end: 496 of the drawing's 1366 pixels */
+    background: linear-gradient(calc(var(--dir) * 90deg), var(--color-ivory) calc(50% - 187 * var(--f)), var(--desk) 0);
+  }
+  .nb-board {
+    grid-template: 1fr repeat(3, auto) / 444fr 870fr;
+    gap: 0 calc(8 * var(--f));
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding-inline-start: calc(44 * var(--f));
+  }
+  .nb-board > :not(.nb-scene) {
+    grid-column: 1;
+    margin-inline-end: calc(52 * var(--f));
+  }
+  .nb-board > .svc-text:first-child {
+    grid-row: 1;
+    padding-top: calc(28 * var(--f));
+  }
+  .nb-board > .svc-half {
+    grid-row: 2;
+  }
+  .nb-board > .svc-half ~ .svc-half {
+    grid-row: 3;
+    margin-top: calc(36 * var(--f));
+  }
+  .nb-board > .svc-request {
+    grid-row: 4;
+    margin-block: calc(36 * var(--f)) calc(24 * var(--f));
+  }
+  .nb-board .svc-checks {
+    display: grid;
+  }
+  .nb-scene {
+    display: grid;
+    grid-area: 1 / 2 / -1;
+    grid-template-rows: 1fr auto;
+  }
+  .nb-scene .scn-picture {
+    align-self: center;
+  }
+}
+
+/* ---------- movement: the brief is written, reaches the phone and is approved; the videos play ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .nb-scene[data-opening] .nb-page li {
+    animation: pk-type 0.6s steps(20) calc(0.1s + var(--n, 0) * 0.45s) backwards;
+  }
+  .nb-scene[data-opening] :is(.nb-arrives, .nb-approval ul) {
+    --from: translateY(22px);
+    animation: scn-enter 0.6s ease 2.3s backwards;
+  }
+  .nb-scene[data-opening] .nb-approval > b {
+    --from: scale(1.5);
+    animation: scn-enter 0.5s ease 3.2s backwards;
+  }
+  .nb-scene:is([data-step="1"], [data-step="2"]) .nb-video .pk-photo {
+    animation: pk-push 5s linear;
+  }
+  .nb-scene:is([data-step="1"], [data-step="2"]) .nb-order i {
+    animation: pk-grow 4.5s linear 0.2s backwards;
+  }
+  .nb-scene[data-step="1"] .nb-note,
+  .nb-scene[data-step="2"] .nb-reply {
+    --from: translateY(-34px);
+    animation: scn-enter 0.6s ease 1.2s backwards;
+  }
+}

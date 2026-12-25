@@ -1,0 +1,318 @@
+/*
+ * The Public relations section (pr-influencers-press.tsx): the front page of an invented newspaper.
+ * From 1200px the headline runs over three columns, the scene in the middle one.
+ */
+.np {
+  background: var(--paper, #fffdf7);
+}
+.np-head {
+  text-align: center;
+}
+.np-head h2 {
+  text-wrap: balance;
+  font-weight: 800;
+}
+.np-head .svc-name {
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 4px double var(--color-espresso);
+  color: inherit;
+  font-size: 21px;
+  font-weight: 800;
+}
+.np-folio {
+  display: none;
+}
+.np-scene {
+  --w: 350;
+  --h: 330;
+}
+
+/* ---------- the press release ---------- */
+.np-desk {
+  overflow: hidden;
+  background: linear-gradient(160deg, #dcc39a, #c9a877);
+}
+.np-sheet {
+  position: absolute;
+  top: calc(8 * var(--k));
+  inset-inline-start: calc(6 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(5 * var(--k));
+  box-sizing: border-box;
+  width: calc(338 * var(--k));
+  height: calc(314 * var(--k));
+  padding: calc(14 * var(--k)) calc(20 * var(--k));
+  background: #fff;
+  box-shadow: 0 12px 26px rgb(46 32 23 / 0.28);
+  font-size: max(12px, 14 * var(--k));
+  line-height: 1.5;
+  rotate: -1deg;
+}
+.np-sheet > div {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.3em;
+  border-bottom: 2px solid currentColor;
+}
+.np-sheet strong {
+  color: var(--red);
+  font-size: calc(21 * var(--k));
+  font-weight: 800;
+  line-height: 1.45;
+}
+.np-sheet p {
+  margin: 0;
+}
+.np-product {
+  position: absolute;
+  inset-inline-end: calc(14 * var(--k));
+  bottom: calc(10 * var(--k));
+  width: calc(122 * var(--k));
+  height: calc(86 * var(--k));
+  border: calc(6 * var(--k)) solid #fff;
+  box-shadow: 0 10px 22px rgb(46 32 23 / 0.3);
+  rotate: 2.5deg;
+}
+.np-stamps {
+  position: absolute;
+  inset-inline-start: calc(14 * var(--k));
+  bottom: calc(16 * var(--k));
+  display: grid;
+  justify-items: start;
+  gap: calc(6 * var(--k));
+  font-size: max(12px, 14 * var(--k));
+}
+.np-stamps .np-sent {
+  background: var(--blue);
+}
+
+/* ---------- the press conference: the photo keeps its shape, so the perfume stays on its screen ---------- */
+.np-event {
+  overflow: hidden;
+}
+.np-hall {
+  position: absolute;
+  left: 50%;
+  width: max(100cqw, 100cqh * 1376 / 768);
+  aspect-ratio: 1376 / 768;
+  translate: -50% -3%;
+}
+.np-hall > .pk-photo {
+  position: absolute;
+  inset: 0;
+}
+.np-hall > .np-screen {
+  inset: 5.6% 37.4% 69.6% 37.6%;
+  border: 3px solid #12182c;
+  box-shadow: 0 0 26px rgb(255 236 190 / 0.5);
+}
+
+/* ---------- the coverage file ---------- */
+.np-folder::before,
+.np-folder::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(8 * var(--k));
+  bottom: calc(8 * var(--k));
+  border-radius: calc(10 * var(--k));
+  background: #b98a4a;
+}
+.np-folder::before {
+  top: calc(40 * var(--k));
+  box-shadow: 0 14px 28px rgb(46 32 23 / 0.3);
+}
+.np-folder::after {
+  height: calc(38 * var(--k));
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+  background: #d3a45f;
+  box-shadow: 0 -4px 10px rgb(46 32 23 / 0.2);
+}
+.np-folder > b {
+  position: absolute;
+  top: calc(10 * var(--k));
+  inset-inline-start: calc(18 * var(--k));
+  padding: 0 1.2em;
+  border-radius: calc(10 * var(--k)) calc(10 * var(--k)) 0 0;
+  background: #b98a4a;
+  font-size: max(12px, 14.5 * var(--k));
+  line-height: calc(32 * var(--k));
+}
+.np-cutting {
+  position: absolute;
+  top: calc(52 * var(--k));
+  inset-inline-start: calc((14 + var(--n) * 107) * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--k));
+  box-sizing: border-box;
+  width: calc(110 * var(--k));
+  height: calc(238 * var(--k));
+  padding: calc(7 * var(--k));
+  background: var(--paper);
+  box-shadow: 0 8px 18px rgb(46 32 23 / 0.3);
+  rotate: calc(2deg - var(--n) * 1.6deg);
+}
+.np-cutting strong {
+  font-size: max(12px, 13.5 * var(--k));
+  font-weight: 800;
+  line-height: 1.45;
+}
+.np-cutting .pk-photo {
+  flex: 1;
+}
+/* the text under a cutting's picture, as three grey lines */
+.np-cutting i {
+  height: calc(20 * var(--k));
+  background: repeating-linear-gradient(#cbbd9f 0 calc(3 * var(--k)), transparent 0 calc(8 * var(--k)));
+}
+
+@media (max-width: 767.98px) {
+  .np-scene .scn-picture {
+    width: auto;
+    margin-inline: -20px;
+  }
+  /* in English the buttons take two rows, and a line three */
+  [dir="ltr"] .np-scene .scn-picture {
+    max-height: calc(100svh - 370px);
+  }
+}
+@media (min-width: 768px) {
+  .np {
+    background: var(--color-champagne);
+  }
+  .np-paper {
+    position: relative;
+    padding: 20px 30px 24px;
+    background: var(--paper);
+    box-shadow: 0 16px 36px rgb(46 32 23 / 0.28);
+  }
+  .np-scene {
+    --w: 694;
+    --h: 316;
+  }
+  .np-sheet {
+    top: calc(14 * var(--k));
+    inset-inline-start: calc(28 * var(--k));
+    width: calc(336 * var(--k));
+    height: calc(288 * var(--k));
+    line-height: 1.65;
+  }
+  .np-product {
+    top: calc(22 * var(--k));
+    bottom: auto;
+    inset-inline-end: calc(34 * var(--k));
+    width: calc(262 * var(--k));
+    height: calc(190 * var(--k));
+    border-width: calc(9 * var(--k));
+  }
+  .np-stamps {
+    bottom: calc(14 * var(--k));
+    inset-inline: auto calc(24 * var(--k));
+    justify-items: center;
+    width: calc(290 * var(--k));
+  }
+  .np-folder::before,
+  .np-folder::after {
+    inset-inline: calc(70 * var(--k));
+  }
+  .np-folder > b {
+    inset-inline-start: calc(86 * var(--k));
+  }
+  .np-cutting {
+    inset-inline-start: calc((88 + var(--n) * 168) * var(--k));
+    width: calc(182 * var(--k));
+    height: calc(214 * var(--k));
+    padding: calc(9 * var(--k));
+  }
+  .np-cutting strong {
+    font-size: max(12px, 15 * var(--k));
+  }
+}
+@media (min-width: 1200px) {
+  .np-paper {
+    grid-template: auto 1fr auto / 252fr 694fr 252fr;
+    gap: 0 calc(26 * var(--f));
+    box-sizing: border-box;
+    width: calc(1310 * var(--f));
+    min-height: calc(579 * var(--f));
+    padding: calc(12 * var(--f)) calc(30 * var(--f)) calc(16 * var(--f));
+  }
+  .np-folio {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-weight: 600;
+    inset-inline: calc(30 * var(--f));
+    top: calc(12 * var(--f));
+    font-size: max(14px, 14 * var(--f));
+    line-height: calc(38 * var(--f));
+  }
+  .np-head {
+    display: contents;
+    text-align: start;
+  }
+  .np-head h2 {
+    grid-column: 1 / -1;
+    padding-bottom: calc(10 * var(--f));
+    font-size: calc(43 * var(--f));
+    line-height: 1.35;
+    text-align: center;
+  }
+  .np-paper .svc-name {
+    margin-bottom: calc(8 * var(--f));
+    font-size: calc(27 * var(--f));
+    line-height: 1.4;
+  }
+  .np-paper .np-head p {
+    grid-area: 2 / 1;
+    margin: 0;
+    color: inherit;
+    font-size: max(15px, 17 * var(--f));
+    line-height: 1.85;
+  }
+  .np-scene {
+    grid-area: 2 / 2 / span 2;
+  }
+  .np-who {
+    grid-area: 3 / 1;
+    padding-top: calc(12 * var(--f));
+    border-top: 1.5px solid currentColor;
+  }
+  .np-paper .svc-checks {
+    display: block;
+  }
+  .np-paper .svc-checks li {
+    padding-block: calc(9 * var(--f));
+    border-top: 1px solid #cbbd9f;
+  }
+  .np-paper > .svc-request {
+    grid-area: 3 / 3;
+    align-self: end;
+    justify-self: stretch;
+  }
+}
+
+/* ---------- movement: the release is typed, approved and sent; the cuttings drop into the file ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .np-scene[data-opening] .np-sheet p {
+    animation: pk-type 0.9s steps(28) calc(var(--n) * 0.7s) backwards;
+  }
+  .np-scene[data-opening] .pk-done {
+    --from: scale(1.7);
+    animation: scn-enter 0.45s ease 2.6s backwards;
+  }
+  .np-scene[data-opening] .np-sent {
+    animation-delay: 3.7s;
+  }
+  .np-scene[data-step="1"] .np-hall {
+    animation: pk-push 6s linear;
+  }
+  .np-scene[data-step="2"] .np-cutting {
+    --from: translateY(-34px);
+    animation: scn-enter 0.7s ease calc(0.1s + var(--n) * 0.7s) backwards;
+  }
+}

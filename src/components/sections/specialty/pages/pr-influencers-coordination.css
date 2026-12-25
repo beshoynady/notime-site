@@ -1,0 +1,442 @@
+/*
+ * The Coordination section (pr-influencers-coordination.tsx): one road with three stops. On phones it
+ * runs down the screen's start side, each stop's sign beside it; from 768px it crosses the screen.
+ */
+.rd {
+  background: var(--color-champagne);
+}
+/* cocoa is a little too light for small text on champagne */
+.rd-board .svc-name,
+.rd-board .svc-text p {
+  color: #4a3323;
+}
+
+/* ---------- the stops ---------- */
+.rd-stop {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgb(46 32 23 / 0.26);
+  opacity: 0.55;
+  transition:
+    opacity 0.9s,
+    scale 0.9s;
+}
+.rd-boxes,
+.rd-scene[data-step="1"] .rd-filming,
+.rd-scene[data-step="2"] .rd-stop {
+  opacity: 1;
+}
+.rd-boxes {
+  background: linear-gradient(#f7e3c4 70%, #b98a4a 70%);
+}
+.rd-box img {
+  object-fit: contain;
+}
+.rd-filming .pk-photo {
+  height: 100%;
+}
+.rd-posts {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dfe6d6;
+}
+.rd-posts ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rd-posts li {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+/* «مجدول» until the van arrives, then «نُشر», both in one place */
+.rd-posts em {
+  display: grid;
+  margin-inline-start: auto;
+  font-style: normal;
+}
+.rd-posts em > * {
+  grid-area: 1 / 1;
+  justify-content: center;
+  padding: 0.05em 0.6em;
+}
+.rd-posts em i {
+  border-radius: 99px;
+  background: #eadfc6;
+  font-style: normal;
+  line-height: 1.7;
+  text-align: center;
+}
+.rd-posts .pk-done {
+  opacity: 0;
+}
+.rd-scene[data-step="2"] .rd-posts .pk-done {
+  opacity: 1;
+}
+.rd-scene[data-step="2"] .rd-posts em i {
+  opacity: 0;
+}
+
+/* ---------- the van ---------- */
+.rd-van {
+  position: absolute;
+  width: calc(var(--van) * var(--k));
+  transition: translate 2.2s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.rd-van svg {
+  display: block;
+  scale: calc(var(--dir) * -1) 1;
+}
+.rd-van span {
+  position: absolute;
+  top: 12%;
+  inset-inline-start: 4%;
+  display: grid;
+  place-content: center;
+  width: 61%;
+  height: 56%;
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 767.98px) {
+  .rd-scene {
+    --w: 190;
+    --h: 354;
+    --road: min(410px, 100svh - 200px);
+    display: grid;
+    grid-template-columns: 172fr 178fr;
+    gap: 12px;
+    margin-inline-start: -8px;
+  }
+  .rd-scene .scn-picture {
+    aspect-ratio: auto;
+    height: var(--road);
+    max-height: none;
+  }
+  .rd-stop {
+    inset-inline: 56px 0;
+    height: 28%;
+  }
+  .rd-filming {
+    top: 36%;
+  }
+  .rd-posts {
+    top: 72%;
+  }
+  .rd-boxes b,
+  .rd-box > span:last-child,
+  .rd-box ~ .rd-box,
+  .rd-posts .pk-phone,
+  .rd-posts li:first-child,
+  .rd-posts li > :is(span, svg) {
+    display: none;
+  }
+  .rd-box,
+  .rd-box .pk-photo {
+    height: 100%;
+  }
+  .rd-box img {
+    padding: 8px;
+  }
+  .rd-posts ul {
+    gap: 4px;
+  }
+  .rd-posts li {
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .rd-road {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 40px;
+    border-radius: 20px;
+    background: repeating-linear-gradient(#fff6e2 0 16px, transparent 16px 30px) 50% 14px / 4px calc(100% - 28px) no-repeat #a98a5e;
+  }
+  .rd-van {
+    top: 14%;
+    inset-inline-start: 0;
+    width: 90px;
+    translate: calc(var(--dir) * -6px) -50%;
+  }
+  .rd-scene[data-step="1"] .rd-van {
+    translate: calc(var(--dir) * -6px) calc(-50% + 0.36 * var(--road));
+  }
+  .rd-scene[data-step="2"] .rd-van {
+    translate: calc(var(--dir) * -6px) calc(-50% + 0.72 * var(--road));
+  }
+  .rd-van span {
+    font-size: 12px;
+    letter-spacing: -0.02em;
+  }
+  .rd .scn-steps {
+    display: grid;
+    gap: 8%;
+    margin: 0;
+  }
+}
+
+/* ---------- the stops' signs ---------- */
+.rd .scn-steps button {
+  display: grid;
+  align-content: start;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgb(255 253 247 / 0.55);
+  box-shadow: none;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+  white-space: normal;
+}
+.rd .scn-steps button[aria-pressed="true"] {
+  background: #fff;
+}
+.rd .scn-steps small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+@media (min-width: 768px) {
+  .rd-scene {
+    --w: 1210;
+    --h: 318;
+    --van: 150;
+  }
+  .rd-stop {
+    inset-inline-start: calc(var(--at) * var(--k));
+    width: calc(350 * var(--k));
+    height: calc(212 * var(--k));
+  }
+  .rd-filming {
+    --at: 430;
+  }
+  .rd-posts {
+    --at: 860;
+  }
+  .rd-boxes {
+    --at: 0;
+  }
+  .rd-scene[data-step="0"] .rd-stop:not(.rd-boxes),
+  .rd-scene[data-step="1"] .rd-stop:not(.rd-filming),
+  .rd-scene[data-step="2"] .rd-stop:not(.rd-posts) {
+    scale: 0.95;
+  }
+  .rd-boxes b {
+    position: absolute;
+    top: calc(14 * var(--k));
+    inset-inline-start: calc(18 * var(--k));
+    font-size: max(12px, 15 * var(--k));
+  }
+  .rd-box {
+    position: absolute;
+    bottom: calc(12 * var(--k));
+    inset-inline-start: calc((16 + var(--n) * 111) * var(--k));
+    width: calc(96 * var(--k));
+    font-size: max(12px, 12.5 * var(--k));
+    font-weight: 700;
+    text-align: center;
+  }
+  .rd-box .pk-photo {
+    aspect-ratio: 314 / 300;
+  }
+  .rd-box span:last-child {
+    display: block;
+    margin-top: calc(5 * var(--k));
+    border-radius: 6px;
+    background: #fff;
+    line-height: 1.9;
+    white-space: nowrap;
+  }
+  .rd-posts {
+    gap: calc(12 * var(--k));
+    font-size: max(12px, 12.5 * var(--k));
+  }
+  .rd-posts .pk-phone {
+    flex: none;
+    width: calc(112 * var(--k));
+    height: calc(190 * var(--k));
+    border-width: calc(5 * var(--k));
+    border-radius: calc(20 * var(--k));
+    box-shadow: none;
+  }
+  .rd-posts .pk-phone > span:not(.pk-photo) {
+    display: flex;
+    align-items: center;
+    gap: calc(7 * var(--k));
+    padding: calc(6 * var(--k)) calc(5 * var(--k));
+    font-weight: 700;
+  }
+  .rd-posts .pk-phone .pk-photo {
+    height: calc(110 * var(--k));
+  }
+  .rd-posts .pk-phone .pk-sign {
+    font-size: 1.25em;
+  }
+  .rd-posts .pk-phone .pk-sign:first-child {
+    color: var(--red);
+  }
+  .rd-posts ul {
+    gap: calc(7 * var(--k));
+  }
+  .rd-posts li {
+    gap: calc(6 * var(--k));
+  }
+  .rd-posts li:first-child {
+    font-size: 1.2em;
+    font-weight: 700;
+  }
+  .rd-posts li:not(:first-child) {
+    padding: calc(5 * var(--k)) calc(7 * var(--k));
+    border-radius: 8px;
+    background: #fff;
+  }
+  .rd-road {
+    position: absolute;
+    top: calc(260 * var(--k));
+    left: -50vw;
+    width: 200vw;
+    height: calc(52 * var(--k));
+    background: repeating-linear-gradient(90deg, #fff6e2 0 26px, transparent 26px 46px) 0 50% / 100% 4px no-repeat #a98a5e;
+  }
+  .rd-van {
+    top: calc(216 * var(--k));
+    inset-inline-start: calc(100 * var(--k));
+  }
+  .rd-scene[data-step="1"] .rd-van {
+    translate: calc(var(--dir) * 430 * var(--k));
+  }
+  .rd-scene[data-step="2"] .rd-van {
+    translate: calc(var(--dir) * 860 * var(--k));
+  }
+  .rd-van span {
+    font-size: max(12px, 16 * var(--k));
+  }
+  .rd .scn-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 350fr);
+    column-gap: calc(80 / 1210 * 100%);
+    margin-top: 14px;
+  }
+}
+/* a tablet's stops are small: one box, and the schedule alone */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .rd-posts .pk-phone,
+  .rd-box ~ .rd-box,
+  .rd-box span:last-child,
+  .rd-boxes b,
+  .rd-posts li:first-child {
+    display: none;
+  }
+  .rd-box {
+    inset: calc(14 * var(--k)) 0;
+    width: auto;
+  }
+  .rd-box .pk-photo {
+    height: 100%;
+    margin: auto;
+  }
+}
+@media (min-width: 1200px) {
+  .rd-board {
+    grid-template: auto auto auto / repeat(3, 1fr);
+    align-content: center;
+    gap: calc(8 * var(--f)) calc(80 * var(--f));
+    box-sizing: border-box;
+    padding-inline: calc(78 * var(--f));
+  }
+  .rd-head {
+    display: contents;
+  }
+  .rd-board h2 {
+    grid-row: 1 / span 2;
+    font-size: calc(28 * var(--f));
+  }
+  .rd-board .rd-head p {
+    margin: 0;
+  }
+  .rd-board > .svc-bare:not(.svc-bare ~ .svc-bare) {
+    grid-area: 1 / 3;
+  }
+  .rd-board > .svc-bare ~ .svc-bare {
+    grid-area: 2 / 2;
+  }
+  .rd-board > .svc-request {
+    grid-area: 2 / 3;
+  }
+  .rd-board .svc-checks {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: calc(6 * var(--f)) calc(14 * var(--f));
+  }
+  .rd-scene {
+    grid-column: 1 / -1;
+    margin-top: calc(8 * var(--f));
+  }
+  .rd .scn-steps button {
+    padding: calc(9 * var(--f)) calc(16 * var(--f));
+    font-size: calc(17 * var(--f));
+  }
+  .rd .scn-steps small {
+    font-size: max(14px, 14.5 * var(--f));
+  }
+}
+
+/* ---------- movement: the boxes are set down, the van drives, the posts go out ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rd-scene[data-opening] .rd-box {
+    --from: translateY(-34px);
+    animation: scn-enter 0.6s ease calc(0.05s + var(--n) * 0.5s) backwards;
+  }
+  .rd-scene .rd-van svg {
+    animation: rd-drive 1.6s ease;
+  }
+  .rd-scene[data-step="1"] .rd-van svg {
+    animation-name: rd-drive-on;
+  }
+  .rd-scene[data-step="1"] .rd-filming .pk-photo {
+    animation: pk-push 5s linear;
+  }
+  .rd-scene[data-step="2"] .rd-posts .pk-done {
+    --from: scale(1.7);
+    animation: scn-enter 0.4s ease calc(0.8s + var(--n) * 0.7s) backwards;
+  }
+}
+/* a small bounce on the road; the same twice, so each drive starts it again */
+@keyframes rd-drive {
+  25%,
+  75% {
+    translate: 0 -3px;
+  }
+  50% {
+    translate: 0;
+  }
+}
+@keyframes rd-drive-on {
+  25%,
+  75% {
+    translate: 0 -3px;
+  }
+  50% {
+    translate: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-stop,
+  .rd-van {
+    transition: none;
+  }
+}

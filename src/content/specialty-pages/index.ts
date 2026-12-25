@@ -342,6 +342,8 @@ export interface ServiceDetails {
 export interface SpecialtyCopy {
   meta: { title: string; description: string };
   hero: {
+    /** What the page does for the visitor, in one line under the title (PR & Influencers, D331). */
+    promise?: string;
     lead: string;
     /** The quote button, in the hero and the close. */
     quote: string;

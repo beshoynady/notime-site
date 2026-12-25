@@ -11,6 +11,7 @@ import { DepthField } from "@/components/ui/depth-field";
 import { DepthLayer } from "@/components/ui/depth-layer";
 import type { FilmData, NewsObject } from "@/content/specialty-pages";
 import { Cutout, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
+import { InfluenceServiceSections } from "./pr-influencers-details";
 import { StoriesServices } from "./pr-influencers-services";
 
 /** The `sizes` of the post cards' pictures. */
@@ -117,5 +118,6 @@ function NewsSpread({ film }: { film: Extract<FilmData, { kind: "news-spread" }>
 export const kinds: PageKinds = {
   Scene: ({ film }) => (film.kind === "news-spread" ? <NewsSpread film={film} /> : null),
   Services: StoriesServices,
+  Details: InfluenceServiceSections,
   oneScreen: true,
 };

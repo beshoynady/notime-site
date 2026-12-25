@@ -1,0 +1,416 @@
+/*
+ * The Choosing influencers section (pr-influencers-matching.tsx): prints on a table. A print's place
+ * is --x (from the start edge), --y, --s (its size) and --r (its turn); it slides when they change.
+ */
+.mt {
+  background: #e3cba0;
+}
+/* cocoa is a little too light for small text on this ground */
+.mt-board .svc-name,
+.mt-board .svc-text:first-child p {
+  color: #4a3323;
+}
+.mt-scene {
+  --w: 350;
+  --h: 344;
+}
+.mt-print {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  width: calc(166 * var(--k));
+  padding: calc(6 * var(--k)) calc(6 * var(--k)) 0;
+  background: #fff;
+  box-shadow: 0 10px 22px rgb(46 32 23 / 0.28);
+  font-size: max(12px, 14 * var(--k));
+  font-weight: 700;
+  line-height: 1.8;
+  text-align: center;
+  transform-origin: 0 0;
+  translate: calc(var(--dir) * var(--x) * var(--k)) calc(var(--y) * var(--k));
+  scale: var(--s, 1);
+  rotate: calc(var(--dir) * var(--r, 0deg));
+  transition:
+    translate 1.1s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 1.1s cubic-bezier(0.4, 0, 0.2, 1),
+    rotate 1.1s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.8s;
+}
+[dir="rtl"] .mt-print {
+  transform-origin: 100% 0;
+}
+.mt-print .pk-photo {
+  aspect-ratio: 166 / 98;
+}
+.mt-why,
+.mt-aside {
+  opacity: 0;
+}
+.mt-why {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  border-radius: calc(8 * var(--k));
+  background: var(--color-espresso);
+  box-shadow: 0 5px 12px rgb(46 32 23 / 0.25);
+  color: var(--color-ivory);
+  font-size: max(12px, 13 * var(--k));
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+.mt-why i {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 5px 12px rgb(46 32 23 / 0.3);
+  color: #fff;
+  font-size: calc(20 * var(--k));
+  opacity: 0;
+}
+.mt-scene:not([data-step="0"]) .mt-why,
+.mt-scene[data-step="2"] .mt-why i {
+  opacity: 1;
+}
+/* the one the client leaves */
+.mt-scene[data-step="2"] .mt-why:not(:has(i)) {
+  background: #fff;
+  color: var(--color-espresso);
+}
+.mt-lens {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: calc(var(--lens) * var(--k));
+  transition: opacity 0.4s;
+}
+.mt-scene:not([data-step="0"]) .mt-lens {
+  opacity: 0;
+}
+
+/* ---------- phones: the four stay in twos, the others leave ---------- */
+@media (max-width: 767.98px) {
+  /* the lists stand on a sheet that runs to the screen's edges */
+  .mt {
+    padding-bottom: 0;
+  }
+  .mt-board::before {
+    content: "";
+    grid-area: 3 / 1 / 6;
+    margin: 0 -20px;
+    background: var(--paper);
+  }
+  .mt-board > .svc-half,
+  .mt-board > .svc-request {
+    grid-column: 1;
+  }
+  .mt-board > .mt-scene + .svc-half {
+    grid-row: 3;
+    padding-top: 26px;
+  }
+  .mt-board > .svc-half ~ .svc-half {
+    grid-row: 4;
+  }
+  .mt-board > .svc-request {
+    grid-row: 5;
+    margin-bottom: 32px;
+  }
+  .mt-scene {
+    --lens: 120;
+  }
+  .mt-scene[data-step="0"] .mt-print {
+    font-size: calc(12.5px / var(--s));
+  }
+  .mt-print:nth-child(1) {
+    --x: 0;
+    --y: 8;
+    --s: 0.73;
+    --r: -2deg;
+  }
+  .mt-print:nth-child(2) {
+    --x: 113;
+    --y: 2;
+    --s: 0.73;
+    --r: 2deg;
+  }
+  .mt-print:nth-child(3) {
+    --x: 226;
+    --y: 12;
+    --s: 0.73;
+    --r: -1deg;
+  }
+  .mt-print:nth-child(4) {
+    --x: 52;
+    --y: 120;
+    --s: 0.73;
+    --r: 2deg;
+  }
+  .mt-print:nth-child(5) {
+    --x: 176;
+    --y: 122;
+    --s: 0.73;
+    --r: -2deg;
+  }
+  .mt-print:nth-child(6) {
+    --x: 10;
+    --y: 238;
+    --s: 0.73;
+    --r: 1deg;
+  }
+  .mt-print:nth-child(7) {
+    --x: 138;
+    --y: 236;
+    --s: 0.73;
+    --r: -1deg;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print {
+    --s: 1;
+    --r: 0deg;
+    --x: 0;
+    --y: 6;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(even) {
+    --x: 182;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(n + 3) {
+    --y: 180;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(n + 5) {
+    --x: 380;
+    opacity: 0;
+  }
+  .mt-why {
+    top: calc((134 + var(--row, 0) * 174) * var(--k));
+    inset-inline-start: calc(var(--col, 0) * 182 * var(--k));
+    width: calc(166 * var(--k));
+    height: calc(36 * var(--k));
+    border-radius: 0;
+  }
+  .mt-why i {
+    top: calc(-136 * var(--k));
+    inset-inline-end: calc(-8 * var(--k));
+    width: calc(36 * var(--k));
+    height: calc(36 * var(--k));
+  }
+  .mt-aside {
+    display: none;
+  }
+}
+.mt-why:nth-of-type(even) {
+  --col: 1;
+}
+.mt-why:nth-of-type(n + 3) {
+  --row: 1;
+}
+
+@media (min-width: 768px) {
+  .mt-scene {
+    --w: 944;
+    --h: 535;
+    --lens: 190;
+  }
+  .mt-print {
+    width: calc(250 * var(--k));
+    padding: calc(9 * var(--k)) calc(9 * var(--k)) calc(4 * var(--k));
+    font-size: max(13px, 17 * var(--k));
+  }
+  .mt-print .pk-photo {
+    aspect-ratio: 3 / 2;
+  }
+  .mt-print:nth-child(1) {
+    --x: 40;
+    --y: 26;
+    --s: 0.856;
+    --r: 2deg;
+  }
+  .mt-print:nth-child(2) {
+    --x: 268;
+    --y: 40;
+    --s: 0.856;
+    --r: -2deg;
+  }
+  .mt-print:nth-child(3) {
+    --x: 496;
+    --y: 24;
+    --s: 0.856;
+    --r: 1deg;
+  }
+  .mt-print:nth-child(4) {
+    --x: 724;
+    --y: 44;
+    --s: 0.8;
+    --r: -2deg;
+  }
+  .mt-print:nth-child(5) {
+    --x: 150;
+    --y: 296;
+    --s: 0.856;
+    --r: -2deg;
+  }
+  .mt-print:nth-child(6) {
+    --x: 384;
+    --y: 306;
+    --s: 0.856;
+    --r: 2deg;
+  }
+  .mt-print:nth-child(7) {
+    --x: 622;
+    --y: 300;
+    --s: 0.856;
+    --r: -1deg;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print {
+    --x: 210;
+    --y: 14;
+    --s: 1;
+    --r: 1deg;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(even) {
+    --x: 494;
+    --r: -1deg;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(n + 3) {
+    --y: 276;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(n + 5) {
+    --x: 26;
+    --s: 0.448;
+    opacity: 0.6;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(5) {
+    --y: 40;
+    --r: -5deg;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(6) {
+    --y: 200;
+    --r: 4deg;
+  }
+  .mt-scene:not([data-step="0"]) .mt-print:nth-child(7) {
+    --y: 360;
+    --r: -4deg;
+  }
+  .mt-why {
+    top: calc((210 + var(--row, 0) * 262) * var(--k));
+    inset-inline-start: calc((196 + var(--col, 0) * 284) * var(--k));
+    width: calc(278 * var(--k));
+    height: calc(38 * var(--k));
+    font-size: max(12px, 15 * var(--k));
+    white-space: nowrap;
+  }
+  .mt-why i {
+    top: calc(-204 * var(--k));
+    inset-inline-end: calc(6 * var(--k));
+    width: calc(50 * var(--k));
+    height: calc(50 * var(--k));
+    font-size: calc(26 * var(--k));
+  }
+  .mt-aside {
+    position: absolute;
+    top: calc(488 * var(--k));
+    inset-inline-start: calc(8 * var(--k));
+    width: calc(180 * var(--k));
+    font-size: max(12px, 14 * var(--k));
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    transition: opacity 0.6s;
+  }
+  .mt-scene:not([data-step="0"]) .mt-aside {
+    opacity: 1;
+  }
+}
+
+/* ---------- from 1200px: the words on a sheet beside the table, the steps in a band under it ---------- */
+@media (min-width: 1200px) {
+  .mt-board {
+    grid-template: 1fr repeat(3, auto) / 384fr 944fr;
+    gap: 0 calc(14 * var(--f));
+    box-sizing: border-box;
+    min-height: 100svh;
+    padding-inline-start: calc(24 * var(--f));
+  }
+  /* the sheet */
+  .mt-board::before {
+    content: "";
+    grid-area: 1 / 1 / -1;
+    margin-block: calc(24 * var(--f));
+    background: var(--paper);
+    box-shadow: 0 14px 30px rgb(46 32 23 / 0.26);
+  }
+  .mt-board > :not(.mt-scene) {
+    grid-column: 1;
+    margin-inline: calc(28 * var(--f));
+  }
+  .mt-board > .svc-text:first-child {
+    grid-row: 1;
+    padding-top: calc(48 * var(--f));
+  }
+  .mt-board > .svc-half {
+    grid-row: 2;
+  }
+  .mt-board > .svc-half ~ .svc-half {
+    grid-row: 3;
+    margin-top: calc(26 * var(--f));
+  }
+  .mt-board > .svc-request {
+    grid-row: 4;
+    margin-block: calc(26 * var(--f)) calc(48 * var(--f));
+  }
+  .mt-board .svc-checks {
+    display: grid;
+  }
+  .mt-scene {
+    display: grid;
+    grid-area: 1 / 2 / -1;
+    grid-template-rows: 1fr auto;
+  }
+  .mt-scene .scn-picture {
+    align-self: center;
+  }
+}
+
+/* ---------- movement: the loupe goes over the prints; the reasons rise; the ticks are stamped ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .mt-lens {
+    translate: calc(var(--dir) * 130 * var(--k)) calc(100 * var(--k));
+  }
+  .mt-scene[data-opening] .mt-lens {
+    animation: mt-look 4.8s ease-in-out both;
+  }
+  .mt-scene[data-step="1"] .mt-why {
+    --from: translateY(22px);
+    animation: scn-enter 0.5s ease calc(0.9s + var(--n) * 0.45s) backwards;
+  }
+  .mt-scene[data-step="2"] .mt-why i {
+    --from: scale(1.7);
+    animation: scn-enter 0.45s ease calc(0.3s + var(--n) * 0.7s) backwards;
+  }
+}
+@keyframes mt-look {
+  0% {
+    translate: calc(var(--dir) * var(--w) * 0.08 * var(--k)) calc(var(--h) * 0.06 * var(--k));
+  }
+  25% {
+    translate: calc(var(--dir) * var(--w) * 0.32 * var(--k)) calc(var(--h) * 0.1 * var(--k));
+  }
+  50% {
+    translate: calc(var(--dir) * var(--w) * 0.62 * var(--k)) calc(var(--h) * 0.05 * var(--k));
+  }
+  75% {
+    translate: calc(var(--dir) * var(--w) * 0.5 * var(--k)) calc(var(--h) * 0.52 * var(--k));
+  }
+  100% {
+    translate: calc(var(--dir) * var(--w) * 0.14 * var(--k)) calc(var(--h) * 0.5 * var(--k));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-print,
+  .mt-lens,
+  .mt-aside {
+    transition: none;
+  }
+}

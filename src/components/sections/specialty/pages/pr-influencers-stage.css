@@ -152,11 +152,9 @@
   height: var(--h);
   touch-action: pan-y;
 }
-/* The slot keeps the menu's anchor in one place while its story turns. */
 .pst-slot {
   position: absolute;
   inset: 0;
-  scroll-margin-top: var(--top);
   pointer-events: none;
 }
 .pst-story {
@@ -261,10 +259,6 @@
   align-items: flex-start;
   gap: 4px;
 }
-/* the points open over the photo */
-.pst-panel:has([open]) {
-  z-index: 7;
-}
 .pst-panel h3 {
   margin: 0;
   font-size: 18px;
@@ -277,21 +271,9 @@
   line-height: 1.5;
   color: var(--color-cocoa);
 }
-.pst-panel .stg-more {
+.pst-panel a {
+  justify-self: start;
   margin-top: auto;
-}
-.pst-panel .stg-more-body {
-  position: absolute;
-  bottom: calc(100% - var(--round) + 8px);
-  inset-inline: 10px;
-  padding: 4px 16px 14px;
-  border-radius: 14px;
-  background: var(--pi-paper);
-  box-shadow: 0 20px 44px -14px rgb(46 32 23 / 0.6);
-}
-/* no bullets are drawn, so the points need no room for them */
-.pst-panel .stg-more-body ul {
-  padding-inline-start: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pst-panel:not([hidden]) > * {
@@ -325,17 +307,13 @@
     align-content: center;
     column-gap: 20px;
   }
-  .pst-panel .stg-more {
+  .pst-panel a {
     grid-area: 1 / 2 / 3;
     align-self: center;
     margin: 0;
   }
   .pst-panel h3 {
     font-size: 20px;
-  }
-  .pst-panel .stg-more-body {
-    inset-inline: auto 14px;
-    width: min(400px, 90%);
   }
 }
 
@@ -354,10 +332,6 @@
   .pst-request {
     display: inline-flex;
     flex: none;
-  }
-  /* A #service link lands with the section at the top of the screen: its heading, its gap and the bars. */
-  .pst-slot {
-    scroll-margin-top: calc(68px + clamp(12px, 2.4svh, 22px) + 1.22 * clamp(24px, 4.2svh, 36px));
   }
   .pst-btn {
     top: auto;
@@ -415,14 +389,9 @@
   .pst-panel h3 {
     font-size: 22px;
   }
-  .pst-panel .stg-more {
+  .pst-panel a {
     align-self: flex-start;
     margin-top: 6px;
-  }
-  .pst-panel .stg-more-body {
-    bottom: 14px;
-    inset-inline: calc(100% - 4px) auto;
-    width: 300px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

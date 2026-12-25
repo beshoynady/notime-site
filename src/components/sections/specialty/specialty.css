@@ -54,6 +54,13 @@
   font-size: 29px;
   letter-spacing: -0.005em;
 }
+.sp-promise {
+  margin: 6px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: balance;
+}
 .sp-lead {
   margin: 14px 0 0;
   max-width: 56ch;
@@ -138,7 +145,7 @@
   .sp-hero-text {
     display: contents;
   }
-  .sp-hero-text :is(.sp-crumbs, .sp-h1) {
+  .sp-hero-text :is(.sp-crumbs, .sp-h1, .sp-promise) {
     order: -2;
   }
   .sp-film-w {
@@ -535,6 +542,10 @@
   }
   :lang(ar) .sp-h2 {
     font-size: calc(44 * var(--t));
+  }
+  .sp-promise {
+    margin-top: calc(12 * var(--u));
+    font-size: calc(28 * var(--t));
   }
   .sp-lead {
     margin-top: calc(20 * var(--u));

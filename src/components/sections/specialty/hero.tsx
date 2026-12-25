@@ -46,6 +46,11 @@ export function SpecialtyHero({ specialty, film, scene, ground, copy, locale }: 
           <h1 id="sp-title" className="sp-h1 sp-in" style={revealStep(1)}>
             {specialty.name[locale]}
           </h1>
+          {copy.promise && (
+            <p className="sp-promise sp-in" style={revealStep(1)}>
+              {copy.promise}
+            </p>
+          )}
           <p className="sp-lead sp-in" style={revealStep(2)}>
             {copy.lead}
           </p>

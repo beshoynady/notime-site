@@ -5,14 +5,13 @@
  * its neighbours behind it in depth, and the services' names on progress bars above. Choosing a service
  * (its bar, a neighbour or a swipe) turns the stories like a carousel; nothing moves on by itself. It
  * opens with a scene (`pr-influencers-opening.tsx`) that ends as the campaign planning story. Each
- * story carries its menu anchor, so the mega menu's links land here with that service in front.
+ * service's menu anchor is on its own section under the stage, and its Details button goes there.
  */
 import "./pr-influencers-stage.css";
 import "./pr-influencers-opening.css";
 import { useLocale } from "next-intl";
 import { useEffect, useRef, type AnimationEvent } from "react";
-import { ButtonLink } from "@/components/ui/button-link";
-import { DetailsToggle } from "@/components/ui/details-toggle";
+import { buttonClass, ButtonLink } from "@/components/ui/button-link";
 import { StageThumbs, useServiceStage, useSwipe } from "@/components/ui/service-stage";
 import { SceneButton, useStageScene } from "@/components/ui/stage-scene";
 import { localeDir, type Locale } from "@/lib/locale";
@@ -98,7 +97,7 @@ export function StoriesServices({ items, words, request, labels }: StageProps) {
 
         <div className="pst-deck" inert={scene} {...swipe}>
           {items.map((item, i) => (
-            <div key={item.anchor} id={item.anchor} className="pst-slot" aria-hidden={i !== current}>
+            <div key={item.anchor} className="pst-slot" aria-hidden={i !== current}>
               {/* The bars above are the real buttons; pressing a neighbour is a shortcut for the pointer. */}
               <div className="pst-story" data-place={placeOf(i, current, items.length)} onClick={() => i !== current && choose(i)}>
                 <div className="pst-photo" style={focusOf(item.anchor)}>
@@ -111,13 +110,9 @@ export function StoriesServices({ items, words, request, labels }: StageProps) {
             <div key={item.anchor} role="tabpanel" id={`${item.anchor}-panel`} aria-labelledby={`${item.anchor}-tab`} hidden={i !== current} className="pst-panel">
               <h3>{item.title}</h3>
               <p>{item.promise}</p>
-              <DetailsToggle label={labels.details}>
-                <ul>
-                  {item.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </DetailsToggle>
+              <a href={`#${item.anchor}`} className={buttonClass("outline", "sm")}>
+                {labels.details}
+              </a>
             </div>
           ))}
         </div>

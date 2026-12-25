@@ -1,0 +1,208 @@
+/*
+ * What the scenes of PR & Influencers' sections share. Each scene is drawn in its own pixels: --w and
+ * --h are the drawing's size, and --k one of its pixels on screen, so it is always seen whole. The
+ * request is a section's one solid button: the steps are outlined, the current one with a thick line.
+ */
+.pk {
+  --blue: #22559c;
+  --orange: #b4532a;
+  --red: #9c1f2a;
+  --green: #2f6b3f;
+  --paper: #fffdf7;
+  --cream: #fff6e2;
+  --note: #ffe9a8;
+}
+.pk-scene .scn-picture {
+  container-type: size;
+  width: 100%;
+  aspect-ratio: var(--w) / var(--h);
+}
+.pk-scene .scn-picture > * {
+  --k: min(100cqw / var(--w), 100cqh / var(--h));
+}
+/* one step's picture, over the others */
+.pk-view {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+[data-step="0"] .pk-view:nth-child(1),
+[data-step="1"] .pk-view:nth-child(2),
+[data-step="2"] .pk-view:nth-child(3) {
+  opacity: 1;
+}
+/* the drawing's own box, in the middle of a wider picture */
+.pk-art {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+  margin: auto;
+}
+
+/* ---------- the steps ---------- */
+.pk .scn-steps {
+  --on: #fff;
+  --on-text: var(--color-espresso);
+  --off: transparent;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  margin-top: 12px;
+}
+.pk .scn-steps button {
+  box-shadow: inset 0 0 0 1.5px #8a6a42;
+}
+.pk .scn-steps button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--color-espresso);
+}
+.pk .scn-lines {
+  text-align: center;
+}
+
+/* ---------- small pieces ---------- */
+.pk-photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.pk-sign {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pk-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.2em 1em;
+  border-radius: 99px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.pk-platform {
+  flex: none;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 28%;
+}
+.pk-instagram {
+  background: linear-gradient(45deg, #f9a13a, #d9307a 50%, #7a3cc2);
+}
+.pk-tiktok {
+  background: #111;
+}
+.pk-snapchat {
+  background: #ffe21a;
+}
+.pk-youtube {
+  background: #e02222;
+}
+.pk-phone {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: calc(7 * var(--k)) solid var(--color-espresso);
+  border-radius: calc(30 * var(--k));
+  background: #fff;
+  box-shadow: 0 18px 36px rgb(46 32 23 / 0.3);
+}
+
+/* ---------- movement ---------- */
+/* a line of writing appears along its reading direction */
+@keyframes pk-type {
+  from {
+    clip-path: var(--unwritten);
+  }
+}
+.pk {
+  --unwritten: inset(0 100% 0 0);
+}
+[dir="rtl"] .pk {
+  --unwritten: inset(0 0 0 100%);
+}
+@keyframes pk-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes pk-push {
+  from {
+    scale: 1.09;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-view {
+    transition: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* between the header and the bottom bar, with its line and its buttons */
+  .pk-scene .scn-picture {
+    max-height: calc(100svh - 292px);
+  }
+  .pk .scn-steps button {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 379.98px) {
+  .pk .scn-steps {
+    column-gap: 6px;
+  }
+  .pk .scn-steps button {
+    padding-inline: 10px;
+  }
+}
+/* a tablet on its side leaves room for the words around the scene */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .pk-scene .scn-picture {
+    max-height: max(340px, 100svh - 400px);
+  }
+}
+@media (min-width: 1200px) {
+  .pk .scn-lines {
+    font-size: max(15px, 16.5 * var(--f));
+  }
+  .pk .scn-steps button {
+    min-height: max(44px, 44 * var(--f));
+    padding-inline: calc(20 * var(--f));
+    font-size: max(14px, 14.5 * var(--f));
+  }
+  .pk > .svc-request {
+    min-height: max(44px, 48 * var(--f));
+    padding-inline: calc(24 * var(--f));
+    font-size: max(14px, 15 * var(--f));
+  }
+  /* the steps in a band under the scene, which runs on to the screen's edge */
+  .pk-band .scn-steps {
+    position: relative;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: calc(8 * var(--f));
+    margin: 0;
+    padding: calc(15 * var(--f)) calc(16 * var(--f));
+    background: var(--cream);
+  }
+  .pk-band .scn-steps::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: 50vw;
+    background: inherit;
+  }
+  .pk-band .scn-lines {
+    align-items: center;
+    flex: 0 1 auto;
+    margin-inline-end: calc(10 * var(--f));
+  }
+}

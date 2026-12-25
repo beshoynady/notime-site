@@ -75,3 +75,42 @@ export const prInfluencers: SpecialtyPage = {
     { src: ai("ir-10-comment"), start: "3%", top: "86%", width: "6%", depth: 6 },
   ],
 };
+
+/** A picture in a service's section, and which part of it stays in view. */
+export interface CampaignPhoto {
+  src: string;
+  focus: string;
+}
+const photo = (name: string, focus = "50% 50%"): CampaignPhoto => ({ src: ai(name), focus });
+
+/*
+ * The services' own sections (D331) tell one campaign, a new perfume's launch. Their pictures are
+ * mood imagery, listed per service, so real photos can replace them one service at a time.
+ */
+
+/** Public relations: the release's product photo, the press conference and the three cuttings. */
+export const PRESS_PHOTOS = {
+  product: photo("pv-02-product"),
+  conference: photo("ir-press"),
+  cuttings: [photo("pv-02-product", "50% 60%"), photo("ir-press", "50% 40%"), photo("pt-box")],
+};
+
+/** Choosing influencers: seven prints of content; the first four suit the campaign. */
+export const PRINT_PHOTOS = [
+  photo("pv-02-product", "50% 60%"),
+  photo("ir-14-unboxing", "70% 50%"),
+  photo("ir-desert", "75% 50%"),
+  photo("ev-majlis", "55% 50%"),
+  photo("ir-food"),
+  photo("mk-unboxing", "60% 50%"),
+  photo("ev-launch-mall", "42% 50%"),
+];
+
+/** Briefs: what the draft video opens on, then the final version. */
+export const VIDEO_PHOTOS = { draft: photo("pv-02-product"), final: photo("ir-14-unboxing", "68% 50%") };
+
+/** Coordination: the product's box, its filming and the post. */
+export const DELIVERY_PHOTOS = { box: photo("pt-box"), filming: photo("ir-14-unboxing", "60% 50%"), post: photo("ir-14-unboxing", "70% 50%") };
+
+/** Reports: the campaign's four posts. */
+export const POST_PHOTOS = [photo("pv-02-product", "50% 60%"), photo("ir-14-unboxing", "70% 50%"), photo("ir-desert", "70% 50%"), photo("pt-box")];

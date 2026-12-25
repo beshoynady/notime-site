@@ -1,0 +1,343 @@
+/*
+ * The Campaign planning section (pr-influencers-planning.tsx): a planning board with a wooden frame.
+ * From 768px the frame holds the whole section; on phones, the scene.
+ */
+.pb {
+  background: var(--color-ivory);
+}
+.pb-scene {
+  --w: 336;
+  --h: 336;
+}
+.pb-scene .scn-picture {
+  box-sizing: border-box;
+  border: 6px solid var(--color-taupe);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 8px 20px rgb(46 32 23 / 0.2);
+}
+.pb-scene p {
+  margin: 0;
+}
+
+/* ---------- the notes ---------- */
+.pb-notes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(12 * var(--k));
+  padding-inline: calc(20 * var(--k));
+}
+.pb-note {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: calc(10 * var(--k)) calc(20 * var(--k));
+  background: var(--note);
+  box-shadow: 0 10px 20px rgb(46 32 23 / 0.22);
+  line-height: 1.45;
+  rotate: -1.2deg;
+}
+.pb-note:nth-child(2) {
+  background: #dbe7f3;
+  rotate: 1deg;
+}
+.pb-notes .pb-note:nth-child(3) {
+  background: #f7dccb;
+  rotate: -0.6deg;
+}
+.pb-note span {
+  font-size: max(13px, 14 * var(--k));
+  font-weight: 600;
+}
+.pb-note strong {
+  font-size: calc(19 * var(--k));
+  font-weight: 800;
+}
+.pb-scene .pb-goal {
+  display: none;
+}
+
+/* ---------- the platforms ---------- */
+.pb-platforms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: calc(12 * var(--k));
+  padding-inline: calc(14 * var(--k));
+}
+.pb-platforms p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(4 * var(--k));
+  height: calc(146 * var(--k));
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #d9c9a6;
+  font-size: max(13px, 13.5 * var(--k));
+  font-weight: 600;
+  text-align: center;
+}
+.pb-platforms p[data-picked] {
+  box-shadow:
+    inset 0 0 0 3px var(--green),
+    0 10px 22px rgb(46 32 23 / 0.18);
+}
+.pb-platforms p[data-picked] span {
+  color: var(--green);
+}
+.pb-platforms .pk-platform {
+  width: calc(54 * var(--k));
+  height: calc(54 * var(--k));
+}
+.pb-platforms p:not([data-picked]) .pk-platform {
+  opacity: 0.45;
+}
+.pb-platforms strong {
+  font-size: calc(18 * var(--k));
+}
+
+/* ---------- the phases, and their length in three campaigns ---------- */
+.pb-plan {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(6 * var(--k));
+  padding-inline: calc(10 * var(--k));
+}
+.pb-plan > b {
+  margin-top: calc(6 * var(--k));
+  font-size: max(13px, 14 * var(--k));
+}
+.pb-phases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(8 * var(--k));
+}
+.pb-phases p {
+  padding: calc(5 * var(--k)) calc(10 * var(--k)) calc(7 * var(--k));
+  border-top: calc(6 * var(--k)) solid var(--phase);
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 4px 10px rgb(46 32 23 / 0.15);
+  font-size: max(12px, 13.5 * var(--k));
+  font-weight: 600;
+  line-height: 1.45;
+}
+.pb-phases strong {
+  display: block;
+  color: var(--phase);
+  font-size: calc(16 * var(--k));
+  font-weight: 800;
+}
+.pb-plan :is(p:nth-child(1), i:nth-of-type(1)) {
+  --phase: var(--blue);
+}
+.pb-plan :is(p:nth-child(2), i:nth-of-type(2)) {
+  --phase: var(--orange);
+}
+.pb-plan :is(p:nth-child(3), i:nth-of-type(3)) {
+  --phase: var(--red);
+}
+.pb-plan :is(p:nth-child(4), i:nth-of-type(4)) {
+  --phase: var(--green);
+}
+.pb-campaign {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--k));
+  font-size: max(12px, 13 * var(--k));
+  font-weight: 700;
+}
+.pb-campaign span {
+  flex: none;
+  width: calc(104 * var(--k));
+  white-space: nowrap;
+}
+.pb-campaign i {
+  flex-basis: 0;
+  height: calc(24 * var(--k));
+  border-radius: 6px;
+  background: var(--phase);
+  color: #fff;
+  font-size: 0; /* on phones the cards above name the colours */
+  font-style: normal;
+  text-align: center;
+  transform-origin: left;
+}
+[dir="rtl"] .pb-campaign i {
+  transform-origin: right;
+}
+
+@media (min-width: 768px) {
+  .pb-board {
+    padding: 18px 26px;
+    border: 9px solid var(--color-taupe);
+    border-radius: 14px;
+    background: var(--paper);
+    box-shadow: 0 14px 34px rgb(46 32 23 / 0.24);
+  }
+  .pb-scene {
+    --w: 800;
+    --h: 320;
+  }
+  .pb-scene .scn-picture {
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .pb-notes {
+    flex-direction: row;
+    align-items: center;
+    gap: calc(28 * var(--k));
+    padding-inline: calc(16 * var(--k));
+  }
+  .pb-notes .pb-note {
+    flex: 1;
+    gap: calc(8 * var(--k));
+    height: calc(216 * var(--k));
+  }
+  .pb-notes strong {
+    font-size: calc(24 * var(--k));
+  }
+  .pb-notes span {
+    font-size: calc(17 * var(--k));
+  }
+  .pb-platforms {
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: 0;
+  }
+  .pb-platforms p {
+    gap: calc(12 * var(--k));
+    height: calc(210 * var(--k));
+    font-size: max(13px, 14 * var(--k));
+  }
+  .pb-platforms .pk-platform {
+    width: calc(76 * var(--k));
+    height: calc(76 * var(--k));
+  }
+  .pb-plan {
+    gap: calc(8 * var(--k));
+    padding-inline: 0;
+  }
+  .pb-phases {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .pb-plan > b {
+    font-size: calc(18 * var(--k));
+  }
+  .pb-campaign {
+    font-size: max(13px, 15 * var(--k));
+  }
+  .pb-campaign span {
+    width: calc(122 * var(--k));
+  }
+  .pb-campaign i {
+    height: calc(34 * var(--k));
+    font-size: max(12px, 13 * var(--k));
+    line-height: calc(34 * var(--k));
+  }
+}
+@media (min-width: 1200px) {
+  .pb-board {
+    grid-template: auto 1fr auto auto / 1fr auto;
+    gap: calc(8 * var(--f)) 24px;
+    box-sizing: border-box;
+    width: calc(1318 * var(--f));
+    min-height: calc(576 * var(--f));
+    padding: calc(16 * var(--f)) calc(27 * var(--f)) calc(12 * var(--f));
+    border-width: calc(9 * var(--f));
+  }
+  .pb-board > .svc-text:first-child {
+    max-width: calc(880 * var(--f));
+  }
+  .pb-board h2 {
+    font-size: calc(33 * var(--f));
+  }
+  .pb-scene {
+    --w: 1246;
+    --h: 290;
+    grid-column: 1 / -1;
+    align-self: center;
+  }
+  .pb-notes {
+    gap: calc(44 * var(--k));
+    padding-inline: calc(40 * var(--k));
+  }
+  .pb-notes .pb-note {
+    padding-inline: calc(30 * var(--k));
+  }
+  .pb-notes strong {
+    font-size: calc(29 * var(--k));
+  }
+  .pb-platforms {
+    gap: calc(22 * var(--k));
+    padding-inline: calc(40 * var(--k));
+  }
+  .pb-platforms p {
+    font-size: calc(15 * var(--k));
+  }
+  .pb-platforms strong,
+  .pb-phases strong {
+    font-size: calc(20 * var(--k));
+  }
+  .pb-phases {
+    gap: calc(14 * var(--k));
+  }
+  .pb-phases p {
+    padding: calc(8 * var(--k)) calc(16 * var(--k)) calc(10 * var(--k));
+    border-top-width: calc(9 * var(--k));
+    font-size: calc(15 * var(--k));
+  }
+  .pb-campaign i {
+    font-size: calc(14.5 * var(--k));
+  }
+  /* the goal stays on the board, beside the heading, while the plan is made */
+  .pb-scene:not([data-step="0"]) .pb-goal {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: calc(100% + 26 * var(--f));
+    display: flex;
+  }
+  .pb .scn-steps {
+    align-items: center;
+    margin-top: calc(6 * var(--f));
+    padding-bottom: calc(10 * var(--f));
+    border-bottom: 1.5px solid #d9c9a6;
+  }
+  .pb .scn-lines {
+    flex: 1;
+    text-align: start;
+  }
+  .pb-board > .svc-request {
+    grid-area: 3 / 2 / span 2;
+    align-self: center;
+  }
+  .pb-board > .svc-half {
+    grid-column: 1;
+  }
+}
+
+/* ---------- movement ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .pb-scene[data-opening] .pb-notes .pb-note,
+  .pb-scene[data-step="1"] .pb-goal {
+    --from: translateY(-34px);
+    animation: scn-enter 0.6s ease calc(0.05s + var(--n, 0) * 0.85s) backwards;
+  }
+  .pb-scene[data-step="1"] .pb-platforms p {
+    --from: translateY(22px);
+    animation: scn-enter 0.5s ease calc(var(--n) * 0.3s) backwards;
+  }
+  .pb-scene[data-step="2"] .pb-phases p {
+    --from: translateY(-24px);
+    animation: scn-enter 0.5s ease calc(var(--n) * 0.25s) backwards;
+  }
+  .pb-scene[data-step="2"] .pb-campaign i {
+    animation: pk-grow 0.7s ease calc(1.3s + var(--row) * 0.5s + var(--n) * 0.18s) backwards;
+  }
+}

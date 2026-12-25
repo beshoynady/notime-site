@@ -1,0 +1,362 @@
+/*
+ * The Reports section (pr-influencers-reporting.tsx): a printed report. From 1200px it lies open, the
+ * words on the page at the start and the scene on the other; below that the scene is one of its pages.
+ */
+.rp {
+  background: #e9d9bd;
+}
+.rp-scene {
+  --w: 350;
+  --h: 372;
+  --likes: #c2402a;
+  --comments: #22559c;
+  --shares: #b8821a;
+}
+.rp-scene .scn-picture {
+  border-top: 8px solid var(--red);
+  background: var(--paper);
+  box-shadow: 0 8px 20px rgb(46 32 23 / 0.22);
+}
+.rp-page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--k));
+  box-sizing: border-box;
+  padding: calc(10 * var(--k)) calc(14 * var(--k));
+  background: var(--paper);
+  font-size: max(12px, 13.5 * var(--k));
+  font-weight: 600;
+  line-height: 1.5;
+  /* a page is there or not: the leaf over it does the turning */
+  transition: none;
+}
+.rp-page p {
+  margin: 0;
+}
+.rp-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: calc(5 * var(--k));
+  border-bottom: 2px solid currentColor;
+}
+.rp-top strong {
+  font-size: calc(16 * var(--k));
+  font-weight: 800;
+}
+
+/* ---------- the posts ---------- */
+.rp-posts {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(10 * var(--k));
+  min-height: 0;
+}
+.rp-posts > div {
+  display: grid;
+  grid-template: 1fr auto / 1fr auto;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(46 32 23 / 0.18);
+}
+.rp-posts .pk-photo {
+  grid-column: 1 / -1;
+  background: #f7e3c4;
+}
+.rp-posts > div:last-child img {
+  object-fit: contain;
+}
+.rp-posts :is(b, div > span:last-child) {
+  padding: calc(5 * var(--k)) calc(8 * var(--k));
+}
+.rp-posts > div > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0;
+}
+.rp-posts .pk-platform {
+  width: calc(20 * var(--k));
+  height: calc(20 * var(--k));
+}
+
+/* ---------- how people responded ---------- */
+.rp-response {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(10 * var(--k));
+}
+.rp-response > div:first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(5 * var(--k));
+}
+.rp-response b {
+  font-size: 1.08em;
+}
+.rp-legend {
+  display: flex;
+  gap: calc(14 * var(--k));
+}
+.rp-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-inline-end: 0.4em;
+  border-radius: 3px;
+  background: var(--series);
+  vertical-align: -0.08em;
+}
+.rp-scene :is(.rp-legend span, .rp-chart i):nth-child(1) {
+  --series: var(--likes);
+}
+.rp-scene :is(.rp-legend span, .rp-chart i):nth-child(2) {
+  --series: var(--comments);
+}
+.rp-scene :is(.rp-legend span, .rp-chart i):nth-child(3) {
+  --series: var(--shares);
+}
+.rp-chart {
+  display: flex;
+  flex: 1;
+  margin-bottom: 1.8em;
+  border-bottom: 2px solid currentColor;
+  background:
+    linear-gradient(#e2d3b0, #e2d3b0) 0 33% / 100% 1.5px no-repeat,
+    linear-gradient(#e2d3b0, #e2d3b0) 0 67% / 100% 1.5px no-repeat;
+}
+.rp-chart > div {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+.rp-chart i {
+  width: 24%;
+  border-radius: 4px 4px 0 0;
+  background: var(--series);
+  transform-origin: bottom;
+}
+.rp-chart span {
+  position: absolute;
+  top: calc(100% + 4px);
+}
+.rp-questions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--k)) calc(8 * var(--k));
+}
+.rp-questions b {
+  width: 100%;
+}
+.rp-questions p {
+  padding: calc(6 * var(--k)) calc(13 * var(--k));
+  border-radius: calc(14 * var(--k));
+  border-end-start-radius: 3px;
+  background: #dbe7f3;
+  font-size: 1.08em;
+  font-weight: 700;
+}
+.rp-questions p:last-child {
+  background: #f7dccb;
+}
+
+/* ---------- what we would change ---------- */
+.rp-next {
+  display: grid;
+  gap: calc(14 * var(--k));
+}
+.rp-next p {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: calc(18 * var(--k)) calc(14 * var(--k));
+  border-inline-start: calc(6 * var(--k)) solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(46 32 23 / 0.14);
+  font-size: calc(17 * var(--k));
+  font-weight: 700;
+}
+.rp-next .pk-sign {
+  width: 1.4em;
+  height: 1.4em;
+  stroke-width: 2.2;
+  color: var(--line);
+}
+.rp-next p:nth-child(1) {
+  --line: var(--likes);
+}
+.rp-next p:nth-child(2) {
+  --line: var(--comments);
+}
+.rp-next p:nth-child(3) {
+  --line: var(--green);
+}
+.rp-leaf {
+  position: absolute;
+  inset: 0;
+  background: #f4ead3;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left;
+}
+[dir="rtl"] .rp-leaf {
+  transform-origin: right;
+}
+
+/* phones: a page's title alone; in English the buttons take two rows */
+@media (max-width: 767.98px) {
+  .rp-top span {
+    display: none;
+  }
+  [dir="ltr"] .rp-scene .scn-picture {
+    max-height: calc(100svh - 346px);
+  }
+}
+@media (min-width: 768px) {
+  .rp-scene {
+    --w: 790;
+    --h: 430;
+  }
+  .rp-page {
+    gap: calc(16 * var(--k));
+    padding: calc(22 * var(--k)) calc(30 * var(--k)) calc(14 * var(--k));
+    font-size: max(13px, 14.5 * var(--k));
+  }
+  .rp-top strong {
+    font-size: calc(23 * var(--k));
+  }
+  .rp-posts {
+    flex: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: calc(14 * var(--k));
+    height: calc(300 * var(--k));
+  }
+  .rp-posts > div {
+    grid-template: 1fr auto auto / 1fr;
+  }
+  .rp-posts > div > span:last-child {
+    padding-top: 0;
+    font-size: 0.97em;
+  }
+  .rp-response {
+    flex-direction: row;
+    gap: calc(28 * var(--k));
+  }
+  .rp-response > div:first-child {
+    flex: none;
+    width: calc(440 * var(--k));
+  }
+  .rp-questions {
+    flex: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: calc(10 * var(--k));
+  }
+  .rp-questions p {
+    padding: calc(10 * var(--k)) calc(16 * var(--k));
+    font-size: calc(17 * var(--k));
+  }
+  .rp-next p {
+    padding: calc(18 * var(--k)) calc(20 * var(--k));
+    font-size: calc(22 * var(--k));
+  }
+}
+@media (min-width: 1200px) {
+  .rp-book {
+    position: relative;
+    grid-template: 1fr repeat(4, auto) 1fr / 500fr 790fr;
+    gap: calc(16 * var(--f)) 0;
+    width: calc(1290 * var(--f));
+    min-height: calc(552 * var(--f));
+    border-top: calc(10 * var(--f)) solid var(--red);
+    background: var(--paper);
+    /* the pages under these two, then the table */
+    box-shadow:
+      0 5px 0 -1px #efe2c6,
+      5px 5px 0 #efe2c6,
+      -5px 5px 0 #efe2c6,
+      10px 10px 0 #fff8e8,
+      -10px 10px 0 #fff8e8,
+      0 24px 44px rgb(46 32 23 / 0.32);
+  }
+  .rp-book > :not(.rp-scene) {
+    grid-column: 1;
+    margin-inline: calc(40 * var(--f)) calc(48 * var(--f));
+  }
+  .rp-book h2 {
+    font-size: calc(33 * var(--f));
+  }
+  .rp-scene {
+    grid-area: 1 / 2 / -1;
+  }
+  .rp-scene .scn-picture {
+    overflow: hidden;
+    border: 0;
+    box-shadow: none;
+  }
+  .rp .scn-steps {
+    margin: 0;
+  }
+  /* the fold between the two pages */
+  .rp-book::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(460 * var(--f));
+    width: calc(80 * var(--f));
+    background: linear-gradient(90deg, rgb(99 71 49 / 0), rgb(99 71 49 / 0.22) 50%, rgb(99 71 49 / 0));
+    pointer-events: none;
+  }
+}
+
+/* ---------- movement ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rp-scene[data-opening] .rp-posts > div {
+    --from: translateY(22px);
+    animation: scn-enter 0.5s ease calc(var(--n) * 0.35s - 0.25s) backwards;
+  }
+  .rp-scene[data-step="1"] .pk-view:nth-child(2) .rp-leaf,
+  .rp-scene[data-step="2"] .pk-view:nth-child(3) .rp-leaf {
+    animation: rp-turn 1s ease-in;
+  }
+  .rp-scene[data-step="1"] .rp-chart i {
+    animation: rp-up 0.7s ease calc(0.8s + var(--n) * 0.25s) backwards;
+  }
+  .rp-scene[data-step="1"] .rp-questions p {
+    --from: translateY(-20px);
+    animation: scn-enter 0.5s ease calc(1.9s + var(--n) * 0.7s) backwards;
+  }
+  .rp-scene[data-step="2"] .rp-next p {
+    --from: translateY(22px);
+    animation: scn-enter 0.6s ease calc(0.6s + var(--n) * 0.6s) backwards;
+  }
+}
+@keyframes rp-turn {
+  from {
+    opacity: 1;
+    transform: perspective(1600px) rotateY(0);
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1600px) rotateY(calc(var(--dir) * -88deg));
+  }
+}
+@keyframes rp-up {
+  from {
+    transform: scaleY(0);
+  }
+}
