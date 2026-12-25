@@ -1,0 +1,140 @@
+/* The header, the cards and the charts of the drawn dashboards (software-digital-charts.tsx), sized in
+   the text's own em, in the colours of the client they are drawn for. */
+.swd-user {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.swd-user > i {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2.3em;
+  height: 2.3em;
+  border-radius: 50%;
+  background: var(--pl);
+  color: var(--p);
+  font-style: normal;
+  font-weight: 700;
+}
+.swd-user > span {
+  display: grid;
+}
+.swd-user small {
+  font-size: max(11px, 0.86em);
+  opacity: 0.85;
+}
+
+/* ---------- the row of cards ---------- */
+.swd-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-width: 0;
+  padding: 0.5em 0.7em;
+  border: 1px solid var(--line);
+  border-radius: 0.8em;
+  background: #fff;
+  line-height: 1.35;
+}
+.swd-stat .sws-ic {
+  box-sizing: content-box;
+  padding: 0.35em;
+  border-radius: 0.55em;
+  background: color-mix(in srgb, var(--c) 15%, #fff);
+  color: var(--c);
+}
+.swd-stat > span {
+  display: grid;
+  min-width: 0;
+}
+.swd-stat small {
+  font-size: max(11px, 0.88em);
+  color: var(--mute);
+}
+.swd-stat b {
+  font-size: 1.05em;
+}
+
+/* ---------- the charts ---------- */
+.swd-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  min-width: 0;
+  min-height: 0;
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--line);
+  border-radius: 0.8em;
+  background: #fff;
+  line-height: 1.3;
+}
+.swd-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1em;
+}
+.swd-legend small {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: max(11px, 0.88em);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.swd-legend i {
+  flex: none;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 0.25em;
+}
+.swd-lines {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 2.2em;
+  overflow: visible;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swd-lines > * {
+  vector-effect: non-scaling-stroke;
+}
+.swd-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+[dir="rtl"] .swd-lines {
+  scale: -1 1;
+}
+.swd-days {
+  display: flex;
+  justify-content: space-between;
+}
+.swd-days small {
+  font-size: 11px;
+  color: var(--mute);
+}
+.swd-ring {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.9em;
+  min-height: 0;
+}
+.swd-ring svg {
+  flex: 1 1 0;
+  min-width: 3.6em;
+  max-width: 9em;
+  max-height: 100%;
+  fill: none;
+  stroke-width: 7;
+  rotate: -90deg;
+}
+.swd-ring .swd-legend {
+  flex-direction: column;
+}

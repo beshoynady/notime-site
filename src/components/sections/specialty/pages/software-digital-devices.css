@@ -248,6 +248,38 @@
   font-size: 1.18em;
   font-weight: 800;
 }
+/* an order's stages: the ones it has passed are ticked */
+.sws-stages {
+  display: grid;
+  gap: 0.7em;
+  padding: 0.9em;
+  border-radius: 0.9em;
+  background: var(--pl);
+  line-height: 1.35;
+}
+.sws-stages span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: var(--mute);
+}
+.sws-stages .sws-ic {
+  box-sizing: border-box;
+  border: 2px solid var(--mute);
+  border-radius: 50%;
+  stroke: none;
+}
+.sws-stages [data-on] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.sws-stages [data-on] .sws-ic {
+  padding: 0.12em;
+  border-color: #1f7a4d;
+  background: #1f7a4d;
+  stroke: #fff;
+  stroke-width: 4;
+}
 .sws-tabs {
   display: flex;
   flex: none;

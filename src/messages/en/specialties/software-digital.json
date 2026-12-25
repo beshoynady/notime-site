@@ -321,6 +321,34 @@
                 "note3": "You see where help is needed.",
                 "note4": "A clear report to base a decision on."
               }
+            },
+            "e-commerce": {
+              "title": "Online stores",
+              "what": "We build the whole store: your products, the cart and payment, and a dashboard where you run products and orders through to delivery.",
+              "gets": ["A store for phones and computers", "Payment gateway integration", "A dashboard for products and orders", "Confirmation and tracking messages"],
+              "who": "Shops and brands that sell directly to customers, from fashion, sports and phones to gifts and more.",
+              "steps": ["The customer picks a product", "They pay and get a confirmation", "You pack it and send it"],
+              "alt": "A running shoe travels along one path: from the shelf with its price, to the customer’s phone where it is ordered and confirmed, to the store’s dashboard where the order goes from new, to preparing, to delivered.",
+              "words": {
+                "waiting": "Your orders arrive here",
+                "placed": "Order placed",
+                "preparing": "We’re packing it",
+                "arrived": "Delivered",
+                "number": "Order no.",
+                "received": "Received",
+                "packing": "Being packed",
+                "onWay": "On its way",
+                "follow": "Track order",
+                "board": "Store dashboard",
+                "start": "Start packing",
+                "handOver": "Hand to courier",
+                "customer": "Mariam Ahmed, size 42",
+                "user": "Laila Saeed",
+                "role": "Store manager",
+                "sales": "Sales this week",
+                "onPhone": "On phones",
+                "onComputer": "On computers"
+              }
             }
           }
         }

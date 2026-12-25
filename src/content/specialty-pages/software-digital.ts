@@ -17,6 +17,9 @@ export const RESTAURANT = {
   edited: mood("ev-majlis"),
 };
 
+/** The sports shop's products, as cut-outs. */
+export const PRODUCTS: [string, string, string, string] = [mood("mk-shoe"), mood("pt-shirt"), mood("pt-cap"), mood("pt-bottle")];
+
 /** The trips app's pictures: its first trip, and the other bookings in its desktop version. */
 export const TRIPS = { balloons: mood("ir-desert"), dinner: mood("ev-majlis"), waterfront: mood("ir-quay") };
 
@@ -36,7 +39,7 @@ export const softwareDigital: SpecialtyPage = {
     { anchor: "websites", visual: { kind: "site", photo: RESTAURANT.photo, dishes: RESTAURANT.dishes } },
     { anchor: "apps", visual: { kind: "app", photo: TRIPS.balloons } },
     { anchor: "systems", visual: { kind: "dashboard" } },
-    { anchor: "e-commerce", visual: { kind: "shop", products: [mood("mk-shoe"), mood("pt-shirt"), mood("pt-cap"), mood("pt-bottle")] } },
+    { anchor: "e-commerce", visual: { kind: "shop", products: PRODUCTS } },
     { anchor: "ux", visual: { kind: "ux" } },
     { anchor: "ai-consulting", visual: { kind: "assistant", photo: mood("ev-majlis") } },
   ],

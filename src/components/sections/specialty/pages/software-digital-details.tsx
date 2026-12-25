@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import type { DetailsProps } from "../frame-parts";
 import { LineIcon } from "./software-digital-icons";
 import { AppsSection } from "./software-digital-apps";
+import { StoresSection } from "./software-digital-stores";
 import { SystemsSection } from "./software-digital-systems";
 import { WebsitesSection } from "./software-digital-websites";
 
@@ -93,6 +94,7 @@ export function ServiceDetailSections({ details, requestHref }: DetailsProps) {
       <WebsitesSection detail={sections.websites} {...shared} />
       <AppsSection detail={sections.apps} {...shared} />
       <SystemsSection detail={sections.systems} {...shared} />
+      <StoresSection detail={sections["e-commerce"]} {...shared} />
     </>
   );
 }

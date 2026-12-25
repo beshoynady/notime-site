@@ -1,0 +1,446 @@
+/*
+ * The Stores section (software-digital-stores.tsx): one path with three places on it, and the shoe
+ * moving along. From 768px the path crosses the width: the shelf, the phone, the dashboard. On phones
+ * it runs down: the shelf beside the phone, then the dashboard under both. The shoe is placed by its
+ * middle (`--x` from the start edge, `--y` from the top) and its width (`--w`).
+ */
+.st {
+  background: var(--color-champagne);
+}
+.st-scene {
+  --off: var(--color-ivory);
+  display: grid;
+  gap: 18px;
+}
+.st .scn-picture {
+  height: var(--mh);
+}
+.st .scn-steps {
+  counter-reset: step;
+  flex-direction: column;
+}
+.st .scn-steps button {
+  counter-increment: step;
+}
+.st .scn-steps button::before {
+  content: counter(step);
+  margin-inline-end: 9px;
+  font-family: var(--font-latin);
+  font-weight: 700;
+}
+.st-foot {
+  display: grid;
+  gap: 24px;
+}
+.st-foot .svc-request {
+  justify-self: start;
+}
+
+/* ---------- the path and the shoe ---------- */
+.st-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 3;
+  stroke-dasharray: 3 11;
+  stroke-linecap: round;
+}
+[dir="ltr"] .st-path {
+  scale: -1 1;
+}
+.st-path-wide {
+  display: none;
+}
+.st .st-shoe {
+  --x: 25%;
+  --y: 15%;
+  --w: 46%;
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: calc(var(--x) - var(--w) / 2);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: 690 / 545;
+  overflow: visible;
+  translate: 0 -50%;
+  filter: drop-shadow(0 16px 14px rgb(46 32 23 / 0.3));
+  transition:
+    inset-inline-start 1.1s ease,
+    top 1.1s ease,
+    width 1.1s ease;
+}
+/* it faces the way it goes */
+[dir="ltr"] .st-shoe img {
+  scale: -1 1;
+}
+.st-scene[data-step="1"] .st-shoe {
+  --x: 38%;
+  --y: 47%;
+  --w: 26%;
+}
+.st-scene[data-step="2"] .st-shoe {
+  --x: 18%;
+  --y: 52%;
+  --w: 24%;
+}
+.st-tag {
+  position: absolute;
+  top: 28%;
+  inset-inline-start: 0;
+  display: grid;
+  width: 50%;
+  color: var(--color-espresso);
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: center;
+}
+.st-tag b {
+  color: #9a3412;
+}
+
+/* ---------- the customer's phone: its page for each step ---------- */
+.st-view {
+  --panel: 218px;
+}
+.st .st-phone {
+  --ph: calc(var(--mh) - var(--panel) - 16px);
+  position: absolute;
+  top: 0;
+  inset-inline-end: 6px;
+  width: calc(var(--ph) * 0.5);
+  height: var(--ph);
+}
+.st-phone .sws-phone-in {
+  font-size: max(11px, var(--ph) * 0.034);
+}
+.st-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+.st-phone .sws-product {
+  flex: 0 0 34%;
+}
+.st-page .sws-brand {
+  color: var(--ink);
+}
+.st-page .sws-brand .sws-ic {
+  color: var(--p);
+}
+.st-page:not(.st-buy) .sws-bar {
+  justify-content: center;
+  padding-bottom: 0;
+}
+.st-page .sws-done {
+  padding-top: 0.2em;
+}
+.st-page .sws-done strong {
+  line-height: 1.3;
+}
+.st-page .sws-stages {
+  gap: 0.6em;
+  padding: 0.75em;
+}
+.st-page .sws-between {
+  flex-wrap: wrap;
+  gap: 0 0.5em;
+  white-space: nowrap;
+}
+.st-page .sws-cta {
+  padding-inline: 0.3em;
+}
+.st-page .st-dark {
+  background: var(--ink);
+}
+
+/* ---------- the store's dashboard ---------- */
+.st-board {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--panel);
+}
+.st-waiting,
+.st-panel {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.st-waiting {
+  display: grid;
+  place-content: center;
+  border: 3px dashed var(--color-cocoa);
+  color: var(--color-cocoa);
+  font-size: 15px;
+  font-weight: 600;
+}
+.st-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 16px 34px rgb(46 32 23 / 0.24);
+  font-size: 13px;
+}
+.st-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: var(--ink);
+  color: #fff;
+}
+.st-panel-head .sws-brand {
+  color: #fff;
+}
+.st-row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 14px;
+  background: #fff4ea;
+}
+.st-row > span:not(.sw-shot) {
+  display: grid;
+  flex: 1;
+}
+.st-row small {
+  font-size: 12px;
+  color: var(--mute);
+}
+.st-row .sw-shot {
+  width: 46px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--pl);
+}
+.st-view img {
+  object-fit: contain;
+}
+.st-panel .sws-status {
+  flex: none;
+  font-size: 12px;
+  color: var(--sc);
+}
+.st-stages {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 6px;
+  padding: 8px 10px;
+}
+.st-stages .swd-stat {
+  justify-content: center;
+  padding: 0.4em 0.3em;
+}
+.st .st-stages .sws-ic {
+  padding: 0;
+  background: none;
+}
+.st-stages .swd-stat small {
+  line-height: 1.2;
+  text-align: center;
+}
+.st-stages [data-on] {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, #fff);
+  font-weight: 700;
+}
+.st-stages [data-on] small {
+  color: var(--ink);
+}
+.st-panel .swd-chart {
+  flex: 1;
+  margin: 8px 10px 10px;
+  padding: 0;
+  border: 0;
+}
+.st-panel .swd-chart > strong {
+  display: inline;
+}
+/* a narrow panel keeps the cards' words, and a phone's leaves the button out */
+@media (max-width: 1199.98px) {
+  .st .st-stages .sws-ic,
+  .st-panel .swd-user > span {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .st-panel > .sws-cta {
+    display: none;
+  }
+}
+@media (max-width: 767.98px), (max-height: 600px) {
+  .st-panel .swd-days {
+    display: none;
+  }
+}
+.st-panel > .sws-cta {
+  margin: 0 10px 10px;
+  padding-block: 8px;
+}
+
+/* ---------- which page and which panel shows: each step's, the last one turning from packing to delivered ---------- */
+.st-placed,
+.st-packing,
+.st-arrived {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.st-scene[data-step="1"] .st-placed,
+.st-scene[data-step="2"] .st-arrived {
+  opacity: 1;
+}
+.st-scene:not([data-step="0"]) .st-waiting {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-scene[data-step="2"] .st-packing {
+    opacity: 1;
+  }
+  .st-scene[data-step="2"] .st-arrived {
+    transition-delay: 2.6s;
+  }
+}
+
+/* ---------- from 768px: the path crosses the width ---------- */
+@media (min-width: 768px) {
+  .st {
+    --mh: 380px;
+    --cols: 30fr 26fr 44fr;
+    align-content: center;
+    padding-inline: 0;
+  }
+  .st > :is(.st-intro, .st-foot) {
+    padding-inline: var(--gutter);
+  }
+  .st-intro {
+    text-align: center;
+  }
+  .st-path-wide {
+    display: block;
+  }
+  .st-path-tall {
+    display: none;
+  }
+  .st-view {
+    display: grid;
+    grid-template-columns: var(--cols);
+    justify-items: center;
+  }
+  .st .scn-steps {
+    display: grid;
+    grid-template-columns: var(--cols);
+    justify-items: center;
+    gap: 0;
+  }
+  .st .scn-steps button {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .st .st-phone {
+    --ph: var(--mh);
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .st-tag {
+    position: static;
+    grid-area: 1 / 1;
+    align-self: end;
+    width: auto;
+    margin-bottom: 9%;
+  }
+  .st-board {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 3;
+    width: 86%;
+    height: 330px;
+    margin-top: 6px;
+  }
+  .st .st-shoe {
+    --x: 15%;
+    --y: 38%;
+    --w: 27%;
+  }
+  .st-scene[data-step="1"] .st-shoe {
+    --x: 34%;
+    --y: 44%;
+    --w: 14%;
+  }
+  .st-scene[data-step="2"] .st-shoe {
+    --x: 57%;
+    --y: 66%;
+    --w: 12%;
+  }
+  .st-foot {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 40px;
+  }
+}
+@media (min-width: 1200px) {
+  .st {
+    --mh: clamp(290px, 100svh - 288px, 520px);
+    --cols: 500fr 366fr 500fr;
+    gap: 14px;
+    padding-block: 14px;
+  }
+  .st-scene {
+    gap: 10px;
+  }
+  .st-board {
+    width: calc(410 * var(--f));
+    height: calc(var(--mh) - 12px);
+  }
+  .st-panel {
+    font-size: max(12px, 12.5 * var(--f));
+  }
+  .st .st-shoe {
+    --x: 18.3%;
+    --y: 34%;
+    --w: calc(300 * var(--f));
+  }
+  .st-scene[data-step="1"] .st-shoe {
+    --x: 38.1%;
+    --y: 46%;
+    --w: calc(150 * var(--f));
+  }
+  .st-scene[data-step="2"] .st-shoe {
+    --x: 61.3%;
+    --y: 54%;
+    --w: calc(112 * var(--f));
+  }
+  .st .scn-steps button {
+    padding-inline: 20px;
+    font-size: 14px;
+  }
+  .st-foot {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .st-foot .svc-checks {
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+  .st-foot p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .st-foot .svc-request {
+    margin: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st .st-shoe,
+  .st-view > * {
+    transition: none;
+  }
+}

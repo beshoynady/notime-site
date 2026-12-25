@@ -106,6 +106,20 @@ export function Confirmed({ title, line }: { title: string; line?: ReactNode }) 
   );
 }
 
+/** An order's stages as a list: the ones it has passed are ticked. */
+export function Stages({ stages, passed }: { stages: string[]; passed: number }) {
+  return (
+    <div className="sws-stages">
+      {stages.map((stage, i) => (
+        <span key={stage} data-on={i < passed || undefined}>
+          <LineIcon name="check" />
+          {stage}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 /** A client's logo: its mark and its name. */
 export function Brand({ icon, name }: { icon: LineIconName; name: string }) {
   return (

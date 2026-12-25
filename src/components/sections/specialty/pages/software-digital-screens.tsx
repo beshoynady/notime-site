@@ -340,11 +340,39 @@ function Basket() {
 }
 
 /** A product's cut-out, whole in its box. */
-function Product({ src }: { src: string }) {
+export function Product({ src }: { src: string }) {
   return (
     <span className="sws-product">
       <Shot src={src} sizes="300px" />
     </span>
+  );
+}
+
+/** One product's page on a phone: its photo, price and sizes, and the button that adds it to the basket. */
+export function ProductPage({ words, photo }: { words: ScreenWords<"shop">; photo: string }) {
+  return (
+    <>
+      <PhoneBar>
+        <Brand icon="run" name={words.brand} />
+        <Basket />
+      </PhoneBar>
+      <Product src={photo} />
+      <div className="sws-pad">
+        <span className="sws-between">
+          <strong>{words.product1}</strong>
+          <b>{words.price1}</b>
+        </span>
+        <small>{words.size}</small>
+        <div className="sws-sizes lat">
+          {["40", "41", "42", "43"].map((size) => (
+            <small key={size} data-on={size === "42" || undefined}>
+              {size}
+            </small>
+          ))}
+        </div>
+        <em className="sws-cta">{words.add}</em>
+      </div>
+    </>
   );
 }
 
@@ -402,26 +430,7 @@ export function ShopScreens({ visual, words }: Drawn<"shop">) {
       }
       phone={
         <>
-          <PhoneBar>
-            <Brand icon="run" name={words.brand} />
-            <Basket />
-          </PhoneBar>
-          <Product src={visual.products[0]} />
-          <div className="sws-pad">
-            <span className="sws-between">
-              <strong>{words.product1}</strong>
-              <b>{words.price1}</b>
-            </span>
-            <small>{words.size}</small>
-            <div className="sws-sizes lat">
-              {["40", "41", "42", "43"].map((size) => (
-                <small key={size} data-on={size === "42" || undefined}>
-                  {size}
-                </small>
-              ))}
-            </div>
-            <em className="sws-cta">{words.add}</em>
-          </div>
+          <ProductPage words={words} photo={visual.products[0]} />
           <i className="sws-tap" />
         </>
       }
