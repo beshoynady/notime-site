@@ -16,11 +16,15 @@ import { SceneRing } from "./scene-ring";
 /** How much of the scene is on screen when it starts, and below which it waits. */
 const IN_VIEW = 0.6;
 
-/** How long each step stays. */
+/** How long each step stays, unless the scene sets its own time. */
 const STEP_MS = 5000;
 
+/** Whether enough of the scene is on screen; one taller than the screen has to fill most of it. */
+const mostlyInView = ({ intersectionRatio, intersectionRect }: IntersectionObserverEntry) =>
+  intersectionRatio >= IN_VIEW || intersectionRect.height >= IN_VIEW * window.innerHeight;
+
 /** The current step of the scene that takes the `scene` ref, and `choose`, which a step's button calls. */
-export function useSceneSteps<T extends HTMLElement>(count: number) {
+export function useSceneSteps<T extends HTMLElement>(count: number, stepMs = STEP_MS) {
   const scene = useRef<T>(null);
   const last = count - 1;
   const [step, setStep] = useState(0);
@@ -31,11 +35,11 @@ export function useSceneSteps<T extends HTMLElement>(count: number) {
     if (!scene.current) return;
     const view = new IntersectionObserver(
       ([entry]) => {
-        if (!prefersReducedMotion()) return setInView(entry.intersectionRatio >= IN_VIEW);
+        if (!prefersReducedMotion()) return setInView(mostlyInView(entry));
         setStep(last);
         view.disconnect();
       },
-      { threshold: [0, IN_VIEW] },
+      { threshold: [0, 0.2, 0.3, 0.4, 0.5, IN_VIEW] },
     );
     view.observe(scene.current);
     return () => view.disconnect();
@@ -43,9 +47,9 @@ export function useSceneSteps<T extends HTMLElement>(count: number) {
 
   useEffect(() => {
     if (!inView || byHand || step === last) return;
-    const timer = setTimeout(() => setStep(step + 1), STEP_MS);
+    const timer = setTimeout(() => setStep(step + 1), stepMs);
     return () => clearTimeout(timer);
-  }, [inView, byHand, step, last]);
+  }, [inView, byHand, step, last, stepMs]);
 
   const choose = (index: number) => {
     setByHand(true);

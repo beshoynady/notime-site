@@ -489,8 +489,34 @@ export function ShopScreens({ visual, words }: Drawn<"shop">) {
 /* ---------- V. UI/UX: a clinic's booking page ---------- */
 
 /** A finding's number, in the list and on the page it is about. */
-function Finding({ n }: { n: number }) {
+export function Finding({ n }: { n: number }) {
   return <b className="sws-num lat">{n}</b>;
+}
+
+/** The clinic's old booking page; `pins` numbers its four problems. */
+export function OldPage({ words, pins = false }: { words: ScreenWords<"ux">; pins?: boolean }) {
+  return (
+    <div className="sws-old">
+      <strong>{words.oldNav}</strong>
+      <p>{words.oldIntro}</p>
+      <div className="sws-fields">
+        {pins && <Finding n={1} />}
+        {([1, 2, 3, 4, 5, 6, 7, 8] as const).map((n) => (
+          <small key={n}>{words[`field${n}`]}</small>
+        ))}
+        {pins && <Finding n={2} />}
+      </div>
+      <p className="sws-old-send">
+        <small>{words.send}</small>
+        <small>{words.clear}</small>
+        {pins && <Finding n={3} />}
+      </p>
+      <p className="sws-old-error">
+        {words.error}
+        {pins && <Finding n={4} />}
+      </p>
+    </div>
+  );
 }
 
 /** The clinic's old booking page on the phone, its four problems numbered, and what each one is in the window. */
@@ -514,28 +540,7 @@ export function UxScreens({ words }: Drawn<"ux">) {
           ))}
         </>
       }
-      phone={
-        <div className="sws-old">
-          <strong>{words.oldNav}</strong>
-          <p>{words.oldIntro}</p>
-          <div className="sws-fields">
-            <Finding n={1} />
-            {([1, 2, 3, 4, 5, 6, 7, 8] as const).map((n) => (
-              <small key={n}>{words[`field${n}`]}</small>
-            ))}
-            <Finding n={2} />
-          </div>
-          <p className="sws-old-send">
-            <small>{words.send}</small>
-            <small>{words.clear}</small>
-            <Finding n={3} />
-          </p>
-          <p className="sws-old-error">
-            {words.error}
-            <Finding n={4} />
-          </p>
-        </div>
-      }
+      phone={<OldPage words={words} pins />}
     />
   );
 }

@@ -1,0 +1,259 @@
+/*
+ * The UX section (software-digital-ux.tsx). Phones: the phone with its line, then the problems and
+ * their answers side by side. From 768px the problems stand before the phone and the answers after
+ * it, with the text centred over them.
+ */
+.ux {
+  --bad: #b3261e;
+  --good: #0b6b66;
+  background: var(--color-ivory);
+}
+.ux .ux-scene {
+  position: static;
+  display: grid;
+  justify-content: center;
+}
+.ux .cmp {
+  --line-color: #c2410c;
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+.ux .cmp-picture {
+  width: var(--mw);
+  height: var(--mh);
+}
+.ux .scn-steps button:not([aria-pressed="true"]) {
+  background: none;
+}
+.ux .sws-phone {
+  position: static;
+}
+/* the phone under it casts the shadow; its own would be cut by the line */
+.ux .cmp-after .sws-phone {
+  box-shadow: none;
+}
+.ux .svc-request {
+  justify-self: start;
+}
+
+/* ---------- the pairs ---------- */
+.ux-points h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+.ux-bad {
+  --side: var(--bad);
+  --rule: #d9a49f;
+}
+.ux-good {
+  --side: var(--good);
+  --rule: #8fb5b1;
+}
+.ux-points h3 {
+  color: var(--side);
+}
+.ux-points ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ux-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding-block: 8px;
+  border-bottom: 2px solid var(--rule);
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ux-points .sws-num {
+  position: static;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--side);
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ---------- the new page ---------- */
+.ux-new > b {
+  font-size: 0.95em;
+}
+.ux-parts,
+.ux-times {
+  display: flex;
+  gap: 0.4em;
+}
+.ux-parts span {
+  padding: 0.25em 0.65em;
+  border-radius: 99px;
+  background: var(--pl);
+  color: var(--p);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ux-doctor {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.7em;
+  border-radius: 0.9em;
+  background: var(--pl);
+}
+.ux-doctor .sws-ic {
+  box-sizing: content-box;
+  padding: 0.55em;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--p);
+}
+.ux-doctor span {
+  display: grid;
+}
+.ux-new .ux-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ux-times span {
+  padding: 0.55em 0;
+  border: 1px solid #8fb5b1;
+  border-radius: 0.7em;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.ux-new [data-on] {
+  border-color: var(--p);
+  background: var(--p);
+  color: #fff;
+}
+.ux-message {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.92em;
+}
+.ux-message .sws-ic {
+  color: var(--p);
+}
+
+/* ---------- from 768px ---------- */
+@media (min-width: 768px) {
+  .ux {
+    --mh: clamp(330px, 100svh - 470px, 620px);
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-content: center;
+    gap: 14px 28px;
+    padding-block: 24px;
+  }
+  .ux > .svc-text {
+    grid-column: 1 / -1;
+  }
+  .ux-intro,
+  .ux-who {
+    text-align: center;
+  }
+  .ux-who {
+    margin-top: -14px;
+  }
+  .ux-intro p,
+  .ux-who p {
+    max-width: 1060px;
+    margin-inline: auto;
+  }
+  .ux-bad {
+    grid-area: 3 / 1;
+  }
+  .ux .ux-scene {
+    grid-area: 3 / 2;
+  }
+  .ux-good {
+    grid-area: 3 / 3;
+  }
+  .ux-who {
+    grid-row: 2;
+  }
+  .ux-points {
+    align-self: center;
+    padding-bottom: 58px; /* the steps' height, so the lists face the phone */
+  }
+  .ux-points ol {
+    gap: 4px;
+  }
+  /* the problems lean towards the phone, their numbers beside it */
+  .ux-bad {
+    text-align: end;
+  }
+  .ux-bad li {
+    flex-direction: row-reverse;
+  }
+  .ux > .ux-gets {
+    grid-area: 4 / 1 / auto / -1;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-cocoa);
+  }
+  .ux > .svc-request {
+    grid-area: 5 / 1 / auto / -1;
+    justify-self: center;
+  }
+}
+/* a low screen: the small phone keeps to what the pairs are about */
+@media (min-width: 1200px) and (max-height: 600px) {
+  .ux :is(.ux-message, .sws-old > p:not([class])) {
+    display: none;
+  }
+  .ux .sws-pad {
+    gap: 0.4em;
+  }
+}
+@media (min-width: 1200px) {
+  .ux {
+    --mh: clamp(300px, 100svh - 258px, 640px);
+    gap: 8px 56px;
+    padding-block: 12px;
+  }
+  .ux h2 {
+    font-size: clamp(26px, 28 * var(--f), 38px);
+  }
+  .ux .cmp {
+    gap: 12px;
+  }
+  .ux-points li {
+    font-size: max(15px, 16.5 * var(--f));
+  }
+  .ux-points ol {
+    gap: calc(8 * var(--f));
+  }
+  .ux .ux-who,
+  .ux .ux-intro p {
+    margin-top: 0;
+  }
+  .ux > .svc-text p {
+    font-size: max(14.5px, 15 * var(--f));
+    line-height: 1.6;
+  }
+  .ux > .ux-gets {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding-top: 8px;
+  }
+  .ux-gets .svc-checks {
+    gap: 6px 20px;
+    font-size: max(14px, 14.5 * var(--f));
+  }
+  .ux > .svc-request {
+    grid-row: 4;
+    align-self: center;
+    justify-self: end;
+    margin-top: 8px;
+  }
+}

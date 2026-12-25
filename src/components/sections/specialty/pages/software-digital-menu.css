@@ -330,6 +330,9 @@
   flex: 1;
   font-size: 0.86em;
 }
+.qr-manager .swd-stat {
+  font-size: 0.9em;
+}
 .qr-manager .swd-days {
   display: none;
 }
@@ -399,6 +402,9 @@
   .qr .qr-card {
     font-size: 16px;
     margin: 0;
+  }
+  .qr .sws-phone-in {
+    font-size: max(12px, var(--mw) * 0.062);
   }
   .qr-step .sws-phone:not(.qr-main-phone, .qr-manager) {
     display: block;

@@ -15,6 +15,7 @@ import { DesktopAppsSection } from "./software-digital-desktop";
 import { QrMenuSection } from "./software-digital-menu";
 import { StoresSection } from "./software-digital-stores";
 import { SystemsSection } from "./software-digital-systems";
+import { UxSection } from "./software-digital-ux";
 import { WebsitesSection } from "./software-digital-websites";
 
 /** What every service's section receives: its own copy, the headings they share, and the request's address. */
@@ -99,6 +100,7 @@ export function ServiceDetailSections({ details, requestHref }: DetailsProps) {
       <SystemsSection detail={sections.systems} {...shared} />
       <StoresSection detail={sections["e-commerce"]} {...shared} />
       <QrMenuSection detail={sections["qr-menu"]} {...shared} />
+      <UxSection detail={sections.ux} {...shared} />
     </>
   );
 }

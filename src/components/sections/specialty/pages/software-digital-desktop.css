@@ -301,7 +301,7 @@
 }
 /* on phones it keeps to its short form, clear of the quantities it changed */
 @media (max-width: 767.98px) {
-  .dk .dk-paper p:nth-child(n + 3):nth-child(-n + 5) {
+  .dk .dk-paper p:nth-child(n + 3):nth-child(-n + 6) {
     display: none;
   }
 }

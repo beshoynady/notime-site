@@ -1,0 +1,76 @@
+/* The two versions and the line between them (compare-steps.tsx). `--shown` is how much of the new one
+   shows, from the start side; the page sets the line's colour (--line-color). */
+.cmp-views {
+  position: relative;
+  height: 100%;
+}
+.cmp-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--shown)) 0 0);
+  transition: clip-path 1.2s ease;
+}
+[dir="rtl"] .cmp-after {
+  clip-path: inset(0 0 0 calc(100% - var(--shown)));
+}
+/* The range lies over the picture unseen, half a thumb wider at each side, so its thumb is on the line. */
+.cmp-picture input {
+  position: absolute;
+  z-index: 2;
+  inset: 0 -22px;
+  width: calc(100% + 44px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.cmp-picture input::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+}
+.cmp-picture input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+}
+.cmp-line {
+  position: absolute;
+  z-index: 1;
+  inset-block: -10px;
+  inset-inline-start: var(--shown);
+  width: 4px;
+  margin-inline-start: -2px;
+  border-radius: 2px;
+  background: var(--line-color, var(--color-espresso));
+  transition: inset-inline-start 1.2s ease;
+}
+.cmp-line svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  padding: 11px;
+  border-radius: 50%;
+  background: inherit;
+  background-color: var(--line-color, var(--color-espresso));
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cmp-picture input:focus-visible + .cmp-line svg {
+  outline: 3px solid var(--color-espresso);
+  outline-offset: 3px;
+}
+.cmp-picture[data-dragged] :is(.cmp-after, .cmp-line) {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-after,
+  .cmp-line {
+    transition: none;
+  }
+}
