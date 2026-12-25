@@ -155,8 +155,8 @@ Items that need an answer from Rand or the user before the related work can be b
 
 82. **Real photos inside an example.** NO TIME's own photos of a celebration and of catering stand among the pictures of Visual Production's wedding and restaurant examples, without «من عملنا», as in the approved drawing. Is that all right with those clients?
 
-83. **Print ordering: a page, or WhatsApp (D335)?** Will clients reorder on an online page, or by message? The section shows a request on a screen and promises no login, account or payment. The question "Can I order prints online?" on the page also waits for this answer.
+83. ~~**Print ordering: a page, or WhatsApp (D335)?**~~ Closed 2026-12-26: orders come by WhatsApp; no online ordering will be built (D338).
 
-84. **Print & Gifts: is there always a printed sample before the full run,** or is a digital proof sometimes enough? The packaging section says a sample is made first, and print ordering says the proof is confirmed with the client.
+84. ~~**Print & Gifts: is there always a printed sample before the full run,**~~ Closed 2026-12-26: a printed or digital proof, as agreed with the client (D338).
 
-85. **Gifts: where are they delivered?** To each recipient, or to the client's office? The section says only that the gifts are wrapped and delivered.
+85. ~~**Gifts: where are they delivered?**~~ Closed 2026-12-26: agreed with each client; the site promises no address (D338).

@@ -3,11 +3,11 @@
     "production-print-gifts": {
       "meta": {
         "title": "Print & Gifts · NO TIME Creative House",
-        "description": "Print, boxes, gifts, clothing and exhibition stands that carry your brand. We design, produce and deliver them once you approve the sample."
+        "description": "Print, boxes, gifts, clothing and exhibition stands that carry your brand. We design, produce and deliver them once you approve the proof."
       },
       "hero": {
         "promise": "We put your brand on everything your customers hold",
-        "lead": "We design, print and make stationery, boxes, gifts, clothing and exhibition stands. You approve a sample, then we produce the full order and deliver it.",
+        "lead": "We design, print and make stationery, boxes, gifts, clothing and exhibition stands. You approve a proof, then we produce the full order and deliver it.",
         "quote": "Get a quote for your order",
         "browse": "See our services",
         "captions": ["We print your logo on fabric.", "We stitch it and engrave it.", "We foil it in gold on your cards.", "One identity on every piece."]
@@ -21,7 +21,7 @@
           },
           {
             "title": "Produce",
-            "text": "You approve a sample, then we produce the full order."
+            "text": "You approve a proof, then we produce the full order."
           },
           {
             "title": "Deliver",
@@ -95,7 +95,7 @@
               "steps": ["File", "Printing", "Result"],
               "alt": "A design for a new branch opening is on a screen, and its colours are checked against a colour fan. The printer’s head passes and the design comes down printed on a large sheet. From the same design come business cards, a brochure, a roll-up banner, a feather flag and a wall.",
               "words": {
-                "example": "Example: a new branch opening",
+                "example": "A new branch opening",
                 "line1": "We check the file and the colours first.",
                 "line2": "We print at the right size, on the right material.",
                 "line3": "Your prints arrive ready to use.",
@@ -110,14 +110,14 @@
             "packaging": {
               "name": "Packaging",
               "title": "A box that protects your product and introduces it",
-              "what": "We design the box around your product, prepare the print files, and make a sample before the full run.",
+              "what": "We design the box around your product and prepare the print files. You approve a printed or digital proof, as agreed, before the full run.",
               "gets": ["Made-to-order boxes", "Branded bags", "Award and gift boxes", "Print-ready files"],
               "who": "For shops, manufacturers and new products.",
               "request": "Get a quote for packaging",
               "steps": ["Template", "Folding", "Box"],
               "alt": "A box lies flat and is measured around a skincare bottle. A pattern prints on it and its sides fold up. The bottle goes in and the box closes, and a bag and a gift box in the same pattern stand beside it.",
               "words": {
-                "example": "Example: a skincare box",
+                "example": "A skincare box",
                 "line1": "We draw the box to fit your product.",
                 "line2": "We print it, fold it and send you a sample.",
                 "line3": "We produce the full run once you approve.",
@@ -131,14 +131,14 @@
             "gifts": {
               "name": "Corporate gifts",
               "title": "Gifts that carry your name to clients and staff",
-              "what": "We suggest gifts to suit the occasion, put your logo on them, pack them in a box and deliver them.",
+              "what": "We suggest gifts to suit the occasion, put your logo on them, pack them in a box and agree the delivery with you.",
               "gets": ["Gift sets", "Notebooks, pens and bottles", "Bags", "Engraving, embossing and foil", "Wrapping and delivery"],
               "who": "For company occasions, and for thanking staff and clients.",
               "request": "Ask for gift ideas",
               "steps": ["Choice", "Logo", "Delivery"],
               "alt": "On a table seen from above, a notebook, a bottle, a pen and a plate of dates move into a gift box. The logo is engraved on the bottle, pressed into the notebook and foiled in gold on the lid. The box closes with a ribbon and a thank-you card for the team, with more boxes behind it.",
               "words": {
-                "example": "Example: staff recognition",
+                "example": "Staff recognition",
                 "line1": "You choose the gifts that suit the occasion.",
                 "line2": "We add your logo in the way that suits each piece.",
                 "line3": "We wrap them and deliver them to your clients and team.",
@@ -163,7 +163,7 @@
               "steps": ["Piece", "Logo", "Team"],
               "alt": "Shirts hang on a clothes rail, and the middle one changes colour twice. A needle stitches the logo on fabric, and it is printed on a tote bag. The shirt, the cap, the bag and the bottle then hang together with one identity.",
               "words": {
-                "example": "Example: an event crew",
+                "example": "An event crew",
                 "line1": "You choose the piece, the colour and the fabric.",
                 "line2": "We stitch the logo or print it, depending on the fabric.",
                 "line3": "You get a full set with one identity.",
@@ -184,7 +184,7 @@
               "steps": ["Model", "Workshop", "Installation"],
               "alt": "A small model of a stand comes together piece by piece on a table. In the workshop its parts are cut, painted and lit. In the exhibition hall the stand is complete and its sign lights up among the visitors.",
               "words": {
-                "example": "Example: a stand at a property show",
+                "example": "A stand at a property show",
                 "line1": "We make a small model for you to approve.",
                 "line2": "We make the parts in the workshop.",
                 "line3": "We install it and hand it over ready for visitors.",
@@ -206,7 +206,7 @@
               "steps": ["Order", "Approval", "Production"],
               "alt": "A company’s approved designs are listed on a screen, and business cards and their quantity are chosen. The proof appears and is approved. The cards then go into a parcel, which is closed and labelled with the company’s logo.",
               "words": {
-                "example": "Example: a company with several branches",
+                "example": "A company with several branches",
                 "line1": "You choose the product and the quantity.",
                 "line2": "We send you the proof to approve.",
                 "line3": "We print it in the same colours, on the same material.",
@@ -249,7 +249,7 @@
           },
           {
             "question": "Can I order prints online?",
-            "answer": "Yes. Tell us the item and the quantity, send your artwork, and we’ll confirm the details and the proof with you before printing."
+            "answer": "Yes, on WhatsApp. Tell us the item and the quantity, send your artwork, and we’ll confirm the details and the proof with you before printing."
           },
           {
             "question": "Do you make packaging for gifts and awards?",
