@@ -3,37 +3,30 @@
  * brand's page fills with posts, one of them plays as a short video, then a customer asks a question
  * and is answered. The buttons on the phone are a picture of an app, not controls.
  */
-import Image from "next/image";
 import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
-import { FEED } from "@/content/specialty-pages/marketing-brand";
+import { RESTAURANT_PHOTOS } from "@/content/specialty-pages/marketing-brand";
 import { nth } from "../frame-parts";
-import { Photo, Sign } from "../scene-parts";
+import { Photo, Platform, Sign, type PlatformName } from "../scene-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Mark, Shoe } from "./marketing-brand-parts";
+import { DishMark } from "./marketing-brand-parts";
 import "./marketing-brand-social.css";
+
+/** Every platform the accounts are on, named under the words. */
+const PLATFORMS: PlatformName[] = ["instagram", "tiktok", "snapchat", "youtube", "x", "facebook", "linkedin"];
 
 /** The brand's picture, a round one with its mark. */
 const Avatar = () => (
-  <span className="sm-face mk-white">
-    <Mark />
+  <span className="sm-face sm-ours">
+    <DishMark />
   </span>
 );
 
 /** The page's nine posts. */
 function Posts({ slogan }: { slogan: string }) {
-  const posts = [
-    <Shoe key="shoe" />,
-    <Photo key="unboxing" photo={FEED.unboxing} sizes="140px" />,
-    <Mark key="mark" />,
-    <Photo key="street" photo={FEED.street} sizes="140px" />,
-    <Shoe key="tilted" />,
-    <Image key="cap" src={FEED.cap} alt="" width={200} height={158} unoptimized />,
-    <b key="slogan">{slogan}</b>,
-    <Image key="bottle" src={FEED.bottle} alt="" width={200} height={158} unoptimized />,
-    <Shoe key="turned" />,
-  ];
+  const photos = RESTAURANT_PHOTOS.posts.map((post, i) => <Photo key={i} photo={post} sizes="240px" />);
+  const posts = [...photos.slice(0, 2), <DishMark key="mark" />, ...photos.slice(2, 4), <b key="slogan">{slogan}</b>, ...photos.slice(4)];
   return (
-    <div className="sm-posts mk-white">
+    <div className="sm-posts">
       {posts.map((post, i) => (
         <span key={i} style={nth(i)}>
           {post}
@@ -54,7 +47,15 @@ export function SocialSection({ detail, labels, requestHref }: ServiceSectionPro
     <ServiceSection anchor="social" className="sm">
       <div className="svc-board pk mk sm-board">
         <ServiceIntro anchor="social" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene sm-scene">
+        <ul className="sm-platforms">
+          {PLATFORMS.map((name) => (
+            <li key={name}>
+              <Platform name={name} />
+              {words[name]}
+            </li>
+          ))}
+        </ul>
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene sm-scene">
           <div className="pk-art pk-phone">
             <div className="pk-view sm-page">
               <div className="sm-profile">
@@ -76,7 +77,7 @@ export function SocialSection({ detail, labels, requestHref }: ServiceSectionPro
               </div>
             </div>
             <div className="pk-view sm-reel">
-              <Photo photo={FEED.reel} sizes="(min-width: 1200px) 640px, 420px" />
+              <Photo photo={RESTAURANT_PHOTOS.video} sizes="(min-width: 1200px) 640px, 420px" />
               {[0, 1, 2, 3].map((i) => (
                 <i key={i} className="sm-heart" style={nth(i)}>
                   <Sign name="heart" />
@@ -100,9 +101,7 @@ export function SocialSection({ detail, labels, requestHref }: ServiceSectionPro
               <u />
             </div>
             <div className="pk-view sm-talk">
-              <div className="sm-post">
-                <Shoe />
-              </div>
+              <Photo photo={RESTAURANT_PHOTOS.asked} sizes="420px" />
               <div className="sm-signs">
                 <Sign name="heart" />
                 <Sign name="comment" />

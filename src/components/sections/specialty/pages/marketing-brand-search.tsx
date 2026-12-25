@@ -4,11 +4,12 @@
  * the report shows the visits rising. No figures, and no promised place in the results.
  */
 import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
+import { DESERT_PHOTOS } from "@/content/specialty-pages/marketing-brand";
 import { cn } from "@/lib/cn";
 import { nth } from "../frame-parts";
-import { Sign } from "../scene-parts";
+import { Photo, Sign } from "../scene-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Mark, Shoe } from "./marketing-brand-parts";
+import { DuneMark } from "./marketing-brand-parts";
 import "./marketing-brand-search.css";
 
 /** The visits line; it rises to the right in both languages, as time runs on a chart. */
@@ -20,7 +21,7 @@ export function SearchSection({ detail, labels, requestHref }: ServiceSectionPro
     <ServiceSection anchor="digital-marketing" className="dm">
       <div className="svc-board svc-bare pk mk dm-board">
         <ServiceIntro anchor="digital-marketing" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene dm-scene">
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene dm-scene">
           <div className="pk-art dm-browser">
             <div className="dm-bar">
               <i />
@@ -45,7 +46,7 @@ export function SearchSection({ detail, labels, requestHref }: ServiceSectionPro
                       <b>{words[`result${n}`]}</b>
                       <span>{words[`about${n}`]}</span>
                     </p>
-                    {n === 2 && <Shoe />}
+                    {n === 2 && <Photo photo={DESERT_PHOTOS.result} sizes="200px" />}
                   </div>
                 ))}
               </div>
@@ -53,14 +54,14 @@ export function SearchSection({ detail, labels, requestHref }: ServiceSectionPro
                 <div className="dm-page">
                   <div>
                     <b>
-                      <Mark />
+                      <DuneMark />
                       {words.brand}
                     </b>
                     <strong>{words.headline}</strong>
                     <p>{words.text}</p>
                     <em>{words.buy}</em>
                   </div>
-                  <Shoe />
+                  <Photo photo={DESERT_PHOTOS.page} sizes="(min-width: 768px) 440px, 260px" />
                 </div>
                 <ul>
                   <li>{words.better}</li>

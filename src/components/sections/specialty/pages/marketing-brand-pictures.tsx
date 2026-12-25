@@ -211,23 +211,19 @@ export function WallPhoto({ item, sizes, rtl, described }: { item: StageItem; si
   );
 }
 
-/** The billboard with the brand's logo beside the shoe. */
-const BRAND_BILLBOARD: Surface = { ...BILLBOARD, shoe: { x: 98, y: 106, w: 176 } };
-
 /** Branding's street, with the brand's name on its billboard (`marketing-brand-identity.tsx`). */
 export function BrandStreet({ brand, sizes }: { brand: string; sizes: string }) {
-  const { on, outline, product } = drawOn(BRAND_BILLBOARD);
+  const { on, outline } = drawOn(BILLBOARD);
   return (
     <div className="bi-street">
       <Image src={STREET} alt="" fill sizes={sizes} className="object-cover" />
       <svg className="mw-ink" viewBox={`0 0 ${PHOTO.w} ${PHOTO.h}`} aria-hidden="true">
         <path d={outline} fill={TEAL} />
-        {product()}
-        <g transform={on.matrix(270, 100)} fill="#fff" className="bi-sign">
-          <g transform="translate(-36 -72) scale(0.72)">
+        <g transform={on.matrix(180, 100)} fill="#fff" className="bi-sign mk-white">
+          <g transform="translate(-46 -88) scale(0.92)">
             <MarkLines />
           </g>
-          <text y={42} textAnchor="middle">
+          <text y={62} textAnchor="middle">
             {brand}
           </text>
         </g>

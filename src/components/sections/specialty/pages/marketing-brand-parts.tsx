@@ -1,9 +1,7 @@
-/** What the scenes of Marketing's sections share: the brand's invented mark and its product, the orange shoe. */
-import Image from "next/image";
-import { PRODUCT } from "@/content/specialty-pages/marketing-brand";
+/** The invented marks of the clients in Marketing's sections: a shop, a restaurant and a desert tour company. */
 import { cn } from "@/lib/cn";
 
-/** The mark's two lines, two steps climbing, in a 100×100 space. */
+/** The shop's two lines, two steps climbing, in a 100×100 space. */
 export function MarkLines() {
   return (
     <g className="mk-lines">
@@ -13,7 +11,7 @@ export function MarkLines() {
   );
 }
 
-/** The mark as a picture, as tall as the text around it unless its class sizes it. */
+/** The shop's mark as a picture, as tall as the text around it unless its class sizes it. */
 export function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={cn("mk-mark", className)} aria-hidden="true">
@@ -22,7 +20,21 @@ export function Mark({ className }: { className?: string }) {
   );
 }
 
-/** The shoe on its own; its class gives its width. */
-export function Shoe({ className }: { className?: string }) {
-  return <Image src={PRODUCT} alt="" width={690} height={545} sizes="(min-width: 1200px) 380px, 220px" className={cn("mk-shoe", className)} />;
+/** The restaurant's mark: a covered dish. */
+export function DishMark() {
+  return (
+    <svg viewBox="0 0 100 100" className="mk-mark" fill="none" stroke="currentColor" strokeWidth={8} strokeLinecap="round" aria-hidden="true">
+      <path d="M14 72h72M22 60a28 28 0 0 1 56 0zM50 32v-8" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The tour company's mark: a sun over two dunes. */
+export function DuneMark() {
+  return (
+    <svg viewBox="0 0 100 100" className="mk-mark" fill="currentColor" aria-hidden="true">
+      <circle cx={62} cy={32} r={13} />
+      <path d="M8 74q24-34 46-14 18-14 38 14z" />
+    </svg>
+  );
 }

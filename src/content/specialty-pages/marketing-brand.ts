@@ -79,20 +79,38 @@ export const marketingBrand: SpecialtyPage = {
  * a time.
  */
 
-/** The product, cut out: every section shows it. */
-export const PRODUCT = ai("mk-shoe");
+/*
+ * The services' own sections (D333): each shows another kind of client, named in its scene as an
+ * example. Their pictures are mood imagery, listed per service, so real photos can replace them one
+ * service at a time.
+ */
 
-/** Branding: the street that wears the identity (its billboard's panel is drawn over the photo). */
+/** Branding, a new shop: the street that wears its identity (the billboard's panel is drawn over the photo). */
 export const STREET = ai("mk-brand-street");
 
-/** Content strategy: the short video's first frame. */
-export const VIDEO_FRAME = photo("mk-unboxing", "70% 40%");
-
-/** Social media: the page's photo posts, its cut-out products and the video that plays. */
-export const FEED = {
-  unboxing: photo("mk-unboxing", "72% 40%"),
-  street: photo("mk-brand-street", "55% 50%"),
-  cap: ai("mk-pick-cap"),
-  bottle: ai("mk-pick-bottle"),
-  reel: photo("mk-unboxing", "66% 50%"),
+/** Content strategy, a café's new drink: the idea, the video's first frame, the question and the article. */
+export const DRINK_PHOTOS = {
+  idea: photo("pv-frame-drink", "50% 72%"),
+  pieces: [photo("pv-frame-drink", "50% 78%"), photo("pv-frame-drink", "50% 40%"), photo("mk-reel", "20% 70%")],
 };
+
+/** Social media, a restaurant: its page's seven photo posts, the video that plays, and the post a customer asks under. */
+export const RESTAURANT_PHOTOS = {
+  posts: [
+    photo("ir-food", "86% 50%"),
+    photo("pv-03-food", "80% 50%"),
+    photo("ir-12-food", "34% 50%"),
+    photo("pv-03-food", "8% 50%"),
+    photo("ir-post-table"),
+    photo("ir-12-food", "62% 50%"),
+    photo("ir-food", "52% 100%"),
+  ],
+  video: photo("ir-12-food", "42% 50%"),
+  asked: photo("pv-03-food", "92% 60%"),
+};
+
+/** Digital marketing, a desert tour company: beside its result in the search, and on its page. */
+export const DESERT_PHOTOS = { result: photo("ir-desert", "60% 50%"), page: photo("ev-majlis", "50% 50%") };
+
+/** Paid media, a concert: the ad's picture, and its second version's. */
+export const CONCERT_PHOTOS = { ad: photo("ev-stage", "50% 50%"), second: photo("pv-frame-event", "50% 60%") };

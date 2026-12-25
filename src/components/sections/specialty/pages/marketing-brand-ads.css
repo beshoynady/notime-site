@@ -1,6 +1,11 @@
 /* The Paid media section (marketing-brand-ads.tsx): one ad, its audience, its places and its second version. */
 .pd {
-  --ground: linear-gradient(200deg, #cfe6e3, #f3dfc3);
+  /* a concert's evening */
+  --teal: #5a3d9a;
+  --coral: #c4508f;
+  --brick: #5a3d9a;
+  --peach: #e8dff6;
+  --ground: linear-gradient(200deg, #ddd5f0, #f3dfc3);
   background: #f9efdc;
 }
 .pd-scene {
@@ -21,29 +26,39 @@
 
 /* ---------- the ad, in any shape: --ad is its text's size ---------- */
 .pd-ad {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--ad) * 0.3);
+  justify-content: flex-end;
+  overflow: hidden;
   box-sizing: border-box;
   height: 100%;
-  padding: calc(8 * var(--k));
+  padding: calc(var(--ad) * 0.7) calc(8 * var(--k));
   border-radius: calc(12 * var(--k));
-  background: linear-gradient(140deg, #0c6b69, #0f7f7c);
   color: #fff;
-  font-size: max(12px, var(--ad));
+  font-size: max(12px, var(--ad) * 0.7);
   line-height: 1.35;
   text-align: center;
 }
-.pd-ad .mk-shoe {
-  width: 74%;
+.pd-ad .pk-photo {
+  position: absolute;
+  inset: 0;
+}
+.pd-ad .pk-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 25%, rgb(24 12 40 / 0.9) 72%);
+}
+.pd-ad p {
+  position: relative;
 }
 .pd-ad b {
   display: block;
+  font-size: max(13px, var(--ad));
   font-weight: 800;
 }
-.pd-ad span {
+.pd-ad p span {
   display: inline-block;
   margin-top: 0.5em;
   padding: 0.25em 1.2em;
@@ -52,16 +67,6 @@
   color: var(--color-espresso);
   font-size: max(12px, var(--ad) * 0.62);
   font-weight: 700;
-}
-.pd-second {
-  background: linear-gradient(140deg, #ffd766, #f7b733);
-  color: var(--color-espresso);
-}
-.pd-wide {
-  flex-direction: row;
-}
-.pd-wide .mk-shoe {
-  width: 46%;
 }
 
 /* ---------- the audience ---------- */
@@ -77,10 +82,7 @@
   --ad: calc(19 * var(--k));
   width: calc(210 * var(--k));
   min-height: 0;
-  box-shadow: 0 16px 32px rgb(15 127 124 / 0.35);
-}
-.pd-audience > .pd-ad .mk-shoe {
-  width: 60%;
+  box-shadow: 0 16px 32px rgb(46 32 23 / 0.3);
 }
 .pd-choice {
   display: flex;
@@ -172,15 +174,14 @@
   font-size: calc(15 * var(--k));
   line-height: 1.45;
 }
-.pd-result span {
+.pd-result p span {
   display: none;
 }
-.pd-result .mk-shoe {
-  box-sizing: border-box;
-  width: calc(66 * var(--k));
-  padding: calc(8 * var(--k)) calc(5 * var(--k));
+.pd-result .pk-photo {
+  flex: none;
+  width: calc(62 * var(--k));
+  height: calc(62 * var(--k));
   border-radius: calc(10 * var(--k));
-  background: var(--teal);
 }
 .pd-video {
   position: relative;
@@ -309,9 +310,6 @@
     grid-row: 1 / -1;
     width: 100%;
   }
-  .pd-audience > .pd-ad .mk-shoe {
-    width: 78%;
-  }
   .pd-choice {
     gap: calc(14 * var(--k));
     padding: calc(16 * var(--k)) calc(18 * var(--k));
@@ -348,12 +346,12 @@
   .pd-result b {
     font-size: calc(23 * var(--k));
   }
-  .pd-result span {
+  .pd-result p span {
     display: block;
   }
-  .pd-result .mk-shoe {
-    width: calc(112 * var(--k));
-    padding: calc(8 * var(--k)) calc(9 * var(--k));
+  .pd-result .pk-photo {
+    width: calc(130 * var(--k));
+    height: calc(88 * var(--k));
   }
   .pd-video {
     align-self: center;

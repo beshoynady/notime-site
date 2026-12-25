@@ -17,7 +17,7 @@ export function IdentitySection({ detail, labels, requestHref }: ServiceSectionP
     <ServiceSection anchor="branding" className="bi">
       <div className="svc-board pk mk mk-side bi-board">
         <ServiceIntro anchor="branding" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene bi-scene">
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene bi-scene">
           <div className="pk-view bi-table">
             <div className="pk-art">
               <div className="bi-sheet bi-logo">

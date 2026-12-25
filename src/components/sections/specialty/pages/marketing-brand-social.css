@@ -38,8 +38,30 @@
   background: #e4d6bd;
   color: var(--color-cocoa);
 }
-.sm-face.mk-white {
-  background: var(--teal);
+.sm-ours {
+  background: var(--brick);
+  color: #fff;
+}
+
+/* ---------- every platform, by its logo and its name ---------- */
+.sm-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 10px 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+}
+.sm-platforms li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sm-platforms .pk-platform {
+  width: 26px;
+  height: 26px;
 }
 
 /* ---------- the brand's page ---------- */
@@ -108,37 +130,16 @@
   position: absolute;
   inset: 0;
 }
-.sm-posts > span > img {
-  width: calc(76 * var(--k));
-  height: auto;
-}
 .sm-posts .mk-mark {
   width: calc(52 * var(--k));
   height: calc(52 * var(--k));
 }
 .sm-posts > :nth-child(3) {
-  background: var(--teal);
-}
-.sm-posts > :nth-child(5) {
-  background: #f7c84b;
-}
-.sm-posts > :nth-child(5) img {
-  rotate: -14deg;
+  background: var(--brick);
+  color: #fff;
 }
 .sm-posts > :nth-child(6) {
-  background: #cfe0f0;
-}
-.sm-posts > :nth-child(7) {
-  background: var(--coral);
-}
-.sm-posts > :nth-child(8) {
-  background: #dff0ee;
-}
-.sm-posts > :nth-child(9) {
-  background: #bfe3df;
-}
-.sm-posts > :nth-child(9) img {
-  scale: -1 1;
+  background: #f7c84b;
 }
 .sm-posts b {
   font-size: max(12px, 15 * var(--k));
@@ -259,17 +260,9 @@
   gap: calc(9 * var(--k));
   background: #fff;
 }
-.sm-post {
-  display: grid;
+.sm-talk > .pk-photo {
   flex: none;
-  place-content: center;
-  justify-items: center;
   height: 31%;
-  padding-top: calc(16 * var(--k));
-  background: var(--teal);
-}
-.sm-post .mk-shoe {
-  width: calc(150 * var(--k));
 }
 .sm-signs {
   display: flex;
@@ -304,11 +297,8 @@
   .sm-scene {
     --h: 574;
   }
-  .sm-post {
+  .sm-talk > .pk-photo {
     height: 35%;
-  }
-  .sm-post .mk-shoe {
-    width: calc(210 * var(--k));
   }
   .sm-scene .scn-picture::before {
     inset: 0 calc(50% - 190 * min(100cqh / 574, 100cqw / 290));
@@ -339,8 +329,20 @@
     display: contents;
   }
   .sm-board > .svc-text:first-child {
-    grid-area: 1 / 1 / span 2;
+    grid-area: 1 / 1;
     padding-top: calc(13 * var(--f));
+  }
+  .sm-platforms {
+    grid-area: 2 / 1;
+    align-self: end;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: calc(12 * var(--f)) calc(14 * var(--f));
+    font-size: max(14px, 14 * var(--f));
+  }
+  .sm-platforms .pk-platform {
+    width: calc(26 * var(--f));
+    height: calc(26 * var(--f));
   }
   .sm-board h2 {
     font-size: calc(36 * var(--f));

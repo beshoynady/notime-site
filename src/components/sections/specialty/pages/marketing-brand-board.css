@@ -1,4 +1,4 @@
-/* What the scenes of Marketing's sections share: the brand's colours, its mark and its shoe. */
+/* What the scenes of Marketing's sections share: the first client's colours and mark, and the cards. */
 .mk {
   --teal: #0f7f7c;
   --coral: #ef6f58;
@@ -23,11 +23,6 @@
   flex: none;
   width: 1.2em;
   height: 1.2em;
-}
-.mk-shoe {
-  flex: none;
-  width: 100%;
-  height: auto;
 }
 .mk-card {
   background: #fff;

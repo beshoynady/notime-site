@@ -1,7 +1,7 @@
 /**
  * Marketing & Social Media's services, each in a section of its own under the wall
- * (`marketing-services.md`). Together they follow one product, an orange shoe, from its brand's
- * identity to its ads.
+ * (`marketing-services.md`). Each works for another kind of client, named in its scene
+ * as an example: a shop, a café, a restaurant, a desert tour company and a concert.
  */
 import type { DetailsProps } from "../frame-parts";
 import type { ServiceSectionProps } from "../service-section";

@@ -1,5 +1,9 @@
 /* The Digital marketing section (marketing-brand-search.tsx): a browser with a search, a page and a report. */
 .dm {
+  /* the desert's own colours */
+  --teal: #a84d1b;
+  --sky: #fbe9d3;
+  --coral: #d98236;
   background: var(--color-champagne);
 }
 .dm-scene {
@@ -108,12 +112,11 @@
   background: var(--sky);
   box-shadow: inset 0 0 0 2.5px var(--teal);
 }
-.dm-ours .mk-shoe {
-  box-sizing: border-box;
-  width: calc(70 * var(--k));
-  padding: calc(8 * var(--k)) calc(5 * var(--k));
+.dm-ours .pk-photo {
+  flex: none;
+  width: calc(76 * var(--k));
+  height: calc(60 * var(--k));
   border-radius: calc(10 * var(--k));
-  background: #fff3df;
 }
 
 /* ---------- the client's page, and what is improved on it ---------- */
@@ -156,8 +159,11 @@
   font-style: normal;
   font-weight: 700;
 }
-.dm-page .mk-shoe {
-  width: 40%;
+.dm-page .pk-photo {
+  flex: none;
+  width: 44%;
+  height: 82%;
+  border-radius: calc(14 * var(--k));
 }
 .dm-site ul {
   display: flex;
@@ -289,8 +295,9 @@
   .dm-ours {
     padding-block: calc(7 * var(--k));
   }
-  .dm-ours .mk-shoe {
-    width: calc(92 * var(--k));
+  .dm-ours .pk-photo {
+    width: calc(116 * var(--k));
+    height: calc(70 * var(--k));
   }
   .dm-result:not(.dm-ours) span {
     display: none;
@@ -306,8 +313,9 @@
   .dm-page strong {
     font-size: calc(32 * var(--k));
   }
-  .dm-page .mk-shoe {
-    width: calc(290 * var(--k));
+  .dm-page .pk-photo {
+    width: calc(430 * var(--k));
+    height: 84%;
   }
   .dm-site ul {
     padding: calc(14 * var(--k)) calc(30 * var(--k));
@@ -385,14 +393,14 @@
     --from: translateY(18px);
     animation: scn-enter 0.5s ease calc(1.4s + var(--n) * 0.4s) backwards;
   }
-  .dm-scene[data-step="1"] .dm-page :is(strong, p, .mk-shoe) {
+  .dm-scene[data-step="1"] .dm-page :is(strong, p, .pk-photo) {
     --from: translateY(16px);
     animation: scn-enter 0.5s ease 0.1s backwards;
   }
   .dm-scene[data-step="1"] .dm-page p {
     animation-delay: 1.1s;
   }
-  .dm-scene[data-step="1"] .dm-page .mk-shoe {
+  .dm-scene[data-step="1"] .dm-page .pk-photo {
     animation-delay: 2s;
   }
   .dm-scene[data-step="1"] li u {

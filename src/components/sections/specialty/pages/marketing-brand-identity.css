@@ -167,11 +167,11 @@
   aspect-ratio: 1376 / 768;
 }
 .bi-sign text {
-  font-size: 34px;
+  font-size: 48px;
   font-weight: 800;
 }
 [dir="ltr"] .bi-sign text {
-  font-size: 29px;
+  font-size: 42px;
 }
 
 @media (max-width: 767.98px) {

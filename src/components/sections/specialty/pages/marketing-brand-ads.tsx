@@ -4,20 +4,21 @@
  * appears, then two versions are compared and the better one gets more of the budget. No figures.
  */
 import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
+import { CONCERT_PHOTOS } from "@/content/specialty-pages/marketing-brand";
 import { cn } from "@/lib/cn";
 import { nth } from "../frame-parts";
-import { Done, Platform, Sign } from "../scene-parts";
+import { Done, Photo, Platform, Sign } from "../scene-parts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
-import { Shoe } from "./marketing-brand-parts";
 import "./marketing-brand-ads.css";
 
-/** The ad itself; its class gives its shape and its colours. */
-function Ad({ title, buy, className }: { title: string; buy?: string; className?: string }) {
+/** The ad itself, words on its picture; its class gives its shape. */
+function Ad({ title, buy, line, second, className }: { title: string; buy?: string; line?: string; second?: boolean; className?: string }) {
   return (
     <div className={cn("pd-ad", className)}>
-      <Shoe />
+      <Photo photo={second ? CONCERT_PHOTOS.second : CONCERT_PHOTOS.ad} sizes="(min-width: 1200px) 560px, 340px" />
       <p>
         <b>{title}</b>
+        {line}
         {buy && <span>{buy}</span>}
       </p>
     </div>
@@ -35,7 +36,7 @@ export function AdsSection({ detail, labels, requestHref }: ServiceSectionProps)
     <ServiceSection anchor="paid-media" className="pd">
       <div className="svc-board pk mk mk-side pd-board">
         <ServiceIntro anchor="paid-media" detail={detail} />
-        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} firstMs={STEP_MS} className="pk-scene pd-scene">
+        <SceneSteps steps={detail.steps} lines={[words.line1, words.line2, words.line3]} alt={detail.alt} example={words.example} firstMs={STEP_MS} className="pk-scene pd-scene">
           <div className="pk-view">
             <div className="pk-art pd-audience">
               <Ad title={words.ad} buy={words.buy} />
@@ -71,7 +72,7 @@ export function AdsSection({ detail, labels, requestHref }: ServiceSectionProps)
                     <b>{words.result}</b>
                     <span>{words.about}</span>
                   </p>
-                  <Shoe />
+                  <Photo photo={CONCERT_PHOTOS.ad} sizes="200px" />
                 </div>
                 <p>
                   <Sign name="search" />
@@ -95,10 +96,10 @@ export function AdsSection({ detail, labels, requestHref }: ServiceSectionProps)
           </div>
           <div className="pk-view">
             <div className="pk-art pd-compare">
-              {[words.ad, words.ad2].map((title, i) => (
+              {[words.buy, words.ad2].map((title, i) => (
                 <div key={title} className="mk-card">
                   {i === 0 && <Done>{words.best}</Done>}
-                  <Ad title={title} buy={words.buy} className={i ? "pd-second" : undefined} />
+                  <Ad title={title} line={words.ad} second={i === 1} />
                   <p>
                     {words.response}
                     <u />
