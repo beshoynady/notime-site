@@ -39,15 +39,13 @@
 .ai-talk li {
   display: grid;
   gap: 10px;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+.ai-talk [data-wait] {
   opacity: 0;
   transform: translateY(24px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-}
-.ai-talk [data-shown] {
-  opacity: 1;
-  transform: none;
 }
 .ai-talk p {
   margin: 0;
@@ -74,7 +72,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -219,5 +217,27 @@
   .ai-gets .svc-checks {
     gap: 6px 16px;
     font-size: max(14px, 14.5 * var(--f));
+  }
+}
+/* a tablet on its side: each question, its answer and its example in a row, as on a wide screen, to keep to one screen */
+@media (min-width: 1000px) and (max-width: 1199.98px) and (max-height: 820px) {
+  .ai {
+    gap: 10px;
+    padding-block: 16px;
+  }
+  .ai-talk {
+    gap: 10px;
+    padding: 14px 18px;
+  }
+  .ai-talk li {
+    grid-template-columns: 210fr 330fr 380fr;
+    gap: 14px;
+  }
+  .ai-talk .ai-answer {
+    grid-area: auto;
+  }
+  .ai-talk p {
+    padding: 9px 14px;
+    line-height: 1.5;
   }
 }

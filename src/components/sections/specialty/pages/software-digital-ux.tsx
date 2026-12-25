@@ -14,8 +14,8 @@ type Words = Record<string, string>;
 
 const PAIRS = [1, 2, 3, 4];
 
-/** How much of the new page shows at each step. */
-const STOPS = [12, 50, 100];
+/** How much of the new page shows at each step; at the first the line stands on the phone's edge, clear of the old page's words. */
+const STOPS = [3, 50, 100];
 
 /** The clinic's new booking page: the department, the free times, then one clear button. */
 function NewPage({ words }: { words: Words }) {

@@ -12,10 +12,16 @@
 /* The invented clients' own colours: their product's (--p), its light tint (--pl), text (--ink),
    quiet text (--mute) and lines (--line). */
 [data-client] {
+  --tiny: 11px; /* the smallest text a drawn screen has; larger on phones */
   --ink: #17251d;
   --mute: #4b5a51;
   --line: #d6dedb;
   color: var(--ink);
+}
+@media (max-width: 767.98px) {
+  [data-client] {
+    --tiny: 12px;
+  }
 }
 [data-client="restaurant"] {
   --p: #1f4d3a;
@@ -111,7 +117,7 @@
   line-height: 1.35;
 }
 .sws-phone small {
-  font-size: max(11px, 0.88em);
+  font-size: max(var(--tiny), 0.88em);
   color: var(--mute);
 }
 /* the one in front: in the middle on phones, over the window's bottom end corner beyond */

@@ -47,7 +47,7 @@
 .qr .scn-steps button {
   padding: 0 11px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .qr-gets li {
   align-items: baseline;
@@ -84,6 +84,27 @@
 .qr-scene[data-step="2"] .qr-step:nth-child(3) {
   opacity: 1;
   transform: none;
+}
+/* ---------- the opening: the guest's phone comes up to the code, its camera finds it, and the menu is offered ---------- */
+.qr-scene[data-opening] .qr-main-phone:has(.qr-scan) {
+  animation: qr-up 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.qr-scene[data-opening] .qr-scan > span:last-of-type {
+  animation: qr-focus 1s ease-in-out 0.7s backwards;
+}
+.qr-scene[data-opening] .qr-scan .sws-cta {
+  --from: translateY(16px);
+  animation: scn-enter 0.5s ease-out 1.8s backwards;
+}
+@keyframes qr-up {
+  from {
+    transform: translateY(45%);
+  }
+}
+@keyframes qr-focus {
+  from {
+    transform: scale(0.72);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .qr-step {
@@ -126,7 +147,7 @@
   border-radius: 1em;
   background: #fff;
   box-shadow: 0 22px 34px rgb(46 32 23 / 0.34);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
   text-align: center;
   rotate: calc(-5deg * var(--dir) * -1);
@@ -289,7 +310,7 @@
 }
 .qr-share {
   display: block;
-  font-size: max(11px, 0.92em);
+  font-size: max(var(--tiny), 0.92em);
 }
 .qr-share::after {
   content: "";
@@ -328,10 +349,10 @@
 }
 .qr-manager .swd-chart {
   flex: 1;
-  font-size: 0.86em;
+  font-size: max(var(--tiny), 0.86em);
 }
 .qr-manager .swd-stat {
-  font-size: 0.9em;
+  font-size: max(var(--tiny), 0.9em);
 }
 .qr-manager .swd-days {
   display: none;
@@ -535,5 +556,30 @@
   .qr-paper .svc-request {
     justify-self: stretch;
     align-self: auto;
+  }
+}
+/* a tablet on its side: a lower table keeps the section to one screen */
+@media (min-width: 1000px) and (max-width: 1199.98px) and (max-height: 820px) {
+  .qr .scn-picture {
+    min-height: 396px;
+  }
+}
+
+/* a short phone screen: the guest's order and the chart, both whole */
+@media (max-width: 767.98px) and (max-height: 740px) {
+  .qr-manager .qr-ticket:not([data-on]) {
+    display: none;
+  }
+  .qr-manager .swd-stat {
+    padding-inline: 0.4em;
+  }
+  .qr .qr-manager .sws-cards {
+    grid-template-columns: auto auto;
+  }
+}
+/* the English buttons take three lines, and the table reaches under them all */
+@media (max-width: 400px) {
+  [dir="ltr"] .qr-tabletop {
+    bottom: -156px;
   }
 }

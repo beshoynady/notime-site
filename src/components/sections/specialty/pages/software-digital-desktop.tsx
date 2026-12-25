@@ -4,7 +4,7 @@
  * invoice is told from start to finish: the stock, the sale, then the printed invoice with the stock
  * brought up to date.
  */
-import { SceneSteps } from "@/components/ui/scene-steps";
+import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import "./software-digital-desktop.css";
 import { SignedIn } from "./software-digital-charts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
@@ -214,6 +214,7 @@ export function DesktopAppsSection({ detail, labels, requestHref }: ServiceSecti
         steps={detail.steps}
         alt={detail.alt}
         className="dk-scene"
+        firstMs={STEP_MS}
         icons={steps.map((icon) => (
           <LineIcon key={icon} name={icon} />
         ))}

@@ -34,7 +34,11 @@
   font-size: 15.5px;
   font-weight: 700;
 }
+/* 44px high to the finger, without moving the list */
 .ws-kinds a {
+  display: inline-block;
+  margin-block: -11px;
+  padding-block: 11px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -191,6 +195,31 @@
     }
   }
 }
+/* ---------- the opening: the site loads, its photo settling, then the headline's card and its lines ---------- */
+.ws-scene[data-opening] .ws-site:first-child {
+  .ws-photo img {
+    animation: ws-settle 2.6s ease-out backwards;
+  }
+  .ws-card {
+    --from: translateY(48px);
+    animation: scn-enter 0.8s ease-out 0.3s backwards;
+  }
+  .ws-card :is(strong, small, .ws-actions) {
+    --from: translateY(16px);
+    animation: scn-enter 0.6s ease-out 0.9s backwards;
+  }
+  .ws-card small {
+    animation-delay: 1.2s;
+  }
+  .ws-card .ws-actions {
+    animation-delay: 1.5s;
+  }
+}
+@keyframes ws-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ws-site {
     transition: none;
@@ -234,7 +263,7 @@
     font-size: 12px;
   }
   .ws-site .sws-langs b {
-    padding-inline: 0.6em;
+    padding-inline: 0.45em;
   }
   .ws-site .sws-nav > .sws-ic {
     display: block;
@@ -254,7 +283,7 @@
     padding-inline: 0.4em;
   }
   .ws-site .sws-nav .sws-brand {
-    font-size: 1.1em;
+    font-size: 1em;
   }
   .ws-site .sws-dishes {
     padding: 0 1em 1em;
@@ -369,5 +398,22 @@
     bottom: 22px;
     left: 50%;
     translate: -50% 0;
+  }
+}
+/* a tablet on its side: one screen */
+@media (min-width: 1000px) and (max-width: 1199.98px) and (max-height: 820px) {
+  .ws {
+    grid-template-rows: minmax(300px, 1fr) auto auto auto;
+  }
+}
+
+/* a narrow phone: the bar keeps its name and languages, and the steps stay on one line */
+@media (max-width: 379.98px) {
+  .ws-site .sws-nav > .sws-ic,
+  .ws-tools span:nth-child(3) {
+    display: none;
+  }
+  .ws .scn-steps button {
+    padding-inline: 9px;
   }
 }

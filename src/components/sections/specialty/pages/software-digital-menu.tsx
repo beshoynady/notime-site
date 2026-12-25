@@ -6,7 +6,7 @@
 import type { CSSProperties } from "react";
 import type { ScreenWords } from "@/content/specialty-pages";
 import { RESTAURANT } from "@/content/specialty-pages/software-digital";
-import { SceneSteps } from "@/components/ui/scene-steps";
+import { SceneSteps, STEP_MS } from "@/components/ui/scene-steps";
 import "./software-digital-menu.css";
 import { CHART_COLORS, ChartCard, SignedIn, StatCard, WeekLines } from "./software-digital-charts";
 import { RequestButton, ServiceGets, ServiceIntro, ServiceSection, ServiceWho, type ServiceSectionProps } from "../service-section";
@@ -265,7 +265,7 @@ export async function QrMenuSection({ detail, labels, requestHref }: ServiceSect
   const { brand } = (await copyIn(await getLocale())).services.stories.websites.screen as ScreenWords<"site">;
   return (
     <ServiceSection anchor="qr-menu" className="qr">
-      <SceneSteps steps={detail.steps} alt={detail.alt} className="qr-scene">
+      <SceneSteps steps={detail.steps} alt={detail.alt} firstMs={STEP_MS} className="qr-scene">
         <Shot src={RESTAURANT.photo} sizes="(min-width: 768px) 1920px, 780px" className="qr-tabletop" />
         <div className="sws qr-view" data-client="restaurant">
           <div className="qr-step">

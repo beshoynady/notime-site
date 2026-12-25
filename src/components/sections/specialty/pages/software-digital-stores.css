@@ -26,8 +26,15 @@
 
 /* a small phone on small screens: its page keeps every stage */
 @media (max-width: 767.98px) {
+  .st .st-phone .sws-pad {
+    gap: 0.35em;
+    padding-block: 0.4em 0.7em;
+  }
+  .st .st-phone .sws-cta {
+    padding-block: 0.45em;
+  }
   .st .st-phone .sws-done {
-    padding-top: 0.3em;
+    padding-top: 0;
   }
   .st .st-phone .sws-stages {
     gap: 0.35em;
@@ -113,7 +120,7 @@
   height: var(--ph);
 }
 .st-phone .sws-phone-in {
-  font-size: max(11px, var(--ph) * 0.034);
+  font-size: max(var(--tiny), var(--ph) * 0.034);
 }
 .st-page {
   position: absolute;
@@ -282,6 +289,10 @@
   .st-phone .sws-product {
     flex-basis: 20%;
   }
+  .st-buy .sws-pad > small,
+  .st-phone .sws-done small {
+    display: none;
+  }
   .st .st-phone {
     width: calc(var(--ph) * 0.6);
   }
@@ -380,8 +391,8 @@
     gap: 0;
   }
   .st .scn-steps button {
-    padding-inline: 11px;
-    font-size: 13px;
+    padding-inline: 10px;
+    font-size: 14px;
   }
   .st .scn-steps button::before {
     content: counter(step);
@@ -483,9 +494,44 @@
     margin: 0;
   }
 }
+/* ---------- the opening: the shoe lands on the shelf, its price appears, and the path runs on from it ---------- */
+.st-scene[data-opening] .st-shoe {
+  animation: st-land 1s cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+}
+.st-scene[data-opening] .st-tag {
+  --from: translateY(14px);
+  animation: scn-enter 0.6s ease-out 0.7s backwards;
+}
+.st-scene[data-opening] .st-path {
+  animation: st-run 1.8s ease-in-out 0.8s backwards;
+}
+.st-scene[data-opening] .st-path-wide {
+  --unseen: inset(0 0 0 100%);
+}
+@keyframes st-land {
+  from {
+    rotate: calc(12deg * var(--dir));
+    translate: 0 -85%;
+  }
+}
+@keyframes st-run {
+  from {
+    clip-path: var(--unseen, inset(0 0 100% 0));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .st .st-shoe,
   .st-view > * {
     transition: none;
+  }
+}
+
+/* a tablet on its side: a lower scene keeps the section to one screen */
+@media (min-width: 1000px) and (max-width: 1199.98px) and (max-height: 820px) {
+  .st {
+    --mh: 346px;
   }
 }

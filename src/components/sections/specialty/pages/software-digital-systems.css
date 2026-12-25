@@ -35,7 +35,7 @@
   margin-inline: auto;
 }
 .sy-phone .sws-phone-in {
-  font-size: max(11px, var(--mw) * 0.053);
+  font-size: max(var(--tiny), var(--mw) * 0.053);
 }
 .sy-phone .sws-list {
   flex: none;
@@ -46,13 +46,13 @@
 .sy-phone .sws-alert {
   margin: 0.6em 0.7em;
   padding: 0.5em 0.8em;
-  font-size: 0.92em;
+  font-size: max(var(--tiny), 0.92em);
   line-height: 1.4;
 }
 .sy-phone .sws-card {
   margin: 0 0.7em 0.6em;
   padding: 0.5em 0.8em;
-  font-size: 0.92em;
+  font-size: max(var(--tiny), 0.92em);
 }
 .sy-phone .sws-card .sws-between {
   padding-block: 0.12em;
@@ -62,9 +62,14 @@
   gap: 0.2em;
   margin: 0 0.7em 0.8em;
   padding: 0.5em 0.8em;
-  font-size: 0.92em;
+  font-size: max(var(--tiny), 0.92em);
 }
 .sy-phone .swd-days {
+  display: none;
+}
+
+/* the last note is about the chart: the phone's page has moved down to it */
+.sy-scene[data-step="3"] .sy-phone .sws-list {
   display: none;
 }
 
@@ -79,6 +84,10 @@
   .sy-phone :is(.sws-alert, .sws-card, .swd-chart) {
     margin-block: 0.4em 0;
     padding-block: 0.25em;
+    line-height: 1.25;
+  }
+  .sy-phone .swd-chart {
+    margin-bottom: 0.5em;
   }
 }
 
@@ -211,5 +220,22 @@
   .sy > .svc-request {
     grid-area: 5 / 1 / auto / -1;
     justify-self: end;
+  }
+}
+/* ---------- the opening: the ring closes in on the orders, and its line lights ---------- */
+.sy-scene[data-opening] .scn-ring {
+  --from: scale(1.35);
+  animation: scn-enter 1.4s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+.sy-scene[data-opening] :is(.sws-orders p + p, .sws-list > div) {
+  --from: translateX(calc(24px * var(--dir)));
+  animation: scn-enter 0.5s ease-out calc(0.2s + var(--n, 1) * 0.3s) backwards;
+}
+
+/* a tablet on its side: a lower dashboard keeps the section to one screen */
+@media (min-width: 1000px) and (max-width: 1199.98px) and (max-height: 820px) {
+  .sy .scn-picture {
+    height: 340px;
+    min-height: 0;
   }
 }

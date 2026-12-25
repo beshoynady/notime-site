@@ -39,6 +39,47 @@
   overflow-x: auto;
   scrollbar-width: none;
 }
+/* on phones the row fades at its end under an arrow, until its last tab is reached */
+@container (max-width: 639.98px) {
+  .swb-bar {
+    position: relative;
+    timeline-scope: --tabs;
+  }
+  .swb .stg-thumbs {
+    padding-inline-end: 44px;
+    scroll-timeline: --tabs inline;
+  }
+  .swb-bar::after {
+    content: "";
+    position: absolute;
+    inset-block: 0 8px;
+    inset-inline-end: 0;
+    width: 64px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e2017' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")
+        100% 50% / 24px no-repeat,
+      linear-gradient(to right, rgb(245 233 211 / 0), var(--color-ivory) 55%);
+    pointer-events: none;
+  }
+  [dir="rtl"] .swb-bar::after {
+    scale: -1 1;
+  }
+  @supports (timeline-scope: --tabs) {
+    .swb-bar::after {
+      animation: swb-end linear both;
+      animation-timeline: --tabs;
+    }
+  }
+}
+@keyframes swb-end {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 .swb .stg-thumb {
   flex: 0 0 auto;
   place-content: center;

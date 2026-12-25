@@ -23,7 +23,7 @@
   display: grid;
 }
 .swd-user small {
-  font-size: max(11px, 0.86em);
+  font-size: max(var(--tiny), 0.86em);
   opacity: 0.85;
 }
 
@@ -51,7 +51,7 @@
   min-width: 0;
 }
 .swd-stat small {
-  font-size: max(11px, 0.88em);
+  font-size: max(var(--tiny), 0.88em);
   color: var(--mute);
 }
 .swd-stat b {
@@ -80,7 +80,7 @@
   display: flex;
   align-items: center;
   gap: 0.45em;
-  font-size: max(11px, 0.88em);
+  font-size: max(var(--tiny), 0.88em);
   color: var(--ink);
   white-space: nowrap;
 }
