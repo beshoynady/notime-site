@@ -17,6 +17,9 @@ export const RESTAURANT = {
   edited: mood("ev-majlis"),
 };
 
+/** The trips app's pictures: its first trip, and the other bookings in its desktop version. */
+export const TRIPS = { balloons: mood("ir-desert"), dinner: mood("ev-majlis"), waterfront: mood("ir-quay") };
+
 /** The photos the opening scene's design is offered: the first is on the page, and the second (the site's own) replaces it. */
 export const PHOTO_CHOICES = [mood("ir-12-food"), RESTAURANT.photo, mood("ir-food")];
 
@@ -31,7 +34,7 @@ export const softwareDigital: SpecialtyPage = {
   },
   stories: [
     { anchor: "websites", visual: { kind: "site", photo: RESTAURANT.photo, dishes: RESTAURANT.dishes } },
-    { anchor: "apps", visual: { kind: "app", photo: mood("ir-desert") } },
+    { anchor: "apps", visual: { kind: "app", photo: TRIPS.balloons } },
     { anchor: "systems", visual: { kind: "dashboard" } },
     { anchor: "e-commerce", visual: { kind: "shop", products: [mood("mk-shoe"), mood("pt-shirt"), mood("pt-cap"), mood("pt-bottle")] } },
     { anchor: "ux", visual: { kind: "ux" } },

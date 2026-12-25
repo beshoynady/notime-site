@@ -10,6 +10,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { cn } from "@/lib/cn";
 import type { DetailsProps } from "../frame-parts";
 import { LineIcon } from "./software-digital-icons";
+import { AppsSection } from "./software-digital-apps";
 import { WebsitesSection } from "./software-digital-websites";
 
 /** What every service's section receives: its own copy, the headings they share, and the request's address. */
@@ -31,7 +32,7 @@ export function ServiceSection({ anchor, className, children }: { anchor: string
 /** The service's name and its full explanation. */
 export function ServiceIntro({ anchor, detail, className }: { anchor: string; detail: ServiceDetail; className?: string }) {
   return (
-    <div className={className}>
+    <div className={cn("svc-text", className)}>
       <h2 id={`${anchor}-title`}>{detail.title}</h2>
       <p>{detail.what}</p>
     </div>
@@ -64,5 +65,11 @@ export function RequestButton({ label, href }: { label: string; href: string }) 
 /** The sections, in the menu's order. */
 export function ServiceDetailSections({ details, requestHref }: DetailsProps) {
   const { labels, sections } = details;
-  return <WebsitesSection detail={sections.websites} labels={labels} requestHref={requestHref} />;
+  const shared = { labels, requestHref };
+  return (
+    <>
+      <WebsitesSection detail={sections.websites} {...shared} />
+      <AppsSection detail={sections.apps} {...shared} />
+    </>
+  );
 }

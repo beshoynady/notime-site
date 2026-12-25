@@ -18,7 +18,7 @@ const IN_VIEW = 0.6;
 /** How long each step stays. */
 const STEP_MS = 5000;
 
-/** The scene's current step for the element that takes `sceneProps`, and `choose`, which a step's button calls. */
+/** The current step of the scene that takes the `scene` ref, and `choose`, which a step's button calls. */
 export function useSceneSteps<T extends HTMLElement>(count: number) {
   const scene = useRef<T>(null);
   const last = count - 1;
@@ -51,21 +51,42 @@ export function useSceneSteps<T extends HTMLElement>(count: number) {
     setStep(index);
   };
 
-  return { step, choose, sceneProps: { ref: scene, "data-step": step } };
+  return { scene, step, choose };
 }
 
-/** The scene with its steps' buttons; `children` is the drawing, `className` the section's own layout of both. */
-export function SceneSteps({ steps, alt, className, children }: { steps: string[]; alt: string; className?: string; children: ReactNode }) {
-  const { step, choose, sceneProps } = useSceneSteps<HTMLDivElement>(steps.length);
+interface SceneStepsProps {
+  steps: string[];
+  alt: string;
+  /** The section's own layout of the drawing and the steps. */
+  className?: string;
+  /** Steps that are whole sentences: the current one is written, over one dot per step. */
+  captions?: boolean;
+  /** The drawing. */
+  children: ReactNode;
+}
+
+/** The scene with its steps' buttons. */
+export function SceneSteps({ steps, alt, className, captions = false, children }: SceneStepsProps) {
+  const { scene, step, choose } = useSceneSteps<HTMLDivElement>(steps.length);
   return (
-    <div className={cn("scn", className)} {...sceneProps}>
-      <div className="scn-picture" role="img" aria-label={alt}>
+    <div className={cn("scn", className)} data-step={step}>
+      <div ref={scene} className="scn-picture" role="img" aria-label={alt}>
         {children}
       </div>
       <div className="scn-steps">
+        {captions && (
+          // All of them hold the space, so the dots stay in place.
+          <div className="scn-captions" aria-hidden="true">
+            {steps.map((caption, i) => (
+              <span key={caption} data-on={i === step || undefined}>
+                {caption}
+              </span>
+            ))}
+          </div>
+        )}
         {steps.map((label, i) => (
-          <button key={label} type="button" aria-pressed={i === step} onClick={() => choose(i)}>
-            {label}
+          <button key={label} type="button" aria-pressed={i === step} aria-label={captions ? label : undefined} onClick={() => choose(i)}>
+            {captions ? <i /> : label}
           </button>
         ))}
       </div>

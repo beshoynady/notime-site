@@ -1,8 +1,8 @@
 /** The pieces Websites & Apps' hero scene and its services screens are built from. */
-import { getMessages } from "next-intl/server";
+import { getLocale, getMessages } from "next-intl/server";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { getSpecialtyCopy, type Blur } from "@/content/specialty-pages";
+import { getSpecialtyCopy, type Blur, type SCREEN_KEYS, type ScreenWords } from "@/content/specialty-pages";
 import { cn } from "@/lib/cn";
 import { FRAME_SIZES } from "../frame-parts";
 import { LineIcon, type LineIconName } from "./software-digital-icons";
@@ -13,6 +13,22 @@ export const WINDOW_SIZES = "(min-width: 1024px) 1200px, 100vw";
 /** The page's copy in one language, for the screens that show words from another story or language. */
 export async function copyIn(locale: string) {
   return getSpecialtyCopy(await getMessages({ locale }), "software-digital");
+}
+
+/** Which screen draws each service on the stage. */
+interface StageScreens {
+  apps: "app";
+  systems: "dashboard";
+  "e-commerce": "shop";
+  ux: "ux";
+  "ai-consulting": "assistant";
+}
+
+/** The words of a service's screen on the stage, in the page's language, for its own section to share. */
+export async function screenWords<A extends keyof StageScreens>(anchor: A) {
+  const copy = await copyIn(await getLocale());
+  // The tests check these words against SCREEN_KEYS.
+  return copy.services.stories[anchor].screen as ScreenWords<StageScreens[A] & keyof typeof SCREEN_KEYS>;
 }
 
 /**
@@ -75,6 +91,17 @@ export function Phone({ className, children }: { className?: string; children: R
   return (
     <div className={cn("sws-phone", className)}>
       <div className="sws-phone-in">{children}</div>
+    </div>
+  );
+}
+
+/** The green tick of something that went through, with what it says under it. */
+export function Confirmed({ title, line }: { title: string; line?: ReactNode }) {
+  return (
+    <div className="sws-done">
+      <LineIcon name="check" />
+      <strong>{title}</strong>
+      {line && <small>{line}</small>}
     </div>
   );
 }

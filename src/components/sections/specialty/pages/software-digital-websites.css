@@ -4,13 +4,7 @@
  * words under it. `--s` is the drawn site's unit, as on the stage, so both share the bar's styles.
  */
 .ws {
-  display: grid;
-  gap: 24px;
-  padding: 56px 20px 64px;
   background: var(--color-ivory);
-}
-.ws-intro p {
-  margin-top: 8px;
 }
 .ws-scene {
   --s: 1px;
@@ -20,15 +14,9 @@
   display: grid;
   gap: 14px;
 }
-.ws-who .svc-request {
-  margin-top: 16px;
-}
 
 /* ---------- one view of the site, on a phone ---------- */
 .ws-frame {
-  /* what a landed section leaves between the header (88px) and the bottom bar (84px), less the steps */
-  --mh: min(100svh - 88px - 84px - 44px - 14px - 16px, 580px);
-  --mw: calc(var(--mh) * 0.5);
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -251,13 +239,8 @@
 /* ---------- from 768px: the site across the width, the words under it ---------- */
 @media (min-width: 768px) {
   .ws {
-    /* the drawing's pixel: its 1366×607 screen, larger on a larger one */
-    --f: clamp(0.85px, min(100cqw / 1366, 100svh / 607), 1.35px);
-    --gutter: max(28px, calc(48 * var(--uw)));
-    scroll-margin-top: -88px; /* full width, so a link lands it at the very top, not under the header's room */
     grid-template: minmax(328px, 1fr) auto auto / 1fr 1fr;
     gap: 22px 40px;
-    min-height: 100svh;
     padding: 0 0 32px;
   }
   .ws-scene {

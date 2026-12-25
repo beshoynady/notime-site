@@ -266,6 +266,47 @@
                 "toolLink": "Link",
                 "publish": "Publish"
               }
+            },
+            "apps": {
+              "title": "Mobile and desktop apps",
+              "what": "We design and build your app in Arabic and English for iPhone, Android and the computer, and connect it to your website and systems, so everyone works from the same information.",
+              "gets": ["An app for iPhone and Android", "A desktop version when you need one", "Publishing in the app stores", "A panel for content and bookings"],
+              "who": "Businesses customers come back to often, such as bookings, memberships, delivery and events, and teams that work in the field.",
+              "steps": [
+                "A complete app under your own logo, on iPhone and Android.",
+                "Customers pick a time and confirm the booking in a few clear steps.",
+                "Your team runs the same bookings from the desktop version."
+              ],
+              "alt": "A trips app on a phone: its icon, home page and a trip’s details, then a date and the number of guests being chosen, then the booking confirmed on the phone and listed in the desktop version the company’s team uses.",
+              "words": {
+                "pickDate": "Choose a date",
+                "month": "January",
+                "guests": "Guests",
+                "time1": "5:30 am",
+                "time2": "6:00 am",
+                "next": "Continue",
+                "done": "Booking confirmed",
+                "when": "Fri 16 January, 5:30 am",
+                "party": "Two guests",
+                "addToCalendar": "Add to calendar",
+                "desktop": "Masar for desktop",
+                "bookings": "Bookings",
+                "trips": "Trips",
+                "guides": "Guides",
+                "messages": "Messages",
+                "week": "This week’s bookings",
+                "add": "Add booking",
+                "row1": "Balloons at sunrise",
+                "row1Time": "Fri, 5:30 am",
+                "row2": "Dinner at the camp",
+                "row2Time": "Fri, 7:00 pm",
+                "row3": "Waterfront show",
+                "row3Time": "Sat, 8:00 pm",
+                "row4": "Balloons at sunrise",
+                "row4Time": "Sat, 6:00 am",
+                "new": "New",
+                "confirmed": "Confirmed"
+              }
             }
           }
         }

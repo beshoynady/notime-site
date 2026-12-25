@@ -93,11 +93,11 @@ export function WebsitesSection({ detail, labels, requestHref }: ServiceSectionP
       <SceneSteps steps={detail.steps} alt={detail.alt} className="ws-scene">
         <SiteScene edit={detail.words} />
       </SceneSteps>
-      <div className="ws-gets">
+      <div className="svc-text ws-gets">
         <h3>{labels.gets}</h3>
         <CheckList items={detail.gets} />
       </div>
-      <div className="ws-who">
+      <div className="svc-text ws-who">
         <h3>{labels.who}</h3>
         <p>{detail.who}</p>
         <RequestButton label={labels.request} href={requestHref} />

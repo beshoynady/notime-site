@@ -12,8 +12,8 @@ import { Brand, Phone, PhoneBar, Screens, Shot, WINDOW_SIZES } from "./software-
 
 /* ---------- II. apps: a trips company ---------- */
 
-/** The app's tab bar, on its first page. */
-function AppTabs({ words }: { words: ScreenWords<"app"> }) {
+/** The app's tab bar, on one of its pages. */
+export function AppTabs({ words, page = 0 }: { words: ScreenWords<"app">; page?: number }) {
   const tabs: [LineIconName, string][] = [
     ["home", words.home],
     ["calendar", words.bookings],
@@ -22,7 +22,7 @@ function AppTabs({ words }: { words: ScreenWords<"app"> }) {
   return (
     <div className="sws-tabs">
       {tabs.map(([icon, name], i) => (
-        <small key={name} data-on={i === 0 || undefined}>
+        <small key={name} data-on={i === page || undefined}>
           <LineIcon name={icon} />
           {name}
         </small>
@@ -32,7 +32,7 @@ function AppTabs({ words }: { words: ScreenWords<"app"> }) {
 }
 
 /** A phone's home screen, the app's own icon among the others. */
-function HomeScreen({ words, photo }: { words: ScreenWords<"app">; photo: string }) {
+export function HomeScreen({ words, photo }: { words: ScreenWords<"app">; photo: string }) {
   const icons: [LineIconName, string][] = [
     ["camera", words.camera],
     ["chat", words.messages],
@@ -57,14 +57,82 @@ function HomeScreen({ words, photo }: { words: ScreenWords<"app">; photo: string
   );
 }
 
-/** The trips app on three phones: its icon, its home page, and a trip's details in front. */
-export function AppScreens({ visual, words }: Drawn<"app">) {
+/** The app's home page: its logo, the search, the kinds of trip and the first one. */
+export function TripsPage({ words, photo }: { words: ScreenWords<"app">; photo: string }) {
+  return (
+    <>
+      <PhoneBar>
+        <Brand icon="sun" name={words.brand} />
+        <LineIcon name="bell" />
+      </PhoneBar>
+      <div className="sws-pad">
+        <span className="sws-search">
+          <LineIcon name="search" />
+          {words.search}
+        </span>
+        <div className="sws-chips">
+          {[words.desert, words.sea, words.cities].map((kind, i) => (
+            <small key={kind} data-on={i === 0 || undefined}>
+              {kind}
+            </small>
+          ))}
+        </div>
+        <Shot src={photo} sizes="280px" className="sws-trip" />
+        <strong>{words.trip}</strong>
+        <span className="sws-between">
+          <small>{words.tripLine}</small>
+          <b>{words.book}</b>
+        </span>
+      </div>
+      <AppTabs words={words} />
+    </>
+  );
+}
+
+/** The bar of a page inside the app: the way back, and the page's name. */
+export function PageBar({ title }: { title: string }) {
+  return (
+    <PhoneBar>
+      <strong className="sws-brand">
+        <LineIcon name="back" />
+        {title}
+      </strong>
+    </PhoneBar>
+  );
+}
+
+/** A trip's page: its photo, its facts and the button to choose a date. */
+export function TripPage({ words, photo }: { words: ScreenWords<"app">; photo: string }) {
   const facts: [LineIconName, string][] = [
     ["pin", words.from],
     ["calendar", words.days],
     ["team", words.who],
     ["truck", words.transfer],
   ];
+  return (
+    <>
+      <PageBar title={words.details} />
+      <div className="sws-photo">
+        <Shot src={photo} sizes="360px" />
+      </div>
+      <div className="sws-pad">
+        <strong className="sws-big">{words.trip}</strong>
+        <div className="sws-facts">
+          {facts.map(([icon, fact]) => (
+            <small key={fact}>
+              <LineIcon name={icon} />
+              {fact}
+            </small>
+          ))}
+        </div>
+        <em className="sws-cta">{words.choose}</em>
+      </div>
+    </>
+  );
+}
+
+/** The trips app on three phones: its icon, its home page, and a trip's details in front. */
+export function AppScreens({ visual, words }: Drawn<"app">) {
   return (
     <Screens
       alt={words.alt}
@@ -77,56 +145,13 @@ export function AppScreens({ visual, words }: Drawn<"app">) {
             <HomeScreen words={words} photo={visual.photo} />
           </Phone>
           <Phone>
-            <PhoneBar>
-              <Brand icon="sun" name={words.brand} />
-              <LineIcon name="bell" />
-            </PhoneBar>
-            <div className="sws-pad">
-              <span className="sws-search">
-                <LineIcon name="search" />
-                {words.search}
-              </span>
-              <div className="sws-chips">
-                {[words.desert, words.sea, words.cities].map((kind, i) => (
-                  <small key={kind} data-on={i === 0 || undefined}>
-                    {kind}
-                  </small>
-                ))}
-              </div>
-              <Shot src={visual.photo} sizes="280px" className="sws-trip" />
-              <strong>{words.trip}</strong>
-              <span className="sws-between">
-                <small>{words.tripLine}</small>
-                <b>{words.book}</b>
-              </span>
-            </div>
-            <AppTabs words={words} />
+            <TripsPage words={words} photo={visual.photo} />
           </Phone>
         </>
       }
       phone={
         <>
-          <PhoneBar>
-            <strong className="sws-brand">
-              <LineIcon name="back" />
-              {words.details}
-            </strong>
-          </PhoneBar>
-          <div className="sws-photo">
-            <Shot src={visual.photo} sizes="360px" />
-          </div>
-          <div className="sws-pad">
-            <strong className="sws-big">{words.trip}</strong>
-            <div className="sws-facts">
-              {facts.map(([icon, fact]) => (
-                <small key={fact}>
-                  <LineIcon name={icon} />
-                  {fact}
-                </small>
-              ))}
-            </div>
-            <em className="sws-cta">{words.choose}</em>
-          </div>
+          <TripPage words={words} photo={visual.photo} />
           <i className="sws-tap" />
         </>
       }
@@ -137,7 +162,7 @@ export function AppScreens({ visual, words }: Drawn<"app">) {
 /* ---------- III. systems: a catering company with branches ---------- */
 
 /** Where an order stands, in its own colour. */
-type Status = "new" | "prep" | "way" | "done";
+export type Status = "new" | "prep" | "way" | "done";
 
 /** Today's orders: each order's number, branch, time and status (its name and its owner are words). */
 const ORDERS: { number: string; branch: 1 | 2 | 3; time: string; status: Status }[] = [
@@ -149,7 +174,7 @@ const ORDERS: { number: string; branch: 1 | 2 | 3; time: string; status: Status 
 ];
 
 /** A status in a pill. */
-function StatusPill({ status, children }: { status: Status; children: ReactNode }) {
+export function StatusPill({ status, children }: { status: Status; children: ReactNode }) {
   return (
     <small className="sws-status" data-status={status}>
       {children}

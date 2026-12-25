@@ -1,8 +1,29 @@
 /* What the services' own sections share (software-digital-details.tsx): their type, check list and
    button. Each section's layout and scene are in its own file. */
 .svc {
+  /* a phone's scene: what a landed section leaves between the header (88px) and the bottom bar (84px), less its steps */
+  --mh: min(100svh - 88px - 84px - 44px - 14px - 16px, 580px);
+  --mw: calc(var(--mh) * 0.5);
+  --dir: 1;
   position: relative;
+  display: grid;
+  gap: 24px;
+  overflow: clip;
+  padding: 56px 20px 64px;
   color: var(--color-espresso);
+}
+[dir="rtl"] .svc {
+  --dir: -1;
+}
+@media (min-width: 768px) {
+  .svc {
+    /* the drawing's pixel: its 1366×607 screen, larger on a larger one */
+    --f: clamp(0.85px, min(100cqw / 1366, 100svh / 607), 1.35px);
+    --gutter: max(28px, calc(48 * var(--uw)));
+    scroll-margin-top: -88px; /* full width, so a link lands it at the very top, not under the header's room */
+    min-height: 100svh;
+    padding: 32px var(--gutter);
+  }
 }
 .svc h2 {
   margin: 0;
@@ -10,16 +31,22 @@
   font-weight: 700;
   line-height: 1.3;
 }
-.svc h3 {
+.svc-text h3 {
   margin: 0 0 6px;
   font-size: 17px;
   font-weight: 700;
 }
-.svc p {
+.svc-text h2 + p {
+  margin-top: 6px;
+}
+.svc-text p {
   margin: 0;
   font-size: max(15px, 17 * var(--t));
   line-height: 1.75;
   color: var(--color-cocoa);
+}
+.svc-text .svc-request {
+  margin-top: 16px;
 }
 .svc-checks {
   display: grid;
