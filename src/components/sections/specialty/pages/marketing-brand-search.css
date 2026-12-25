@@ -124,7 +124,7 @@
 /* ---------- the client's page, and what is improved on it ---------- */
 .dm-site {
   display: grid;
-  grid-template-rows: 47% 1fr;
+  grid-template-rows: minmax(47%, auto) 1fr;
 }
 .dm-page {
   display: flex;
@@ -272,6 +272,12 @@
   background: var(--coral);
 }
 
+@media (max-width: 767.98px) {
+  /* a short phone makes the drawing small: the browser keeps the page's width, so its words fit */
+  .dm-scene .pk-art {
+    width: 100%;
+  }
+}
 @media (min-width: 768px) {
   .dm-scene {
     --w: 1270;
@@ -391,9 +397,8 @@
   .dm-scene[data-opening] .dm-query span {
     animation: pk-type 1.2s steps(18) backwards;
   }
-  .dm-scene[data-opening] .dm-result {
-    --from: translateY(18px);
-    animation: scn-enter 0.5s ease calc(1.4s + var(--n) * 0.4s) backwards;
+  .dm-scene[data-opening] .dm-ours {
+    animation: dm-found 0.7s ease 1.4s backwards;
   }
   .dm-scene[data-step="1"] .dm-page :is(strong, p, .pk-photo) {
     --from: translateY(16px);
@@ -420,6 +425,14 @@
   }
   .dm-scene[data-step="2"] .dm-queries u {
     animation: pk-grow 0.8s ease calc(0.8s + var(--n) * 0.5s) backwards;
+  }
+}
+/* the results are there from the start; the client's lights up once the search is written */
+@keyframes dm-found {
+  from {
+    background: #fff;
+    box-shadow: inset 0 0 0 2.5px transparent;
+    scale: 0.96;
   }
 }
 /* the visits line, uncovered from left to right */

@@ -188,8 +188,9 @@
     top: calc((134 + var(--row, 0) * 174) * var(--k));
     inset-inline-start: calc(var(--col, 0) * 182 * var(--k));
     width: calc(166 * var(--k));
-    height: calc(36 * var(--k));
+    height: calc(42 * var(--k));
     border-radius: 0;
+    line-height: 1.3;
   }
   .mt-why i {
     top: calc(-136 * var(--k));

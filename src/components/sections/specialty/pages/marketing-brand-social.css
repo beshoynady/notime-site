@@ -320,10 +320,11 @@
   .sm-scene .scn-picture::before {
     inset: 0 calc(50% - 190 * min(100cqh / 574, 100cqw / 290));
   }
-  .sm-card {
-    padding: 20px 24px;
-    border-radius: 16px;
-  }
+}
+
+.sm-card {
+  padding: 20px 24px;
+  border-radius: 16px;
 }
 
 /* ---------- from 1200px: the words at the start, the phone in the middle, the lists at the end ---------- */

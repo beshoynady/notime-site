@@ -301,6 +301,11 @@
     padding-inline: 0.7em;
     white-space: nowrap;
   }
+  /* the title over the play button's row, whatever its length */
+  .pd-places .pd-wide p {
+    margin-bottom: calc(44 * var(--k));
+    padding-inline-end: 0;
+  }
   .pd-scene .scn-picture {
     --example-inset: 20px;
     width: auto;

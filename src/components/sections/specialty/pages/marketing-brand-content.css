@@ -185,6 +185,18 @@
   font-family: var(--font-arabic);
 }
 
+@media (max-width: 767.98px) {
+  /* a short phone makes the drawing small: its pieces keep the page's width, so their words fit */
+  .cs-scene .pk-art {
+    width: 100%;
+  }
+  .cs-idea,
+  .cs-message {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+  }
+}
 @media (min-width: 768px) {
   .cs-scene {
     --w: 1366;
