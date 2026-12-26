@@ -135,7 +135,7 @@ export function OrderingSection({ detail, labels, requestHref }: ServiceSectionP
         </SceneSteps>
         <ServiceGets detail={detail} heading={labels.gets} className="svc-half" />
         <ServiceWho detail={detail} heading={labels.who} className="svc-half" />
-        <RequestButton label={detail.request ?? labels.request} href={requestHref} />
+        <RequestButton label={detail.request ?? labels.request} href={requestHref} message={detail.message} />
       </div>
     </ServiceSection>
   );

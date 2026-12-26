@@ -6,8 +6,11 @@
 import "./service-section.css";
 import type { ReactNode } from "react";
 import type { ServiceDetail } from "@/content/specialty-pages";
-import { ButtonLink } from "@/components/ui/button-link";
+import { buttonClass, ButtonLink } from "@/components/ui/button-link";
+import { ChatIcon } from "@/components/ui/icons";
+import { contact } from "@/config/contact";
 import { cn } from "@/lib/cn";
+import { waHref } from "@/lib/whatsapp";
 import type { DetailsProps } from "./frame-parts";
 
 /** What every service's section receives: its own copy, the headings they share, and the request's address. */
@@ -76,8 +79,17 @@ export function ServiceWho({ detail, heading, className, children }: { detail: S
   );
 }
 
-/** The section's one button, to Contact with the specialty chosen. */
-export function RequestButton({ label, href }: { label: string; href: string }) {
+/** The section's one button: to Contact with the specialty chosen, or to WhatsApp with `message` written. */
+export function RequestButton({ label, href, message }: { label: string; href: string; message?: string }) {
+  const chat = message && waHref(contact.whatsapp, message);
+  if (chat) {
+    return (
+      <a href={chat} target="_blank" rel="noopener" className={buttonClass(undefined, undefined, "svc-request")}>
+        <ChatIcon />
+        {label}
+      </a>
+    );
+  }
   return (
     <ButtonLink href={href} className="svc-request">
       {label}

@@ -231,7 +231,8 @@
               "what": "Once your designs are approved, send us the product and the quantity. We confirm the proof with you, then start.",
               "gets": ["Your approved designs", "Reprints", "A proof before every run", "Consistent colour and material"],
               "who": "For companies that order print often, or have several branches.",
-              "request": "Order your print",
+              "request": "Order on WhatsApp",
+              "message": "Hello NO TIME, I’d like to order some prints.",
               "steps": ["Order", "Approval", "Production"],
               "alt": "A company’s approved designs are listed on a screen, and business cards and their quantity are chosen. The proof appears and is approved. The cards then go into a parcel, which is closed and labelled with the company’s logo.",
               "words": {

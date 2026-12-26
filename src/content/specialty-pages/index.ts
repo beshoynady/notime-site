@@ -308,6 +308,8 @@ export interface ServiceDetail {
   who?: string;
   /** The section's own button label, where it differs from the page's. */
   request?: string;
+  /** The message its button writes on WhatsApp, where it opens WhatsApp instead of the quote form (D343). */
+  message?: string;
   /** The scene's steps, as their buttons name them. */
   steps: string[];
   /** What happens in the scene, for those who can't see it. */
