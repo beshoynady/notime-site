@@ -7,7 +7,7 @@
       },
       "hero": {
         "promise": "We film your events and products, ready to publish",
-        "lead": "We cover events and weddings in photos and video, shoot products and food, and design motion graphics. Then we do the edit, the colour and the sound, and deliver in the sizes you need.",
+        "lead": "We cover events and weddings in photos and video, shoot products and food, and design motion graphics. We edit the video, with its colour and sound, and deliver everything in the sizes you need.",
         "quote": "Get a quote for your shoot",
         "browse": "See our services",
         "captions": ["We film your event.", "We pick the best moments.", "We add the titles and motion.", "And you get a video ready to post."],
@@ -54,7 +54,7 @@
           },
           {
             "title": "Edit",
-            "text": "We choose the shots, set the colour and sound, and you send your notes."
+            "text": "We choose the shots, set the video’s colour and sound, and you send your notes."
           },
           {
             "title": "Delivery",
@@ -139,20 +139,18 @@
             },
             "photography": {
               "name": "Photography",
-              "title": "Photos that do your product justice",
-              "what": "We set up the space and the light, photograph products, food, people and events, then retouch the photos and send them to you.",
-              "gets": ["Event coverage", "Product photography", "Food styling and photography", "Portraits"],
-              "who": "For shops, restaurants and companies.",
+              "title": "Photos that do your product and event justice",
+              "what": "We take professional photos of your products and food that show their quality, and we photograph your events, alongside our video service. You get photos worth posting.",
+              "gets": ["Product photography", "Food styling and photography", "Event photography", "Portraits", "Photos for social media"],
+              "who": "For shops, restaurants and companies, and for anyone hosting an event.",
               "request": "Get a quote for a photo shoot",
-              "steps": ["Light", "Shoot", "Retouch"],
-              "alt": "A plate of mezze on a table half in shadow; light reaches it from one side, then the other. The camera focuses and takes the photo, and prints drop beside it: the table, desserts, drinks and a coffee pot. Then a line passes over the photo, from before retouching to after.",
+              "steps": ["Products", "Events", "Social media"],
+              "alt": "A photographer leans over a table of dishes and shoots it, and two finished photos appear: the dishes and a leather bag. Then a photographer shoots four guests at an event, and their group photo appears. Last, the three photos are posts on the client’s page, on a phone.",
               "words": {
-                "example": "A restaurant’s menu",
-                "line1": "We arrange the product and set the light.",
-                "line2": "We shoot from more than one angle.",
-                "line3": "We correct the colour, and the photos are ready to use.",
-                "before": "Before",
-                "after": "After"
+                "line1": "We photograph your products and food from the angles that show their quality.",
+                "line2": "We photograph your events and catch their best moments.",
+                "line3": "Professional photos for your social media.",
+                "brand": "Your brand"
               }
             },
             "motion": {
@@ -246,7 +244,7 @@
         "items": [
           {
             "question": "Do you cover events with photo and video?",
-            "answer": "Yes. We photograph and film on the ground, then edit the material for your channels."
+            "answer": "Yes. We photograph and film on the ground, then edit the video for your channels."
           },
           {
             "question": "Do you make images and video with AI?",

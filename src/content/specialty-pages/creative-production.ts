@@ -25,10 +25,15 @@ export const WEDDING_PHOTOS = {
   reel: photo("pv-frame-wedding", "50% 20%"),
 };
 
-/** Photography, a restaurant's menu: the dish, and the prints beside it. */
-export const MENU_PHOTOS = {
-  dish: photo("pv-03-food"),
-  prints: [photo("ir-12-food", "50% 60%"), taken("catering/catering-4"), taken("catering/catering-6", "50% 60%"), photo("pv-dallah")],
+/** Photography: the photographer at a table and at an event, the photos they took, and the client's page with those (the first `newPosts`) over older posts. */
+const finished = { food: photo("pv-03-food", "88% 50%"), bag: photo("pv-13-photo-bag", "60% 50%"), event: photo("pv-13-photo-event") };
+export const SHOOT_PHOTOS = {
+  food: photo("pv-13-photographer-food"),
+  foodPrints: [finished.food, finished.bag],
+  event: photo("pv-13-photographer-event"),
+  eventPrints: [finished.event],
+  posts: [finished.event, finished.food, finished.bag, taken("catering/catering-4"), photo("pv-dallah")],
+  newPosts: 3,
 };
 
 /** AI content, a perfume brand: the bottle, the dunes, the same bottle on them, and the flowers (width over height). */
