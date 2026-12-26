@@ -151,7 +151,7 @@ Items that need an answer from Rand or the user before the related work can be b
 
 80. **Visual Production: does the team really do these three things (D334)?** The words are approved; **to confirm before launch:** that rented equipment is checked with the client at pick-up, that the team adds the sound to motion videos, and that sets are built in the studio as well as at the venue.
 
-81. **Visual Production's opening scene still shows a clapperboard and a camera crane.** The brief keeps the scene as it is, but also rules out film-set props. Keep them, or take them out?
+81. ~~**Visual Production's opening scene still shows a clapperboard and a camera crane.**~~ Closed 2026-12-26: the clapperboard is out, and the crane is a remote-controlled jib (D342).
 
 82. **Real photos inside an example.** NO TIME's own photos of a celebration and of catering stand among the pictures of Visual Production's wedding and restaurant examples, without «من عملنا», as in the approved drawing. Is that all right with those clients?
 

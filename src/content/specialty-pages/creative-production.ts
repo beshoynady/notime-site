@@ -52,7 +52,7 @@ export const STAGE_PHOTOS = { drawing: photo("pv-06-stage-drawing"), model: phot
 export const RENTAL_PHOTOS = { table: photo("pv-kit"), show: photo("ev-stage") };
 
 /** The objects that come out of a screen, at their depths. */
-const objects = (["ribbon", "sphere", "ring", "film"] as const).map((name) => ({ name, src: ai(`pv-11-${name}`) }));
+const objects = (["ribbon", "sphere", "ring"] as const).map((name) => ({ name, src: ai(`pv-11-${name}`) }));
 
 export const creativeProduction: SpecialtyPage = {
   slug: "creative-production",
@@ -60,8 +60,7 @@ export const creativeProduction: SpecialtyPage = {
     kind: "live-show",
     hall: ai("pv-09-hall"),
     blur: "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdABthrwwY957wnHAA/tCQmaG+3tFxGnf9fs8p8pK60gukakjSyy6BGhD/65vXqrGhdkETHbILJ3pYsM8sH27gONj1he2O9H5zn2pACpKuxis3aTlth/Iu8arCH1gkeRxzJu8tmgsqW/8YAA==",
-    crane: ai("pv-10-crane"),
-    clapper: { arm: ai("pv-11-clapper-arm"), body: ai("pv-11-clapper-body") },
+    jib: ai("pv-12-jib"),
     objects,
   },
   stories: [

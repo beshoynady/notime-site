@@ -115,8 +115,8 @@ The pictures are Flow stills (D202), mood imagery with no tag, cut into layers t
 | Where | File | Source | Temporary? |
 |---|---|---|---|
 | Hero: the hall (back layer, and its screen's drifting copy) | `public/images/ai/pv-09-hall.webp` | Flow still | **Yes** |
-| Hero: the camera crane and its operator | `public/images/ai/pv-10-crane.webp` | Flow still on green, keyed and despilled in this build | **Yes** |
-| Hero and the motion frame: the ribbon, sphere, ring, film strip, and the clapperboard in two parts | `public/images/ai/pv-11-{ribbon,sphere,ring,film,clapper-arm,clapper-body}.webp` | Flow still on green, keyed, split into objects | **Yes** |
+| Hero: the remote-controlled camera jib, nobody in it (the owner's choice, 2026-12-26) | `public/images/ai/pv-12-jib.webp` | Flow still on green, keyed and despilled in this build | **Yes** |
+| Hero and the motion frame: the ribbon, sphere, ring | `public/images/ai/pv-11-{ribbon,sphere,ring}.webp` | Flow still on green, keyed, split into objects | **Yes** |
 | Services stage, "the edit" (D317): one photo per service | `public/images/ai/` `pv-photo-shoot`, `pv-wedding-film`, `pv-motion`, `pv-ai`, `pv-decor`, `pv-kit` | Flow stills in natural colours, mood imagery, no tag | **Yes** |
 | Its opening scene: the celebration and the café, the three frames shot, the blurred wedding | `pv-event-film`, `pv-reel`, `pv-frame-{wedding,event,drink}`, `pv-wedding-soft` | Two Flow stills; the rest made from the stills above | **Yes** |
 | The six services' sections (D334), another example client in each; listed per service in `src/content/specialty-pages/creative-production.ts` | Video: `pv-wedding-film`, `ev-wedding`, `pv-frame-wedding`. Photography: `pv-03-food`, `ir-12-food`, `pv-dallah`. AI: `pv-07-{dunes,bottle}`, `pv-bottle`, `pv-flower-*`. Sets: `pv-06-stage`, `pv-06-stage-{drawing,model}`. Rental: `pv-kit`, `ev-stage` | Flow stills and cut-outs, mood imagery | **Yes** |

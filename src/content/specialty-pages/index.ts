@@ -207,7 +207,7 @@ interface ServiceStory {
  * - `product-screens` (Websites & Apps, D329): a laptop with a finished site on it, then the shop, the
  *   dashboard and the app it draws elsewhere on the page, and the site again. It rests on the first line.
  * - `live-show` (Visual Production, D295): a live event in layers: the hall, its big screen coming
- *   alive, a camera crane in front, and objects bursting out of the screen, then floating.
+ *   alive, a remote-controlled camera jib in front, and objects bursting out of the screen, then floating.
  * - `news-spread` (PR & Influencers, D295): a launch in Dubai; flashes go off in the crowd, a pair of
  *   hands rises filming it on a phone, and the news leaves the phone: objects and three post cards.
  * - `print-live` (Print & Gifts, D295): NO TIME's logo is printed on a shirt, stitched on a cap,
@@ -219,7 +219,7 @@ export type FilmData =
   | { kind: "video"; video: string; poster: string }
   | { kind: "social-page"; still: string; blur: Blur; avatar: string; stories: string[]; grid: string[]; reel: [string, string] }
   | { kind: "product-screens"; still: string; blur: Blur }
-  | { kind: "live-show"; hall: string; blur: Blur; crane: string; clapper: { arm: string; body: string }; objects: ShowObject[] }
+  | { kind: "live-show"; hall: string; blur: Blur; jib: string; objects: ShowObject[] }
   | { kind: "news-spread"; launch: string; blur: Blur; hands: string; objects: Record<NewsObject, string>; posts: [string, string, string] }
   | { kind: "print-live"; atelier: string; blur: Blur; pieces: Record<PrintedPiece, string> };
 
@@ -228,7 +228,7 @@ export type Blur = `data:image/${string}`;
 
 /** An object that bursts out of the hall's screen, then floats at its own depth. */
 export interface ShowObject {
-  name: "ribbon" | "sphere" | "ring" | "film";
+  name: "ribbon" | "sphere" | "ring";
   src: string;
 }
 

@@ -13,13 +13,10 @@ import { Cutout, Fill, FILM_SIZES, nth, type PageKinds } from "../frame-parts";
 import { ProductionServiceSections } from "./creative-production-details";
 import { EditServices } from "./creative-production-services";
 
-/** The clapperboard's sizes: a fifth of the film, never above its 264px source at 1x. */
-const CLAPPER_SIZES = "(min-width: 1024px) 170px, 140px";
-
 /**
- * The hero's scene, a live production in layers: over the lit hall a clapperboard snaps shut and leaves,
- * the big screen comes alive under sweeping beams, the camera crane rises into place in front,
- * a circle on the screen turns into a square, then a play sign, and four objects burst out of the
+ * The hero's scene, a live production in layers: over the lit hall the big screen comes
+ * alive under sweeping beams, a camera jib rolls into place in front,
+ * a circle on the screen turns into a square, then a play sign, and three objects burst out of the
  * screen towards us, then float at their depths until paused.
  */
 function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) {
@@ -47,26 +44,16 @@ function LiveShow({ film }: { film: Extract<FilmData, { kind: "live-show" }> }) 
       {film.objects.map((o, i) => (
         <DepthLayer key={o.name} z={6 + i * 2} className={`pv-o-${o.name}`}>
           <div className="pv-burst" style={nth(i)}>
-            <div className="pv-float">
+            <div className="pv-float" data-floats>
               <Cutout src={o.src} />
             </div>
           </div>
         </DepthLayer>
       ))}
       <DepthLayer z={14}>
-        <div className="pv-crane-rise">
-          <div className="pv-crane-tilt" data-floats>
-            <Image src={film.crane} alt="" width={1094} height={696} sizes="(min-width: 1024px) 620px, 300px" loading="eager" className="sp-cut" />
-          </div>
-        </div>
+        <Image src={film.jib} alt="" width={1072} height={714} sizes="(min-width: 1024px) 400px, 260px" loading="eager" className="pv-jib" />
       </DepthLayer>
-      <DepthLayer z={2}>
-        <div className="pv-clap">
-          <Cutout src={film.clapper.body} sizes={CLAPPER_SIZES} />
-          <Cutout src={film.clapper.arm} sizes={CLAPPER_SIZES} className="pv-clap-arm" />
-        </div>
-      </DepthLayer>
-      {/* Times the scene: it ends when this mark's animation does (8s). */}
+      {/* Times the scene: it ends when this mark's animation does (17s). */}
       <i className="sp-scene-end" data-scene-end />
     </DepthField>
   );
