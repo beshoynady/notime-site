@@ -125,9 +125,6 @@
 /* Playing, about 17 seconds, each line held long enough to read: the beams come on over the lit hall and the
    jib rolls in once (we film) → the shape turns into a play sign (the best shots) → the objects burst out of the
    screen (titles and motion) → everything floats gently, until paused or out of sight. */
-.sp-film[data-kind="live-show"][data-play] .sp-scene-end {
-  animation-duration: 17s;
-}
 .sp-film[data-play] .pv-hall {
   animation: pv-push 14s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
 }
@@ -159,18 +156,6 @@
 }
 .sp-film[data-play] .pv-float {
   animation: pv-float calc(5.5s + var(--n) * 0.9s) ease-in-out calc(12.6s + var(--n) * 0.3s) infinite alternate both;
-}
-.sp-film[data-kind="live-show"][data-play] .sp-cap p:nth-child(1) {
-  animation: sp-cap 5.5s ease 0.2s both;
-}
-.sp-film[data-kind="live-show"][data-play] .sp-cap p:nth-child(2) {
-  animation: sp-cap 5.5s ease 5.4s both;
-}
-.sp-film[data-kind="live-show"][data-play] .sp-cap p:nth-child(3) {
-  animation: sp-cap 5.5s ease 10.6s both;
-}
-.sp-film[data-kind="live-show"][data-play] .sp-cap p:last-child {
-  animation: sp-cap-in 1s ease 15.8s both;
 }
 @keyframes pv-in {
   from {

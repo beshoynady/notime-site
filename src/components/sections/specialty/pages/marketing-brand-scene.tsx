@@ -1,7 +1,7 @@
 /**
  * Marketing's hero scene (D295): the owner's photo of a phone with a brand's page beside a laptop,
  * with both screens drawn in code over the photo's own, in each language and its direction. In about
- * 8 seconds the page's videos fill in, one grows out of the phone and plays,
+ * 17 seconds the page's videos fill in, one grows out of the phone and plays,
  * hearts and comments rise, and two cards slide out ("New order", "Sales") as the laptop's sales line
  * rises; then the hearts keep rising until paused. The layers sit at depths (the photo at the back,
  * the cards in front) and move a little with the pointer. Every place is in the photo's own pixels
@@ -312,7 +312,7 @@ export function SocialPage({ film, words }: { film: Film; words: Words }) {
           </div>
         </DepthLayer>
       </div>
-      {/* Times the scene: it ends when this mark's animation does (8s); the hearts float on. */}
+      {/* Times the scene: it ends when this mark's animation does; the hearts float on. */}
       <i className="sp-scene-end" data-scene-end />
     </DepthField>
   );

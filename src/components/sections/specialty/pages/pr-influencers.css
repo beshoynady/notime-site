@@ -156,21 +156,21 @@
   --y: 26cqh;
   --w: 10cqw;
   --r: -8deg;
-  --at: 4.4s;
+  --at: 10.8s;
 }
 .pi-o-comment {
   --x: 68cqw;
   --y: 26cqh;
   --w: 10cqw;
   --r: 6deg;
-  --at: 4.7s;
+  --at: 11.5s;
 }
 .pi-o-star {
   --x: 95cqw;
   --y: 46cqh;
   --w: 7cqw;
   --r: 12deg;
-  --at: 5s;
+  --at: 12.2s;
 }
 .pi-o-megaphone {
   --x: 21cqw;
@@ -178,7 +178,7 @@
   --w: 13cqw;
   --r: -10deg;
   --from: -40cqw;
-  --at: 5.5s;
+  --at: 15.9s;
 }
 .pi-o-microphone {
   --x: 34cqw;
@@ -186,7 +186,7 @@
   --w: 5.5cqw;
   --r: 8deg;
   --from: -30cqw;
-  --at: 5.8s;
+  --at: 8.4s;
 }
 .pi-o-camera {
   --x: 93cqw;
@@ -194,7 +194,7 @@
   --w: 11cqw;
   --r: 8deg;
   --from: 30cqw;
-  --at: 5.3s;
+  --at: 7.4s;
 }
 /* The three post cards, fanned on the start side of the phone. */
 .pi-card {
@@ -234,29 +234,29 @@
     opacity: 0;
   }
 }
-/* About 8 seconds: the launch → five flashes, one at a time → the hands rise and film → the heart,
-   the comment and the star leave the phone, the cards open, the others come in from the sides →
-   everything floats gently, until paused or out of sight. */
+/* In step with the lines (specialty.css): the launch and five flashes, one at a time → the hands rise and
+   film, the camera and the microphone come in → the heart, the comment and the star leave the phone and
+   the cards open → the megaphone comes in; everything floats gently, until paused or out of sight. */
 .sp-film[data-play] .pi-launch {
-  animation: pi-push 16s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation: pi-push 17s cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 .sp-film[data-play] .pi-flash {
-  animation: pi-flash 0.5s ease-out calc(0.5s + var(--n) * 0.6s) both;
+  animation: pi-flash 0.5s ease-out calc(0.3s + var(--n) * 1s) both;
 }
 .sp-film[data-play] .pi-hands-rise {
-  animation: pi-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) 2.6s both;
+  animation: pi-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) 5.6s both;
 }
 .sp-film[data-play] .pi-screen-in {
-  animation: pi-film 9s ease-in-out 2.6s infinite alternate both;
+  animation: pi-film 9s ease-in-out 5.6s infinite alternate both;
 }
 .sp-film[data-play] .pi-rec i {
-  animation: pi-blink 1s steps(1) 3.6s infinite;
+  animation: pi-blink 1s steps(1) 6.6s infinite;
 }
 .sp-film[data-play] .pi-ones {
-  animation: pi-roll 10s steps(10) 3.6s infinite both;
+  animation: pi-roll 10s steps(10) 6.6s infinite both;
 }
 .sp-film[data-play] .pi-tens {
-  animation: pi-roll 60s steps(6) 3.6s infinite both;
+  animation: pi-roll 60s steps(6) 6.6s infinite both;
 }
 .sp-film[data-play] :is(.pi-o-heart, .pi-o-comment, .pi-o-star) .pi-in {
   animation: pi-out 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
@@ -265,7 +265,7 @@
   animation: pi-side 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
 }
 .sp-film[data-play] .pi-card {
-  animation: pi-card 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(4.9s + var(--n) * 0.5s) both;
+  animation: pi-card 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(12.7s + var(--n) * 0.8s) both;
 }
 .sp-film[data-play] .pi-float {
   animation: pi-float calc(5s + var(--n, 0) * 0.8s) ease-in-out 7.4s infinite alternate both;
@@ -278,17 +278,6 @@
 .pi-o-camera .pi-float {
   --n: 2;
 }
-.sp-film[data-kind="news-spread"][data-play] .sp-cap p:nth-child(1) {
-  animation: sp-cap 2.3s ease 0.2s both;
-}
-.sp-film[data-kind="news-spread"][data-play] .sp-cap p:nth-child(2) {
-  animation: sp-cap 2.3s ease 2.5s both;
-}
-.sp-film[data-kind="news-spread"][data-play] .sp-cap p:nth-child(3) {
-  animation: sp-cap 2.3s ease 4.6s both;
-}
-/* The last line comes in at 6.8s, as on every film (specialty.css). */
-
 @keyframes pi-push {
   to {
     transform: scale(1.07);

@@ -188,6 +188,21 @@
 .sp-film[data-play] .sp-cap p:last-child {
   animation: sp-cap-in 1s ease 6.8s both;
 }
+/* The drawn films share one clock, 17 seconds: each line stays about five, and the scene moves with it. */
+.sp-film:is([data-kind="live-show"], [data-kind="social-page"], [data-kind="news-spread"], [data-kind="print-live"])[data-play] {
+  .sp-cap p:nth-child(1) {
+    animation: sp-cap 5.5s ease 0.2s both;
+  }
+  .sp-cap p:nth-child(2) {
+    animation: sp-cap 5.5s ease 5.4s both;
+  }
+  .sp-cap p:nth-child(3) {
+    animation: sp-cap 5.5s ease 10.6s both;
+  }
+  .sp-cap p:last-child {
+    animation: sp-cap-in 1s ease 15.8s both;
+  }
+}
 /* The film is a loop section, so the visitor's pause stops everything in it (globals.css). A drawn
    scene on its last frame holds the same way, as its pause button has gone. */
 .sp-film[data-ended] * {
@@ -206,6 +221,11 @@
     opacity: 1;
   }
   100% {
+    opacity: 0;
+  }
+}
+@keyframes sp-fade {
+  from {
     opacity: 0;
   }
 }
@@ -378,12 +398,12 @@
   display: grid;
   gap: 10px;
 }
-/* A drawn scene's timer: unseen, it ends the scene when its 8s animation does (data-scene-end, hero-film). */
+/* A drawn scene's timer: unseen, it ends the scene when its animation does (data-scene-end, hero-film). */
 .sp-scene-end {
   position: absolute;
 }
 .sp-film[data-play] .sp-scene-end {
-  animation: sp-fade 8s linear both;
+  animation: sp-fade 17s linear both;
 }
 
 /* ---------- FAQ ---------- */

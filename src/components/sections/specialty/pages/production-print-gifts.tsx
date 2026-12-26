@@ -71,7 +71,7 @@ function Piece({ name, src, z, size, wide, children }: { name: PrintedPiece; src
 }
 
 /**
- * The hero's scene, about 9 seconds: a squeegee crosses a printing screen and the logo appears on
+ * The hero's scene, about 17 seconds: a squeegee crosses a printing screen and the logo appears on
  * the shirt behind its blade; it is stitched on a cap, engraved on a medal and pressed on cards;
  * then a bag, a gift box and a mug join, each with the logo, and the whole set floats gently.
  */
@@ -129,7 +129,7 @@ function PrintLive({ film }: { film: Extract<FilmData, { kind: "print-live" }> }
           <Mark kind="dark" />
         </div>
       </Piece>
-      {/* Times the scene: it ends when this mark's animation does (9s); the set floats on. */}
+      {/* Times the scene: it ends when this mark's animation does; the set floats on. */}
       <i className="sp-scene-end" data-scene-end data-floats />
     </DepthField>
   );

@@ -108,7 +108,7 @@ function NewsSpread({ film }: { film: Extract<FilmData, { kind: "news-spread" }>
       {placed("star", 14)}
       {placed("comment", 16)}
       {placed("heart", 18)}
-      {/* Times the scene: it ends when this mark's animation does (8s); the objects float on. */}
+      {/* Times the scene: it ends when this mark's animation does; the objects float on. */}
       <i className="sp-scene-end" data-scene-end />
     </DepthField>
   );
