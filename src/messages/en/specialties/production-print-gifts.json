@@ -3,11 +3,11 @@
     "production-print-gifts": {
       "meta": {
         "title": "Print & Gifts · NO TIME Creative House",
-        "description": "Print, boxes, gifts, clothing and exhibition stands that carry your brand. We design, produce and deliver them once you approve the proof."
+        "description": "Print, boxes, gifts, clothing and exhibition stands that carry your brand. We design and produce them, and agree the proof and the delivery with you."
       },
       "hero": {
         "promise": "We put your brand on everything your customers hold",
-        "lead": "We design, print and make stationery, boxes, gifts, clothing and exhibition stands. You approve a proof, then we produce the full order and deliver it.",
+        "lead": "We design, print and make stationery, boxes, gifts, clothing and exhibition stands. We agree the proof and the delivery with you, then produce the full order.",
         "quote": "Get a quote for your order",
         "browse": "See our services",
         "captions": ["We print your logo on fabric.", "We stitch it and engrave it.", "We foil it in gold on your cards.", "One identity on every piece."],
@@ -50,11 +50,11 @@
           },
           {
             "title": "Produce",
-            "text": "You approve a proof, then we produce the full order."
+            "text": "We agree the proof with you, then produce the full order."
           },
           {
             "title": "Deliver",
-            "text": "We deliver your order and install what needs installing."
+            "text": "We agree the delivery with you, and install what needs installing."
           }
         ]
       },
@@ -103,7 +103,7 @@
           "print-ordering": {
             "short": "Print ordering",
             "promise": "Reorder your approved print, in the same colours and on the same material.",
-            "points": ["Choose the item and the quantity", "Send your artwork, or ask for a reprint", "Approve the proof before printing", "Consistent colour and material"],
+            "points": ["Choose the item and the quantity", "Send your artwork, or ask for a reprint", "A proof, as agreed", "Consistent colour and material"],
             "scene": "Two people choose colours for a print order. In front, the proof of a shirt and the printed shirt."
           }
         },
@@ -228,8 +228,8 @@
             "print-ordering": {
               "name": "Print ordering",
               "title": "Reorder your print without the fuss",
-              "what": "Once your designs are approved, send us the product and the quantity. We confirm the proof with you, then start.",
-              "gets": ["Your approved designs", "Reprints", "A proof before every run", "Consistent colour and material"],
+              "what": "Once your designs are approved, send us the product and the quantity. We agree the proof with you, then start.",
+              "gets": ["Your approved designs", "Reprints", "A proof, as agreed", "Consistent colour and material"],
               "who": "For companies that order print often, or have several branches.",
               "request": "Order on WhatsApp",
               "message": "Hello NO TIME, I’d like to order some prints.",
