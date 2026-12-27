@@ -71,6 +71,20 @@ export const athletics = {
   } satisfies WorkClip,
 };
 
+/** The federation's campaign posts, in the order they slide past. */
+export const federationPosts: WorkPicture[] = [
+  work("uae-athletics/final-awaits", 659, 879, "“The final awaits” post", "تصميم التأهل إلى النهائي"),
+  work("uae-athletics/relay-team", 720, 900, "The mixed 4x400 relay team", "تصميم فريق التتابع المختلط 4×400"),
+  work("uae-athletics/result-hurdles", 675, 900, "An athlete’s result at the World U20 Championships", "تصميم نتيجة لاعبة في بطولة العالم للشباب"),
+  work("uae-athletics/fact-100m", 720, 900, "A post about the 100 metres", "منشور معلومة عن سباق 100 متر"),
+  work("uae-athletics/qualified", 675, 900, "An athlete qualifies for the World Championships", "تصميم تأهل لاعبة إلى بطولة العالم"),
+  work("uae-athletics/team-asian-games", 720, 900, "National team athletes, with the Asian Games logo", "صورة لاعبي المنتخب بشعار دورة الألعاب الآسيوية"),
+  work("uae-athletics/emirati-womens-day", 675, 900, "The Emirati Women’s Day post", "تصميم يوم المرأة الإماراتية"),
+  work("uae-athletics/relay-final", 720, 900, "The relay team reaches the final", "تصميم تأهل فريق التتابع للنهائي"),
+  work("uae-athletics/result-hammer", 675, 900, "A hammer thrower’s result", "تصميم نتيجة لاعبة إطاحة المطرقة"),
+  work("uae-athletics/asian-games-squad", 683, 900, "The team prepares for the Asian Games", "تصميم استعداد المنتخب لدورة الألعاب الآسيوية"),
+];
+
 export const heritage = {
   tent: work("heritage-5", 891, 668, "A heritage majlis tent set for guests at night", "خيمة مجلس تراثي مجهزة للضيوف ليلًا"),
   cart: work("heritage/heritage-4", 956, 1275, "A decorated heritage cart", "عربة ضيافة تراثية مزخرفة"),

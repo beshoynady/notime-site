@@ -7,7 +7,19 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { WorkClose } from "@/components/sections/work/close";
 import { WorkHero } from "@/components/sections/work/hero";
-import { Athletics, Catering, EgyptAir, Heritage, LeagueGifts, ProLeague, SeaCelebration, SponsorsTournament, UltimatePower, Weddings } from "@/components/sections/work/projects";
+import {
+  Athletics,
+  Catering,
+  EgyptAir,
+  FederationCampaign,
+  Heritage,
+  LeagueGifts,
+  ProLeague,
+  SeaCelebration,
+  SponsorsTournament,
+  UltimatePower,
+  Weddings,
+} from "@/components/sections/work/projects";
 import { WorkMotion } from "@/components/sections/work/work-motion";
 import { pageAlternates } from "@/lib/page-urls";
 
@@ -28,6 +40,7 @@ export default function WorkPage() {
       <LeagueGifts />
       <Weddings />
       <Athletics />
+      <FederationCampaign />
       <Heritage />
       <Catering />
       <EgyptAir />

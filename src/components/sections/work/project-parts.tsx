@@ -16,16 +16,19 @@ export function ProjectSection({
   ground,
   labelledBy,
   className,
+  loops = false,
   children,
 }: {
   id?: WorkSlug;
   ground: "ivory" | "champagne";
   labelledBy: string;
   className?: string;
+  /** Something in it moves without end: it stops off screen and with the section's LoopToggle. */
+  loops?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section id={id} data-reveal aria-labelledby={labelledBy} className={cn("wk-sec", ground === "ivory" ? "bg-ivory" : "bg-champagne", className)}>
+    <section id={id} data-reveal data-loop={loops || undefined} aria-labelledby={labelledBy} className={cn("wk-sec", ground === "ivory" ? "bg-ivory" : "bg-champagne", className)}>
       {children}
     </section>
   );

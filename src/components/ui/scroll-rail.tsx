@@ -3,8 +3,9 @@
 /**
  * A sideways-scrolling rail (the phone reels and case-study posts). While its content overflows it
  * is a labelled region in the Tab order, so keyboard users can scroll it with the arrow keys; when
- * everything fits (desktop) it is a plain box with no extra Tab stop. A page that moves the rail with
- * its own buttons takes its element through `ref`.
+ * everything fits (desktop) it is a plain box with no extra Tab stop. So is a
+ * rail whose CSS hides what overflows (a band that slides by itself). A page that needs the rail's
+ * element takes it through `ref`.
  */
 import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 
@@ -17,7 +18,7 @@ export function ScrollRail({ ref: outerRef, className, label, children }: { ref?
   useEffect(() => {
     const rail = ref.current;
     if (!rail) return;
-    const check = () => setOverflows(rail.scrollWidth > rail.clientWidth + 1);
+    const check = () => setOverflows(rail.scrollWidth > rail.clientWidth + 1 && getComputedStyle(rail).overflowX !== "hidden");
     const observer = new ResizeObserver(check);
     observer.observe(rail);
     return () => observer.disconnect();

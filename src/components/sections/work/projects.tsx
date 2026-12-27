@@ -1,13 +1,15 @@
 /**
  * The Work page's eight projects (D346), one screen each and each with its own layout, because each
  * is a different kind of work. The UAE Pro League has three screens: the pitch, the Sponsors'
- * Tournament and the gifts.
+ * Tournament and the gifts. The UAE Athletics Federation has two: its posts and reels, and its campaign.
  */
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
+import { LoopToggle } from "@/components/ui/loop-toggle";
 import { athletics, catering, egyptair, heritage, proLeague, seaCelebration, ultimatePower, weddings } from "@/content/work";
 import type { Locale } from "@/lib/locale";
+import { FederationBand } from "./federation-band";
 import { HeritageRail } from "./heritage-rail";
 import { Clip, Picture, ProjectFacts, ProjectSection, ProjectTitle, titleId } from "./project-parts";
 
@@ -137,6 +139,25 @@ export function Athletics() {
           <ProjectFacts slug="athletics" across />
         </div>
       </div>
+    </ProjectSection>
+  );
+}
+
+/** The federation's second screen: its campaign posts slide past in one band across the whole screen. */
+export function FederationCampaign() {
+  const t = useTranslations("workPage.campaign");
+  return (
+    <ProjectSection ground="ivory" labelledBy="campaign-title" className="wk-campaign" loops>
+      <div className="wk-box wk-band-head">
+        <div className="wk-text">
+          <h3 id="campaign-title" className="wk-h3">
+            {t("title")}
+          </h3>
+          <p className="wk-message">{t("message")}</p>
+        </div>
+        <LoopToggle className="wk-toggle" />
+      </div>
+      <FederationBand label={t("title")} />
     </ProjectSection>
   );
 }

@@ -267,9 +267,55 @@
 .wk-five > :nth-child(odd) {
   margin-top: 64px;
 }
-.wk-heritage {
+.wk-heritage,
+.wk-campaign {
   flex-direction: column;
   justify-content: center;
+}
+.wk-band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.wk-band-head .wk-toggle {
+  position: relative;
+  inset: auto;
+  flex: none;
+}
+/* The federation's posts pass in one line, twice over, so the loop has no break: rightwards in Arabic. */
+.wk-band {
+  --post: min(330px, var(--in));
+  --space: 14px;
+  direction: ltr;
+  width: 100%;
+  margin-top: 36px;
+  overflow: hidden;
+}
+.wk-band-track {
+  display: flex;
+  width: max-content;
+  animation: wk-band 60s linear infinite;
+}
+.wk-campaign:dir(rtl) .wk-band-track {
+  animation-direction: reverse;
+}
+.wk-band img {
+  flex: none;
+  width: auto;
+  height: var(--post);
+  margin-inline-end: var(--space);
+  border-radius: var(--radius-panel);
+}
+@media (hover: hover) {
+  .wk-band:hover .wk-band-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes wk-band {
+  to {
+    transform: translateX(-50%);
+  }
 }
 .wk-rail-head {
   display: flex;
@@ -537,6 +583,15 @@
   .wk-rail > * {
     height: min(390px, calc(var(--tall) - 302 * var(--t)));
   }
+  .wk-band-head .wk-text {
+    max-width: calc(800 * var(--t));
+  }
+  /* The words take about 215 board pixels. Past 3100px wide the posts grow, so one set still fills the screen. */
+  .wk-band {
+    --post: min(max(440px, 14vw), calc(var(--tall) - 215 * var(--t)));
+    --space: 20px;
+    margin-top: calc(36 * var(--u));
+  }
   .wk-middle {
     grid-template-columns: minmax(0, 1fr) min(340px, calc(0.5625 * var(--in))) minmax(0, 1fr);
     gap: calc(64 * var(--uw));
@@ -591,6 +646,17 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* The band stands still and scrolls by hand, from the reading side, each post once. */
+  .wk-band {
+    direction: inherit;
+    overflow-x: auto;
+  }
+  .wk-band-track {
+    animation: none;
+  }
+  .wk-band img[aria-hidden] {
+    display: none;
+  }
   .wk-list a,
   .wk-arrows button {
     transition: none;
