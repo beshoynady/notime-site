@@ -125,7 +125,7 @@ Items that need an answer from Rand or the user before the related work can be b
 
 67. **The three legal pages need a legal professional's review before launch** (D321): the retention period (12 months), the rights under the UAE's data protection law, governing law and the Dubai courts (they change if the licence is from a free zone with its own courts), and the Arabic text prevailing. Also needed: the company's legal name and address, and the final hosting and email providers, if the pages should name them.
 
-68. **Work's final design** (D323). The page is a simple index made of Home's own sections. It gets its design when the project material and the clients' permission arrive (17).
+68. ~~**Work's final design** (D323).~~ Closed 2026-12-27: the owner approved the drawing and the page is built from it (D346). The clients' permission is still open (17, 86–88).
 
 69. **The test site can be found by search engines.** `notime-site-amber.vercel.app` sends no "noindex". Its canonical links point to `notimehub.com`, which today shows another site. Should the test site be hidden from search until launch? *Suggestion:* yes, with one setting that launch day removes.
 
@@ -160,3 +160,9 @@ Items that need an answer from Rand or the user before the related work can be b
 84. ~~**Print & Gifts: is there always a printed sample before the full run,**~~ Closed 2026-12-26: a printed or digital proof, as agreed with the client (D338).
 
 85. ~~**Gifts: where are they delivered?**~~ Closed 2026-12-26: agreed with each client; the site promises no address (D338).
+
+86. **UAE Pro League: the tournament photos on Work (D346).** May we use them, and can the league send the originals? The two ceremony photos are small copies from its website. Did NO TIME deliver the 2024 edition?
+
+87. **The celebration by the sea on Work (D346): what exactly did NO TIME do there,** the styling only, or the flowers, the cards and the chocolates too? The page says it styled the table. Also, one host's first name can be read on the place card when the photo is enlarged: keep the photo, or cover the name?
+
+88. **Geobear and Casa Maya:** send their files, and may we name both? They are not on Work until then.

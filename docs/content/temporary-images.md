@@ -16,6 +16,8 @@ The rows below are the files the new build uses. The older tables further down d
 | Mega menu, phone menu, Home specialty cards and About's ring, one per specialty (D303) | `public/images/ai/menu-01-events.webp`, `menu-02-marketing`, `menu-03-software`, `menu-04-visual`, `menu-05-pr`, `menu-06-print` (1000×747) | AI mood illustrations from `assets-inbox/flow/menu/` (owner, 2026-12-23; `menu-04-visual` is the gimbal picture that replaced the crane one). They replace the stock `menu.webp` photos | **Yes** |
 | Home hero collage (four frames per specialty) | `hero-{1–4}.webp` (prototype `img/px`) | Stock photos picked on the canvas; captioned as services, never as projects | **Yes** |
 | Home screen-to-lens tunnel, Projects, UAEAF case study | `public/images/work/` (`uae-pro-league-2`, `egyptair-pavilion-1`, `private-celebrations-1`, `-8`, `heritage-5`, `post-sulaiman`, `post-mariam`, `post-fatima`) | Real NO TIME photos and posts from the prototype | No |
+| Work: the league's ceremony photos | `public/images/work/uae-pro-league/{cup-lift, cup-award}` | Small copies from the league's website | Yes: the league's originals and its OK (OQ 86) |
+| Work: the celebration by the sea | `public/images/work/beach-celebration/`, `public/video/beach-walk.webm` | Real photos and a clip of the event | No |
 | Home reels and film (posters and clips) | `public/images/work/{reel-mariam, reel-sulaiman, reel-salma, up-stand, showreel}.webp` and `public/video/*.webm` | Real NO TIME reels and the Ultimate Power Solution film | No |
 
 ## Rendered on the site (November site)
