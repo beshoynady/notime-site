@@ -14,7 +14,7 @@ Before using any Next.js API, read the matching guide in `node_modules/next/dist
   - Prototype: https://claude.ai/artifact/5uWANdYt5RsqkRvY9Rp6DL
   - Canvas: https://claude.ai/artifact/QdCdYfAkSvRdf6UepLXLYM
 - **Build brief:** [docs/design/build/README.md](docs/design/build/README.md).
-- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D346). Latest ones that shape the build:
+- **Decisions:** [docs/DECISIONS.md](docs/DECISIONS.md) (D1–D347). Latest ones that shape the build:
   - D201: light grounds only.
   - D213: frontend only.
   - D217: Products hidden.

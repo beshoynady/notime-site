@@ -18,6 +18,7 @@ The rows below are the files the new build uses. The older tables further down d
 | Home screen-to-lens tunnel, Projects, UAEAF case study | `public/images/work/` (`uae-pro-league-2`, `egyptair-pavilion-1`, `private-celebrations-1`, `-8`, `heritage-5`, `post-sulaiman`, `post-mariam`, `post-fatima`) | Real NO TIME photos and posts from the prototype | No |
 | Work: the league's ceremony photos | `public/images/work/uae-pro-league/{cup-lift, cup-award}` | Small copies from the league's website | Yes: the league's originals and its OK (OQ 86) |
 | Work: the celebration by the sea | `public/images/work/beach-celebration/`, `public/video/beach-walk.webm` | Real photos and a clip of the event | No |
+| Work: the Federation's campaign posts (D347) | `public/images/work/uae-athletics/` | Real NO TIME designs | No, but the athletes' consent is needed (OQ 89) |
 | Home reels and film (posters and clips) | `public/images/work/{reel-mariam, reel-sulaiman, reel-salma, up-stand, showreel}.webp` and `public/video/*.webm` | Real NO TIME reels and the Ultimate Power Solution film | No |
 
 ## Rendered on the site (November site)

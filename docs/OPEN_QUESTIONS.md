@@ -166,3 +166,7 @@ Items that need an answer from Rand or the user before the related work can be b
 87. **The celebration by the sea on Work (D346): what exactly did NO TIME do there,** the styling only, or the flowers, the cards and the chocolates too? The page says it styled the table. Also, one host's first name can be read on the place card when the photo is enlarged: keep the photo, or cover the name?
 
 88. **Geobear and Casa Maya:** send their files, and may we name both? They are not on Work until then.
+
+89. **The UAE Athletics Federation's written OK for the athletes' faces and names on this site (D181, D347),** before the live site. Some were under 20 at the Oregon championships.
+
+90. **The Federation's website, app and identity guide.** D121 withdrew the website and the app, but there is a delivery guide dated 7 October 2026: may they come back? And did NO TIME make the 2023 identity guide? None is on Work until the owner answers.
