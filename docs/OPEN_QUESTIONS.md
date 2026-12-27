@@ -27,7 +27,7 @@ Items that need an answer from Rand or the user before the related work can be b
 <!-- #16 (.gitignore ` /docs`) was resolved after Checkpoint 3: removed, `docs/` stays tracked; see DECISIONS D46. -->
 
 ## Added with the 2026 profile (Task 11b)
-17. **Permission to name each client and show its logo.** Our Work and the curated images (`public/images/work/<slug>/`) stay unwired until each one is confirmed:
+17. **Permission to name each client and show its logo.** _Answered by the owner 2026-12-27 for the clients on Work: they may be named (D348); copies of the permissions are OQ 89._ Our Work and the curated images (`public/images/work/<slug>/`) stay unwired until each one is confirmed:
     - UAE Pro League
     - EgyptAir
     - Ultimate Power Solution
@@ -161,12 +161,12 @@ Items that need an answer from Rand or the user before the related work can be b
 
 85. ~~**Gifts: where are they delivered?**~~ Closed 2026-12-26: agreed with each client; the site promises no address (D338).
 
-86. **UAE Pro League: the tournament photos on Work (D346).** May we use them, and can the league send the originals? The two ceremony photos are small copies from its website. Did NO TIME deliver the 2024 edition?
+86. ~~**UAE Pro League: the tournament photos on Work (D346).**~~ Answered 2026-12-27: NO TIME's own work, with permission to show it (D348). **Still needed:** the larger originals of the two ceremony photos.
 
-87. **The celebration by the sea on Work (D346): what exactly did NO TIME do there,** the styling only, or the flowers, the cards and the chocolates too? The page says it styled the table. Also, one host's first name can be read on the place card when the photo is enlarged: keep the photo, or cover the name?
+87. ~~**The celebration by the sea on Work: what exactly did NO TIME do there?**~~ Closed 2026-12-27: every detail of the table. The hosts' names are removed from the photos (D348).
 
-88. **Geobear and Casa Maya:** send their files, and may we name both? They are not on Work until then.
+88. **Geobear and Casa Maya:** they may be named (D348). Their files are still needed; they are not on Work until then.
 
-89. **The UAE Athletics Federation's written OK for the athletes' faces and names on this site (D181, D347),** before the live site. Some were under 20 at the Oregon championships.
+89. **Copies of the written permissions, before the live site.** The owner says NO TIME has permission for everything on Work (D348), but the papers have not been seen. Please keep copies on file, above all the UAE Athletics Federation's OK for the athletes' faces and names (D181): some were under 20 at the Oregon championships.
 
-90. **The Federation's website, app and identity guide.** D121 withdrew the website and the app, but there is a delivery guide dated 7 October 2026: may they come back? And did NO TIME make the 2023 identity guide? None is on Work until the owner answers.
+90. **The Federation's website, app and identity guide.** The owner says they are NO TIME's work (D348). They need their own drawing and the owner's OK before they go on Work. The app was never put to use (D121), so nothing may call it live, and the profile's figures stay out.
