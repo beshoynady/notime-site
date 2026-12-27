@@ -130,66 +130,126 @@
 }
 
 /* ---------- hero ---------- */
-.wk-hero {
+/* The stage is one picture in layers: the film, an ivory wash behind the words, the words, and the
+   shadow of leaves on the wall. */
+.wk-stage {
   position: relative;
+  display: flex;
+  align-items: flex-start;
+  height: min(113vw, 500px);
   overflow: clip;
-  /* Champagne lightened towards the edges of the light behind the ring. */
-  background: radial-gradient(ellipse 60% 62% at 50% 46%, var(--color-ivory) 42%, color-mix(in srgb, var(--color-champagne) 48%, var(--color-ivory)) 100%);
 }
-.wk-space {
-  position: relative;
-  padding: 350px 24px 18px;
-}
-.wk-orbits {
+.wk-scene {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 350px;
-  color: var(--color-taupe);
 }
-/* A photo of the ring; photo-ring.ts places it, and it stays hidden until then. */
-.wk-card {
+:dir(rtl) > .wk-scene {
+  scale: -1 1;
+}
+/* On a phone the film keeps its own shape, wider than the screen, and pans between the wall and
+   the tables. min() keeps its edges at or past the screen's. */
+.wk-film {
   position: absolute;
-  top: 175px;
-  left: 50%;
-  width: calc(var(--w) * 1px);
-  opacity: 0;
-  transform-style: preserve-3d;
-  will-change: transform;
+  inset-block: 0;
+  left: 0;
+  width: max(100%, min(201vw, 889px));
+  transform: translateX(min(0px, max(-20%, calc(100vw - 100%))));
+  animation: wk-pan 18s -5s ease-in-out infinite alternate;
 }
-.wk-space[data-ready] .wk-card {
-  opacity: 1;
-}
-.wk-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  backface-visibility: hidden;
-  box-shadow: 0 14px 30px -14px rgb(46 32 23 / 0.55);
-}
-.wk-card img + img {
+.wk-film > * {
   position: absolute;
   inset: 0;
-  height: 100%;
   object-fit: cover;
-  transform: rotateY(180deg);
+  object-position: 50% 55%;
+}
+@keyframes wk-pan {
+  to {
+    transform: translateX(min(0px, calc(100vw - 100%)));
+  }
+}
+.wk-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(245 233 211 / 0.86) 14%, rgb(245 233 211 / 0.6) 34%, transparent 58%);
 }
 .wk-say {
-  display: grid;
-  gap: 12px;
+  position: relative;
+  padding: 30px 24px 0;
 }
-.wk-hero .wk-toggle {
-  z-index: 210;
-  inset-block: 300px auto;
-  inset-inline-start: 24px;
+/* Hidden until hero-headline.ts brings it in, or for 3 seconds if that never comes. */
+.wk-say h1:not([data-ready]) {
+  animation: wk-wait 3s step-end;
+}
+@keyframes wk-wait {
+  from {
+    opacity: 0;
+  }
+}
+.wk-say h1 > span {
+  display: block;
+}
+/* Once split, the lines sit in grids, so the margins of their edges never collapse into wider spacing. */
+.wk-say h1[data-ready],
+.wk-say h1[data-ready] > span {
+  display: grid;
+}
+/* The edge each line rises from behind, with room for the letters' dots and marks. */
+.wk-line-mask {
+  margin: -0.24em -0.12em -0.34em;
+  padding: 0.24em 0.12em 0.34em;
+}
+/* The warm light that crosses the letters once. */
+.wk-lit {
+  width: fit-content;
+  background: linear-gradient(105deg, var(--color-espresso) 43%, #a36a2c 49%, #c08a45 50%, #a36a2c 51%, var(--color-espresso) 57%) 0 0 / 320% 100%;
+  background-clip: text;
+  color: transparent;
+}
+.wk-shade {
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.wk-shade > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 62%;
+  overflow: hidden;
+  opacity: 0.5;
+}
+.wk-shade img {
+  position: absolute;
+  top: -10%;
+  left: -12%;
+  width: 150%;
+  max-width: none;
+  height: auto;
+  transform-origin: 0 0;
+  mask-image: linear-gradient(#000 62%, transparent 96%);
+  animation: wk-sway 5.5s -2.5s ease-in-out infinite alternate;
+}
+@keyframes wk-sway {
+  from {
+    transform: translate(-4%, -2%) rotate(-3.6deg);
+  }
+  to {
+    transform: translate(4%, 2%) rotate(3.6deg);
+  }
+}
+.wk-stage .wk-toggle {
+  inset-block-end: 16px;
+  inset-inline: auto clamp(16px, 4vw, 88px);
+}
+.wk-names {
+  padding-inline: clamp(24px, 4vw, 88px);
 }
 .wk-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 28px;
   margin: 0;
-  padding: 0 0 26px;
+  padding: 14px 0 26px;
   list-style: none;
 }
 .wk-list a {
@@ -203,7 +263,7 @@
     padding 0.3s var(--ease-out),
     background-color 0.3s;
 }
-.wk-list a:is(:hover, [data-on]) {
+.wk-list a:hover {
   padding-inline-start: 14px;
   border-radius: 8px 8px 0 0;
   background: var(--color-champagne);
@@ -465,52 +525,42 @@
   }
 
   /* hero */
-  .wk-space {
-    --row: max(44px, calc(50 * var(--u)));
-    height: calc(var(--screen) - 2 * var(--row) - 26 * var(--u));
-    padding: 0;
+  /* The film's whole view shows: only spare ceiling and floor are cut. 230px is the header and the
+     projects' names, so they share the first screen with it. */
+  .wk-stage {
+    align-items: center;
+    height: min(45vw, max(100svh - 230px, 40vw));
   }
-  .wk-orbits {
-    height: 100%;
+  .wk-film {
+    width: 100%;
+    transform: none;
+    animation: none;
   }
-  .wk-card {
-    top: 50%;
+  .wk-wash {
+    background: linear-gradient(90deg, rgb(245 233 211 / 0.74) 22%, rgb(245 233 211 / 0.5) 33%, transparent 50%);
   }
-  /* The headline stands inside the ring, so it shrinks with the ring on a short screen. */
   .wk-say {
-    --s: max(var(--u), 0.7px);
-    position: absolute;
-    inset-inline: 0;
-    top: 46%;
-    z-index: 100;
-    justify-items: center;
-    gap: calc(12 * var(--u));
-    width: calc(600 * var(--s));
-    margin-inline: auto;
-    text-align: center;
-    pointer-events: none;
-    translate: 0 -50%;
+    width: 37%;
+    padding: 0;
+    padding-inline-start: clamp(24px, 4vw, 88px);
   }
   .wk-say h1 {
-    font-size: calc(54 * var(--s));
+    font-size: clamp(34px, 3.7vw, 60px);
   }
   :lang(en) .wk-say h1 {
-    font-size: calc(48 * var(--s));
+    font-size: clamp(32px, 3.2vw, 54px);
   }
-  .wk-say .wk-message {
-    font-size: calc(25 * var(--s));
+  .wk-shade > div {
+    width: 36.5%;
+    height: 88%;
+    opacity: 0.62;
+    mask-image: linear-gradient(90deg, #000 86%, transparent);
   }
-  .wk-hero .wk-toggle {
-    inset-block: auto 16px;
-    inset-inline-start: calc(48 * var(--uw));
+  .wk-shade img {
+    width: 190%;
   }
   .wk-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-bottom: calc(26 * var(--u));
-  }
-  .wk-list a {
-    min-height: max(44px, calc(50 * var(--u)));
-    font-size: calc(16 * var(--t));
   }
 
   /* Words beside pictures. --shape is the pictures' width against their height, so they fill the
@@ -656,6 +706,11 @@
   }
   .wk-band img[aria-hidden] {
     display: none;
+  }
+  .wk-film,
+  .wk-shade img,
+  .wk-say h1:not([data-ready]) {
+    animation: none;
   }
   .wk-list a,
   .wk-arrows button {

@@ -29,9 +29,6 @@ export const seaCelebration = {
   longTable: work("beach-celebration/long-table", 960, 1280, "A long styled table by the sea, among palm trees", "مائدة طويلة منسّقة على البحر بين النخيل"),
   placeCard: work("beach-celebration/place-card", 960, 1280, "A place card with a green velvet bow and a chocolate", "بطاقة ضيف بربطة مخملية خضراء وقطعة شوكولاتة"),
   starTable: work("beach-celebration/star-table", 960, 1280, "A gold star and candles on a table that runs towards the sea", "نجمة ذهبية وشموع على مائدة تمتد نحو البحر"),
-  candle: work("beach-celebration/candle", 960, 1280, "A candle with gold and silver baubles on the table", "شمعة وكرات ذهبية وفضية على المائدة"),
-  flowers: work("beach-celebration/flowers-pine", 960, 1280, "White flowers and pine in a glass bowl", "زهور بيضاء وأغصان صنوبر في إناء زجاجي"),
-  details: work("beach-celebration/table-details", 960, 1280, "Details of the table by the sea", "تفاصيل من المائدة على البحر"),
   walk: {
     src: "/video/beach-walk.webm",
     picture: work("beach-celebration/walk", 576, 1024, "A walk along the table, with the sea behind it", "جولة على طول المائدة والبحر خلفها"),
@@ -111,29 +108,3 @@ export const ultimatePower = {
     picture: work("up-stand", 540, 960, "A reel from the Ultimate Power Solution stand", "ريل من جناح Ultimate Power Solution"),
   } satisfies WorkClip,
 };
-
-/** A photo of the hero's ring: `back` shows when it turns over, `width` is its width in the drawing. */
-export interface RingPhoto {
-  project: WorkSlug;
-  width: number;
-  front: WorkPicture;
-  back: WorkPicture;
-}
-
-/** The hero's ring, in order round the circle; the first photo starts at the front. */
-export const ringPhotos: RingPhoto[] = [
-  { project: "sea-celebration", width: 147, front: seaCelebration.candle, back: seaCelebration.longTable },
-  { project: "pro-league", width: 199, front: proLeague.cupLift, back: proLeague.cupAward },
-  { project: "athletics", width: 157, front: athletics.postRunner, back: athletics.postThrower },
-  { project: "heritage", width: 203, front: heritage.carts, back: heritage.tent },
-  { project: "weddings", width: 130, front: weddings.flowers, back: weddings.flowers },
-  { project: "catering", width: 234, front: catering.buffet, back: catering.table },
-  { project: "ultimate-power", width: 110, front: ultimatePower.stand.picture, back: ultimatePower.stand.picture },
-  { project: "egyptair", width: 216, front: egyptair.pavilion, back: egyptair.pavilion },
-  { project: "sea-celebration", width: 147, front: seaCelebration.flowers, back: seaCelebration.details },
-  { project: "weddings", width: 216, front: weddings.hall, back: weddings.hall },
-  { project: "pro-league", width: 164, front: proLeague.fanZone, back: proLeague.results },
-  { project: "heritage", width: 203, front: heritage.sunset, back: heritage.coffee },
-  { project: "athletics", width: 157, front: athletics.postPair, back: athletics.postPair },
-  { project: "catering", width: 157, front: catering.cups, back: catering.cups },
-];

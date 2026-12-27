@@ -25,7 +25,8 @@ const isTouch = () => window.matchMedia("(hover: none)").matches;
 
 interface InViewVideoProps {
   src: string;
-  poster: string;
+  /** Left out when the parent draws the first frame itself. */
+  poster?: string;
   play?: "auto" | "hover";
   toggleClassName?: string;
   /** Pause with the enclosing `data-loop` section's button instead of showing one. */

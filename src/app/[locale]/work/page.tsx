@@ -1,6 +1,6 @@
 /**
- * Work (D346): the projects circle the headline, then each has its own section: what we did, why it
- * matters and what the client gains. The request buttons are in the header and the close only.
+ * Work (D346): a calm film with the headline in it (D350), then each project has its own section: what
+ * we did, why it matters and what the client gains. The request buttons are in the header and the close only.
  */
 import "@/components/sections/work/work.css";
 import type { Metadata } from "next";

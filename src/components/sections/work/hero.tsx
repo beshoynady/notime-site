@@ -1,55 +1,43 @@
 /**
- * The Work page's opening: the projects' photos circle the headline and turn over as they pass the
- * sides, above a list of the projects that jumps to each one. photo-ring.ts turns the ring; pointing
- * at a project's name brings its photo to the front.
+ * The Work page's opening (D350): one slow film of a venue by the sea, seen whole, with the headline
+ * inside the picture on its plain wall, then the projects' names, which jump to each one. The film
+ * belongs to no project, so it is decoration. Arabic mirrors the picture, never the words.
+ * hero-headline.ts brings the headline in; one button stops the film and the leaf shadow.
  */
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
-import type { CSSProperties } from "react";
+import { useTranslations } from "next-intl";
+import { InViewVideo } from "@/components/ui/in-view-video";
 import { LoopToggle } from "@/components/ui/loop-toggle";
-import { ringPhotos, workSlugs } from "@/content/work";
-import type { Locale } from "@/lib/locale";
-
-/** A photo's size at the front of the ring, where it is up to 1.4 times its own width. */
-const frontSize = (width: number) => `${Math.round(width * 1.4)}px`;
-
-/** The three faint orbits behind the photos: half width, half height and strength. */
-const orbits = [
-  [598, 224, 0.5],
-  [740, 290, 0.3],
-  [900, 380, 0.2],
-];
+import { workSlugs } from "@/content/work";
 
 export function WorkHero() {
   const t = useTranslations("workPage");
-  const locale = useLocale() as Locale;
   return (
     <section className="wk-hero" data-loop aria-labelledby="work-title">
-      <div className="wk-space">
-        <svg className="wk-orbits" viewBox="0 0 1440 690" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
-          {orbits.map(([rx, ry, opacity]) => (
-            <ellipse key={rx} cx="720" cy="345" rx={rx} ry={ry} strokeOpacity={opacity} />
-          ))}
-        </svg>
-        {ringPhotos.map(({ project, width, front, back }) => (
-          <div key={front.src} className="wk-card" data-project={project} style={{ "--w": width } as CSSProperties}>
-            <Image src={front.src} alt={front.alt[locale]} width={front.width} height={front.height} sizes={frontSize(width)} />
-            <Image src={back.src} alt="" width={back.width} height={back.height} sizes={frontSize(width)} />
+      <div className="wk-stage" data-fit-box>
+        <div className="wk-scene" aria-hidden="true">
+          <div className="wk-film">
+            {/* The film's first frame, on screen until the film can play. */}
+            <Image src="/images/ai/work-hero-venue.webp" alt="" fill sizes="(min-width: 1024px) 100vw, 201vw" loading="eager" fetchPriority="high" />
+            <InViewVideo src="/video/ai/work-hero-venue.webm" followLoop />
           </div>
-        ))}
+          <div className="wk-wash" />
+        </div>
         <div className="wk-say">
-          <h1 id="work-title">{t("hero.title")}</h1>
-          <p className="wk-message">{t("hero.lead")}</p>
+          <h1 id="work-title">{t.rich("hero.title", { line: (words) => <span>{words}</span> })}</h1>
+        </div>
+        <div className="wk-scene wk-shade" aria-hidden="true">
+          <div>
+            <Image src="/images/ai/work-hero-shadow.webp" alt="" width={1056} height={448} sizes="(min-width: 1024px) 70vw, 150vw" loading="eager" />
+          </div>
         </div>
         <LoopToggle className="wk-toggle" />
       </div>
-      <nav className="wk-box" aria-label={t("hero.projects")}>
+      <nav className="wk-names" aria-label={t("hero.projects")}>
         <ul className="wk-list">
           {workSlugs.map((slug) => (
             <li key={slug}>
-              <a href={`#${slug}`} data-show={slug}>
-                {t(`projects.${slug}.name`)}
-              </a>
+              <a href={`#${slug}`}>{t(`projects.${slug}.name`)}</a>
             </li>
           ))}
         </ul>
