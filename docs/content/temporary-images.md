@@ -155,6 +155,15 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | "Our work": the horse box, the heritage set and its bag, three caps, the bottle | `public/images/work/print/{set-box,gift-set,gift-bag,cap-horses,cap-patch,cap-plate,bottle-horses}.webp` | The client's Drive, design pictures of pieces the owner confirmed were produced (OQ 63) | **Yes**, with photos of the pieces |
 | "Our work": the awards box | `public/images/work/print/awards-box.webp` | Company profile, p. 24 | No, but the client's permission is needed (OQ 17) |
 
+## Work page, the opening (D350)
+
+| Slot | File | Source | To replace |
+|---|---|---|---|
+| The film and its first frame | `public/video/ai/work-hero-venue.webm`, `public/images/ai/work-hero-venue.webp` | Google Flow clip, mood imagery; it shows no real project | **Yes** (NO TIME's own footage of a venue) |
+| The shadow of leaves on the wall | `public/images/ai/work-hero-shadow.webp` | Google Flow still, cut out | No |
+
+Everything below the opening is real work, with no AI pictures. Originals: `assets-inbox/flow/work-hero/` (not committed).
+
 ## Where the generation log lives
 
 - Prompts, the grade and the inspection notes: [image-prompts.md](image-prompts.md).
