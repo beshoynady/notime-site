@@ -40,7 +40,6 @@
   text-wrap: balance;
 }
 .wk-say h1 {
-  font-size: 38px;
   line-height: 1.24;
   letter-spacing: -0.01em;
 }
@@ -131,12 +130,17 @@
 
 /* ---------- hero ---------- */
 /* The stage is one picture in layers: the film, an ivory wash behind the words, the words, and the
-   shadow of leaves on the wall. */
+   shadow of leaves on the wall. It takes the height that the header, the names and the phone's
+   bottom bar leave, so the names share the first screen with it. */
+.wk-hero {
+  --names: 240px;
+  --stage: min(113vw, 500px, max(100svh - 69px - 77px - var(--names), 280px));
+}
 .wk-stage {
   position: relative;
   display: flex;
   align-items: flex-start;
-  height: min(113vw, 500px);
+  height: var(--stage);
   overflow: clip;
 }
 .wk-scene {
@@ -152,7 +156,7 @@
   position: absolute;
   inset-block: 0;
   left: 0;
-  width: max(100%, min(201vw, 889px));
+  width: max(100%, var(--stage) * 16 / 9);
   transform: translateX(min(0px, max(-20%, calc(100vw - 100%))));
   animation: wk-pan 18s -5s ease-in-out infinite alternate;
 }
@@ -175,6 +179,14 @@
 .wk-say {
   position: relative;
   padding: 30px 24px 0;
+}
+/* The headline is two lines on every screen: each language's longer line sets the size (11.6 and
+   8.6 times the type's size). */
+.wk-say h1 {
+  font-size: min(38px, (100vw - 48px) / 8.6);
+}
+:lang(en) .wk-say h1 {
+  font-size: min(38px, (100vw - 48px) / 11.6);
 }
 /* Hidden until hero-headline.ts brings it in, or for 3 seconds if that never comes. */
 .wk-say h1:not([data-ready]) {
@@ -450,6 +462,17 @@
     margin-inline: auto;
   }
 }
+@media (max-width: 1023.98px) and (max-height: 740px) {
+  .wk-hero {
+    --names: 192px;
+  }
+  .wk-list {
+    padding-block: 6px 10px;
+  }
+  .wk-list a {
+    min-height: 44px;
+  }
+}
 @media (max-width: 640px) {
   .wk-list {
     column-gap: 16px;
@@ -525,11 +548,13 @@
   }
 
   /* hero */
-  /* The film's whole view shows: only spare ceiling and floor are cut. 230px is the header and the
-     projects' names, so they share the first screen with it. */
+  /* The film's whole width shows: only spare ceiling and floor are cut. */
+  .wk-hero {
+    --names: 140px;
+    --stage: min(45vw, max(100svh - 81px - var(--names), 34vw));
+  }
   .wk-stage {
     align-items: center;
-    height: min(45vw, max(100svh - 230px, 40vw));
   }
   .wk-film {
     width: 100%;
@@ -548,7 +573,7 @@
     font-size: clamp(34px, 3.7vw, 60px);
   }
   :lang(en) .wk-say h1 {
-    font-size: clamp(32px, 3.2vw, 54px);
+    font-size: min(2.8vw, 54px);
   }
   .wk-shade > div {
     width: 36.5%;
@@ -561,6 +586,21 @@
   }
   .wk-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* A short, wide screen: the names stand in one row, which leaves the film its height. */
+  @media (min-aspect-ratio: 9/5) {
+    .wk-hero {
+      --names: 74px;
+    }
+    .wk-list {
+      grid-template-columns: repeat(8, auto);
+      column-gap: 20px;
+      padding-block: 8px 16px;
+    }
+    .wk-list a {
+      font-size: clamp(13px, 1.02vw, 14px);
+      line-height: 1.35;
+    }
   }
 
   /* Words beside pictures. --shape is the pictures' width against their height, so they fill the
