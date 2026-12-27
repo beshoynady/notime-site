@@ -1,7 +1,10 @@
 <div dir="rtl" lang="ar">
 
 <p align="center">
-  <img src="public/images/brand/logo/logo-light-bg.svg" alt="NO TIME Creative House" width="280">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/images/brand/logo/logo-dark-bg.svg">
+    <img src="public/images/brand/logo/logo-light-bg.svg" alt="NO TIME Creative House" width="280">
+  </picture>
 </p>
 
 <h1 align="center">موقع NO TIME Creative House</h1>
