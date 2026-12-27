@@ -1,13 +1,13 @@
 /**
- * Work: a simple index until the page gets its own design, made of what Home already shows: the
- * real projects, the UAE Athletics Federation case study and the close with the quote button.
+ * Work (D346): the projects circle the headline, then each has its own section: what we did, why it
+ * matters and what the client gains. The request buttons are in the header and the close only.
  */
-import "@/components/sections/home/home.css";
+import "@/components/sections/work/work.css";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { CaseStudy } from "@/components/sections/home/case-study";
-import { Close } from "@/components/sections/home/close";
-import { Projects } from "@/components/sections/home/projects";
+import { WorkClose } from "@/components/sections/work/close";
+import { WorkHero } from "@/components/sections/work/hero";
+import { Athletics, Catering, EgyptAir, Heritage, LeagueGifts, ProLeague, SeaCelebration, SponsorsTournament, UltimatePower, Weddings } from "@/components/sections/work/projects";
 import { WorkMotion } from "@/components/sections/work/work-motion";
 import { pageAlternates } from "@/lib/page-urls";
 
@@ -18,13 +18,21 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/work">):
   return { title: { absolute: t("metaTitle") }, description: t("metaDescription"), alternates: pageAlternates(locale, "/work") };
 }
 
-export default async function WorkPage() {
-  const t = await getTranslations("workPage");
+export default function WorkPage() {
   return (
     <WorkMotion>
-      <Projects lead={t("lead")} />
-      <CaseStudy link={false} />
-      <Close />
+      <WorkHero />
+      <SeaCelebration />
+      <ProLeague />
+      <SponsorsTournament />
+      <LeagueGifts />
+      <Weddings />
+      <Athletics />
+      <Heritage />
+      <Catering />
+      <EgyptAir />
+      <UltimatePower />
+      <WorkClose />
     </WorkMotion>
   );
 }

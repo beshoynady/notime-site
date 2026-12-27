@@ -1,7 +1,6 @@
 /**
  * "Real projects": five of NO TIME's own projects (real photos only, D106) as a bento on desktop,
- * the first one large, and as one large tile over a two-column grid on phones. The Work page opens
- * with it too: there the title is the page's own, with a `lead` in place of the link to that page.
+ * the first one large, and as one large tile over a two-column grid on phones.
  */
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -12,10 +11,9 @@ import { cn } from "@/lib/cn";
 import type { Locale } from "@/lib/locale";
 import { revealDelay } from "@/lib/reveal";
 
-export function Projects({ lead }: { lead?: string }) {
+export function Projects() {
   const t = useTranslations("home.projects");
   const locale = useLocale() as Locale;
-  const Heading = lead ? "h1" : "h2";
   const allWork = (className: string) => (
     <MoreLink href="/work" className={className} style={revealDelay(0.35)}>
       {t("all")}
@@ -27,16 +25,10 @@ export function Projects({ lead }: { lead?: string }) {
       <SectionDune shape="crest" ground="ivory" phone />
       <div>
         <div className="hm-pj-head">
-          <Heading id="projects-title" className="hm-h2 rv" style={revealDelay(0.08)}>
+          <h2 id="projects-title" className="hm-h2 rv" style={revealDelay(0.08)}>
             {t("title")}
-          </Heading>
-          {lead ? (
-            <p className="hm-lead rv" style={revealDelay(0.2)}>
-              {lead}
-            </p>
-          ) : (
-            allWork("hm-more-l rv")
-          )}
+          </h2>
+          {allWork("hm-more-l rv")}
         </div>
         <div className="hm-bento">
           {projects.map((project, i) => (
@@ -57,7 +49,7 @@ export function Projects({ lead }: { lead?: string }) {
             </figure>
           ))}
         </div>
-        {!lead && <div className="hm-pj-foot">{allWork("mt-[18px]")}</div>}
+        <div className="hm-pj-foot">{allWork("mt-[18px]")}</div>
       </div>
     </section>
   );

@@ -1,0 +1,598 @@
+/*
+ * The Work page (D346), from the approved drawing. Phones and tablets get the drawing's phone
+ * layout; from 1024px the page is the 1440 board (`.board`, globals.css): --t sizes its type, --uw
+ * its frame, and each group of pictures is as large as the screen's height allows (--in), so every
+ * section stays one screen high and no picture is cropped.
+ */
+.work {
+  overflow-x: clip;
+}
+.wk-box {
+  width: 100%;
+  max-width: 1344px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+.wk-sec {
+  --py: 64px;
+  /* The height a picture may take: the screen less the header, the phone's bottom bar and a little air. */
+  --in: calc(100svh - 69px - 77px - 16px);
+  display: flex;
+  align-items: center;
+  padding-block: var(--py);
+}
+.wk-tight {
+  --py: 32px;
+}
+
+/* ---------- words ---------- */
+.wk-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.wk-say h1,
+.wk-h2,
+.wk-h3 {
+  margin: 0;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.wk-say h1 {
+  font-size: 38px;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+.wk-h2 {
+  font-size: 30px;
+  line-height: 1.28;
+}
+.wk-h3 {
+  font-size: 26px;
+  line-height: 1.3;
+}
+.wk-message {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--color-cocoa);
+  text-wrap: balance;
+}
+.wk-facts {
+  display: grid;
+  gap: 14px;
+  margin: 10px 0 12px;
+  font-size: 16px;
+}
+.wk-facts dt {
+  font-size: 15px;
+  font-weight: 700;
+}
+.wk-facts dd {
+  max-width: 58ch;
+  margin: 0;
+}
+.wk-facts-across {
+  margin: 0;
+}
+
+/* ---------- pictures ---------- */
+.wk-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: calc(var(--ratio) * var(--in));
+  margin: 0;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-taupe);
+}
+.wk-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* The pause buttons, at the drawing's 44px. */
+.wk-toggle {
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  width: 44px;
+  height: 44px;
+}
+.wk-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+.wk-row > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Photos of different shapes share one height: each is as wide as its shape. */
+.wk-row-level > * {
+  flex-grow: var(--ratio);
+}
+.wk-stack {
+  display: grid;
+  gap: 16px;
+}
+.wk-split,
+.wk-top,
+.wk-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+/* ---------- hero ---------- */
+.wk-hero {
+  position: relative;
+  overflow: clip;
+  /* Champagne lightened towards the edges of the light behind the ring. */
+  background: radial-gradient(ellipse 60% 62% at 50% 46%, var(--color-ivory) 42%, color-mix(in srgb, var(--color-champagne) 48%, var(--color-ivory)) 100%);
+}
+.wk-space {
+  position: relative;
+  padding: 350px 24px 18px;
+}
+.wk-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 350px;
+  color: var(--color-taupe);
+}
+/* A photo of the ring; photo-ring.ts places it, and it stays hidden until then. */
+.wk-card {
+  position: absolute;
+  top: 175px;
+  left: 50%;
+  width: calc(var(--w) * 1px);
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.wk-space[data-ready] .wk-card {
+  opacity: 1;
+}
+.wk-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  box-shadow: 0 14px 30px -14px rgb(46 32 23 / 0.55);
+}
+.wk-card img + img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  transform: rotateY(180deg);
+}
+.wk-say {
+  display: grid;
+  gap: 12px;
+}
+.wk-hero .wk-toggle {
+  z-index: 210;
+  inset-block: 300px auto;
+  inset-inline-start: 24px;
+}
+.wk-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  margin: 0;
+  padding: 0 0 26px;
+  list-style: none;
+}
+.wk-list a {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  border-block-end: 1px solid var(--color-taupe);
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    padding 0.3s var(--ease-out),
+    background-color 0.3s;
+}
+.wk-list a:is(:hover, [data-on]) {
+  padding-inline-start: 14px;
+  border-radius: 8px 8px 0 0;
+  background: var(--color-champagne);
+}
+
+/* ---------- the projects' own layouts ---------- */
+.wk-trio {
+  display: grid;
+  grid-template-columns: 1.24fr 1.06fr 0.8fr;
+  align-items: end;
+  gap: 16px;
+}
+.wk-trio > :first-child {
+  align-self: start;
+}
+.wk-posts {
+  width: 100%;
+  margin-top: 18px;
+}
+.wk-plate {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 22px;
+  border-radius: var(--radius-panel);
+  background: var(--color-champagne);
+}
+.wk-plate img {
+  display: block;
+  width: min(310px, 100%);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 22px 18px rgb(46 32 23 / 0.35));
+}
+/* The three stages: the photos grow towards the finished hall and stand on one line. */
+.wk-steps {
+  align-items: flex-end;
+  gap: 24px;
+  margin: 28px auto 0;
+}
+.wk-steps > figure {
+  margin: 0;
+}
+.wk-steps > :nth-child(1) {
+  flex-grow: 0.85;
+}
+.wk-steps > :nth-child(2) {
+  flex-grow: 0.52;
+}
+.wk-steps > :nth-child(3) {
+  flex-grow: 1.5;
+}
+.wk-steps figcaption {
+  padding-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.wk-five {
+  align-items: center;
+  margin: 0 auto 44px;
+}
+.wk-five > :nth-child(odd) {
+  margin-top: 64px;
+}
+.wk-heritage {
+  flex-direction: column;
+  justify-content: center;
+}
+.wk-rail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.wk-arrows {
+  display: flex;
+  gap: 10px;
+}
+.wk-arrows button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--color-cocoa);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.wk-arrows button:hover {
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+}
+.wk-rail {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  padding: 34px 24px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cocoa) var(--color-champagne);
+}
+.wk-rail > * {
+  flex: none;
+  width: auto;
+  height: min(235px, var(--in));
+  scroll-snap-align: center;
+}
+.wk-middle > figure {
+  width: min(270px, 100%);
+  margin-inline: auto;
+}
+.wk-close {
+  display: flex;
+  align-items: center;
+  min-height: 460px;
+  padding-block: 64px;
+  text-align: center;
+}
+.wk-close > .wk-box {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.wk-close-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 1023.98px) {
+  .wk-frame {
+    margin-inline: auto;
+  }
+}
+@media (max-width: 640px) {
+  .wk-list {
+    column-gap: 16px;
+  }
+  .wk-list a {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .wk-steps,
+  .wk-five {
+    flex-wrap: wrap;
+  }
+  .wk-steps > figure {
+    flex: 1 1 40%;
+  }
+  .wk-steps > :last-child {
+    flex-basis: 100%;
+  }
+  .wk-five {
+    gap: 12px;
+  }
+  .wk-five > .wk-frame {
+    flex: 1 1 40%;
+  }
+  .wk-five > :nth-child(odd) {
+    margin-top: 0;
+  }
+  .wk-five > .wk-frame:last-child {
+    flex: 0 1 60%;
+  }
+}
+
+/* ==================== desktop: the 1440 board ==================== */
+@media (min-width: 1024px) {
+  .wk-box {
+    max-width: calc(1248px + 96 * var(--uw));
+    padding-inline: calc(48 * var(--uw));
+  }
+  .wk-sec {
+    --py: calc(64 * var(--u));
+    --in: calc(var(--screen) - 2 * var(--py));
+    /* What a full-width row may take, whose words are above or below it: the whole screen counts. */
+    --tall: calc(100svh - 2 * var(--py));
+    min-height: var(--screen);
+    /* A link to a project lands it right under the header (81px; the page's scroll padding is 88px). */
+    scroll-margin-top: -7px;
+  }
+  .wk-tight {
+    --py: calc(32 * var(--u));
+  }
+  .wk-h2 {
+    font-size: calc(42 * var(--t));
+  }
+  .wk-h3 {
+    font-size: calc(34 * var(--t));
+  }
+  .wk-message {
+    font-size: calc(25 * var(--t));
+  }
+  .wk-text,
+  .wk-facts {
+    gap: calc(14 * var(--t));
+  }
+  .wk-facts {
+    font-size: calc(16 * var(--t));
+  }
+  .wk-facts dt {
+    font-size: calc(15 * var(--t));
+  }
+  .wk-facts-across {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(32 * var(--uw));
+  }
+
+  /* hero */
+  .wk-space {
+    --row: max(44px, calc(50 * var(--u)));
+    height: calc(var(--screen) - 2 * var(--row) - 26 * var(--u));
+    padding: 0;
+  }
+  .wk-orbits {
+    height: 100%;
+  }
+  .wk-card {
+    top: 50%;
+  }
+  /* The headline stands inside the ring, so it shrinks with the ring on a short screen. */
+  .wk-say {
+    --s: max(var(--u), 0.7px);
+    position: absolute;
+    inset-inline: 0;
+    top: 46%;
+    z-index: 100;
+    justify-items: center;
+    gap: calc(12 * var(--u));
+    width: calc(600 * var(--s));
+    margin-inline: auto;
+    text-align: center;
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+  .wk-say h1 {
+    font-size: calc(54 * var(--s));
+  }
+  :lang(en) .wk-say h1 {
+    font-size: calc(48 * var(--s));
+  }
+  .wk-say .wk-message {
+    font-size: calc(25 * var(--s));
+  }
+  .wk-hero .wk-toggle {
+    inset-block: auto 16px;
+    inset-inline-start: calc(48 * var(--uw));
+  }
+  .wk-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: calc(26 * var(--u));
+  }
+  .wk-list a {
+    min-height: max(44px, calc(50 * var(--u)));
+    font-size: calc(16 * var(--t));
+  }
+
+  /* Words beside pictures. --shape is the pictures' width against their height, so they fill the
+     width the words leave them, up to the screen's height. */
+  .wk-split {
+    --words: calc(390 * var(--tw));
+    grid-template-columns: minmax(var(--words), 1fr) minmax(0, calc(var(--shape) * var(--in)));
+    gap: calc(48 * var(--uw));
+  }
+  .wk-split-end {
+    --words: calc(420 * var(--tw));
+    grid-template-columns: minmax(0, calc(var(--shape) * var(--in))) minmax(var(--words), 1fr);
+  }
+  .wk-sea {
+    --shape: 1.47;
+  }
+  .wk-league {
+    --shape: 1.843;
+  }
+  .wk-tournament {
+    --shape: 1.057;
+  }
+  .wk-tournament .wk-split {
+    --words: calc(400 * var(--tw));
+  }
+  .wk-gifts {
+    --shape: 1.451;
+  }
+  .wk-gifts .wk-split {
+    --words: calc(436 * var(--tw));
+  }
+  .wk-catering {
+    --shape: 1.5;
+  }
+  .wk-egyptair {
+    --shape: 1.499;
+  }
+  .wk-plate {
+    padding: calc(22 * var(--u));
+  }
+  .wk-plate img {
+    width: calc(310 * var(--u));
+  }
+  .wk-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: end;
+    gap: calc(56 * var(--uw));
+  }
+  .wk-top-start {
+    align-items: start;
+  }
+  /* The rows' own words take about 280 and 230 board pixels of the height. */
+  .wk-steps {
+    width: min(100%, calc(2.98 * (var(--tall) - 280 * var(--t))));
+    margin-top: calc(44 * var(--u));
+  }
+  .wk-steps figcaption {
+    font-size: calc(16 * var(--t));
+  }
+  .wk-five {
+    width: min(100%, calc(2.96 * (var(--tall) - 230 * var(--t))));
+    margin-bottom: calc(44 * var(--u));
+  }
+  .wk-five > :nth-child(odd) {
+    margin-top: calc(64 * var(--u));
+  }
+  .wk-rail {
+    padding: calc(34 * var(--u)) max(calc(48 * var(--uw)), calc((100% - 1248px) / 2));
+  }
+  .wk-rail > * {
+    height: min(390px, calc(var(--tall) - 302 * var(--t)));
+  }
+  .wk-middle {
+    grid-template-columns: minmax(0, 1fr) min(340px, calc(0.5625 * var(--in))) minmax(0, 1fr);
+    gap: calc(64 * var(--uw));
+  }
+  .wk-middle > figure {
+    width: 100%;
+  }
+  .wk-close {
+    min-height: calc(460 * var(--u));
+  }
+}
+
+/* ---------- the pictures arrive once, 70ms apart ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .work[data-motion] .wk-enter {
+    transition:
+      translate 0.6s var(--ease-out),
+      scale 0.6s var(--ease-out),
+      clip-path 0.6s var(--ease-out),
+      opacity 0.35s;
+    transition-delay: calc(var(--order, 0) * 70ms);
+  }
+  .work[data-motion] [data-reveal]:not(.is-in) {
+    .wk-up {
+      translate: 0 60px;
+      opacity: 0;
+    }
+    .wk-down {
+      translate: 0 -60px;
+      opacity: 0;
+    }
+    .wk-drop {
+      translate: 0 -110px;
+      scale: 0.86;
+      opacity: 0;
+    }
+    .wk-unroll {
+      clip-path: inset(100% 0 0 0 round 14px);
+    }
+    .wk-side {
+      translate: 140px 0;
+      opacity: 0;
+    }
+    /* The heritage row slides in from its far end. */
+    .wk-rail:dir(rtl) .wk-side {
+      translate: -140px 0;
+    }
+    .wk-grow {
+      scale: 0.9;
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-list a,
+  .wk-arrows button {
+    transition: none;
+  }
+}

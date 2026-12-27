@@ -8,13 +8,14 @@ import { syncSvgLoops } from "@/components/motion/loops";
 /**
  * Sections marked `data-reveal` get `.is-in` once they are well in view, and the page CSS plays
  * the reveal. A section also reveals when keyboard focus reaches it first, so focus never lands on
- * hidden content. Returns a cleanup that removes the listeners and the classes.
+ * hidden content. `start` is the ScrollTrigger position that counts as in view. Returns a cleanup that
+ * removes the listeners and the classes.
  */
-export function revealSections(root: HTMLElement): () => void {
+export function revealSections(root: HTMLElement, start = "top 65%"): () => void {
   const reveal = (e: Event) => (e.currentTarget as HTMLElement).classList.add("is-in");
   const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
   sections.forEach((section) => {
-    ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => section.classList.add("is-in") });
+    ScrollTrigger.create({ trigger: section, start, once: true, onEnter: () => section.classList.add("is-in") });
     section.addEventListener("focusin", reveal, { once: true });
   });
   return () => {
@@ -46,11 +47,12 @@ export function pauseLoopsOffscreen(root: HTMLElement): () => void {
 
 /**
  * The desktop scroll setup both page wrappers share: marks the page as animated (`data-motion`,
- * which the page CSS uses to hide what will reveal) and reveals its sections. Returns one cleanup.
+ * which the page CSS uses to hide what will reveal) and reveals its sections, at `start` if given.
+ * Returns one cleanup.
  */
-export function startBoardMotion(root: HTMLElement): () => void {
+export function startBoardMotion(root: HTMLElement, start?: string): () => void {
   root.dataset.motion = "";
-  const unreveal = revealSections(root);
+  const unreveal = revealSections(root, start);
   return () => {
     delete root.dataset.motion;
     unreveal();

@@ -1,7 +1,92 @@
 {
   "workPage": {
     "metaTitle": "Our work · NO TIME Creative House",
-    "metaDescription": "Real projects by NO TIME Creative House: tournament events, exhibition pavilions, celebrations and heritage hospitality, and our work for the UAE Athletics Federation.",
-    "lead": "Events, pavilions and celebrations, in our own photos."
+    "metaDescription": "Real projects by NO TIME Creative House, in their own photos: UAE Pro League tournaments, exhibition pavilions, weddings, heritage hospitality, and our work for the UAE Athletics Federation.",
+    "hero": {
+      "title": "Work we’ve delivered. Yours is next.",
+      "lead": "Real projects, in their own photos. Pick the one closest to yours.",
+      "projects": "Projects"
+    },
+    "labels": {
+      "did": "What we did",
+      "matters": "Why it matters",
+      "gain": "What you gain"
+    },
+    "projects": {
+      "sea-celebration": {
+        "name": "A private celebration by the sea",
+        "message": "Name the occasion. We prepare the place, down to the last detail.",
+        "did": "We styled a long table by the sea with white flowers, pine and candles, and touches of green velvet and gold.",
+        "matters": "The table is the first thing guests see, and where they spend the whole occasion.",
+        "gain": "An occasion with your own character, and details that suit your guests and your photos."
+      },
+      "pro-league": {
+        "name": "UAE Pro League",
+        "message": "One tournament, one identity, from the pitch to the phone.",
+        "did": "Tournament events and award ceremonies, from the branding to delivery on the pitch, with social media designs and gifts.",
+        "matters": "Fans see it in the stadium, on screen and on their phones. It has to look like one event.",
+        "gain": "One team that follows your event from the design to the ceremony."
+      },
+      "weddings": {
+        "name": "Weddings and venue setup",
+        "message": "Before the candles are lit, there is work the guests never see.",
+        "did": "Stage, lighting and technical setup, then décor, flowers and tables, at occasions we set up.",
+        "matters": "A beautiful hall starts with sound technical work.",
+        "gain": "One team for setup and décor, so you are free for your guests."
+      },
+      "athletics": {
+        "name": "UAE Athletics Federation",
+        "message": "An achievement everyone should see while it is news.",
+        "did": "Achievement posts, athlete reels and motion graphics for the federation’s accounts.",
+        "matters": "Sports news lives for hours. A strong picture keeps it in people’s minds.",
+        "gain": "Accounts with regular content and a steady look your audience knows at a glance."
+      },
+      "heritage": {
+        "name": "Heritage hospitality",
+        "message": "From the first cup, your guest knows this is a generous house.",
+        "did": "Majlis, tents, Arabic coffee and heritage carts, at occasions we set up.",
+        "matters": "The majlis and its coffee are a guest’s first welcome, and a lasting memory.",
+        "gain": "A true Emirati welcome at your private and official occasions."
+      },
+      "catering": {
+        "name": "Catering and buffets",
+        "message": "Hospitality your guests remember after the occasion ends.",
+        "did": "Buffets, desserts, drinks and table service, at occasions we set up.",
+        "matters": "Hospitality is one of the things guests talk about most.",
+        "gain": "Elegant service that suits the occasion, from a small meeting to a large celebration."
+      },
+      "egyptair": {
+        "name": "EgyptAir pavilion",
+        "message": "A pavilion seen from a distance that invites people in.",
+        "did": "Pavilion design and build at Arabian Travel Market and the Dubai Airshow.",
+        "matters": "On an exhibition floor, visitors decide in seconds: walk past or walk in.",
+        "gain": "A presence that introduces you, and room to welcome visitors."
+      },
+      "ultimate-power": {
+        "name": "Ultimate Power Solution",
+        "message": "Every day at the exhibition reaches those who weren’t there.",
+        "did": "Daily reels from their stand at an energy exhibition.",
+        "matters": "An exhibition lasts days. Coverage carries it further.",
+        "gain": "Content to post during the exhibition, and to use after it."
+      }
+    },
+    "tournament": {
+      "title": "The Sponsors’ Tournament",
+      "message": "One identity, on the pitch, behind the podium and across the league’s accounts."
+    },
+    "gifts": {
+      "title": "Gifts that carry the league’s logo",
+      "message": "A desk set in one case, and a box made for the awards night. A gift that stays on your partner’s desk after the tournament ends."
+    },
+    "setup": {
+      "technical": "Technical setup",
+      "flowers": "Flowers",
+      "ready": "The hall, ready for its guests"
+    },
+    "rail": {
+      "label": "Heritage hospitality photos",
+      "previous": "Previous photos",
+      "next": "Next photos"
+    }
   }
 }

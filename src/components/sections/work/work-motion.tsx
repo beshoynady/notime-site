@@ -1,10 +1,15 @@
 "use client";
 
-/** The Work page's scroll motion: from 1024px its sections reveal as Home's do (GSAP; none under reduced motion). */
+/**
+ * Everything on Work that moves: the hero's ring of photos, and each section's pictures, which
+ * arrive once as it scrolls into view (work.css). The words are always there. Under reduced motion
+ * the ring stands open and the pictures are in place.
+ */
 import { useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/components/motion/gsap";
-import { startBoardMotion } from "@/components/motion/section-motion";
+import { useGSAP } from "@/components/motion/gsap";
+import { pauseLoopsOffscreen, startBoardMotion } from "@/components/motion/section-motion";
 import { prefersReducedMotion } from "@/hooks/use-reduced-motion";
+import { startPhotoRing } from "./photo-ring";
 
 export function WorkMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
@@ -12,16 +17,24 @@ export function WorkMotion({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const el = root.current;
-      if (!el || prefersReducedMotion()) return;
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => startBoardMotion(el));
-      return () => mm.revert();
+      const hero = el?.querySelector<HTMLElement>(".wk-hero");
+      if (!el || !hero) return;
+      const still = prefersReducedMotion();
+      const stopRing = startPhotoRing(hero, still);
+      if (still) return stopRing;
+      const restartLoops = pauseLoopsOffscreen(el);
+      const stopArrivals = startBoardMotion(el, "top 85%");
+      return () => {
+        stopRing();
+        restartLoops();
+        stopArrivals();
+      };
     },
     { scope: root },
   );
 
   return (
-    <div ref={root} className="home board">
+    <div ref={root} className="work board">
       {children}
     </div>
   );

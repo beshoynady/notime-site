@@ -1,7 +1,7 @@
 /**
  * The UAE Athletics Federation case study: one client, all six specialties. What each specialty
  * did, and three of the real achievement posts, which deal out from one stack on desktop and
- * scroll sideways on phones. The Work page shows it without the link to that page (`link={false}`).
+ * scroll sideways on phones.
  */
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
@@ -18,7 +18,7 @@ import { revealDelay } from "@/lib/reveal";
 /** The deck's order: the start post, the large middle one, the end post. */
 const side = [1, 0, -1];
 
-export function CaseStudy({ link = true }: { link?: boolean }) {
+export function CaseStudy() {
   const t = useTranslations("home.caseStudy");
   const locale = useLocale() as Locale;
 
@@ -63,11 +63,9 @@ export function CaseStudy({ link = true }: { link?: boolean }) {
             ))}
           </div>
           {/* TODO: replace placeholder: point this at the case-study page once it exists; /work for now (D223). */}
-          {link && (
-            <MoreLink href="/work" className="hm-more-l rv" style={revealDelay(0.35)}>
-              {t("more")}
-            </MoreLink>
-          )}
+          <MoreLink href="/work" className="hm-more-l rv" style={revealDelay(0.35)}>
+            {t("more")}
+          </MoreLink>
         </div>
       </div>
     </section>
