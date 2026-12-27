@@ -1,20 +1,73 @@
 <p align="center">
-  <img src="public/images/brand/logo/logo-light-bg.svg" alt="NO TIME Creative House" width="260">
+  <img src="public/images/brand/logo/logo-light-bg.svg" alt="NO TIME Creative House" width="280">
 </p>
 
-<h1 align="center">NO TIME Creative House: website</h1>
+<h1 align="center">The website of NO TIME Creative House</h1>
 
-<p align="center"><a href="#english">English</a> · <a href="#arabic">العربية</a></p>
+<p align="center">
+  A Dubai creative house, shown through moving scenes, a desert drawn in WebGL<br>
+  and two languages, each written in its own right.
+</p>
 
-![The Home page in English](docs/screenshots/home-en-1440.jpg)
+<p align="center">
+  <a href="https://notime-site-amber.vercel.app/en"><b>Open the test site</b></a> ·
+  <a href="README.ar.md">اقرأ بالعربية</a> ·
+  <a href="docs/DECISIONS.md">Decisions</a> ·
+  <a href="#run-it">Run it</a>
+</p>
 
-<a id="english"></a>
+<p align="center">
+  <img src="docs/screenshots/badges/nextjs.svg" alt="Next.js 16">
+  <img src="docs/screenshots/badges/react.svg" alt="React 19">
+  <img src="docs/screenshots/badges/typescript.svg" alt="TypeScript 5">
+  <img src="docs/screenshots/badges/tailwind.svg" alt="Tailwind CSS 4">
+  <img src="docs/screenshots/badges/gsap.svg" alt="GSAP 3">
+  <img src="docs/screenshots/badges/webgl.svg" alt="WebGL in a worker">
+</p>
 
-## English
+![The Home page: sand runs through an hourglass and draws each specialty in turn](docs/screenshots/home-motion.webp)
 
-The website of NO TIME Creative House, a creative house in Dubai: events and hospitality, marketing, websites and apps, visual production, PR, print and gifts. It is written in English (`/en`) and Arabic (`/ar`, right to left), each as its own text.
+NO TIME plans events and hospitality, runs marketing, builds websites and apps, films, manages PR, and makes print and gifts. The site shows each of these being done instead of listing them.
 
-### Pages
+| 13 pages | 2 languages | 109 unit tests | 10 screen sizes | No backend |
+| :---: | :---: | :---: | :---: | :---: |
+| and a 404 in each language | English, and Arabic from right to left | pure logic, tested without a browser | every picture checked whole on each | a quote request opens WhatsApp or email |
+
+## A look around
+
+### Work: one film, one headline
+
+The camera glides around a venue by the sea while the headline rises out of the wall. The Arabic page mirrors the picture, never the words.
+
+![The Work page in Arabic, its film moving](docs/screenshots/work-motion.webp)
+
+### Services that show themselves
+
+Each service has its own section, layout and movement.
+
+| A restaurant order, from the QR code to the kitchen | A company's system, with its charts |
+| --- | --- |
+| ![The QR menu section of Websites & Apps](docs/screenshots/scene-qr-menu.jpg) | ![The business systems section of Websites & Apps](docs/screenshots/scene-systems.jpg) |
+| **Online stores** | **Conferences and summits** |
+| ![The online store section of Websites & Apps](docs/screenshots/scene-store.jpg) | ![The services stage of Events & Hospitality](docs/screenshots/events-services-en-1440.jpg) |
+
+### Eight markets on a map made of dots
+
+The land comes from public map data, turned into dots and laid down in perspective.
+
+![The markets map on the Home page](docs/screenshots/map-en-1440.jpg)
+
+### Made for the phone, not shrunk to it
+
+<p align="center">
+  <img src="docs/screenshots/home-en-390.jpg" alt="Home on a phone" width="24%">
+  <img src="docs/screenshots/work-ar-390.jpg" alt="Work on a phone, in Arabic" width="24%">
+  <img src="docs/screenshots/events-en-390.jpg" alt="Events & Hospitality on a phone" width="24%">
+  <img src="docs/screenshots/contact-ar-390.jpg" alt="Contact on a phone, in Arabic" width="24%">
+</p>
+
+<details>
+<summary><b>Every page, in both languages</b></summary>
 
 | Page | Address | English | Arabic |
 | --- | --- | --- | --- |
@@ -29,9 +82,41 @@ The website of NO TIME Creative House, a creative house in Dubai: events and hos
 | PR & Influencers | `/services/pr-influencers` | [top](docs/screenshots/pr-en-1440.jpg) · [services](docs/screenshots/pr-services-en-1440.jpg) · [phone](docs/screenshots/pr-en-390.jpg) | [top](docs/screenshots/pr-ar-1440.jpg) · [services](docs/screenshots/pr-services-ar-1440.jpg) · [phone](docs/screenshots/pr-ar-390.jpg) |
 | Print & Gifts | `/services/production-print-gifts` | [top](docs/screenshots/print-en-1440.jpg) · [services](docs/screenshots/print-services-en-1440.jpg) · [phone](docs/screenshots/print-en-390.jpg) | [top](docs/screenshots/print-ar-1440.jpg) · [services](docs/screenshots/print-services-ar-1440.jpg) · [phone](docs/screenshots/print-ar-390.jpg) |
 
-There are also Privacy, Terms and Cookies pages, and a 404 page in each language.
+Privacy, Terms, Cookies and the 404 page complete the site.
 
-### Run it
+</details>
+
+## What is under the surface
+
+| Challenge | How it is solved | Code |
+| --- | --- | --- |
+| A living desert that never holds up the page | WebGL draws the sand on two `OffscreenCanvas` layers inside a web worker | [`hero-sand.ts`](src/components/sections/home/hero-sand.ts) |
+| Photos, sand and buttons that must agree | One small, tested clock holds the state, and all three read it | [`hero-clock.ts`](src/lib/hero-clock.ts) |
+| Animating an Arabic headline | It is split into lines and words, never letters, so the letters stay joined | [`hero-headline.ts`](src/components/sections/work/hero-headline.ts) |
+| Live screens inside photos taken at an angle | Perspective maths lays each drawing onto the four corners of the real screen | [`perspective.ts`](src/lib/perspective.ts) |
+| Pictures cut off on short screens | A script opens the site in Chrome on ten sizes and fails if a picture is never seen whole | [`check-fit.mjs`](scripts/check-fit.mjs) |
+| A quote form without a server | Three steps become a message the visitor previews, then sends from their own WhatsApp or email | [`quote-brief.ts`](src/lib/quote-brief.ts) |
+| Video that costs nothing until it is needed | Each film loads near the screen, pauses off it, and respects the visitor's pause | [`in-view-video.tsx`](src/components/ui/in-view-video.tsx) |
+| Pages that go missing from the sitemap | One list feeds the sitemap and the 404, and a test guards it | [`known-paths.ts`](src/lib/known-paths.ts) |
+
+## Skills behind it
+
+- **Motion:** GSAP and ScrollTrigger for the scroll, Motion for small interactions, Lenis for smooth scrolling, each with its own job so no two move the same element.
+- **Graphics:** WebGL, SVG scenes, CSS 3D and perspective.
+- **Arabic and English:** logical CSS, mirrored layouts, and text written separately for each language.
+- **Accessibility:** a pause button on what keeps moving, keyboard access, 44px touch areas, and a still version for people who ask for less motion.
+- **Front-end architecture:** server components first, shared parts, content kept apart from code, and pure functions with tests.
+- **AI in the creative process:** Google Flow for mood pictures and films. They are never presented as a real project.
+- **Decisions on paper:** every design choice is written down with its reason in the [decisions log](docs/DECISIONS.md).
+
+### What the project taught us
+
+1. **Arabic changes the animation, not only the direction.** Letter effects that suit English break Arabic apart.
+2. **A picture has to fit the height too.** Laptops are short, so sizes follow the visible height as well as the width.
+3. **Calm is stronger.** The Work page went from a ring of photos to one slow film, and says more.
+4. **Draw it before building it.** The owner agrees on the drawing with its real words, then the code follows.
+
+## Run it
 
 You need Node.js 22 or later.
 
@@ -44,103 +129,32 @@ Then open <http://localhost:3000>.
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Development server |
-| `npm run build`, `npm start` | Production build, and the server that runs it |
+| `npm run build`, then `npm start` | Production build, and the server that runs it |
 | `npm test` | Unit tests (Vitest) |
 | `npm run typecheck` | TypeScript |
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier |
-| `node scripts/check-fit.mjs` | Checks on a running site that every picture can be seen whole on ten screen sizes |
+| `node scripts/check-fit.mjs` | Picture check, on a running site |
 
-`NEXT_PUBLIC_WHATSAPP_NUMBER` sets the company's WhatsApp number (see `.env.example`). Without it, the site uses a test number marked as temporary.
+`NEXT_PUBLIC_WHATSAPP_NUMBER` sets the company's WhatsApp number (see [`.env.example`](.env.example)). Without it, the site uses a test number marked as temporary.
 
-### How it is built
+## Find your way
 
-- **Next.js 16** (App Router), **React 19** and **TypeScript**. Every page is static.
-- **Tailwind CSS 4**, with the brand's five colours as the only colour tokens.
-- **next-intl** for the two languages.
-- **GSAP** for what the scroll drives, **Motion** for small interactions, **Lenis** for smooth scrolling. With reduced motion on, every page shows its final state.
-- **No backend.** The quote form writes a WhatsApp message and opens WhatsApp.
-
-| Folder | What is in it |
-| --- | --- |
-| `src/app/[locale]` | The routes |
-| `src/components` | `ui` (shared parts), `layout` (header, menus, footer), `sections` (each page's sections), `motion` |
-| `src/content` | Services, projects, markets and each specialty page's structure |
-| `src/messages/{en,ar}` | All the text, one file per page |
-| `src/config` | Contact details, navigation and the site's address |
-| `docs` | Decisions, handoff notes, open questions and the approved copy |
-
-A new page must be reachable from `src/lib/known-paths.ts`: the sitemap and the 404 read it, and a test fails if it is missing.
-
-### Documents
-
-- [Decisions](docs/DECISIONS.md), [handoff](docs/HANDOFF.md) and [open questions](docs/OPEN_QUESTIONS.md)
-- [What the client still needs to send](docs/CONTENT_CHECKLIST.md)
-- [How NO TIME writes](docs/content/copy-style.md) and [the temporary pictures](docs/content/temporary-images.md)
-- [Working rules](CLAUDE.md)
-
-<a id="arabic"></a>
-
-<div dir="rtl" lang="ar">
-
-## العربية
-
-موقع NO TIME Creative House، دار إبداعية في دبي: الفعاليات والضيافة، والتسويق، والمواقع والتطبيقات، والإنتاج المرئي، والعلاقات العامة، والمطبوعات والهدايا. الموقع بالإنجليزية (`/en`) وبالعربية (`/ar`، من اليمين إلى اليسار)، ولكل لغة نصّها الخاص.
-
-![الصفحة الرئيسية بالعربية](docs/screenshots/home-ar-1440.jpg)
-
-### الصفحات
-
-لقطات كل صفحة باللغتين، على الكمبيوتر والجوال، في [الجدول أعلاه](#pages): الرئيسية، ومن نحن، وأعمالنا، وتواصلوا معنا، وصفحات التخصصات الست. وفي الموقع أيضًا صفحات الخصوصية والشروط وملفات تعريف الارتباط، وصفحة 404 بكل لغة.
-
-### التشغيل
-
-يحتاج المشروع إلى Node.js 22 أو أحدث.
-
-```bash
-npm install
-npm run dev
+```text
+src/
+├─ app/[locale]/       the routes
+├─ components/
+│  ├─ ui/              shared parts
+│  ├─ layout/          header, menus and footer
+│  ├─ sections/        each page's sections
+│  └─ motion/          GSAP and smooth scrolling
+├─ content/            services, projects, markets
+├─ messages/{en,ar}/   all the text, one file per page
+├─ lib/                pure functions and their tests
+└─ config/             contact details and navigation
+docs/                  decisions, handoff, approved copy
 ```
 
-ثم افتحوا <http://localhost:3000>.
+A new page must be reachable from `src/lib/known-paths.ts`; a test fails if it is missing.
 
-| الأمر | وظيفته |
-| --- | --- |
-| `npm run dev` | خادم التطوير |
-| `npm run build` ثم `npm start` | بناء النسخة النهائية وتشغيلها |
-| `npm test` | الاختبارات |
-| `npm run typecheck` | فحص TypeScript |
-| `npm run lint` | فحص ESLint |
-| `npm run format` | تنسيق الكود |
-| `node scripts/check-fit.mjs` | يفحص على موقع يعمل أن كل صورة تظهر كاملة على عشرة مقاسات |
-
-يُضبط رقم واتساب الشركة في `NEXT_PUBLIC_WHATSAPP_NUMBER` (انظروا `.env.example`). ومن دونه يستخدم الموقع رقمًا تجريبيًا عليه علامة «رقم مؤقت».
-
-### البناء
-
-- **Next.js 16** و**React 19** و**TypeScript**، وكل الصفحات ثابتة.
-- **Tailwind CSS 4**، وألوانه ألوان الهوية الخمسة فقط.
-- **next-intl** للغتين.
-- **GSAP** لحركة التمرير، و**Motion** للتفاعلات الصغيرة، و**Lenis** للتمرير السلس. ومع إعداد «تقليل الحركة» تظهر كل صفحة في شكلها النهائي.
-- **بلا خادم خلفي:** نموذج عرض السعر يكتب رسالة واتساب ويفتح واتساب.
-
-| المجلد | محتواه |
-| --- | --- |
-| `src/app/[locale]` | مسارات الصفحات |
-| `src/components` | الأجزاء المشتركة، والقوائم والتذييل، وأقسام كل صفحة، والحركة |
-| `src/content` | الخدمات والمشاريع والأسواق وبنية صفحات التخصصات |
-| `src/messages/{en,ar}` | كل النصوص، ملف لكل صفحة |
-| `src/config` | بيانات التواصل والتنقّل وعنوان الموقع |
-| `docs` | القرارات وملاحظات التسليم والأسئلة المفتوحة والنصوص المعتمدة |
-
-يجب أن تُضاف كل صفحة جديدة إلى `src/lib/known-paths.ts`، فمنه تقرأ خريطة الموقع وصفحة 404، ويفشل أحد الاختبارات إن غابت.
-
-### الوثائق
-
-- [القرارات](docs/DECISIONS.md) و[التسليم](docs/HANDOFF.md) و[الأسئلة المفتوحة](docs/OPEN_QUESTIONS.md)
-- [ما نحتاجه من العميل](docs/CONTENT_CHECKLIST.md)
-- [أسلوب الكتابة](docs/content/copy-style.md) و[الصور المؤقتة](docs/content/temporary-images.md)
-- [قواعد العمل](CLAUDE.md)
-
-</div>
+**Documents:** [decisions](docs/DECISIONS.md) · [handoff](docs/HANDOFF.md) · [open questions](docs/OPEN_QUESTIONS.md) · [what the client still needs to send](docs/CONTENT_CHECKLIST.md) · [how NO TIME writes](docs/content/copy-style.md) · [temporary pictures](docs/content/temporary-images.md) · [working rules](CLAUDE.md)
