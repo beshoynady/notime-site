@@ -3,12 +3,13 @@
  * sections, and links to the other two. The text is in the messages (`legal.json`); its two marks
  * are `**bold**` and `{email}`, which becomes the inbox's link.
  */
+import { site } from "@/config/site";
 import type { Metadata } from "next";
 import { getMessages } from "next-intl/server";
 import { Fragment } from "react";
 import { contact } from "@/config/contact";
 import { Link } from "@/i18n/navigation";
-import { pageAlternates } from "@/lib/page-urls";
+import { pageMetadata } from "@/lib/page-urls";
 
 const SLUGS = ["privacy", "terms", "cookies"] as const;
 type LegalSlug = (typeof SLUGS)[number];
@@ -35,7 +36,7 @@ async function legalCopy(locale: string) {
 /** A page's title and description, per locale. */
 export async function legalMetadata(slug: LegalSlug, locale: string): Promise<Metadata> {
   const { title, description } = (await legalCopy(locale)).pages[slug];
-  return { title, description, alternates: pageAlternates(locale, `/${slug}`) };
+  return pageMetadata(locale, `/${slug}`, `${title} · ${site.name}`, description);
 }
 
 /** A line of the text with its marks drawn. */

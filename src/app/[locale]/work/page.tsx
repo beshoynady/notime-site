@@ -24,13 +24,13 @@ import {
   WomensDayGifts,
 } from "@/components/sections/work/projects";
 import { WorkMotion } from "@/components/sections/work/work-motion";
-import { pageAlternates } from "@/lib/page-urls";
+import { pageMetadata } from "@/lib/page-urls";
 
 /** The Work title and description, per locale. */
 export async function generateMetadata({ params }: PageProps<"/[locale]/work">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "workPage" });
-  return { title: { absolute: t("metaTitle") }, description: t("metaDescription"), alternates: pageAlternates(locale, "/work") };
+  return pageMetadata(locale, "/work", t("metaTitle"), t("metaDescription"));
 }
 
 export default function WorkPage() {

@@ -1,3 +1,5 @@
+import { site } from "@/config/site";
+import { SiteSchema } from "@/components/layout/site-schema";
 import "../globals.css";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -27,7 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: { default: t("title"), template: `%s · ${t("title")}` }, description: t("description") };
+  return { metadataBase: new URL(site.url), title: { default: t("title"), template: `%s · ${t("title")}` }, description: t("description") };
 }
 
 /** The root layout: html with the locale's language and direction, the chrome around every page. */
@@ -38,10 +40,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   const messages = await getMessages();
   const clientMessages = Object.fromEntries(clientNamespaces.map((ns) => [ns, messages[ns]]));
   const t = await getTranslations("common");
+  const meta = await getTranslations("meta");
 
   return (
     <html lang={locale} dir={localeDir(locale)} className={cn(montserrat.variable, alexandriaArabic.variable, alexandriaLatin.variable)}>
       <body>
+        <SiteSchema locale={locale} description={meta("description")} />
         <NextIntlClientProvider messages={clientMessages}>
           <SmoothScroll>
             <WhatsAppProvider>

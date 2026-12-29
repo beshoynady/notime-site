@@ -15,13 +15,13 @@ import { AboutPrinciples } from "@/components/sections/about/principles";
 import { AboutProcess } from "@/components/sections/about/process";
 import { AboutRing } from "@/components/sections/about/ring";
 import { AboutStory } from "@/components/sections/about/story";
-import { pageAlternates } from "@/lib/page-urls";
+import { pageMetadata } from "@/lib/page-urls";
 
 /** The About title and description, per locale. */
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "aboutPage" });
-  return { title: { absolute: t("metaTitle") }, description: t("metaDescription"), alternates: pageAlternates(locale, "/about") };
+  return pageMetadata(locale, "/about", t("metaTitle"), t("metaDescription"));
 }
 
 export default function AboutPage() {
