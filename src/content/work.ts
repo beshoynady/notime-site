@@ -1,12 +1,12 @@
 /**
  * The Work page's projects and pictures (D346): which photos and clips each project shows, in the
  * drawing's order. The words are in the messages (`workPage`). Only NO TIME's own photos and clips
- * (D106): nothing here may be an AI or stock picture.
+ * (D106): nothing here may be an AI or stock picture. The gift designs are in gifts.ts (D351).
  */
 import { l, type Localized } from "./types";
 
 /** The projects, in the page's order. Each slug is also its section's #anchor. */
-export const workSlugs = ["sea-celebration", "pro-league", "weddings", "athletics", "heritage", "catering", "egyptair", "ultimate-power"] as const;
+export const workSlugs = ["sea-celebration", "occasion-gifts", "pro-league", "weddings", "athletics", "heritage", "catering", "egyptair", "ultimate-power"] as const;
 export type WorkSlug = (typeof workSlugs)[number];
 
 export interface WorkPicture {
@@ -22,7 +22,14 @@ export interface WorkClip {
   picture: WorkPicture;
 }
 
-const work = (file: string, width: number, height: number, en: string, ar: string): WorkPicture => ({ src: `/images/work/${file}.webp`, width, height, alt: l(en, ar) });
+/** A picture from `images/work/`, with its size and its description. */
+export const workPicture = (file: string, width: number, height: number, en: string, ar: string): WorkPicture => ({
+  src: `/images/work/${file}.webp`,
+  width,
+  height,
+  alt: l(en, ar),
+});
+const work = workPicture;
 
 /** The celebration by the sea. The hosts, the venue and the date are never named. */
 export const seaCelebration = {

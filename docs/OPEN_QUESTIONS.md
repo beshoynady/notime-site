@@ -59,7 +59,7 @@ Items that need an answer from Rand or the user before the related work can be b
 25. **Arabic fallback faces at 400/500 (technical, not a client question).** On every Arabic page, the lead text and the buttons swap from the site-wide Alexandria fallback faces about 4–9% narrow, so text moves a few pixels when the brand font arrives (CLS 0.0012 on the Arabic home at 1440; the intro used to hide it there, D156). Recalibrating those bands means re-measuring them on the site's Arabic text across pages, so it waits for the performance pass (Task 16). Until then `e2e/cls.spec.ts` allows 0.002 in Arabic.
 
 ## Added with the quote brief (D211, 2026-12-16)
-26. **WhatsApp number for the quote brief and the WhatsApp sheet.** Still open. Every send uses it. Since 2026-12-21 the site uses the owner's test number in Egypt, with the «رقم مؤقت» tag, until the company's official number arrives (D252, D253).
+26. ~~**WhatsApp number for the quote brief and the WhatsApp sheet.**~~ Closed 2026-12-29: the official number is +971 54 453 4333 (D351).
 27. ~~**Email copy of each quote request.**~~ Closed 2026-12-16: the site is frontend only (D213), so requests go to WhatsApp only.
 28. ~~**Budget question.**~~ Closed 2026-12-21: the brief asks no budget (D211, D245).
 
@@ -170,3 +170,5 @@ Items that need an answer from Rand or the user before the related work can be b
 89. **Copies of the written permissions, before the live site.** The owner says NO TIME has permission for everything on Work (D348), but the papers have not been seen. Please keep copies on file, above all the UAE Athletics Federation's OK for the athletes' faces and names (D181): some were under 20 at the Oregon championships.
 
 90. **The Federation's website, app and identity guide.** The owner says they are NO TIME's work (D348). They need their own drawing and the owner's OK before they go on Work. The app was never put to use (D121), so nothing may call it live, and the profile's figures stay out.
+
+91. **The gift pictures that are not on the site yet (D351).** May the site name the National Library and Archives as the client and show its logo, the Sheikh Zayed Festival's logo, and the pictures with portraits of the leaders? Still useful: photos of the finished pieces, to replace the design pictures.

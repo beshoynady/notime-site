@@ -12,13 +12,16 @@ import {
   Catering,
   EgyptAir,
   FederationCampaign,
+  GiftsBand,
   Heritage,
   LeagueGifts,
+  OccasionGifts,
   ProLeague,
   SeaCelebration,
   SponsorsTournament,
   UltimatePower,
   Weddings,
+  WomensDayGifts,
 } from "@/components/sections/work/projects";
 import { WorkMotion } from "@/components/sections/work/work-motion";
 import { pageAlternates } from "@/lib/page-urls";
@@ -35,6 +38,9 @@ export default function WorkPage() {
     <WorkMotion>
       <WorkHero />
       <SeaCelebration />
+      <OccasionGifts />
+      <GiftsBand />
+      <WomensDayGifts />
       <ProLeague />
       <SponsorsTournament />
       <LeagueGifts />

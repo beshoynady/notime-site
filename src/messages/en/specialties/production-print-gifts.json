@@ -179,7 +179,9 @@
                 "team": "The whole team",
                 "thanks": "Thank you for your work",
                 "ours": "Our work",
-                "oursAlt": "Two gift sets made by NO TIME, in their boxes."
+                "oursAlt": "Two gift sets made by NO TIME, in their boxes.",
+                "galleryTitle": "Official and hospitality gifts we designed",
+                "galleryText": "Cases, boxes and bags made to present a cane, a commemorative coin or something to eat."
               }
             },
             "merchandise": {
@@ -200,7 +202,9 @@
                 "stitched": "Embroidery",
                 "printed": "Printing",
                 "ours": "Our work",
-                "oursAlt": "A cap with a metal plate, and a cotton bag with a cap, made by NO TIME."
+                "oursAlt": "A cap with a metal plate, and a cotton bag with a cap, made by NO TIME.",
+                "galleryTitle": "One identity on every piece",
+                "galleryText": "Jackets, caps and ribbon in a heritage shooting identity we designed."
               }
             },
             "fabrication": {

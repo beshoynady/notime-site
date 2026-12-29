@@ -1,0 +1,72 @@
+/* The walls of designs on Print & Gifts (production-print-gifts-gallery.tsx). */
+.dg {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 56px 20px 64px;
+  background: var(--color-champagne);
+  color: var(--color-espresso);
+}
+.dg h3 {
+  margin: 0;
+  font-size: clamp(24px, 34 * var(--t), 34px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.dg p {
+  margin: 6px 0 0;
+  font-size: max(15px, 17 * var(--t));
+  line-height: 1.75;
+  color: var(--color-cocoa);
+}
+.dg-wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.dg-row {
+  display: contents;
+}
+/* Each picture grows by its shape, so a row's pictures share one height. */
+.dg figure {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  min-width: 0;
+  max-width: calc(var(--ratio) * (100svh - 69px - 77px - 16px));
+  aspect-ratio: var(--ratio);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+}
+.dg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  /* The words and the wall share one width, as large as the height under the header and the words
+     allows: --shape is one row's width against two rows' height. */
+  .dg {
+    --wall: min(100%, 1344px, calc(var(--shape) * (100svh - 96px - 32px - 20px - 130 * var(--t))));
+    min-height: 100svh;
+    padding: 96px max(28px, calc(48 * var(--uw))) 32px;
+  }
+  .dg > :is(h3, p, .dg-wall) {
+    width: var(--wall);
+    margin-inline: auto;
+  }
+  .dg-wall {
+    display: grid;
+    gap: 16px;
+  }
+  .dg-row {
+    display: flex;
+    gap: 16px;
+  }
+  .dg figure {
+    flex-basis: 0;
+    max-width: none;
+  }
+}

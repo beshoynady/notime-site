@@ -153,6 +153,7 @@ The pictures are Flow stills (D202, `assets-inbox/flow/influence/`), mood imager
 | The six services’ sections (D335), another example client in each; listed per service in `src/content/specialty-pages/production-print-gifts.ts` | Gifts: `pt-{bottle,notebook,mug,medal,dates}`. Clothing: `pt-{shirt,shirt-navy,shirt-orange,shirt-teal,cap-teal,tote-plain,bottle,squeegee}`. Stands: `pt-workshop`, `pt-hall` | Flow stills and cut-outs, mood imagery (printing, packaging and print ordering are drawn in code) | **Yes** |
 | NO TIME’s own pieces beside them, marked «من عملنا» | `public/images/work/print/{awards-box,set-box,gift-set,cap-plate,gift-bag}`, `work/smith-gulf/smith-gulf-1` | Real work | No |
 | "Our work": the horse box, the heritage set and its bag, three caps, the bottle | `public/images/work/print/{set-box,gift-set,gift-bag,cap-horses,cap-patch,cap-plate,bottle-horses}.webp` | The client's Drive, design pictures of pieces the owner confirmed were produced (OQ 63) | **Yes**, with photos of the pieces |
+| Work's Occasion gifts and Print & Gifts' two walls of designs (D351) | `public/images/work/occasion-gifts/*.webp`, listed in `src/content/gifts.ts` | The client's gifts folder: NO TIME's designs, many of them design pictures | **Yes**, with photos of the pieces (OQ 91) |
 | "Our work": the awards box | `public/images/work/print/awards-box.webp` | Company profile, p. 24 | No, but the client's permission is needed (OQ 17) |
 
 ## Work page, the opening (D350)

@@ -1,26 +1,26 @@
 "use client";
 
 /**
- * The federation's campaign posts in a band that slides past without a break (work.css). A second,
- * silent copy of the posts follows the first. The photos load together as the band comes near, so
+ * Pictures in a band that slides past without a break (work.css): the federation's campaign posts,
+ * and the occasion gifts. A second, silent copy of them follows the first. The photos load together as the band comes near, so
  * none slides in empty. Under reduced motion it is a still row that scrolls by hand.
  */
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useRef } from "react";
 import { ScrollRail } from "@/components/ui/scroll-rail";
-import { federationPosts } from "@/content/work";
+import type { WorkPicture } from "@/content/work";
 import { useNear } from "@/hooks/use-near";
 import type { Locale } from "@/lib/locale";
 
 /** `label` names the row for screen readers when it scrolls by hand. */
-export function FederationBand({ label }: { label: string }) {
+export function PictureBand({ pictures, label }: { pictures: WorkPicture[]; label: string }) {
   const locale = useLocale() as Locale;
   const band = useRef<HTMLDivElement>(null);
   const near = useNear(band);
 
-  const posts = (repeat: boolean) =>
-    federationPosts.map(({ src, width, height, alt }) => (
+  const copy = (repeat: boolean) =>
+    pictures.map(({ src, width, height, alt }) => (
       <Image
         key={`${src}-${repeat}`}
         src={src}
@@ -36,8 +36,8 @@ export function FederationBand({ label }: { label: string }) {
   return (
     <ScrollRail ref={band} className="wk-band" label={label}>
       <div className="wk-band-track">
-        {posts(false)}
-        {posts(true)}
+        {copy(false)}
+        {copy(true)}
       </div>
     </ScrollRail>
   );

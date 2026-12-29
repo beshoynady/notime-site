@@ -1,16 +1,17 @@
 /**
- * The Work page's eight projects (D346), one screen each and each with its own layout, because each
- * is a different kind of work. The UAE Pro League has three screens: the pitch, the Sponsors'
+ * The Work page's nine projects (D346, D351), each with its own layout, because each is a different
+ * kind of work. The occasion gifts have three screens: Founders' Day, the band and Emirati Women's Day. The UAE Pro League has three screens: the pitch, the Sponsors'
  * Tournament and the gifts. The UAE Athletics Federation has two: its posts and reels, and its campaign.
  */
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import type { CSSProperties } from "react";
 import { LoopToggle } from "@/components/ui/loop-toggle";
-import { athletics, catering, egyptair, heritage, proLeague, seaCelebration, ultimatePower, weddings } from "@/content/work";
+import { foundersGifts, giftBand, womensDayGifts } from "@/content/gifts";
+import { athletics, catering, egyptair, federationPosts, heritage, proLeague, seaCelebration, ultimatePower, weddings } from "@/content/work";
 import type { Locale } from "@/lib/locale";
-import { FederationBand } from "./federation-band";
 import { HeritageRail } from "./heritage-rail";
+import { PictureBand } from "./picture-band";
 import { Clip, Picture, ProjectFacts, ProjectSection, ProjectTitle, titleId } from "./project-parts";
 
 /** The words, then a tall clip between tall photos at different heights. */
@@ -28,6 +29,69 @@ export function SeaCelebration() {
             <Picture picture={seaCelebration.placeCard} enter="up" order={2} sizes="(min-width: 1024px) 202px, 26vw" />
             <Picture picture={seaCelebration.starTable} enter="up" order={3} sizes="(min-width: 1024px) 202px, 26vw" />
           </div>
+        </div>
+      </div>
+    </ProjectSection>
+  );
+}
+
+/** The gifts' first screen: four Founders' Day gifts, laid like bricks beside the words. */
+export function OccasionGifts() {
+  return (
+    <ProjectSection id="occasion-gifts" ground="ivory" labelledBy={titleId("occasion-gifts")} className="wk-founders">
+      <div className="wk-box wk-split wk-split-end">
+        <div className="wk-stack">
+          {foundersGifts.map((row, i) => (
+            <div key={row[0].src} className="wk-row wk-row-level">
+              {row.map((picture, j) => (
+                <Picture key={picture.src} picture={picture} enter="grow" order={i * 2 + j} sizes="(min-width: 1024px) 520px, 65vw" />
+              ))}
+            </div>
+          ))}
+        </div>
+        <ProjectTitle slug="occasion-gifts">
+          <ProjectFacts slug="occasion-gifts" />
+        </ProjectTitle>
+      </div>
+    </ProjectSection>
+  );
+}
+
+/** The gifts' second screen: Ramadan, coffee and Founders' Day gifts slide past in one band. */
+export function GiftsBand() {
+  const t = useTranslations("workPage.giftsBand");
+  return (
+    <ProjectSection ground="ivory" labelledBy="gifts-band-title" className="wk-campaign wk-gifts-band" loops>
+      <div className="wk-box wk-band-head">
+        <div className="wk-text">
+          <h3 id="gifts-band-title" className="wk-h3">
+            {t("title")}
+          </h3>
+          <p className="wk-message">{t("message")}</p>
+        </div>
+        <LoopToggle className="wk-toggle" />
+      </div>
+      <PictureBand pictures={giftBand} label={t("title")} />
+    </ProjectSection>
+  );
+}
+
+/** The gifts' third screen: Emirati Women's Day, six gifts of one family under the words. */
+export function WomensDayGifts() {
+  const t = useTranslations("workPage.womensDay");
+  return (
+    <ProjectSection ground="champagne" labelledBy="womens-day-title" className="wk-tight">
+      <div className="wk-box">
+        <div className="wk-text">
+          <h3 id="womens-day-title" className="wk-h3">
+            {t("title")}
+          </h3>
+          <p className="wk-message">{t("message")}</p>
+        </div>
+        <div className="wk-six">
+          {womensDayGifts.map((picture, i) => (
+            <Picture key={picture.src} picture={picture} enter="up" order={i} sizes="(min-width: 1024px) 400px, 45vw" />
+          ))}
         </div>
       </div>
     </ProjectSection>
@@ -157,7 +221,7 @@ export function FederationCampaign() {
         </div>
         <LoopToggle className="wk-toggle" />
       </div>
-      <FederationBand label={t("title")} />
+      <PictureBand pictures={federationPosts} label={t("title")} />
     </ProjectSection>
   );
 }

@@ -19,6 +19,13 @@
         "matters": "The table is the first thing guests see, and where they spend the whole occasion.",
         "gain": "An occasion with your own character, and details that suit your guests and your photos."
       },
+      "occasion-gifts": {
+        "name": "Occasion gifts",
+        "message": "Name the occasion. We design a gift that tells its story.",
+        "did": "We designed gift sets for Founders’ Day, Ramadan and Emirati Women’s Day: the box, what goes inside it, and the artwork that ties it together.",
+        "matters": "A gift stays after the occasion ends, and reminds its owner who gave it.",
+        "gain": "A gift with your identity, built on an idea that belongs to your occasion."
+      },
       "pro-league": {
         "name": "UAE Pro League",
         "message": "One tournament, one identity, from the pitch to the phone.",
@@ -68,6 +75,14 @@
         "matters": "An exhibition lasts days. Coverage carries it further.",
         "gain": "Content to post during the exhibition, and to use after it."
       }
+    },
+    "giftsBand": {
+      "title": "A gift for every occasion",
+      "message": "Ramadan dates, coffee cups and Founders’ Day sets, and every box opens in its own way."
+    },
+    "womensDay": {
+      "title": "Emirati Women’s Day",
+      "message": "Six gifts in one colour and one style, from bracelets to a jewellery case."
     },
     "tournament": {
       "title": "The Sponsors’ Tournament",
