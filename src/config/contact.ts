@@ -3,16 +3,13 @@
  * (CLAUDE.md): components read from here and never repeat these values.
  */
 
-/**
- * The owner's own test number in Egypt, so the brief and the WhatsApp sheet really open WhatsApp
- * until the company's number arrives (D253). NEXT_PUBLIC_WHATSAPP_NUMBER overrides it.
- */
-const TEST_WHATSAPP = { number: "201122455010", display: "+20 112 245 5010" }; // TODO: replace placeholder with the company's official number (OQ 26, CONTENT_CHECKLIST #7)
+/** The company's official WhatsApp and mobile number (D351). NEXT_PUBLIC_WHATSAPP_NUMBER overrides it. */
+const OFFICIAL_NUMBER = { digits: "971544534333", display: "+971 54 453 4333" };
 
-const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || TEST_WHATSAPP.number;
+const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || OFFICIAL_NUMBER.digits;
 
-/** "+20 112 245 5010" for the test number; other numbers show as "+" and their digits. */
-const whatsappDisplay = whatsapp === TEST_WHATSAPP.number ? TEST_WHATSAPP.display : `+${whatsapp}`;
+/** The official number with its spaces; any other number shows as "+" and its digits. */
+const whatsappDisplay = whatsapp === OFFICIAL_NUMBER.digits ? OFFICIAL_NUMBER.display : `+${whatsapp}`;
 
 export const contact = {
   /** The company inbox (D89). */
@@ -24,10 +21,8 @@ export const contact = {
   whatsapp,
   /** The number as shown on the page. */
   whatsappDisplay,
-  /** True while the number is the test number: the page shows it with the «رقم مؤقت» tag (D253). */
-  whatsappIsTemporary: whatsapp === TEST_WHATSAPP.number,
   /** Phone for tel: links. Not shown anywhere yet. */
-  phone: "", // TODO: replace placeholder (CONTENT_CHECKLIST #7)
+  phone: `+${OFFICIAL_NUMBER.digits}`,
   /** Social accounts sent by the owner on 2026-12-17 (D218). */
   instagram: "https://www.instagram.com/notimehub/",
   facebook: "https://www.facebook.com/profile.php?id=61593224858070",

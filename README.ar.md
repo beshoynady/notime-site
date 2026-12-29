@@ -147,7 +147,7 @@ npm run dev
 | `npm run format` | تنسيق الكود |
 | `node scripts/check-fit.mjs` | فحص الصور على موقع يعمل |
 
-يُضبط رقم واتساب الشركة في `NEXT_PUBLIC_WHATSAPP_NUMBER` (انظروا <a href=".env.example"><code dir="ltr">.env.example</code></a>). ومن دونه يستخدم الموقع رقمًا تجريبيًا عليه علامة «رقم مؤقت».
+يُضبط رقم واتساب الشركة في `NEXT_PUBLIC_WHATSAPP_NUMBER` (انظروا <a href=".env.example"><code dir="ltr">.env.example</code></a>). ومن دونه يستخدم الموقع الرقم الرسمي المكتوب في <code dir="ltr">src/config/contact.ts</code>.
 
 ## دليل المجلدات
 

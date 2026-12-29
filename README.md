@@ -139,7 +139,7 @@ Then open <http://localhost:3000>.
 | `npm run format` | Prettier |
 | `node scripts/check-fit.mjs` | Picture check, on a running site |
 
-`NEXT_PUBLIC_WHATSAPP_NUMBER` sets the company's WhatsApp number (see [`.env.example`](.env.example)). Without it, the site uses a test number marked as temporary.
+`NEXT_PUBLIC_WHATSAPP_NUMBER` sets the company's WhatsApp number (see [`.env.example`](.env.example)). Without it, the site uses the official number in [`contact.ts`](src/config/contact.ts).
 
 ## Find your way
 

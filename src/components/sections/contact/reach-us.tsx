@@ -3,8 +3,7 @@
  * this order: WhatsApp (the strongest, through the site's WhatsApp sheet), email as a plain mailto
  * (D213), then Instagram and Facebook. The WhatsApp and email buttons show the number and the
  * address beside their logos, and say "WhatsApp" and "Email" to screen readers.
- * While the number is a test one, or missing, the WhatsApp button carries the «رقم مؤقت» tag
- * (D221, D222.4, D253). The Dubai base follows as one line; the preview places both (on desktop
+ * While the number is missing, the WhatsApp button carries the «رقم مؤقت» tag (D221, D222.4). The Dubai base follows as one line; the preview places both (on desktop
  * the buttons above it, on phones after it).
  */
 import { useTranslations } from "next-intl";
@@ -18,7 +17,7 @@ import { contact } from "@/config/contact";
 export function ReachUs() {
   const t = useTranslations("contactPage.direct");
   const sheet = useTranslations("waSheet");
-  const number = contact.whatsapp ? contact.whatsappDisplay : "+971 5X XXX XXXX"; // TODO: replace placeholder (OQ 26)
+  const number = contact.whatsapp ? contact.whatsappDisplay : "+971 5X XXX XXXX"; // Only without a number
   return (
     <>
       <div className="q-reach">
@@ -31,7 +30,7 @@ export function ReachUs() {
               <span className="lat" dir="ltr">
                 {number}
               </span>
-              {(!contact.whatsapp || contact.whatsappIsTemporary) && <Tag className="bg-ivory/20 text-ivory">{sheet("tag")}</Tag>}
+              {!contact.whatsapp && <Tag className="bg-ivory/20 text-ivory">{sheet("tag")}</Tag>}
             </span>
           </WhatsAppButton>
           <a className="q-btn q-btn-line" href={`mailto:${contact.email}`}>
