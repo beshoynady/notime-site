@@ -54,7 +54,7 @@ Each service has its own section, layout and movement.
 | **Online stores** | **Conferences and summits** |
 | ![The online store section of Websites & Apps](docs/screenshots/scene-store.jpg) | ![The services stage of Events & Hospitality](docs/screenshots/events-services-en-1440.jpg) |
 
-### Eight markets on a map made of dots
+### Nine markets on a map made of dots
 
 The land comes from public map data, turned into dots and laid down in perspective.
 

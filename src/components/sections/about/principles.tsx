@@ -4,7 +4,7 @@ import { NextDune } from "@/components/ui/dune-edge";
 import { revealStep } from "@/lib/reveal";
 
 /** The four principles, in order (their copy is under aboutPage.principles.items). */
-const principles = ["oneRoof", "conceptToGuest", "bilingual", "eightMarkets"] as const;
+const principles = ["oneRoof", "conceptToGuest", "bilingual", "nineMarkets"] as const;
 
 export function AboutPrinciples() {
   const t = useTranslations("aboutPage.principles");

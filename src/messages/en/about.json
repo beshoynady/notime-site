@@ -1,12 +1,12 @@
 {
   "aboutPage": {
     "metaTitle": "About NO TIME, a creative house in Dubai",
-    "metaDescription": "NO TIME is a Dubai house for events, marketing, PR and production. One team carries each idea through strategy, creative, production and delivery, across eight markets.",
+    "metaDescription": "NO TIME is a Dubai house for events, marketing, PR and production. One team carries each idea through strategy, creative, production and delivery, across nine markets.",
     "hero": {
       "label": "About NO TIME",
       "title": "Ideas built where a brand meets its audience.",
       "lead": "NO TIME is an events, marketing and PR house based in Dubai, working for clients in local, regional and global markets.",
-      "marketsValue": "8",
+      "marketsValue": "9",
       "markets": "Markets",
       "servicesValue": "360°",
       "services": "Integrated services",
@@ -63,15 +63,15 @@
           "name": "Arabic and English, natively",
           "text": "Every word written in each language on its own terms, never translated word for word."
         },
-        "eightMarkets": {
-          "name": "Eight markets, one standard",
-          "text": "Based in Dubai, working across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and Syria."
+        "nineMarkets": {
+          "name": "Nine markets, one standard",
+          "text": "Based in Dubai, working across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan and Syria."
         }
       }
     },
     "markets": {
-      "title": "Based in Dubai, working across eight markets.",
-      "lead": "The UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt and Syria, to one standard in each."
+      "title": "Based in Dubai, working across nine markets.",
+      "lead": "The UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman, Egypt, Jordan and Syria, to one standard in each."
     },
     "close": {
       "label": "Based in Dubai, working wherever you are.",

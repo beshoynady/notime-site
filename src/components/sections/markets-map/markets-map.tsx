@@ -1,6 +1,6 @@
 /**
- * The eight-market map (D219, redesigned in D242), shared by Home and About: the real region drawn
- * as dots on a sheet tilted back in 3D, the eight market countries darker, Dubai's pin pulsing as
+ * The nine-market map (D219, redesigned in D242; Jordan added in D352), shared by Home and About: the real region drawn
+ * as dots on a sheet tilted back in 3D, the nine market countries darker, Dubai's pin pulsing as
  * the base. Each market's label stands on a stem above its city; neighbours stand at different
  * heights, so none overlap and all stay inside the sheet. When the map scrolls into view the land
  * ripples out from Dubai, the arcs draw out one by one and each pin drops, raises its stem and

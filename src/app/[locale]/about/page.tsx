@@ -1,6 +1,6 @@
 /**
  * About: the copper NO and who NO TIME is, the story, the six specialties round one team, the
- * process, the principles, the eight markets and the close. AboutMotion owns everything
+ * process, the principles, the nine markets and the close. AboutMotion owns everything
  * scroll-driven.
  */
 import "@/components/sections/about/about.css";

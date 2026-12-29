@@ -42,8 +42,8 @@ describe("messages", () => {
     expect(empty).toEqual([]);
   });
 
-  it("names eight markets, not six (D219)", () => {
-    const six = [...Object.values(EN), ...Object.values(AR)].filter((v) => /six markets|ستة أسواق/i.test(v));
+  it("names nine markets, not six or eight (D219, D352)", () => {
+    const six = [...Object.values(EN), ...Object.values(AR)].filter((v) => /(six|eight) markets|(ستة|ثمانية) أسواق/i.test(v));
     expect(six).toEqual([]);
   });
 });

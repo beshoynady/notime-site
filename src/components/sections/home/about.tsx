@@ -1,5 +1,5 @@
 /**
- * "About NO TIME": the statement beside the lead, the body, two figures (eight markets, D219;
+ * "About NO TIME": the statement beside the lead, the body, two figures (nine markets, D219, D352;
  * 360° services) and a link to About. It rises over the hero on its dune edge.
  */
 import { useTranslations } from "next-intl";

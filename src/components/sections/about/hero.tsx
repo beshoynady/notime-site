@@ -1,6 +1,6 @@
 /**
- * The About hero: label, the heading (the page's LCP, shown at once), the lead, two figures (eight
- * markets, D219; 360° services) and two buttons, beside the 3D NO TIME logo (D243). On phones the
+ * The About hero: label, the heading (the page's LCP, shown at once), the lead, two figures (nine
+ * markets, D219, D352; 360° services) and two buttons, beside the 3D NO TIME logo (D243). On phones the
  * logo stands above the text; a pause button in the corner stops its float and turn (D244). The
  * text plays a CSS entrance on load, so it never waits for JavaScript.
  */

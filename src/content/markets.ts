@@ -1,8 +1,9 @@
 /**
- * The eight markets NO TIME works in (D219), with their place on the drawn map. Dubai is the base;
- * every other market gets an arc from Dubai. Coordinates are in the map plane's 760×460 drawing,
- * at each market's city (Cairo, Riyadh, Kuwait City, Doha, Dubai, Muscat, Manama, Damascus), in the
- * same projection as the land dots (markets-land.ts); `order` is the drop-in order of the pins.
+ * The nine markets NO TIME works in (D219; Jordan added in D352), with their place on the drawn
+ * map. Dubai is the base; every other market gets an arc from Dubai. Coordinates are in the map
+ * plane's 760×460 drawing, at each market's city (Cairo, Riyadh, Kuwait City, Doha, Dubai, Muscat,
+ * Manama, Damascus, Amman), in the same projection as the land dots (markets-land.ts); `order` is
+ * the drop-in order of the pins.
  */
 import type { Localized } from "./types";
 
@@ -107,11 +108,20 @@ const markets: Market[] = [
     y: 146,
     order: 8,
     arc: { cx: 460, cy: 132 },
-    label: { lift: 24, dx: -96, side: "left", phone: { lift: 24, dx: -2, side: "left" } },
+    label: { lift: 104, dx: -56, side: "center", phone: { lift: 104, dx: -8, side: "left" } },
+  },
+  {
+    slug: "jordan",
+    name: { en: "Jordan", ar: "الأردن" },
+    x: 262,
+    y: 175,
+    order: 9,
+    arc: { cx: 430, cy: 160 },
+    label: { lift: 48, dx: -60, side: "left", phone: { lift: 48, dx: -36, side: "left" } },
   },
 ];
 
-/** All eight markets, Dubai included. */
+/** All nine markets, Dubai included. */
 export function listMarkets(): Market[] {
   return markets;
 }
